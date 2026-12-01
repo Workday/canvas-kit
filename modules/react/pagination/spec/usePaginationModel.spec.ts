@@ -142,6 +142,15 @@ describe('usePaginationModel hook', () => {
         expect(shouldPageChange).not.toHaveBeenCalled();
       });
 
+      it('should set currentPage to the last requested page when page changes are batched', () => {
+        const {result} = renderHook(() => buildModel({shouldPageChange: () => true}));
+        act(() => {
+          result.current.events.next();
+          result.current.events.goTo(5);
+        });
+        expect(result.current.state.currentPage).toBe(5);
+      });
+
       it('should use the latest guard result between events', () => {
         let allowed = false;
         const {result} = renderHook(() => buildModel({shouldPageChange: () => allowed}));

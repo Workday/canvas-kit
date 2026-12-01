@@ -52,14 +52,16 @@ export const usePaginationModel = (config: UsePaginationModelConfig): Pagination
   const [currentPage, setCurrentPage] = React.useState(initialCurrentPage);
 
   const changePage = (page: number) => {
-    if (currentPage === page) {
-      // Nothing changes, so there is nothing to guard and no `onPageChange` event to fire.
-      return;
+    // Don't call the guard or fire an `onPageChange` event if the page number is the same as the
+    // current page. `setCurrentPage` doesn't need this check, because React won't update the state
+    // if the values are the same. Still calling it keeps the last requested page when several page
+    // changes are batched together.
+    if (currentPage !== page) {
+      if (shouldPageChange?.(page) === false) {
+        return;
+      }
+      onPageChange?.(page);
     }
-    if (shouldPageChange?.(page) === false) {
-      return;
-    }
-    onPageChange?.(page);
     setCurrentPage(page);
   };
 
