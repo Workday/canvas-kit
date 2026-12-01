@@ -5,13 +5,18 @@ import {useComboboxInput, useComboboxInputConstrained} from '@workday/canvas-kit
 import {
   ErrorType,
   composeHooks,
+  cornerShapeStencil,
   createElemPropsHook,
   createSubcomponent,
 } from '@workday/canvas-kit-react/common';
 import {SystemIcon, systemIconStencil} from '@workday/canvas-kit-react/icon';
 import {InputGroup, TextInput, textInputStencil} from '@workday/canvas-kit-react/text-input';
 import {CSProps, createStencil, handleCsProp, px2rem} from '@workday/canvas-kit-styling';
-import {caretDownSmallIcon, searchIcon} from '@workday/canvas-system-icons-web';
+import {
+  chevronDownSmallIcon,
+  chevronUpSmallIcon,
+  searchIcon,
+} from '@workday/canvas-system-icons-web';
 import {system} from '@workday/canvas-tokens-web';
 
 import {MultiSelectedItemProps} from './MultiSelectedItem';
@@ -19,12 +24,13 @@ import {MultiSelectedList} from './MultiSelectedList';
 import {useMultiSelectModel} from './useMultiSelectModel';
 
 export const multiSelectInputStencil = createStencil({
+  extends: cornerShapeStencil,
   base: {
-    border: `1px solid ${system.color.border.input.default}`,
+    border: `${px2rem(1)} solid ${system.color.border.input.default}`,
     display: 'flex',
     flexDirection: 'column',
     backgroundColor: system.legacy.color.surface.default,
-    borderRadius: system.legacy.shape.md,
+    [cornerShapeStencil.vars.shape]: system.legacy.shape.lg,
     boxSizing: 'border-box',
     minHeight: system.legacy.size.md,
     transition: '0.2s box-shadow, 0.2s border-color',
@@ -183,11 +189,28 @@ export const useMultiSelectInput = composeHooks(
   useComboboxInput
 );
 
+const useMultiSelectSearchInput = composeHooks(
+  createElemPropsHook(useMultiSelectModel)(model => ({
+    onKeyDown(event: React.KeyboardEvent) {
+      if (
+        model.state.visibility === 'hidden' &&
+        event.key.length === 1 &&
+        !event.altKey &&
+        !event.ctrlKey &&
+        !event.metaKey
+      ) {
+        model.events.show(event);
+      }
+    },
+  })),
+  useMultiSelectInput
+);
+
 export interface MultiSelectInputProps
   extends CSProps,
     Pick<
       React.InputHTMLAttributes<HTMLInputElement>,
-      'disabled' | 'className' | 'style' | 'aria-labelledby'
+      'disabled' | 'className' | 'style' | 'aria-label' | 'aria-labelledby'
     >,
     Pick<MultiSelectedItemProps, 'removeLabel'> {
   error?: ErrorType;
@@ -203,13 +226,15 @@ export const MultiSelectInput = createSubcomponent(TextInput)({
       cs,
       style,
       error,
+      'aria-label': ariaLabel,
       'aria-labelledby': ariaLabelledBy,
       removeLabel,
       disabled,
       formInputProps,
       ...elemProps
     },
-    Element
+    Element,
+    model
   ) => {
     return (
       <div {...handleCsProp({className, cs, style}, multiSelectInputStencil({error}))}>
@@ -218,6 +243,7 @@ export const MultiSelectInput = createSubcomponent(TextInput)({
           <InputGroup.Input
             data-part="user-input"
             as={Element}
+            aria-label={ariaLabel}
             aria-labelledby={ariaLabelledBy}
             readOnly
             disabled={disabled}
@@ -225,10 +251,20 @@ export const MultiSelectInput = createSubcomponent(TextInput)({
             {...elemProps}
           />
           <InputGroup.InnerEnd pointerEvents="none">
-            <SystemIcon icon={caretDownSmallIcon} size="md" />
+            <SystemIcon
+              size="md"
+              icon={
+                model.state.visibility === 'visible' ? chevronUpSmallIcon : chevronDownSmallIcon
+              }
+            />
           </InputGroup.InnerEnd>
         </InputGroup>
-        <MultiSelectedList disabled={disabled} removeLabel={removeLabel} />
+        <MultiSelectedList
+          disabled={disabled}
+          removeLabel={removeLabel}
+          aria-label={ariaLabel}
+          aria-labelledby={ariaLabelledBy}
+        />
       </div>
     );
   }
@@ -236,13 +272,14 @@ export const MultiSelectInput = createSubcomponent(TextInput)({
 
 export const MultiSelectSearchInput = createSubcomponent(TextInput)({
   modelHook: useMultiSelectModel,
-  elemPropsHook: useMultiSelectInput,
+  elemPropsHook: useMultiSelectSearchInput,
 })<MultiSelectInputProps>(
   (
     {
       className,
       cs,
       style,
+      'aria-label': ariaLabel,
       'aria-labelledby': ariaLabelledBy,
       removeLabel,
       formInputProps,
@@ -251,7 +288,8 @@ export const MultiSelectSearchInput = createSubcomponent(TextInput)({
       error,
       ...elemProps
     },
-    Element
+    Element,
+    model
   ) => {
     return (
       <div {...handleCsProp({className, cs, style}, multiSelectInputStencil({}))}>
@@ -267,19 +305,31 @@ export const MultiSelectSearchInput = createSubcomponent(TextInput)({
           <InputGroup.Input
             data-part="user-input"
             as={Element}
+            aria-label={ariaLabel}
             aria-labelledby={ariaLabelledBy}
             disabled={disabled}
             error={error}
+            ref={model.state.searchInputRef}
             {...elemProps}
           />
           <InputGroup.InnerEnd width={system.legacy.size.xxxs}>
             <InputGroup.ClearButton />
           </InputGroup.InnerEnd>
           <InputGroup.InnerEnd pointerEvents="none">
-            <SystemIcon icon={caretDownSmallIcon} size="md" />
+            <SystemIcon
+              size="md"
+              icon={
+                model.state.visibility === 'visible' ? chevronUpSmallIcon : chevronDownSmallIcon
+              }
+            />
           </InputGroup.InnerEnd>
         </InputGroup>
-        <MultiSelectedList removeLabel={removeLabel} disabled={disabled} />
+        <MultiSelectedList
+          removeLabel={removeLabel}
+          disabled={disabled}
+          aria-label={ariaLabel}
+          aria-labelledby={ariaLabelledBy}
+        />
       </div>
     );
   }
