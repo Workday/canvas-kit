@@ -3,6 +3,14 @@
 All notable changes to this project will be documented in this file.
 See [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
 
+## [v16.2.25](https://github.com/Workday/canvas-kit/releases/tag/v16.2.25) (2026-12-02)
+
+### Components
+
+- fix(form-field): Remove bottom margin from FormField and FormFieldGroup ([#4260](https://github.com/Workday/canvas-kit/pull/4260)) ([@alanbsmith](https://github.com/alanbsmith), [@cursoragent](https://github.com/cursoragent))
+  `FormField` and `FormFieldGroup` no longer add a bottom margin. This is a **visual change**. Fields that previously stacked using the built-in 24px margin (`system.gap.lg`) will now touch. Add `gap` to the parent container, for example `display: flex; flex-direction: column; gap: system.gap.lg`, to restore the previous spacing. Canvas Kit does not provide a `Form` component. Existing `margin: 0` overrides on `FormField` are harmless and can be removed. See the 16.0 upgrade guide, Form Field > Bottom Margin Removed. Expect Chromatic and visual regression diffs wherever `FormField`s are stacked or followed by other content.
+
+
 ## [v16.2.24](https://github.com/Workday/canvas-kit/releases/tag/v16.2.24) (2026-12-02)
 
 ### Components
