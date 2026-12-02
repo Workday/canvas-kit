@@ -3,6 +3,13 @@
 All notable changes to this project will be documented in this file.
 See [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
 
+## [v16.2.24](https://github.com/Workday/canvas-kit/releases/tag/v16.2.24) (2026-12-02)
+
+### Components
+
+- fix(tabs): Prevent infinite render loop with empty items and an initial tab ([#4262](https://github.com/Workday/canvas-kit/pull/4262)) ([@vishalhabib99](https://github.com/vishalhabib99))
+
+
 ## [v15.1.23](https://github.com/Workday/canvas-kit/releases/tag/v15.1.23) (2026-12-02)
 
 ### Components
