@@ -192,8 +192,14 @@ export const useTabsModel = createModelHook({
       const firstVisibleTab = items.find(
         item => item.id !== TABS_OVERFLOW_BUTTON_ID && !hiddenIds.includes(item.id)
       );
-      const targetId =
-        selectedId && !hiddenIds.includes(selectedId) ? selectedId : firstVisibleTab?.id;
+      // Only target the selected id if it is a registered item. `goTo` with an unknown id clears
+      // the cursor, and roving focus would move it straight back to the overflow button, causing
+      // an infinite render loop (e.g. empty `items` with an `initialTab`).
+      const selectedIsVisibleItem =
+        !!selectedId &&
+        !hiddenIds.includes(selectedId) &&
+        items.some(item => item.id === selectedId);
+      const targetId = selectedIsVisibleItem ? selectedId : firstVisibleTab?.id;
       if (targetId) {
         model.events.goTo({id: targetId});
       }
