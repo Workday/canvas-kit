@@ -110,7 +110,7 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 5
     if: always()
-    needs: ['check', 'integration-test', 'visual-test']
+    needs: ['check', 'build', 'integration-test', 'visual-test']
     steps:
       - name: Failure Test
         if: contains(needs.*.result, 'failure') || contains(needs.*.result, 'cancelled') # Test the result of all dependencies
