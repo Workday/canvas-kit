@@ -3,6 +3,42 @@
 All notable changes to this project will be documented in this file.
 See [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
 
+## [v16.2.23](https://github.com/Workday/canvas-kit/releases/tag/v16.2.23) (2026-12-02)
+
+### Documentation
+
+- docs(common): Move the common README into Storybook ([#4209](https://github.com/Workday/canvas-kit/pull/4209)) ([@hipuku](https://github.com/hipuku))
+
+
+## [v16.2.22](https://github.com/Workday/canvas-kit/releases/tag/v16.2.22) (2026-11-30)
+
+### Components
+
+- docs(combobox): Add accessibility guidance for code generation ([@](https://github.com/), Cursor)
+- docs(combobox): Keep accessibility guidance focused on accessible outcomes ([@](https://github.com/), Cursor)
+- docs(combobox): Correct accessibility examples and conditional requirements ([@](https://github.com/), Cursor)
+- docs(multiselect): Add accessibility guidance for code generation ([@](https://github.com/), Cursor)
+- docs(multiselect): Render the basic example from its story file ([@](https://github.com/), Cursor)
+- docs(multiselect): Omit selected-pill semantics pending a bug fix ([@](https://github.com/), Cursor)
+- docs(pill): Add accessibility guidance for code generation ([@](https://github.com/), Cursor)
+- docs(pill): Render a list of pills as a semantic list ([@](https://github.com/), Cursor)
+- docs(multiselect): Point remove-button names at Pill ([@](https://github.com/), Cursor)
+- docs(multiselect): Align accessibility guidance with keyboard behavior ([@](https://github.com/), Cursor)
+- docs(pill): Limit accessibility guidance to the name and control ([@](https://github.com/), Cursor)
+- docs(pill): Clarify removal focus, disabled, and avatar names ([@](https://github.com/), Cursor)
+- docs(pill): Move focus when a list pill is removed ([@](https://github.com/), Cursor)
+- docs(multi-select): Document Space toggling the active option ([@](https://github.com/), Cursor)
+- fix(pill): Move focus to an empty state when the last pill is removed ([@](https://github.com/), Cursor)
+- docs(combobox): Reformat Combobox.mdx prose and tables ([@](https://github.com/), Cursor)
+- fix(combobox): Label the Autocomplete listbox with its input ([@](https://github.com/), Cursor)
+- docs(combobox): Align listbox id with FormField input in minimum structure ([@](https://github.com/), Cursor)
+- docs(combobox): Scope the minimum accessible structure snippet ([@](https://github.com/), Cursor)
+
+### Documentation
+
+- docs: Point cross-page links at Canvas Kit Storybook ([@](https://github.com/), Cursor)
+
+
 ## [v16.2.21](https://github.com/Workday/canvas-kit/releases/tag/v16.2.21) (2026-11-10)
 
 ### Components
