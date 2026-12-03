@@ -107,13 +107,13 @@ export const StandaloneDisabledSelect = () => (
 );
 
 const customTheme = createStyles({
-  [brand.primary.base]: 'purple',
-  [brand.primary.accent]: 'turquoise',
-  [brand.common.focusOutline]: 'turquoise',
-  [brand.common.alertInner]: 'coral',
-  [brand.common.errorInner]: 'crimson',
-  [brand.success.base]: 'aquamarine',
-  [brand.neutral.base]: 'gray',
+  '--cnvs-brand-primary-base': 'purple',
+  '--cnvs-brand-primary-accent': 'turquoise',
+  '--cnvs-brand-focus': 'turquoise',
+  '--cnvs-brand-alert-inner': 'coral',
+  '--cnvs-brand-error-inner': 'crimson',
+  '--cnvs-brand-success-base': 'aquamarine',
+  '--cnvs-brand-neutral-base': 'gray',
 });
 
 export const SelectOpenMenuStates = (selectProps: {

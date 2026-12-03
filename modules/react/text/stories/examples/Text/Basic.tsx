@@ -5,17 +5,10 @@ import {system} from '@workday/canvas-tokens-web';
 export const Basic = () => (
   <Box>
     <Text as="h4">Text as h4</Text>
-    <Text
-      as="p"
-      cs={{
-        fontSize: system.fontSize.body.sm,
-        fontWeight: system.fontWeight.normal,
-        fontFamily: system.fontFamily.default,
-      }}
-    >
+    <Text as="p" cs={system.type.body.sm}>
       Text styled using cs props
     </Text>
-    <Text as="p" cs={{...system.type.subtext.lg}}>
+    <Text as="p" cs={system.type.subtext.lg}>
       Text styled using type token level
     </Text>
     <Box cs={{...system.type.subtext.lg, color: system.color.fg.muted.default}}>

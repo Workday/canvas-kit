@@ -30,6 +30,7 @@ export interface ComponentStatesTableProps {
 
 const tableStyles = createStyles({
   width: '100%',
+  color: system.color.fg.default,
   thead: {
     textAlign: 'start',
     paddingBlockEnd: system.padding.md,

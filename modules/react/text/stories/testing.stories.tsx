@@ -44,7 +44,7 @@ export const TextStates = {
           },
           {
             label: 'With font-weight as a token value of normal',
-            props: {cs: {fontWeight: system.fontWeight.normal}, as: 'h3'},
+            props: {cs: {fontWeight: system.fontWeight.regular}, as: 'h3'},
           },
           {
             label: 'With monospace font-family value',
