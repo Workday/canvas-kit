@@ -65,7 +65,9 @@ describe('usePopupStack', () => {
           // var() self-reference cycle. The neutral ramp and system.color.brand.* overrides
           // are forwarded as var() references to the underlying palette.
           expect(styles.getPropertyValue('--cnvs-brand-primary-600')).toBe('');
-          expect(styles.getPropertyValue('--cnvs-brand-primary-a300')).toBe(base.blueA300);
+          expect(styles.getPropertyValue('--cnvs-brand-primary-a300')).toBe(
+            `var(${base.blueA300})`
+          );
           expect(styles.getPropertyValue('--cnvs-brand-neutral-600')).toBe(
             `var(${base.neutral600})`
           );

@@ -13,7 +13,7 @@ export const paginationPageButtonStencil = createStencil({
     minWidth: system.size.sm,
     height: system.size.sm,
     padding: 0,
-    fontWeight: system.fontWeight.normal,
+    fontWeight: system.fontWeight.regular,
     [buttonStencil.vars.label]: system.color.fg.default,
 
     '&:focus-visible, &.focus': {

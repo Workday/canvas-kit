@@ -37,7 +37,7 @@ export const formFieldLabelStencil = createStencil({
         '&::after': {
           content: '"*"',
           fontSize: system.fontSize.body.lg,
-          fontWeight: system.fontWeight.normal,
+          fontWeight: system.fontWeight.regular,
           color: system.color.brand.fg.critical.default,
           textDecoration: 'unset',
           marginInlineStart: system.gap.xs,

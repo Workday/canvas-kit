@@ -101,9 +101,9 @@ Apply in `lib/` stencils:
       `[cornerShapeStencil.vars.shape]: system.shape.lg` (not a raw `borderRadius`). Exception:
       stencils extending `buttonStencil` set `buttonStencil.vars.borderRadius`.
 - [ ] Typography: explicit `fontFamily: system.fontFamily.default`,
-      `fontWeight: system.fontWeight.normal`, and `system.fontSize/lineHeight/letterSpacing` for the
-      level (see `MenuItem`). Render the label as a plain `<span>` that inherits color; wrapping in
-      `Subtext` fights the selected color.
+      `fontWeight: system.fontWeight.regular`, and `system.fontSize/lineHeight/letterSpacing` for
+      the level (see `MenuItem`). Render the label as a plain `<span>` that inherits color; wrapping
+      in `Subtext` fights the selected color.
 - [ ] Selected: `system.color.brand.surface.selected` + `system.color.brand.fg.selected`.
       `system.color.surface.selected` / `system.color.fg.selected` don't exist in tokens-web 4.4
       even though Figma shows `--cnvs-sys-color-surface-selected`.

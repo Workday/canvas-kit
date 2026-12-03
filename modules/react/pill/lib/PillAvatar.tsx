@@ -13,7 +13,7 @@ export const pillAvatarStencil = createStencil({
   base: {
     flex: '0 0 auto',
     fontFamily: system.fontFamily.default,
-    fontWeight: system.fontWeight.normal,
+    fontWeight: system.fontWeight.regular,
     lineHeight: system.lineHeight.subtext.sm,
     fontSize: system.fontSize.subtext.sm,
     letterSpacing: system.letterSpacing.subtext.sm,

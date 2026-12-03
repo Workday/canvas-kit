@@ -26,11 +26,7 @@ export const textInputStencil = createStencil({
   },
   base: ({width}) => ({
     [cornerShapeStencil.vars.shape]: system.shape.lg,
-    fontFamily: system.fontFamily.default,
-    fontSize: system.fontSize.subtext.lg,
-    fontWeight: system.fontWeight.normal,
-    lineHeight: system.lineHeight.subtext.lg,
-    letterSpacing: system.letterSpacing.subtext.lg,
+    ...system.type.subtext.lg,
     display: 'block',
     border: `${px2rem(1)} solid ${system.color.border.input.default}`,
     backgroundColor: system.color.surface.default,

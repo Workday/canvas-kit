@@ -47,7 +47,7 @@ export const accessoryCalendarStencil = createStencil({
     [datePart]: {
       color: system.color.fg.default,
       fontSize: '0.4em',
-      fontWeight: system.fontWeight.normal,
+      fontWeight: system.fontWeight.regular,
       lineHeight: 1,
       whiteSpace: 'nowrap',
     },

@@ -66,88 +66,107 @@ export interface CanvasProviderProps {
   themeScope?: CanvasThemingScope;
 }
 
+/** Temporary helper for generating CSS variable references with optional fallback value
+ * to support old v2 token names for old branding structures.
+ */
+const oldToken = (token: string, fallback?: string) => {
+  const toVar = (t: string) => `--cnvs-${t.replace(/\./g, '-')}`;
+
+  if (fallback) {
+    return `var(${toVar(token)}, var(${toVar(fallback)}))`;
+  }
+
+  return toVar(token);
+};
+
 /**
  * If you wish to reset the theme to the default, apply this class on the CanvasProvider.
  */
 export const defaultBranding = createStyles({
-  [brand.common.alertInner]: base.amber400,
-  [brand.common.alertOuter]: base.amber500,
-  [brand.common.errorInner]: base.red500,
-  [brand.common.focusOutline]: base.blue500,
-  [brand.neutral.accent]: base.neutral0,
-  [brand.neutral.darkest]: base.slate800,
-  [brand.neutral.dark]: base.slate700,
-  [brand.neutral.base]: base.slate600,
-  [brand.neutral.light]: base.slate200,
-  [brand.neutral.lighter]: base.slate50,
-  [brand.neutral.lightest]: base.slate25,
-  [brand.success.accent]: base.neutral0,
-  [brand.success.darkest]: base.green800,
-  [brand.success.dark]: base.green700,
-  [brand.success.base]: base.green600,
-  [brand.success.light]: base.green200,
-  [brand.success.lighter]: base.green50,
-  [brand.success.lightest]: base.green25,
-  [brand.error.accent]: base.neutral0,
-  [brand.error.darkest]: base.red800,
-  [brand.error.dark]: base.red700,
-  [brand.error.base]: base.red600,
-  [brand.error.light]: base.red200,
-  [brand.error.lighter]: base.red50,
-  [brand.error.lightest]: base.red25,
-  [brand.alert.accent]: base.neutral900,
-  [brand.alert.darkest]: base.amber600,
-  [brand.alert.dark]: base.amber500,
-  [brand.alert.base]: base.amber400,
-  [brand.alert.light]: base.amber200,
-  [brand.alert.lighter]: base.amber50,
-  [brand.alert.lightest]: base.amber25,
-  [brand.primary.accent]: base.neutral0,
-  [brand.primary.darkest]: base.blue800,
-  [brand.primary.dark]: base.blue700,
-  [brand.primary.base]: base.blue600,
-  [brand.primary.light]: base.blue200,
-  [brand.primary.lighter]: base.blue50,
-  [brand.primary.lightest]: base.blue25,
+  [oldToken('brand.common.alert-inner')]: base.amber400,
+  [oldToken('brand.common.alert-outer')]: base.amber500,
+  [oldToken('brand.common.error-inner')]: base.red500,
+  [oldToken('brand.common.focus-outline')]: base.blue500,
+  [oldToken('brand.neutral.accent')]: base.neutral0,
+  [oldToken('brand.neutral.darkest')]: base.slate800,
+  [oldToken('brand.neutral.dark')]: base.slate700,
+  [oldToken('brand.neutral.base')]: base.slate600,
+  [oldToken('brand.neutral.light')]: base.slate200,
+  [oldToken('brand.neutral.lighter')]: base.slate50,
+  [oldToken('brand.neutral.lightest')]: base.slate25,
+  [oldToken('brand.success.accent')]: base.neutral0,
+  [oldToken('brand.success.darkest')]: base.green800,
+  [oldToken('brand.success.dark')]: base.green700,
+  [oldToken('brand.success.base')]: base.green600,
+  [oldToken('brand.success.light')]: base.green200,
+  [oldToken('brand.success.lighter')]: base.green50,
+  [oldToken('brand.success.lightest')]: base.green25,
+  [oldToken('brand.error.accent')]: base.neutral0,
+  [oldToken('brand.error.darkest')]: base.red800,
+  [oldToken('brand.error.dark')]: base.red700,
+  [oldToken('brand.error.base')]: base.red600,
+  [oldToken('brand.error.light')]: base.red200,
+  [oldToken('brand.error.lighter')]: base.red50,
+  [oldToken('brand.error.lightest')]: base.red25,
+  [oldToken('brand.alert.accent')]: base.neutral900,
+  [oldToken('brand.alert.darkest')]: base.amber600,
+  [oldToken('brand.alert.dark')]: base.amber500,
+  [oldToken('brand.alert.base')]: base.amber400,
+  [oldToken('brand.alert.light')]: base.amber200,
+  [oldToken('brand.alert.lighter')]: base.amber50,
+  [oldToken('brand.alert.lightest')]: base.amber25,
+  [oldToken('brand.primary.accent')]: base.neutral0,
+  [oldToken('brand.primary.darkest')]: base.blue800,
+  [oldToken('brand.primary.dark')]: base.blue700,
+  [oldToken('brand.primary.base')]: base.blue600,
+  [oldToken('brand.primary.light')]: base.blue200,
+  [oldToken('brand.primary.lighter')]: base.blue50,
+  [oldToken('brand.primary.lightest')]: base.blue25,
   [brand.gradient.primary]:
-    `linear-gradient(90deg, ${brand.primary.base} 0%, ${brand.primary.dark} 100%)`,
+    `linear-gradient(90deg, ${oldToken('brand.primary.base', brand.primary600)} 0%, ${oldToken('brand.primary.dark', brand.primary700)} 100%)`,
 
-  [system.color.brand.focus.primary]: brand.common.focusOutline,
-  [system.color.brand.border.primary]: brand.common.focusOutline,
-  [system.color.brand.accent.primary]: brand.primary.base,
+  [system.color.brand.focus.primary]: oldToken('brand.common.focus-outline', brand.common.focus),
+  [system.color.brand.border.primary]: oldToken('brand.common.focus-outline', brand.common.focus),
+  [system.color.brand.accent.primary]: oldToken('brand.primary.base', brand.primary600),
   ...(system.color.brand.accent.action
-    ? {[system.color.brand.accent.action]: brand.primary.base}
+    ? {[system.color.brand.accent.action]: oldToken('brand.primary.base', brand.primary600)}
     : {}),
-  [system.color.brand.accent.critical]: brand.error.base,
-  [system.color.brand.accent.caution]: brand.alert.base,
-  [system.color.brand.accent.positive]: brand.success.base,
-  [system.color.brand.fg.primary.default]: brand.primary.base,
-  [system.color.brand.fg.primary.strong]: brand.primary.dark,
-  [system.color.brand.fg.critical.default]: brand.error.base,
-  [system.color.brand.fg.critical.strong]: brand.error.dark,
-  [system.color.brand.fg.caution.default]: brand.alert.darkest,
-  [system.color.brand.fg.caution.strong]: brand.alert.darkest,
-  [system.color.brand.fg.positive.default]: brand.success.base,
-  [system.color.brand.fg.positive.strong]: brand.success.dark,
-  [system.color.brand.fg.selected]: brand.primary.dark,
-  [system.color.brand.focus.critical]: brand.error.dark,
-  [system.color.brand.border.critical]: brand.error.base,
+  [system.color.brand.accent.critical]: oldToken('brand.error.base', brand.critical600),
+  [system.color.brand.accent.caution]: oldToken('brand.alert.base', brand.caution400),
+  [system.color.brand.accent.positive]: oldToken('brand.success.base', brand.positive600),
+  [system.color.brand.fg.primary.default]: oldToken('brand.primary.base', brand.primary600),
+  [system.color.brand.fg.primary.strong]: oldToken('brand.primary.dark', brand.primary700),
+  [system.color.brand.fg.critical.default]: oldToken('brand.error.base', brand.critical600),
+  [system.color.brand.fg.critical.strong]: oldToken('brand.error.dark', brand.critical400),
+  [system.color.brand.fg.caution.default]: oldToken('brand.alert.darkest', brand.caution600),
+  [system.color.brand.fg.caution.strong]: oldToken('brand.alert.darkest', brand.caution600),
+  [system.color.brand.fg.positive.default]: oldToken('brand.success.base', brand.positive600),
+  [system.color.brand.fg.positive.strong]: oldToken('brand.success.dark', brand.positive700),
+  [system.color.brand.fg.selected]: oldToken('brand.primary.dark', brand.primary700),
+  [system.color.brand.focus.critical]: oldToken('brand.error.dark', brand.critical700),
+  [system.color.brand.border.critical]: oldToken('brand.error.base', brand.critical600),
   ...(system.color.brand.focus.caution
     ? {
-        [system.color.brand.focus.caution.inner]: brand.common.alertInner,
-        [system.color.brand.focus.caution.outer]: brand.alert.dark,
+        [system.color.brand.focus.caution.inner]: oldToken(
+          'brand.common.alertInner',
+          brand.common.critical
+        ),
+        [system.color.brand.focus.caution.outer]: oldToken('brand.alert.dark', brand.caution500),
       }
     : {}),
-  [system.color.brand.border.caution]: brand.alert.dark,
-  [system.color.brand.surface.primary.default]: brand.primary.lightest,
-  [system.color.brand.surface.primary.strong]: brand.primary.lighter,
-  [system.color.brand.surface.critical.default]: brand.error.lightest,
-  [system.color.brand.surface.critical.strong]: brand.error.lighter,
-  [system.color.brand.surface.caution.default]: brand.alert.lightest,
-  [system.color.brand.surface.caution.strong]: brand.alert.lighter,
-  [system.color.brand.surface.positive.default]: brand.success.lightest,
-  [system.color.brand.surface.positive.strong]: brand.success.lighter,
-  [system.color.brand.surface.selected]: brand.primary.lighter,
+  [system.color.brand.border.caution]: oldToken('brand.alert.dark', brand.caution500),
+  [system.color.brand.surface.primary.default]: oldToken('brand.primary.lightest', brand.primary25),
+  [system.color.brand.surface.primary.strong]: oldToken('brand.primary.lighter', brand.primary50),
+  [system.color.brand.surface.critical.default]: oldToken('brand.error.lightest', brand.critical25),
+  [system.color.brand.surface.critical.strong]: oldToken('brand.error.lighter', brand.critical50),
+  [system.color.brand.surface.caution.default]: oldToken('brand.alert.lightest', brand.caution25),
+  [system.color.brand.surface.caution.strong]: oldToken('brand.alert.lighter', brand.caution50),
+  [system.color.brand.surface.positive.default]: oldToken(
+    'brand.success.lightest',
+    brand.positive25
+  ),
+  [system.color.brand.surface.positive.strong]: oldToken('brand.success.lighter', brand.positive50),
+  [system.color.brand.surface.selected]: oldToken('brand.primary.lighter', brand.primary400),
 });
 
 /** Pure function — safe to call outside React hooks (e.g. usePopupStack). */

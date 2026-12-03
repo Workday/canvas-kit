@@ -23,11 +23,7 @@ export const breadcrumbsLinkStencil = createStencil({
     maxWidth: '',
   },
   base: ({maxWidth}) => ({
-    fontFamily: system.fontFamily.default,
-    fontSize: system.fontSize.subtext.lg,
-    fontWeight: system.fontWeight.normal,
-    letterSpacing: system.letterSpacing.subtext.lg,
-    lineHeight: system.lineHeight.subtext.lg,
+    ...system.type.subtext.lg,
     color: system.color.fg.default,
     textOverflow: 'ellipsis',
     overflow: 'hidden',

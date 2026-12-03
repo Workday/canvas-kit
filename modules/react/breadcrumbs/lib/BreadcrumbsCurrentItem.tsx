@@ -28,7 +28,7 @@ export const breadcrumbsCurrentItemStencil = createStencil({
   base: ({maxWidth}) => ({
     fontFamily: system.fontFamily.default,
     fontSize: system.fontSize.subtext.lg,
-    fontWeight: system.fontWeight.normal,
+    fontWeight: system.fontWeight.regular,
     letterSpacing: system.letterSpacing.subtext.lg,
     lineHeight: system.lineHeight.subtext.lg,
     color: system.color.fg.muted.default,

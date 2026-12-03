@@ -80,6 +80,20 @@ const EXTENDED_BRAND_TOKEN_MAP: Record<string, string> = {
   positiveA300: '--cnvs-brand-positive-a300',
 };
 
+/**
+ * Legacy `brand.*` CSS variables that `@workday/canvas-tokens-web` no longer exports. Older
+ * `CanvasProvider` themes still read them, so brand scope keeps writing them by name.
+ */
+const LEGACY_BRAND_TOKEN_MAP = {
+  primaryBase: '--cnvs-brand-primary-base',
+  primaryDark: '--cnvs-brand-primary-dark',
+  errorBase: '--cnvs-brand-error-base',
+  alertBase: '--cnvs-brand-alert-base',
+  successBase: '--cnvs-brand-success-base',
+  neutralBase: '--cnvs-brand-neutral-base',
+  commonFocusOutline: '--cnvs-brand-common-focus-outline',
+} as const;
+
 const setStyleVar = (style: React.CSSProperties, token: string, value: string) => {
   // @ts-ignore - CSS custom property key
   style[token] = maybeWrapCSSVariables(value);
@@ -121,8 +135,7 @@ export function writeNumericalBrandRamp(
 /** Called when consumer sets only `primary.main` or `brand.primary['600']`. */
 export function applyPrimaryBrandBundle(primaryColor: string, style: React.CSSProperties) {
   const value = maybeWrapCSSVariables(primaryColor);
-
-  setStyleVar(style, brand.primary.base, value);
+  setStyleVar(style, LEGACY_BRAND_TOKEN_MAP.primaryBase, value);
   setStyleVar(style, brand.primary600, value);
   setStyleVar(style, brand.action.base, value);
 
@@ -146,7 +159,7 @@ export function applyPrimaryBrandBundle(primaryColor: string, style: React.CSSPr
   });
 
   setStyleVar(style, brand.primary700, selectedFg);
-  setStyleVar(style, brand.primary.dark, selectedFg);
+  setStyleVar(style, LEGACY_BRAND_TOKEN_MAP.primaryDark, selectedFg);
   setStyleVar(style, brand.primaryA50, selectedSurface);
 
   if (BRAND_SCOPE_PRIMARY_BUNDLE.selected.fg) {
@@ -174,7 +187,7 @@ export function applyPrimaryBrandBundle(primaryColor: string, style: React.CSSPr
 export function applyCriticalBrandBundle(criticalColor: string, style: React.CSSProperties) {
   const value = maybeWrapCSSVariables(criticalColor);
 
-  setStyleVar(style, brand.error.base, value);
+  setStyleVar(style, LEGACY_BRAND_TOKEN_MAP.errorBase, value);
   setStyleVar(style, brand.critical600, value);
   setStyleVar(style, brand.critical500, value);
 
@@ -196,7 +209,7 @@ export function applyCriticalBrandBundle(criticalColor: string, style: React.CSS
 export function applyCautionBrandBundle(cautionColor: string, style: React.CSSProperties) {
   const value = maybeWrapCSSVariables(cautionColor);
 
-  setStyleVar(style, brand.alert.base, value);
+  setStyleVar(style, LEGACY_BRAND_TOKEN_MAP.alertBase, value);
   setStyleVar(style, brand.caution400, value);
   setStyleVar(style, brand.caution500, value);
 
@@ -221,7 +234,7 @@ export function applyCautionBrandBundle(cautionColor: string, style: React.CSSPr
 export function applyPositiveBrandBundle(positiveColor: string, style: React.CSSProperties) {
   const value = maybeWrapCSSVariables(positiveColor);
 
-  setStyleVar(style, brand.success.base, value);
+  setStyleVar(style, LEGACY_BRAND_TOKEN_MAP.successBase, value);
   setStyleVar(style, brand.positive600, value);
 
   if (system.color.brand.accent.positive) {
@@ -236,7 +249,7 @@ export function applyPositiveBrandBundle(positiveColor: string, style: React.CSS
 export function applyNeutralBrandBundle(neutralColor: string, style: React.CSSProperties) {
   const value = maybeWrapCSSVariables(neutralColor);
 
-  setStyleVar(style, brand.neutral.base, value);
+  setStyleVar(style, LEGACY_BRAND_TOKEN_MAP.neutralBase, value);
   setStyleVar(style, brand.neutral600, value);
 }
 
@@ -268,7 +281,7 @@ export function writeFocusShortcuts(
 
 /** Writes focus/border system tokens without touching brand.primary500. */
 function writeFocusBorderBundle(value: string, style: React.CSSProperties) {
-  setStyleVar(style, brand.common.focusOutline, value);
+  setStyleVar(style, LEGACY_BRAND_TOKEN_MAP.commonFocusOutline, value);
   if (BRAND_SCOPE_INDEPENDENT.focus.primary) {
     setStyleVar(style, BRAND_SCOPE_INDEPENDENT.focus.primary, value);
   }

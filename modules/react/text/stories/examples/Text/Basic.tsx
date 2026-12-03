@@ -9,7 +9,7 @@ export const Basic = () => (
       as="p"
       cs={{
         fontSize: system.fontSize.body.sm,
-        fontWeight: system.fontWeight.normal,
+        fontWeight: system.fontWeight.regular,
         fontFamily: system.fontFamily.default,
       }}
     >

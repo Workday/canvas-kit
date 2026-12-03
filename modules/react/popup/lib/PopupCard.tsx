@@ -91,10 +91,7 @@ export const popupCardStencil = createStencil({
     transformOriginVertical: '',
   },
   base: ({maxHeight, transformOriginHorizontal, transformOriginVertical}) => ({
-    fontFamily: system.fontFamily.default,
-    fontWeight: system.fontWeight.normal,
-    fontSize: system.fontSize.subtext.lg,
-    lineHeight: system.lineHeight.subtext.lg,
+    ...system.type.subtext.lg,
     color: system.color.fg.default,
     position: 'relative',
     maxWidth: calc.subtract('100vw', system.size.sm),
