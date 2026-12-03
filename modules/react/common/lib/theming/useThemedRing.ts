@@ -9,6 +9,10 @@ interface ContrastColors {
   inner?: string;
 }
 
+const LEGACY_FOCUS = '--cnvs-brand-focus-outline';
+const LEGACY_ALERT_INNER = '--cnvs-brand-alert-inner';
+const LEGACY_ALERT_OUTER = '--cnvs-brand-alert-outer';
+
 const getPaletteColorsFromTheme = (
   palette: CanvasTheme,
   fallbackColors?: ContrastColors,
@@ -21,8 +25,8 @@ const getPaletteColorsFromTheme = (
     };
   } else if (errorType === 'alert') {
     return {
-      outer: cssVar(brand.common.caution.inner),
-      inner: cssVar(brand.common.caution.outer),
+      outer: cssVar(brand.common.caution.outer, LEGACY_ALERT_OUTER),
+      inner: cssVar(brand.common.caution.inner, LEGACY_ALERT_INNER),
     };
   }
 
@@ -35,8 +39,8 @@ const getPaletteColorsFromTheme = (
   }
 
   return {
-    outer: cssVar(brand.common.focus),
-    inner: cssVar(brand.common.focus),
+    outer: cssVar(brand.common.focus, LEGACY_FOCUS),
+    inner: cssVar(brand.common.focus, LEGACY_FOCUS),
   };
 };
 
@@ -127,7 +131,7 @@ export const useThemedRing = (type: paletteSelection): CSSProperties => {
       borderColor: paletteColors.outer,
       boxShadow: `${errorBoxShadow},
         0 0 0 2px ${cssVar(system.color.border.inverse.default)},
-        0 0 0 4px ${cssVar(brand.common.focus)}`,
+        0 0 0 4px ${cssVar(brand.common.focus, LEGACY_FOCUS)}`,
     },
   };
 };

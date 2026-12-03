@@ -14,9 +14,7 @@ export interface ExpandableTitleProps extends ExtractProps<typeof Box, never> {
 
 export const expandableTitleStencil = createStencil({
   base: {
-    fontFamily: system.fontFamily.default,
-    lineHeight: system.lineHeight.body.md,
-    fontSize: system.fontSize.body.md,
+    ...system.type.body.md,
     fontWeight: system.fontWeight.bold,
     color: system.color.fg.strong,
     padding: `${px2rem(2)} ${system.padding.xs}`,

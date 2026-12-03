@@ -14,6 +14,7 @@ import '@workday/canvas-tokens-web/css/system/_variables.css';
 // this order, by a single root entry point (true for both Storybook and any
 // real consuming app). See the Theming docs for the guidance we give consumers.
 import '@workday/canvas-tokens-web/css/sana/_variables.css';
+import '@workday/canvas-tokens-web/css/sana/_variables-dark.css';
 
 import {CanvasProviderDecorator} from '../utils/storybook';
 import routes from './routes';
@@ -25,7 +26,34 @@ import './updated-type.css';
 // set routes on window for testing the validity of the routes
 window.__routes = routes;
 
-export const decorators = [CanvasProviderDecorator];
+/**
+ * Sets `data-color-mode` on <html> so the Sana dark/light token overrides apply to the whole
+ * preview iframe (stories and docs pages), including portaled content like popups and modals.
+ */
+const withColorMode = (Story, context) => {
+  const mode = context.globals.colorMode === 'dark' ? 'dark' : 'light';
+  document.documentElement.setAttribute('data-color-mode', mode);
+  document.body.style.backgroundColor = 'var(--cnvs-sys-color-bg-default)';
+  return Story();
+};
+
+export const decorators = [withColorMode, CanvasProviderDecorator];
+
+export const globalTypes = {
+  colorMode: {
+    description: 'Color mode (sets data-color-mode on <html>)',
+    defaultValue: 'light',
+    toolbar: {
+      title: 'Color mode',
+      icon: 'circlehollow',
+      items: [
+        {value: 'light', title: 'Light', icon: 'sun'},
+        {value: 'dark', title: 'Dark', icon: 'moon'},
+      ],
+      dynamicTitle: true,
+    },
+  },
+};
 
 export const parameters = {
   options: {

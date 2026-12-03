@@ -1,16 +1,20 @@
 import * as React from 'react';
 
 import {useListRenderItems} from '@workday/canvas-kit-react/collection';
-import {ExtractProps, createSubcomponent} from '@workday/canvas-kit-react/common';
-import {Grid} from '@workday/canvas-kit-react/layout';
-import {createStencil, handleCsProp} from '@workday/canvas-kit-styling';
+import {createSubcomponent} from '@workday/canvas-kit-react/common';
+import {CSProps, createStencil, handleCsProp} from '@workday/canvas-kit-styling';
 import {base, system} from '@workday/canvas-tokens-web';
 
 import {useSegmentedControlModel} from './hooks/useSegmentedControlModel';
 
-export interface SegmentedControlListProps<T = any>
-  extends Omit<Partial<ExtractProps<typeof Grid, never>>, 'children'> {
+export interface SegmentedControlListProps<T = any> extends CSProps {
+  /**
+   * The accessible name of the group of segmented control items.
+   */
   'aria-label': string;
+  /**
+   * The `SegmentedControl.Item` children, or a render function called for each item in the model.
+   */
   children: ((item: T) => React.ReactNode) | React.ReactNode;
 }
 

@@ -48,10 +48,7 @@ export const multiSelectInputStencil = createStencil({
     },
 
     '& [data-part="user-input"]': {
-      fontFamily: system.fontFamily.default,
-      fontSize: system.fontSize.subtext.lg,
-      fontWeight: system.fontWeight.regular,
-      lineHeight: system.lineHeight.subtext.lg,
+      ...system.type.subtext.lg,
       backgroundColor: system.color.surface.transparent,
       borderRadius: system.shape.md,
 

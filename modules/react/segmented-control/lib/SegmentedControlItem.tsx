@@ -123,10 +123,7 @@ export const segmentedControlItemStencil = createStencil({
         fontWeight: system.fontWeight.semibold,
       },
       small: {
-        fontFamily: system.fontFamily.default,
-        fontSize: system.fontSize.subtext.md,
-        lineHeight: system.lineHeight.subtext.md,
-        letterSpacing: system.letterSpacing.subtext.md,
+        ...system.type.subtext.md,
         fontWeight: system.fontWeight.medium,
         height: system.size.xs,
         gap: base.size25,

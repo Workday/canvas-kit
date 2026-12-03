@@ -12,11 +12,7 @@ export const pillAvatarStencil = createStencil({
   extends: avatarStencil,
   base: {
     flex: '0 0 auto',
-    fontFamily: system.fontFamily.default,
-    fontWeight: system.fontWeight.regular,
-    lineHeight: system.lineHeight.subtext.sm,
-    fontSize: system.fontSize.subtext.sm,
-    letterSpacing: system.letterSpacing.subtext.sm,
+    ...system.type.subtext.sm,
     '&:disabled, &.disabled': {
       opacity: system.opacity.disabled,
     },

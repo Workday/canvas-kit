@@ -72,10 +72,7 @@ export const baseAvatarStencil = createStencil({
       outline: `${px2rem(2)} solid transparent`,
       outlineOffset: px2rem(2),
     },
-    fontFamily: system.fontFamily.default,
-    fontWeight: system.fontWeight.regular,
-    lineHeight: system.lineHeight.body.md,
-    fontSize: system.fontSize.body.md,
+    ...system.type.body.md,
   }),
   modifiers: {
     variant: {
