@@ -3,6 +3,18 @@
 All notable changes to this project will be documented in this file.
 See [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
 
+## [v16.2.26](https://github.com/Workday/canvas-kit/releases/tag/v16.2.26) (2026-12-04)
+
+### Infrastructure
+
+- chore: Remove no-op gates from the PR pipeline ([#4264](https://github.com/Workday/canvas-kit/pull/4264)) ([@mannycarrera4](https://github.com/mannycarrera4), manuel.carrera, [@claude](https://github.com/claude))
+
+
+## [v15.1.24](https://github.com/Workday/canvas-kit/releases/tag/v15.1.24) (2026-12-04)
+
+### Infrastructure
+
+- chore: Remove no-op gates from the PR pipeline ([#4264](https://github.com/Workday/canvas-kit/pull/4264)) ([@mannycarrera4](https://github.com/mannycarrera4), manuel.carrera, [@claude](https://github.com/claude))
 ## [v16.2.25](https://github.com/Workday/canvas-kit/releases/tag/v16.2.25) (2026-12-02)
 
 ### Components
