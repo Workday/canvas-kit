@@ -23,9 +23,8 @@ export const colorPreviewStencil = createStencil({
     pointerEvents: 'none',
     // The preview is read-only, so it must not pick up the TextInput hover border. Hovering a `<label>`
     // linked via `for` also matches `:hover` on the input, so reset the hover border to the base color.
-    // `&&` doubles the class so this rule outranks TextInput's identical `:is(:hover, .hover)` rule
-    // regardless of stylesheet insertion order.
-    '&&:is(:hover, .hover)': {
+    // Keep the input's focus border when hovering its linked label.
+    '&&:is(:hover, .hover):not(:focus-visible):not(.focus)': {
       borderColor: system.legacy.color.border.inverse.default,
     },
   },

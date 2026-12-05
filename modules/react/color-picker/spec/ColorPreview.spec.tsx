@@ -75,12 +75,23 @@ describe('ColorPreview hover', () => {
     // Emitted CSS contains resolved `var(...)` values, so compare against the token's own value
     const baseBorder = system.legacy.color.border.inverse.default;
     // Split the emitted CSS into `selector{declarations}` pairs
-    const hoverResetRules = Array.from(css.matchAll(/([^{}]+)\{([^{}]*)\}/g)).filter(
-      ([, selector, body]) =>
-        selector.includes(':hover') &&
-        classes.some(cls => selector.includes(`.${cls}`)) &&
-        body.includes(`border-color:${baseBorder};`)
-    );
-    expect(hoverResetRules.length > 0).toBe(true);
+    const hoverResetSelectors = Array.from(css.matchAll(/([^{}]+)\{([^{}]*)\}/g))
+      .filter(([, , body]) => body.includes(`border-color:${baseBorder};`))
+      .map(([, selector]) => selector)
+      .filter(
+        selector => selector.includes(':hover') && classes.some(cls => selector.includes(`.${cls}`))
+      );
+    const hasSpecificity = (selector: string) =>
+      classes.some(cls => selector.includes(`.${cls}.${cls}`));
+
+    expect(
+      hoverResetSelectors.some(selector => selector.includes(':hover') && hasSpecificity(selector))
+    ).toBe(true);
+    expect(
+      hoverResetSelectors.some(selector => selector.includes('.hover') && hasSpecificity(selector))
+    ).toBe(true);
+    expect(
+      hoverResetSelectors.every(selector => selector.includes(':not(:focus-visible):not(.focus)'))
+    ).toBe(true);
   });
 });
