@@ -60,8 +60,9 @@ buttons.
 
 - Each button is a 2-state toggle button with `aria-pressed={true | false}` to indicate the current
   state to screen readers.
-- Providing your own `aria-label` string to `SegmentedControl.List` is recommended for describing
-  the purpose of the component.
+- Providing an accessible name to `SegmentedControl.List` is recommended for describing the purpose
+  of the component. Use `aria-label` when there is no visible label, or `aria-labelledby` pointing
+  at a visible element (such as a heading) that already describes the group. Either one is enough.
 
 #### Screen Reader Experience
 
