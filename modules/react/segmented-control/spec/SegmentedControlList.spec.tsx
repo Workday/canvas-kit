@@ -58,9 +58,12 @@ describe('SegmentedControl.List', () => {
     const errors = typeCheckSnippet(`
 import * as React from 'react';
 import {SegmentedControl} from '../';
+import type {SegmentedControlListProps} from '../';
 
 export const labelledByOnly = <SegmentedControl.List aria-labelledby="density-label"><SegmentedControl.Item data-id="high">High</SegmentedControl.Item></SegmentedControl.List>;
 export const labelOnly = <SegmentedControl.List aria-label="Density"><SegmentedControl.Item data-id="high">High</SegmentedControl.Item></SegmentedControl.List>;
+interface ConsumerListProps extends SegmentedControlListProps { custom: true; }
+export const extendableProps: ConsumerListProps = {children: 'High', custom: true};
 // @ts-expect-error a list needs aria-label or aria-labelledby
 export const unnamed = <SegmentedControl.List><SegmentedControl.Item data-id="high">High</SegmentedControl.Item></SegmentedControl.List>;
 `);
