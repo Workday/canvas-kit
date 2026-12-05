@@ -21,26 +21,39 @@ export const colorPreviewStencil = createStencil({
     backgroundColor: system.legacy.color.surface.default,
     borderColor: system.legacy.color.border.inverse.default,
     pointerEvents: 'none',
-    // The preview is read-only, so it must not pick up the TextInput hover border. Hovering a `<label>`
-    // linked via `for` also matches `:hover` on the input, so reset the hover border to the base color.
-    // Keep the input's focus border when hovering its linked label.
-    '&&:is(:hover, .hover):not(:focus-visible):not(.focus)': {
-      borderColor: system.legacy.color.border.inverse.default,
+  },
+  modifiers: {
+    error: {
+      // The preview is read-only, so it must not pick up the TextInput hover border. Hovering a `<label>`
+      // linked via `for` also matches `:hover` on the input, so reset the hover border to the base color.
+      // Keep the input's focus border when hovering its linked label. This reset outranks TextInput's
+      // error hover border, so it only applies when no error state is set.
+      none: {
+        '&&:is(:hover, .hover):not(:focus-visible):not(.focus)': {
+          borderColor: system.legacy.color.border.inverse.default,
+        },
+      },
+      error: {},
+      caution: {},
     },
+  },
+  defaultModifiers: {
+    error: 'none',
   },
 });
 
 export const ColorPreview = createComponent('input')({
   displayName: 'ColorPreview',
-  Component: ({id, value, ...elemProps}: ColorPreviewProps, ref, Element) => (
+  Component: ({id, value, error, ...elemProps}: ColorPreviewProps, ref, Element) => (
     <ColorInput
       ref={ref}
       as={Element}
       id={id}
       value={value}
+      error={error}
       readOnly={true}
       placeholder=""
-      {...handleCsProp(elemProps, colorPreviewStencil())}
+      {...handleCsProp(elemProps, colorPreviewStencil({error}))}
     />
   ),
 });
