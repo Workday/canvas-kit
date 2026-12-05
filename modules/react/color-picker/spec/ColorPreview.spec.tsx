@@ -1,6 +1,8 @@
 import {render} from '@testing-library/react';
 import * as React from 'react';
 
+import {system} from '@workday/canvas-tokens-web';
+
 import {ColorPreview} from '../lib/ColorPreview';
 
 const id = 'color-preview';
@@ -60,5 +62,25 @@ describe('ColorPreview', () => {
         expect(getByTestId(id)).toHaveValue('123456');
       });
     });
+  });
+});
+
+describe('ColorPreview hover', () => {
+  test('should reset the input hover border so hovering a linked label does not style the read-only preview', () => {
+    const {getByTestId} = render(<ColorPreview value={value} data-testid={id} />);
+    const classes = getByTestId(id).className.split(' ');
+    const css = Array.from(document.querySelectorAll('style'))
+      .map(style => style.textContent)
+      .join('\n');
+    // Emitted CSS contains resolved `var(...)` values, so compare against the token's own value
+    const baseBorder = system.legacy.color.border.inverse.default;
+    // Split the emitted CSS into `selector{declarations}` pairs
+    const hoverResetRules = Array.from(css.matchAll(/([^{}]+)\{([^{}]*)\}/g)).filter(
+      ([, selector, body]) =>
+        selector.includes(':hover') &&
+        classes.some(cls => selector.includes(`.${cls}`)) &&
+        body.includes(`border-color:${baseBorder};`)
+    );
+    expect(hoverResetRules.length > 0).toBe(true);
   });
 });
