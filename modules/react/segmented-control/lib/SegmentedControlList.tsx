@@ -18,13 +18,13 @@ type SegmentedControlListAccessibleName =
 
 export interface SegmentedControlListProps<T = any>
   extends Omit<Partial<ExtractProps<typeof Grid, never>>, 'children'> {
-  'aria-label'?: string;
+  'aria-label': string;
   'aria-labelledby'?: string;
   children: ((item: T) => React.ReactNode) | React.ReactNode;
 }
 
 type SegmentedControlListComponentProps<T = any> =
-  SegmentedControlListProps<T> & SegmentedControlListAccessibleName;
+  Omit<SegmentedControlListProps<T>, 'aria-label'> & SegmentedControlListAccessibleName;
 
 export const segmentedControlListStencil = createStencil({
   vars: {

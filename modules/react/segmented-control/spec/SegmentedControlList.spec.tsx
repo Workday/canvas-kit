@@ -63,7 +63,9 @@ import type {SegmentedControlListProps} from '../';
 export const labelledByOnly = <SegmentedControl.List aria-labelledby="density-label"><SegmentedControl.Item data-id="high">High</SegmentedControl.Item></SegmentedControl.List>;
 export const labelOnly = <SegmentedControl.List aria-label="Density"><SegmentedControl.Item data-id="high">High</SegmentedControl.Item></SegmentedControl.List>;
 interface ConsumerListProps extends SegmentedControlListProps { custom: true; }
-export const extendableProps: ConsumerListProps = {children: 'High', custom: true};
+export const extendableProps: ConsumerListProps = {children: 'High', 'aria-label': 'Density', custom: true};
+// @ts-expect-error the exported interface keeps aria-label required for existing consumers
+export const unnamedConsumerProps: SegmentedControlListProps = {children: 'High'};
 // @ts-expect-error a list needs aria-label or aria-labelledby
 export const unnamed = <SegmentedControl.List><SegmentedControl.Item data-id="high">High</SegmentedControl.Item></SegmentedControl.List>;
 `);
