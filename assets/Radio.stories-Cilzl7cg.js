@@ -1,0 +1,331 @@
+import{j as e}from"./jsx-runtime-Bu6AqWCO.js";import{useMDXComponents as V}from"./index-3YbjYt95.js";import{ae as T}from"./index-DN7sUPdc.js";import{S as E,E as l,c as _}from"./union-516MmxwH.js";import{S as U}from"./Specifications-vab9RWMc.js";import{e as s}from"./index-IfJi-UCQ.js";import{F as t}from"./FormField-Dthzkhtb.js";import{a as Y,c as N,p as $,g as L}from"./index-C_4iH04t.js";import{u as d}from"./useUniqueId-BoA5684E.js";import{R as u,a as r}from"./RadioGroup-dJrBN3tj.js";import{B as A}from"./Box-DjYC49er.js";import{c as q}from"./cs-CmRirKzJ.js";import{S as W}from"./TypeLevelComponents-Dqs-2E_q.js";import{P as H}from"./PrimaryButton-Cm1iit55.js";import{I as c}from"./InformationHighlight-CiAdmVxM.js";import"./iframe-lswLbqVs.js";import"../sb-preview/runtime.js";import"./index-BDZ5T_cP.js";import"./index-CDT9hUPM.js";import"./index-BfFTulA3.js";import"./index-Rq9y6XjC.js";import"./sparkle-CvCkjYNC.js";import"./types-wqmYQQWa.js";import"./SystemIcon-DDeOvfId.js";import"./Svg-DI2HmC6o.js";import"./px2rem-C0KbprIx.js";import"./components-nOyv3270.js";import"./StatusIndicator-94SD5YfX.js";import"./Text-CgdZGook.js";import"./mergeStyles-BkVe4pjl.js";import"./flex-Cuz260cd.js";import"./grid-BRvOJudv.js";import"./cornerShape-0B65xCwX.js";import"./Card-D_mI1cNw.js";import"./document-Bmp3YBI-.js";import"./ExternalHyperlink-CeH7YS7T.js";import"./Hyperlink-LIvYMhL6.js";import"./external-link-ChL2h1Cn.js";import"./SecondaryButton-DHjbdpoZ.js";import"./BaseButton-BZR-PzK7.js";import"./Button-oF-qgiso.js";import"./lerna-C2-zBdT5.js";import"./CanvasProvider-D13aAXd2.js";import"./index-B2Oi_uCO.js";import"./emotion-element-699e6908.browser.esm-CCgPGf3R.js";import"./Tooltip-BXjnnh68.js";import"./useTooltip-lnxUTfQD.js";import"./getTransformFromPlacement-C1dao2sN.js";import"./useDisclosureModel-ySjWLcPL.js";import"./models-CHTjB2ql.js";import"./useCloseOnEscape-6dX7nYYY.js";import"./Popper-2Wa9be-J.js";import"./isElementRTL-lizwOp5U.js";import"./TertiaryButton-HSLTuQvI.js";import"./ColorPicker-znav7D-t.js";import"./ColorInput-PjYTeFhy.js";import"./check-small-BqSDQIle.js";import"./index-DX07rvw8.js";import"./TextInput-CQ_bVEoo.js";import"./types-DXdjelYI.js";import"./check-Ds6vsrAM.js";import"./Expandable-C0bf2ZfO.js";import"./Avatar-gOpuE0vc.js";import"./chevron-up-CAo1sqci.js";import"./Dialog-Cq6rVfAE.js";import"./Popup-CosK2F0q.js";import"./x-B1faap_l.js";import"./usePopupTarget-Chry7B_2.js";import"./useInitialFocus-BQh-SjBq.js";import"./useReturnFocus-CS7UGOqM.js";import"./useFocusRedirect-DmVG_2Wt.js";import"./Breadcrumbs-BP-0QRnW.js";import"./useOverflowListItemMeasure-Ce7kYciL.js";import"./useListItemRegister-ClvSKS70.js";import"./useMount-CAK2BN3_.js";import"./bundle.esm-C4XAbbi1.js";import"./Menu-c8D6-MnS.js";import"./OverflowTooltip-U07DNaNq.js";import"./useListItemRovingFocus-DCpENUfF.js";import"./useListItemSelect-DuqySeYP.js";import"./chevron-right-small-Ng-H0z5q.js";import"./related-actions-BBat1SFr.js";import"./useOverflowListTarget-NStVSaTM.js";import"./Flex-CDu4dO4L.js";import"./Table-DqeOvnrO.js";import"./useConstant-B_SD0x5s.js";import"./LabelText-Cyznz_E1.js";import"./exclamation-circle-BNuxaliX.js";import"./exclamation-triangle-BLgzpFfC.js";import"./info-DJgWrsaO.js";import"./layers-BWn7B7pb.js";const y=()=>{const[o,a]=s.useState("deep-dish"),i=n=>{a(n)};return e.jsxs(t,{as:"fieldset",cs:{width:Y.md},children:[e.jsx(t.Label,{as:"legend",children:"Choose Your Pizza Crust"}),e.jsxs(t.Input,{as:u,name:d(),onChange:i,value:o,children:[e.jsx(r,{label:"Deep dish",value:"deep-dish"}),e.jsx(r,{label:"Thin",value:"thin"}),e.jsx(r,{label:"Gluten free",value:"gluten-free"}),e.jsx(r,{label:"Cauliflower",value:"cauliflower"}),e.jsx(r,{label:"Butter - the best thing to put on bread",value:"butter"})]})]})};y.__RAW__=`import React from 'react';
+
+import {useUniqueId} from '@workday/canvas-kit-react/common';
+import {FormField} from '@workday/canvas-kit-react/form-field';
+import {Radio, RadioGroup} from '@workday/canvas-kit-react/radio';
+import {system} from '@workday/canvas-tokens-web';
+
+export const Basic = () => {
+  const [value, setValue] = React.useState<string | number>('deep-dish');
+
+  const handleChange = (value: string | number) => {
+    setValue(value);
+  };
+
+  return (
+    <FormField as="fieldset" cs={{width: system.size.md}}>
+      <FormField.Label as="legend">Choose Your Pizza Crust</FormField.Label>
+      <FormField.Input as={RadioGroup} name={useUniqueId()} onChange={handleChange} value={value}>
+        <Radio label="Deep dish" value="deep-dish" />
+        <Radio label="Thin" value="thin" />
+        <Radio label="Gluten free" value="gluten-free" />
+        <Radio label="Cauliflower" value="cauliflower" />
+        <Radio label="Butter - the best thing to put on bread" value="butter" />
+      </FormField.Input>
+    </FormField>
+  );
+};
+`;const k=()=>{const[o,a]=s.useState("deep-dish"),i=n=>{a(n)};return e.jsxs(t,{error:"caution",as:"fieldset",children:[e.jsx(t.Label,{as:"legend",children:"Choose Your Pizza Crust"}),e.jsxs(t.Input,{as:u,name:d(),onChange:i,value:o,children:[e.jsx(r,{label:"Deep dish",value:"deep-dish"}),e.jsx(r,{label:"Thin",value:"thin"}),e.jsx(r,{label:"Gluten free",value:"gluten-free"}),e.jsx(r,{label:"Cauliflower",value:"cauliflower"})]}),e.jsx(t.Hint,{children:"Deep dish is an extra $2.99"})]})};k.__RAW__=`import React from 'react';
+
+import {useUniqueId} from '@workday/canvas-kit-react/common';
+import {FormField} from '@workday/canvas-kit-react/form-field';
+import {Radio, RadioGroup} from '@workday/canvas-kit-react/radio';
+
+export const Caution = () => {
+  const [value, setValue] = React.useState<string | number>('deep-dish');
+
+  const handleChange = (value: string | number) => {
+    setValue(value);
+  };
+
+  return (
+    <FormField error="caution" as="fieldset">
+      <FormField.Label as="legend">Choose Your Pizza Crust</FormField.Label>
+      <FormField.Input as={RadioGroup} name={useUniqueId()} onChange={handleChange} value={value}>
+        <Radio label="Deep dish" value="deep-dish" />
+        <Radio label="Thin" value="thin" />
+        <Radio label="Gluten free" value="gluten-free" />
+        <Radio label="Cauliflower" value="cauliflower" />
+      </FormField.Input>
+      <FormField.Hint>Deep dish is an extra $2.99</FormField.Hint>
+    </FormField>
+  );
+};
+`;const w=()=>{const[o,a]=s.useState("deep-dish"),i=n=>{a(n)};return e.jsxs(t,{as:"fieldset",children:[e.jsx(t.Label,{as:"legend",children:"Choose Your Pizza Crust"}),e.jsxs(t.Input,{as:u,name:d(),onChange:i,value:o,children:[e.jsx(r,{label:"Deep dish",value:"deep-dish"}),e.jsx(r,{label:"Thin",value:"thin"}),e.jsx(r,{disabled:!0,label:"Gluten free (sold out)",value:"gluten-free"}),e.jsx(r,{label:"Cauliflower",value:"cauliflower"})]})]})};w.__RAW__=`import React from 'react';
+
+import {useUniqueId} from '@workday/canvas-kit-react/common';
+import {FormField} from '@workday/canvas-kit-react/form-field';
+import {Radio, RadioGroup} from '@workday/canvas-kit-react/radio';
+
+export const Disabled = () => {
+  const [value, setValue] = React.useState<string | number>('deep-dish');
+
+  const handleChange = (value: string | number) => {
+    setValue(value);
+  };
+
+  return (
+    <FormField as="fieldset">
+      <FormField.Label as="legend">Choose Your Pizza Crust</FormField.Label>
+      <FormField.Input as={RadioGroup} name={useUniqueId()} onChange={handleChange} value={value}>
+        <Radio label="Deep dish" value="deep-dish" />
+        <Radio label="Thin" value="thin" />
+        <Radio disabled={true} label="Gluten free (sold out)" value="gluten-free" />
+        <Radio label="Cauliflower" value="cauliflower" />
+      </FormField.Input>
+    </FormField>
+  );
+};
+`;const R=()=>{const[o,a]=s.useState("deep-dish"),i=n=>{a(n)};return e.jsxs(t,{error:"error",as:"fieldset",children:[e.jsx(t.Label,{as:"legend",children:"Choose Your Pizza Crust"}),e.jsxs(t.Input,{as:u,name:d(),onChange:i,value:o,children:[e.jsx(r,{label:"Deep dish",value:"deep-dish"}),e.jsx(r,{label:"Thin",value:"thin"}),e.jsx(r,{label:"Gluten free",value:"gluten-free"}),e.jsx(r,{label:"Cauliflower",value:"cauliflower"})]}),e.jsx(t.Hint,{children:"Deep dish is currently sold out"})]})};R.__RAW__=`import React from 'react';
+
+import {useUniqueId} from '@workday/canvas-kit-react/common';
+import {FormField} from '@workday/canvas-kit-react/form-field';
+import {Radio, RadioGroup} from '@workday/canvas-kit-react/radio';
+
+export const Error = () => {
+  const [value, setValue] = React.useState<string | number>('deep-dish');
+
+  const handleChange = (value: string | number) => {
+    setValue(value);
+  };
+
+  return (
+    <FormField error="error" as="fieldset">
+      <FormField.Label as="legend">Choose Your Pizza Crust</FormField.Label>
+      <FormField.Input as={RadioGroup} name={useUniqueId()} onChange={handleChange} value={value}>
+        <Radio label="Deep dish" value="deep-dish" />
+        <Radio label="Thin" value="thin" />
+        <Radio label="Gluten free" value="gluten-free" />
+        <Radio label="Cauliflower" value="cauliflower" />
+      </FormField.Input>
+      <FormField.Hint>Deep dish is currently sold out</FormField.Hint>
+    </FormField>
+  );
+};
+`;const C=()=>{const[o,a]=s.useState("deep-dish"),i=n=>{a(n)};return e.jsx(A,{cs:{padding:$.md,backgroundColor:N.accent.info},children:e.jsxs(u,{name:d(),onChange:i,value:o,children:[e.jsx(r,{variant:"inverse",label:"Deep dish",value:"deep-dish"}),e.jsx(r,{variant:"inverse",label:"Thin",value:"thin"}),e.jsx(r,{variant:"inverse",label:"Gluten free",value:"gluten-free"}),e.jsx(r,{variant:"inverse",label:"Cauliflower",value:"cauliflower"})]})})};C.__RAW__=`import React from 'react';
+
+import {useUniqueId} from '@workday/canvas-kit-react/common';
+import {Box} from '@workday/canvas-kit-react/layout';
+import {Radio, RadioGroup} from '@workday/canvas-kit-react/radio';
+import {system} from '@workday/canvas-tokens-web';
+
+export const Inverse = () => {
+  const [value, setValue] = React.useState<string | number>('deep-dish');
+
+  const handleChange = (value: string | number) => {
+    setValue(value);
+  };
+
+  return (
+    <Box cs={{padding: system.padding.md, backgroundColor: system.color.accent.info}}>
+      <RadioGroup name={useUniqueId()} onChange={handleChange} value={value}>
+        <Radio variant="inverse" label="Deep dish" value="deep-dish" />
+        <Radio variant="inverse" label="Thin" value="thin" />
+        <Radio variant="inverse" label="Gluten free" value="gluten-free" />
+        <Radio variant="inverse" label="Cauliflower" value="cauliflower" />
+      </RadioGroup>
+    </Box>
+  );
+};
+`;const I=()=>{const[o,a]=s.useState("deep-dish"),i=n=>{a(n)};return e.jsxs(t,{orientation:"horizontalStart",as:"fieldset",children:[e.jsx(t.Label,{as:"legend",children:"Choose Your Pizza Crust"}),e.jsxs(t.Input,{as:u,name:d(),onChange:i,value:o,children:[e.jsx(r,{label:"Deep dish",value:"deep-dish"}),e.jsx(r,{label:"Thin",value:"thin"}),e.jsx(r,{label:"Gluten free",value:"gluten-free"}),e.jsx(r,{label:"Cauliflower",value:"cauliflower"})]})]})};I.__RAW__=`import React from 'react';
+
+import {useUniqueId} from '@workday/canvas-kit-react/common';
+import {FormField} from '@workday/canvas-kit-react/form-field';
+import {Radio, RadioGroup} from '@workday/canvas-kit-react/radio';
+
+export const LabelPosition = () => {
+  const [value, setValue] = React.useState<string | number>('deep-dish');
+
+  const handleChange = (value: string | number) => {
+    setValue(value);
+  };
+
+  return (
+    <FormField orientation="horizontalStart" as="fieldset">
+      <FormField.Label as="legend">Choose Your Pizza Crust</FormField.Label>
+      <FormField.Input as={RadioGroup} name={useUniqueId()} onChange={handleChange} value={value}>
+        <Radio label="Deep dish" value="deep-dish" />
+        <Radio label="Thin" value="thin" />
+        <Radio label="Gluten free" value="gluten-free" />
+        <Radio label="Cauliflower" value="cauliflower" />
+      </FormField.Input>
+    </FormField>
+  );
+};
+`;const M=q({display:"flex",flexDirection:"column",alignItems:"flex-start",gap:L.lg}),S=()=>{const[o,a]=s.useState(""),i=n=>{a(n)};return e.jsxs("div",{className:M,children:[e.jsxs(t,{as:"fieldset",children:[e.jsx(t.Label,{as:"legend",children:"Choose Your Pizza Crust"}),e.jsxs(t.Input,{as:u,name:d(),onChange:i,value:o,children:[e.jsx(r,{label:"Deep dish"}),e.jsx(r,{label:"Thin"}),e.jsx(r,{label:"Gluten free"}),e.jsx(r,{label:"Cauliflower"})]})]}),e.jsxs(W,{size:"large",children:["Value: ",o]})]})};S.__RAW__=`import React from 'react';
+
+import {useUniqueId} from '@workday/canvas-kit-react/common';
+import {FormField} from '@workday/canvas-kit-react/form-field';
+import {Radio, RadioGroup} from '@workday/canvas-kit-react/radio';
+import {Subtext} from '@workday/canvas-kit-react/text';
+import {createStyles} from '@workday/canvas-kit-styling';
+import {system} from '@workday/canvas-tokens-web';
+
+const stackStyles = createStyles({
+  display: 'flex',
+  flexDirection: 'column',
+  alignItems: 'flex-start',
+  gap: system.gap.lg,
+});
+
+export const NoValue = () => {
+  const [value, setValue] = React.useState<string | number>('');
+
+  const handleChange = (value: string | number) => {
+    setValue(value);
+  };
+
+  return (
+    <div className={stackStyles}>
+      <FormField as="fieldset">
+        <FormField.Label as="legend">Choose Your Pizza Crust</FormField.Label>
+        <FormField.Input as={RadioGroup} name={useUniqueId()} onChange={handleChange} value={value}>
+          <Radio label="Deep dish" />
+          <Radio label="Thin" />
+          <Radio label="Gluten free" />
+          <Radio label="Cauliflower" />
+        </FormField.Input>
+      </FormField>
+      <Subtext size="large">Value: {value}</Subtext>
+    </div>
+  );
+};
+`;const X=q({display:"flex",flexDirection:"column",alignItems:"flex-start",gap:L.lg}),G=()=>{const[o,a]=s.useState("deep-dish"),i=s.useRef(null),n=P=>{a(P)},B=()=>{i.current.click()};return e.jsxs("div",{className:X,children:[e.jsxs(t,{as:"fieldset",children:[e.jsx(t.Label,{as:"legend",children:"Choose Your Pizza Crust"}),e.jsxs(t.Input,{as:u,name:d(),onChange:n,value:o,children:[e.jsx(r,{label:"Deep dish",value:"deep-dish"}),e.jsx(r,{label:"Thin",value:"thin"}),e.jsx(r,{label:"Gluten free",ref:i,value:"gluten-free"}),e.jsx(r,{label:"Cauliflower",value:"cauliflower"})]})]}),e.jsx(H,{onClick:B,children:"Select Gluten Free"})]})};G.__RAW__=`import React from 'react';
+
+import {PrimaryButton} from '@workday/canvas-kit-react/button';
+import {useUniqueId} from '@workday/canvas-kit-react/common';
+import {FormField} from '@workday/canvas-kit-react/form-field';
+import {Radio, RadioGroup} from '@workday/canvas-kit-react/radio';
+import {createStyles} from '@workday/canvas-kit-styling';
+import {system} from '@workday/canvas-tokens-web';
+
+const stackStyles = createStyles({
+  display: 'flex',
+  flexDirection: 'column',
+  alignItems: 'flex-start',
+  gap: system.gap.lg,
+});
+
+export const RefForwarding = () => {
+  const [value, setValue] = React.useState<string | number>('deep-dish');
+  const glutenFreeRef = React.useRef(null);
+
+  const handleChange = (value: string | number) => {
+    setValue(value);
+  };
+
+  const handleClick = () => {
+    glutenFreeRef.current.click();
+  };
+
+  return (
+    <div className={stackStyles}>
+      <FormField as="fieldset">
+        <FormField.Label as="legend">Choose Your Pizza Crust</FormField.Label>
+        <FormField.Input as={RadioGroup} name={useUniqueId()} onChange={handleChange} value={value}>
+          <Radio label="Deep dish" value="deep-dish" />
+          <Radio label="Thin" value="thin" />
+          <Radio label="Gluten free" ref={glutenFreeRef} value="gluten-free" />
+          <Radio label="Cauliflower" value="cauliflower" />
+        </FormField.Input>
+      </FormField>
+      <PrimaryButton onClick={handleClick}>Select Gluten Free</PrimaryButton>
+    </div>
+  );
+};
+`;const z=()=>{const[o,a]=s.useState(),i=n=>{a(n)};return e.jsxs(t,{isRequired:!0,as:"fieldset",children:[e.jsx(t.Label,{as:"legend",children:"Choose Your Pizza Crust"}),e.jsxs(t.Input,{as:u,name:d(),onChange:i,value:o,children:[e.jsx(r,{label:"Deep dish",value:"deep-dish"}),e.jsx(r,{label:"Thin",value:"thin"}),e.jsx(r,{label:"Gluten free",value:"gluten-free"}),e.jsx(r,{label:"Cauliflower",value:"cauliflower"})]})]})};z.__RAW__=`import React from 'react';
+
+import {useUniqueId} from '@workday/canvas-kit-react/common';
+import {FormField} from '@workday/canvas-kit-react/form-field';
+import {Radio, RadioGroup} from '@workday/canvas-kit-react/radio';
+
+export const Required = () => {
+  const [value, setValue] = React.useState<string | number>();
+
+  const handleChange = (value: string | number) => {
+    setValue(value);
+  };
+
+  return (
+    <FormField isRequired={true} as="fieldset">
+      <FormField.Label as="legend">Choose Your Pizza Crust</FormField.Label>
+      <FormField.Input as={RadioGroup} name={useUniqueId()} onChange={handleChange} value={value}>
+        <Radio label="Deep dish" value="deep-dish" />
+        <Radio label="Thin" value="thin" />
+        <Radio label="Gluten free" value="gluten-free" />
+        <Radio label="Cauliflower" value="cauliflower" />
+      </FormField.Input>
+    </FormField>
+  );
+};
+`;function D(o){const a={a:"a",code:"code",h1:"h1",h2:"h2",h3:"h3",h4:"h4",p:"p",pre:"pre",...V(),...o.components};return c||m(),c.Body||m(),c.Icon||m(),c.Link||m(),e.jsxs(e.Fragment,{children:[e.jsx(T,{of:O}),`
+`,e.jsxs(a.h1,{id:"canvas-kit-radio-",children:["Canvas Kit Radio ",e.jsx(E,{type:"deprecated"})]}),`
+`,e.jsxs(c,{className:"sb-unstyled",variant:"caution",cs:{p:{marginBlock:0}},children:[e.jsx(c.Icon,{}),e.jsx(c.Body,{children:e.jsxs(a.p,{children:[e.jsx(a.code,{children:"Radio"}),` in Main has been deprecated and will be removed in a future major version. Please use
+`,e.jsx(a.code,{children:"Radio"})," in Preview instead."]})}),e.jsx(c.Link,{href:"https://workday.github.io/canvas-kit/?path=/docs/preview-inputs-radio--docs",children:e.jsx(a.p,{children:"Radio Docs"})})]}),`
+`,e.jsx(a.p,{children:"Radio Buttons allow a user to select one value from a predefined list of 7 or fewer options."}),`
+`,e.jsx(a.p,{children:e.jsx(a.a,{href:"https://design.workday.com/components/inputs/radio-buttons",rel:"nofollow",children:"> Workday Design Reference"})}),`
+`,e.jsx(a.h2,{id:"installation",children:"Installation"}),`
+`,e.jsx(a.pre,{children:e.jsx(a.code,{className:"language-sh",children:`yarn add @workday/canvas-kit-react
+`})}),`
+`,e.jsx(a.h2,{id:"usage",children:"Usage"}),`
+`,e.jsx(a.h3,{id:"basic-example",children:"Basic Example"}),`
+`,e.jsx(a.p,{children:"Radio Buttons are intended to be grouped together using a Radio Group."}),`
+`,e.jsxs(a.p,{children:["Radio Group should be used in tandem with ",e.jsx(a.a,{href:"../?path=/docs/components-inputs-form-field--docs",children:"Form Field"}),` where the
+`,e.jsx(a.code,{children:"useFieldset"})," prop is set to ",e.jsx(a.code,{children:"true"})," to meet accessibility standards."]}),`
+`,e.jsx(l,{code:y}),`
+`,e.jsx(a.h3,{id:"disabled",children:"Disabled"}),`
+`,e.jsxs(a.p,{children:["Set the ",e.jsx(a.code,{children:"disabled"}),` prop of the Radio Button to prevent users from interacting with it. Be careful
+not to disable a pre-selected Radio Button, this will block keyboard access from the entire Radio
+Group.`]}),`
+`,e.jsx(l,{code:w}),`
+`,e.jsx(a.h3,{id:"inverse",children:"Inverse"}),`
+`,e.jsx(a.p,{children:"Radio with inverse variant"}),`
+`,e.jsx(l,{code:C}),`
+`,e.jsx(a.h3,{id:"radio-buttons-with-no-values",children:"Radio Buttons with No Values"}),`
+`,e.jsxs(a.p,{children:["The ",e.jsx(a.code,{children:"value"})," prop may be omitted from Radio Buttons, in which case the ",e.jsx(a.code,{children:"value"}),` prop of the Radio
+Group should be set using the zero-based index of the selected Radio Button.`]}),`
+`,e.jsx(l,{code:S}),`
+`,e.jsx(a.h3,{id:"ref-forwarding",children:"Ref Forwarding"}),`
+`,e.jsxs(a.p,{children:["Radio Button supports ",e.jsx(a.a,{href:"https://reactjs.org/docs/forwarding-refs.html",rel:"nofollow",children:"ref forwarding"}),`. It will
+forward `,e.jsx(a.code,{children:"ref"})," to its underlying ",e.jsx(a.code,{children:'<input type="radio">'})," element."]}),`
+`,e.jsx(l,{code:G}),`
+`,e.jsx(a.h3,{id:"label-position-horizontal",children:"Label Position Horizontal"}),`
+`,e.jsxs(a.p,{children:["Set the ",e.jsx(a.code,{children:"orientation"}),` prop of the Form Field to designate the position of the label relative to the
+input component. By default, the orientation will be set to `,e.jsx(a.code,{children:"vertical"}),"."]}),`
+`,e.jsx(l,{code:I}),`
+`,e.jsx(a.h3,{id:"required",children:"Required"}),`
+`,e.jsxs(a.p,{children:["Set the ",e.jsx(a.code,{children:"required"})," prop of the wrapping Form Field to ",e.jsx(a.code,{children:"true"}),` to indicate that the field is required.
+Labels for required fields are suffixed by a red asterisk.`]}),`
+`,e.jsx(l,{code:z}),`
+`,e.jsx(a.h3,{id:"error-states",children:"Error States"}),`
+`,e.jsxs(a.p,{children:["Set the ",e.jsx(a.code,{children:"error"})," prop of the wrapping Form Field to ",e.jsx(a.code,{children:'"caution"'})," or ",e.jsx(a.code,{children:'"error"'}),` to set the Radio Group
+to the Caution or Error state, respectively. You will also need to set the `,e.jsx(a.code,{children:"hintId"})," and ",e.jsx(a.code,{children:"hintText"}),`
+props on the Form Field to meet accessibility standards.`]}),`
+`,e.jsx(a.h4,{id:"caution",children:"Caution"}),`
+`,e.jsx(l,{code:k}),`
+`,e.jsx(a.h4,{id:"error",children:"Error"}),`
+`,e.jsx(l,{code:R}),`
+`,e.jsx(a.h2,{id:"component-api",children:"Component API"}),`
+`,e.jsx(_,{name:"Radio",fileName:"/react/"}),`
+`,e.jsx(a.h3,{id:"radiogroup",children:"RadioGroup"}),`
+`,e.jsx(_,{name:"RadioGroup",fileName:"/react/"}),`
+`,e.jsx(a.h2,{id:"specifications",children:"Specifications"}),`
+`,e.jsx(U,{file:"./cypress/component/Radio.spec.tsx",initialSpecs:{type:"file",name:"Radio",children:[{type:"describe",name:"Radio",children:[{type:"describe",name:"given the '' story is rendered",children:[{type:"it",name:"should not have any axe errors"},{type:"describe",name:'when the "Gluten free" radio button is clicked',children:[{type:"it",name:'the "Gluten free" radio button should be checked'}]},{type:"describe",name:'when clicking the "Gluten free" radio button and then clicking the "Thin" radio button',children:[{type:"it",name:'the "Gluten free" radio button should not be checked'},{type:"it",name:'the "Thin" radio button should be checked'}]}]},{type:"describe",name:"given the '' story is rendered",children:[{type:"it",name:"should not have any axe errors"},{type:"describe",name:'when the "Gluten free" radio button is clicked',children:[{type:"it",name:'the "Gluten free" radio button should be checked'}]},{type:"describe",name:'when clicking the "Gluten free" radio button and then clicking the "Thin" radio button',children:[{type:"it",name:'the "Gluten free" radio button should not be checked'},{type:"it",name:'the "Thin" radio button should be checked'}]}]},{type:"describe",name:"given the '' story is rendered",children:[{type:"it",name:"should not have any axe errors"},{type:"describe",name:'when the "Gluten free" radio button is clicked',children:[{type:"it",name:'the "Gluten free" radio button should be checked'}]},{type:"describe",name:'when clicking the "Gluten free" radio button and then clicking the "Thin" radio button',children:[{type:"it",name:'the "Gluten free" radio button should not be checked'},{type:"it",name:'the "Thin" radio button should be checked'}]}]},{type:"describe",name:"given the 'Disabled' story is rendered",children:[{type:"it",name:"should not have any axe errors"},{type:"it",name:'the "Gluten free (sold out)" radio button should be disabled'}]}]}]},name:"Radio"})]})}function K(o={}){const{wrapper:a}={...V(),...o.components};return a?e.jsx(a,{...o,children:e.jsx(D,{...o})}):D(o)}function m(o,a){throw new R}const O={title:"Components/Inputs/Radio (deprecated)",component:r,tags:["autodocs"],parameters:{docs:{page:K}}},h={render:k},p={render:y},f={render:w},b={render:C},v={render:R},x={render:I},g={render:S},F={render:G},j={render:z};h.parameters={...h.parameters,docs:{...h.parameters?.docs,source:{originalSource:`{
+  render: CautionExample
+}`,...h.parameters?.docs?.source}}};p.parameters={...p.parameters,docs:{...p.parameters?.docs,source:{originalSource:`{
+  render: BasicExample
+}`,...p.parameters?.docs?.source}}};f.parameters={...f.parameters,docs:{...f.parameters?.docs,source:{originalSource:`{
+  render: DisabledExample
+}`,...f.parameters?.docs?.source}}};b.parameters={...b.parameters,docs:{...b.parameters?.docs,source:{originalSource:`{
+  render: InverseExample
+}`,...b.parameters?.docs?.source}}};v.parameters={...v.parameters,docs:{...v.parameters?.docs,source:{originalSource:`{
+  render: ErrorExample
+}`,...v.parameters?.docs?.source}}};x.parameters={...x.parameters,docs:{...x.parameters?.docs,source:{originalSource:`{
+  render: LabelPositionExample
+}`,...x.parameters?.docs?.source}}};g.parameters={...g.parameters,docs:{...g.parameters?.docs,source:{originalSource:`{
+  render: NoValueExample
+}`,...g.parameters?.docs?.source}}};F.parameters={...F.parameters,docs:{...F.parameters?.docs,source:{originalSource:`{
+  render: RefForwardingExample
+}`,...F.parameters?.docs?.source}}};j.parameters={...j.parameters,docs:{...j.parameters?.docs,source:{originalSource:`{
+  render: RequiredExample
+}`,...j.parameters?.docs?.source}}};const La=["Caution","Basic","Disabled","Inverse","Error","LabelPosition","NoValue","RefForwarding","Required"];export{p as Basic,h as Caution,f as Disabled,v as Error,b as Inverse,x as LabelPosition,g as NoValue,F as RefForwarding,j as Required,La as __namedExportsOrder,O as default};
