@@ -3,6 +3,13 @@
 All notable changes to this project will be documented in this file.
 See [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
 
+## [v16.2.28](https://github.com/Workday/canvas-kit/releases/tag/v16.2.28) (2026-12-07)
+
+### Documentation
+
+- docs: Add tabular numerals note to upgrade guide ([#4316](https://github.com/Workday/canvas-kit/pull/4316)) ([@sheelah](https://github.com/sheelah))
+
+
 ## [v16.2.27](https://github.com/Workday/canvas-kit/releases/tag/v16.2.27) (2026-12-07)
 
 ### Components
