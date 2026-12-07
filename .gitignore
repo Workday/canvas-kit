@@ -39,3 +39,11 @@ cypress/screenshots
 
 # css
 *.css
+
+# AI agent session artifacts (shared commands and skills stay committable)
+.claude/*
+!.claude/commands/
+.cursor/*
+!.cursor/commands/
+!.cursor/skills/
+.superpowers/
