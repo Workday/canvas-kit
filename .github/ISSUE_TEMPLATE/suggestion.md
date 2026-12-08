@@ -1,6 +1,6 @@
 ---
 name: 💡 Suggestion
-labels: 'suggestion'
+labels: 'enhancement'
 about: Submit a suggestion to help improve an area of Canvas-Kit
 ---
 

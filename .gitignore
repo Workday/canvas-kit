@@ -43,6 +43,7 @@ cypress/screenshots
 # AI agent session artifacts (shared commands and skills stay committable)
 .claude/*
 !.claude/commands/
+!.claude/skills/
 .cursor/*
 !.cursor/commands/
 !.cursor/skills/

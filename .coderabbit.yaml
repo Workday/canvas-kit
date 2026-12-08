@@ -3,10 +3,11 @@
 # CodeRabbit always reviews the default branch (master). `base_branches` lists only the *other*
 # branches. CodeRabbit reads this file from the PR's base branch.
 language: "en-US"
-early_access: false
+# Required for slop_detection while it is early access.
+early_access: true
 tone_instructions: >-
   Be direct and brief. When a comment relies on a repo rule, name the file it comes from
-  (AGENTS.md, STYLE.md, DOCUMENTATION_GUIDELINES.mdx). Skip formatting nits that Prettier or
+  (CODING_STANDARDS.md, AGENTS.md, STYLE.md, DOCUMENTATION_GUIDELINES.mdx). Skip formatting nits that Prettier or
   ESLint already enforce.
 
 reviews:
@@ -15,6 +16,12 @@ reviews:
   high_level_summary: true
   review_status: true
   review_details: false
+
+  # Flags low-effort or generated PRs from outside contributors in the walkthrough. Does not block
+  # merges; Dependabot and Renovate are exempt.
+  slop_detection:
+    enabled: true
+    include_all_authors: false
 
   auto_review:
     enabled: true
@@ -92,7 +99,7 @@ reviews:
 
     - path: "modules/docs/mdx/**/*.mdx"
       instructions: |
-        Maintainer and consumer guides. Flag content that contradicts AGENTS.md or STYLE.md (for example
+        Maintainer and consumer guides. Flag content that contradicts AGENTS.md, CODING_STANDARDS.md or STYLE.md (for example
         Jest instead of Vitest, Box/styled() examples, deprecation text with no version, or npm instead of yarn).
 
     - path: "modules/**/spec/**/*.{ts,tsx}"
@@ -118,7 +125,7 @@ reviews:
         into .claude/skills/. When adding or renaming a skill, skills/README.md and
         modules/docs/mdx/agent-skills/Overview.mdx must change in the same PR.
 
-    - path: "{AGENTS.md,STYLE.md,**/SKILL.md,.cursor/commands/**}"
+    - path: "{AGENTS.md,CODING_STANDARDS.md,STYLE.md,**/SKILL.md,.cursor/commands/**}"
       instructions: |
         Agent instructions. Every line should be something an agent cannot discover from the repo and that
         changes its behavior. Flag lines that restate package.json scripts, .nvmrc or configs, and flag facts
@@ -173,12 +180,17 @@ knowledge_base:
   code_guidelines:
     filePatterns:
       - "**/AGENTS.md"
+      - "CODING_STANDARDS.md"
+      - "modules/docs/mdx/CONTRIBUTING.mdx"
+      - ".github/PULL_REQUEST_TEMPLATE.md"
       - files: "STYLE.md"
         applyTo: "modules/**/*.ts,modules/**/*.tsx"
       - files: "modules/docs/mdx/API_PATTERN_GUIDELINES.mdx,modules/docs/mdx/CREATING_COMPOUND_COMPONENTS.mdx"
         applyTo: "modules/**/lib/**"
       - files: "modules/docs/mdx/DOCUMENTATION_GUIDELINES.mdx"
         applyTo: "**/*.mdx,modules/**/stories/**"
+      - files: "modules/docs/mdx/TESTING.mdx"
+        applyTo: "modules/**/spec/**,cypress/**,modules/**/stories/**"
       - files: "modules/docs/mdx/accessibility/**/*.mdx"
         applyTo: "modules/**/lib/**,modules/**/stories/**,cypress/**"
   linked_repositories:
