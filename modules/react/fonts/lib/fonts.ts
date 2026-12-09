@@ -14,6 +14,8 @@ export const fonts: CSSObject[] = [
       fontFamily: 'Sana Sans VF',
       fontStyle: 'normal',
       fontWeight: variableFontWeight,
+      // Tabular (fixed-width) numerals. Set as a descriptor so it also applies inside form controls.
+      fontFeatureSettings: '"tnum" 1',
       src: `local('Sana Sans LCG 05 VF'), local('SanaSansLCG05VF-Regular'), url(${fontsPath}/SanaSansLCG05-Variable.woff2) format('woff2'), url(${fontsPath}/SanaSansLCG05-Variable.ttf) format('truetype')`,
     },
   },
@@ -22,6 +24,7 @@ export const fonts: CSSObject[] = [
       fontFamily: 'Sana Sans VF',
       fontStyle: 'italic',
       fontWeight: variableFontWeight,
+      fontFeatureSettings: '"tnum" 1',
       src: `local('Sana Sans LCG 05 VF'), local('SanaSansLCG05VF-Regular'), url(${fontsPath}/SanaSansLCG05-Variable.woff2) format('woff2'), url(${fontsPath}/SanaSansLCG05-Variable.ttf) format('truetype')`,
     },
   },
