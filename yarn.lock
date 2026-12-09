@@ -12822,6 +12822,11 @@ replace-in-files@^2.0.3:
     istextorbinary "^2.5.1"
     lodash "^4.17.15"
 
+repo-cortex@0.2.0:
+  version "0.2.0"
+  resolved "https://registry.npmjs.org/repo-cortex/-/repo-cortex-0.2.0.tgz#81267c259b889c024afb0dcf6e0cac95b5e71ef4"
+  integrity sha512-nNdjM3A34lK5wh1dAd+yL8LXXP0ph+23Bz/TfBCzBOvfOuzbKBcUiCZAWpRbEMi/Ur7XSgxga/w9S3ohmcI3pA==
+
 request-progress@^3.0.0:
   version "3.0.0"
   resolved "https://registry.yarnpkg.com/request-progress/-/request-progress-3.0.0.tgz#4ca754081c7fec63f505e4faa825aa06cd669dbe"
