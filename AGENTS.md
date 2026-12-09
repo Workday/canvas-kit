@@ -72,18 +72,9 @@ Never make a speculative or "might as well" config change alongside an unrelated
 
 ## AI tooling artifacts — do not commit
 
-Cursor and Claude (and similar agents) write local working files that are **not** part of this
-repo's source. Never add, stage, or commit them:
-
-- **Cursor** — plan files (e.g. `.cursor/plans/`), debug sessions, and other session state under
-  `.cursor/` (except committed project slash commands under [`.cursor/commands/`](.cursor/commands/),
-  which are shared maintainer prompts — see [`pr-review.md`](.cursor/commands/pr-review.md))
-- **Claude** — plan files, debug sessions, and other local session artifacts (e.g. under
-  `.claude/`)
-
-These are personal/editor-local scratch work. If you create them while working on a task, leave
-them out of the PR entirely — don't check them in "for reference" or tuck them into an unrelated
-commit. If one appears in `git status`, do not stage it.
+Never stage local agent session files (plans, debug sessions, `.claude/`, `.cursor/plans/`,
+`.superpowers/`); `.gitignore` covers them, and only `.cursor/commands/`, `.cursor/skills/` and
+`.claude/commands/` are shared.
 
 ## Tooling & environment
 
@@ -351,9 +342,10 @@ testing complete.
 - PR titles are linted (`lint-pull-request.yml`, conventional-commit style: `type(scope): Subject`
   with `feat|fix|docs|style|refactor|perf|test|build|ci|chore|revert`).
 - Add the `ready for review` label once the PR is actually ready for human review. CodeRabbit
-  auto-review is currently configured in [`.coderabbit.yaml`](./.coderabbit.yaml) for pushes to
-  `support` and `prerelease/*` base branches; it is **not** wired to the `ready for review` label
-  or to `pull_request_target` labeling events. Don't assume labeling alone triggers a bot review.
+  always auto-reviews PRs against the default branch (`master`), plus the bases listed in
+  [`.coderabbit.yaml`](./.coderabbit.yaml) `reviews.auto_review.base_branches` (`support`,
+  `prerelease/minor`, `prerelease/major`). Drafts, forward-merge and release PRs are skipped. It is
+  **not** wired to the `ready for review` label, so don't assume labeling triggers a bot review.
 - Call out the areas you want reviewer focus on ("Where Should the Reviewer Start?", "Areas for
   Feedback?" in the template) instead of leaving them blank.
 
@@ -396,13 +388,12 @@ If the user asks to review a branch, pull request, or diff of **this** repo, or 
    plus the Accessibility section above.
 3. **CodeRabbit** — fetch `coderabbitai[bot]` comments; verify each finding against the code, then
    present planned fixes and replies for approval. Apply fixes and reply on threads only after the
-   user approves. If no review exists and the PR base is in [`.coderabbit.yaml`](./.coderabbit.yaml)
-   `reviews.auto_review.base_branches` (`support`, `prerelease/minor`, `prerelease/major`), request
+   user approves. If no review exists and the PR base is `master` or in
+   [`.coderabbit.yaml`](./.coderabbit.yaml) `reviews.auto_review.base_branches`, request
    `@coderabbitai review` and stop so the user can re-run `/pr-review` after the bot finishes.
 
 Do **not** use the consumer skill [`sana-canvas-kit-review`](skills/sana-canvas-kit-review/SKILL.md)
-for `modules/**` library source. CodeRabbit auto-review still only runs for the bases listed in
-`.coderabbit.yaml`; labeling a PR `ready for review` does not trigger it.
+for `modules/**` library source. Labeling a PR `ready for review` does not trigger CodeRabbit.
 
 ## Quick reference
 
@@ -424,9 +415,7 @@ for `modules/**` library source. CodeRabbit auto-review still only runs for the 
 - Use non-legacy `system.*` tokens in `modules/**/lib/**` when a `system.legacy.*` equivalent
   exists — library code must stay compatible across token package versions.
 - Import the package barrel or anything under `/lib/`.
-- Commit Cursor or Claude plan files, debug sessions, or other local AI session artifacts
-  (`.cursor/plans/`, `.claude/`, etc.). Shared project commands under `.cursor/commands/` are
-  allowed when intentionally part of the change.
+- Commit local AI session artifacts (`.cursor/plans/`, `.claude/`, `.superpowers/`).
 - Add ARIA attributes speculatively, or suppress focus outlines with `data-whatinput` /
   unconditional `outline: none` on `:focus` — use `:focus-visible` (plus `&.focus` for static
   states) instead.
