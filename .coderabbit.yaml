@@ -1,7 +1,9 @@
 # yaml-language-server: $schema=https://coderabbit.ai/integrations/schema.v2.json
 # View CodeRabbit configuration reference: https://docs.coderabbit.ai/reference/configuration
 # CodeRabbit always reviews the default branch (master). `base_branches` lists only the *other*
-# branches. CodeRabbit reads this file from the PR's base branch.
+# branches. Configuration source defaults to Auto: a trusted same-repository PR uses this file
+# from its head, and a fork or untrusted PR uses the base commit.
+# https://docs.coderabbit.ai/configuration/branch
 language: "en-US"
 early_access: false
 tone_instructions: >-
@@ -38,8 +40,11 @@ reviews:
     - path: "modules/**/lib/**/*.{ts,tsx}"
       instructions: |
         Published library source, consumed by many downstream apps.
-        - Any removed or renamed export, changed prop default, or changed behavior is breaking. It is only
-          allowed when the PR base is prerelease/major. On any other base, flag it as a blocker.
+        - Incompatible public API changes are breaking: a removed or renamed export, a changed prop
+          default, or behavior that breaks the published contract. Flag them as a blocker unless the
+          PR base is prerelease/major. A fix that restores documented behavior is not a blocker, and
+          neither is an API-compatible visual update (colors, spacing, shape from tokens) on master.
+          support is patches only. See AGENTS.md.
         - Components use createComponent / createContainer / createSubcomponent / createModelHook /
           createElemPropsHook from @workday/canvas-kit-react/common. Flag hand-rolled forwardRef + Context.
         - Lists, menus, tabs, segmented controls and grids must use the collection system
