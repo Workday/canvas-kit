@@ -1,6 +1,6 @@
 ---
 summary: Start here. What the cortex holds, where everything else lives, and how to keep it current.
-updated: 2026-12-09
+updated: 2026-12-10
 ---
 
 # The cortex
@@ -10,6 +10,63 @@ order, and what's still undecided. Start here when planning or asking why, then 
 files you need. Issue and pull request status stays in GitHub; the cortex doesn't copy it.
 
 ## Where things live
+
+One home per question. Open the home; don't copy from it. Every path is repo-relative, and
+`yarn cortex:check` verifies each one exists. Where two docs disagree, the row names the current one
+and the disagreement is in [open-questions.md](open-questions.md).
+
+**Branches, pull requests and releases**
+
+| Question                                    | One home                                                             |
+| ------------------------------------------- | -------------------------------------------------------------------- |
+| Which branch does my change target?         | `AGENTS.md`, section "Branching strategy"                            |
+| How does a fix reach the later branches?    | `modules/docs/mdx/MAINTAINING.mdx`, section "Forward Merge Workflow" |
+| How do I resolve a failed forward-merge PR? | `.cursor/skills/resolve-forward-merge/SKILL.md`                      |
+| How is a release cut?                       | `modules/docs/mdx/MAINTAINING.mdx`, section "Releases"               |
+| How do I format a commit message?           | `modules/docs/mdx/CONTRIBUTING.mdx`, section "Commit Message Format" |
+| What does a PR description need?            | `.github/PULL_REQUEST_TEMPLATE.md`                                   |
+| What PR title passes the title lint?        | `.github/workflows/lint-pull-request.yml`                            |
+| Who reviews changes to a given path?        | `.github/CODEOWNERS`                                                 |
+
+**Building components**
+
+| Question                                                              | One home                                                         |
+| --------------------------------------------------------------------- | ---------------------------------------------------------------- |
+| What styling and token rules must component code follow?              | `STYLE.md`                                                       |
+| How do I style a component?                                           | `modules/styling/stories/mdx/CreateStyles.mdx`                   |
+| How do I build a reusable stencil?                                    | `modules/styling/stories/mdx/Stencils.mdx`                       |
+| How do I merge or override styles?                                    | `modules/styling/stories/mdx/MergingStyles.mdx`                  |
+| Why does Canvas Kit have its own styling?                             | `modules/styling/stories/mdx/WhyCanvasStyling.mdx`               |
+| How do I move from the old JS tokens to `@workday/canvas-tokens-web`? | `modules/docs/mdx/tokens/TokenMigrationOverview.mdx`             |
+| How does theming work?                                                | `modules/react/common/stories/mdx/Theming.mdx`                   |
+| What is a compound component?                                         | `modules/docs/mdx/COMPOUND_COMPONENTS.mdx`                       |
+| How do I build a compound component?                                  | `modules/docs/mdx/CREATING_COMPOUND_COMPONENTS.mdx`              |
+| What are the API naming rules?                                        | `modules/docs/mdx/API_PATTERN_GUIDELINES.mdx`                    |
+| Do I add a component to Main, Preview or Labs?                        | `modules/docs/mdx/PACKAGES.mdx`                                  |
+| How do I scaffold a new component?                                    | `modules/docs/mdx/CONTRIBUTING.mdx`, section "Creating a module" |
+| What accessibility rules apply?                                       | `modules/docs/mdx/accessibility/AccessibilityOverview.mdx`       |
+
+**Testing, documentation and upgrades**
+
+| Question                                          | One home                                                   |
+| ------------------------------------------------- | ---------------------------------------------------------- |
+| How do I write unit, functional and visual tests? | `AGENTS.md`, section "Testing"                             |
+| How do I write a Cypress test?                    | `cypress/README.md`                                        |
+| How do I document a component?                    | `modules/docs/mdx/DOCUMENTATION_GUIDELINES.mdx`            |
+| How do I deprecate an export?                     | `modules/docs/mdx/MAINTAINING.mdx`, section "Deprecations" |
+| Which upgrade guides exist?                       | `ls modules/docs/mdx/*-UPGRADE-GUIDE.mdx`                  |
+| How do consumers run a codemod?                   | `modules/docs/mdx/CODEMODS.mdx`                            |
+| How do I add a codemod?                           | `modules/docs/mdx/MAINTAINING.mdx`, section "Codemods"     |
+
+**Tooling**
+
+| Question                             | One home                                         |
+| ------------------------------------ | ------------------------------------------------ |
+| What does the MCP server expose?     | `modules/mcp/README.md`                          |
+| How do I regenerate the MCP catalog? | `AGENTS.md`, section "MCP catalog (modules/mcp)" |
+| Which agent skill do I use?          | `skills/README.md`                               |
+| Which Node version do I use?         | `.nvmrc`                                         |
+| Which scripts can I run?             | `package.json`                                   |
 
 ## Decisions
 
@@ -22,6 +79,19 @@ files you need. Issue and pull request status stays in GitHub; the cortex doesn'
 ## Milestones
 
 ## Live status
+
+Statuses, counts and dates change faster than this file does, so none are copied here. Run the
+command and read the answer.
+
+| Question                                              | Command                                                                    |
+| ----------------------------------------------------- | -------------------------------------------------------------------------- |
+| What's open in milestone X?                           | `gh issue list -R Workday/canvas-kit --milestone "<name>"`                 |
+| What's the state of one issue?                        | `gh issue view <number> -R Workday/canvas-kit`                             |
+| What's open against a milestone's integration branch? | `gh pr list -R Workday/canvas-kit --base <integration-branch>`             |
+| Are a PR's checks passing?                            | `gh pr checks <number> -R Workday/canvas-kit`                              |
+| What's the most recent release, on any version line?  | `gh release list -R Workday/canvas-kit --limit 1`                          |
+| Is `support` ahead of `master`?                       | `gh api repos/Workday/canvas-kit/compare/master...support --jq .ahead_by`  |
+| Did the last forward merge run succeed?               | `gh run list -R Workday/canvas-kit --workflow forward-merge.yml --limit 1` |
 
 ## Files
 
