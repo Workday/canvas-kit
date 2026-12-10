@@ -117,3 +117,25 @@ names a home, it is the doc that is current; the other doc is the one that needs
 
 - **Why it's open:** [0016](decisions/0016-pair-pseudo-class-selectors-with-class-twins.md) says to pair pseudo-selectors with class twins, but the custom lint rules in `utils/custom-lint-rules` only cover imports, and no other check was found.
 - **Reopen when:** a stencil ships without a twin and visual tests miss a regression, or someone proposes a lint rule.
+
+## Agent tooling
+
+### Where do maintainer-only skills live, and is a directory split needed at all?
+
+- **Why it's open:** [0031](decisions/0031-keep-consumer-skills-separate-from-maintainer-tooling.md) records the audience split (consumers and maintainers) but not a directory split. [#4279](https://github.com/Workday/canvas-kit/issues/4279) proposes consumer skills in `skills/` and maintainer skills and commands under `.cursor/`, and no source says why the audience split should be a directory split rather than a label. On `master`, two maintainer-only skills already sit in [`skills/`](https://github.com/Workday/canvas-kit/tree/63cf447c4839213140727e1fcd20ccd5362a5d4a/skills), and [#4245](https://github.com/Workday/canvas-kit/issues/4245) suggests another maintainer skill there. The epic [#4269](https://github.com/Workday/canvas-kit/issues/4269) allows the [Cursor commands folder](https://github.com/Workday/canvas-kit/tree/63cf447c4839213140727e1fcd20ccd5362a5d4a/.cursor/commands), the [Cursor skills folder](https://github.com/Workday/canvas-kit/tree/63cf447c4839213140727e1fcd20ccd5362a5d4a/.cursor/skills) or `skills/`. Nobody has recorded which wins.
+- **Reopen when:** #4245 merges or someone moves the existing two skills.
+
+### May shared commands and skills be committed under `.claude/`?
+
+- **Why it's open:** the epic [#4269](https://github.com/Workday/canvas-kit/issues/4269) says skills and commands live in committed paths, "never `.claude/`". [#4241](https://github.com/Workday/canvas-kit/issues/4241) and [#4245](https://github.com/Workday/canvas-kit/issues/4245) keep a Claude commands folder committable, and the open [#4320](https://github.com/Workday/canvas-kit/pull/4320) adds a create-issue skill under the Claude skills folder. `AGENTS.md` at [63cf447c4](https://github.com/Workday/canvas-kit/blob/63cf447c4839213140727e1fcd20ccd5362a5d4a/AGENTS.md#L73-L86) has no exception for `.claude/`; that wording is historical because #4320 removes it. See [0033](decisions/0033-never-commit-agent-session-artifacts.md).
+- **Reopen when:** #4319 or #4320 merges, or the owner states the rule.
+
+### Why are the MCP catalogs committed rather than only built at release?
+
+- **Why it's open:** no source says why. They are committed today, and [#4172](https://github.com/Workday/canvas-kit/pull/4172) only records how the release build avoids dirtying them. See [0032](decisions/0032-generate-and-commit-the-mcp-catalog-json.md).
+- **Reopen when:** the author of the catalog work ([#4154](https://github.com/Workday/canvas-kit/pull/4154)) can say, or someone proposes building them only at release.
+
+### Why a parent session with a child session per issue?
+
+- **Why it's open:** [#4281](https://github.com/Workday/canvas-kit/issues/4281) says the operating model "exists only in a planning doc", which isn't linked or in the repo, so the reason for the split isn't recorded. See [0034](decisions/0034-run-milestones-from-a-parent-session-with-child-sessions.md).
+- **Reopen when:** the planning doc is found or #4281 merges with a rationale.
