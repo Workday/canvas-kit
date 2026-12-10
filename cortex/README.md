@@ -84,6 +84,16 @@ and the disagreement is in [open-questions.md](open-questions.md).
 - [0005: Visual-only changes that follow updated tokens may land on master](decisions/0005-visual-only-changes-may-land-on-master.md)
 - [0006: Milestone work uses a shared milestone branch with squash-merged issue PRs](decisions/0006-milestone-feature-branches-with-squash-merged-issue-prs.md)
 
+### Styling
+
+- [0010](decisions/0010-style-with-createstyles-and-createstencil.md): style with `createStyles` and `createStencil`, not Emotion's runtime.
+- [0011](decisions/0011-deprecate-style-props-and-discourage-box.md): style props are deprecated since v14.1; `Box`, `Flex` and `Grid` aren't a styling shortcut in new code.
+- [0012](decisions/0012-design-tokens-are-the-styling-contract.md): values come from `@workday/canvas-tokens-web`, not hardcoded.
+- [0013](decisions/0013-library-code-prefers-system-legacy-tokens.md): library code uses `system.legacy.*` when a legacy token exists.
+- [0014](decisions/0014-extract-static-css-into-css-packages.md): the CSS packages are extracted from the React source.
+- [0015](decisions/0015-focus-visible-replaces-inputprovider.md): `:focus-visible` replaces `InputProvider` and `data-whatinput`.
+- [0016](decisions/0016-pair-pseudo-class-selectors-with-class-twins.md): pseudo-class selectors get class twins for static-state tests.
+
 ## Milestones
 
 ## Live status
