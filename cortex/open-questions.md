@@ -60,3 +60,35 @@ names a home, it is the doc that is current; the other doc is the one that needs
   points at the MCP README for what the server exposes.
 - **Why it's open:** not recorded whether the MCP README is simply behind the config.
 - **Reopen when:** the MCP README is next edited.
+
+## Branching and release
+
+### Why three majors on four branches?
+
+- **Why it's open:** [0002](decisions/0002-maintain-three-majors-across-four-long-lived-branches.md) records the model and the stated link between feature targeting and automatic patch releases (#1272), but not why three majors or four branches. No PR or doc found explains that.
+- **Reopen when:** a maintainer who set up the branches can say why, or someone proposes changing the number of branches or supported majors.
+
+### Why forward-merge only one way?
+
+- **Why it's open:** [0003](decisions/0003-forward-merge-in-one-direction-only.md) has the reason for automating forward merges (#1654) but none for the one-way direction. The chain also lives in the CI action `get-next-branch@v2` (not inspected) and a local helper; nothing found records how they are kept in sync.
+- **Reopen when:** a maintainer can state the reason, or backward or cross merges are proposed.
+
+### What counts as an exception to "breaking changes only on prerelease/major"?
+
+- **Why it's open:** the [PR template](../.github/PULL_REQUEST_TEMPLATE.md) calls exceptions "extremely rare" and [AGENTS.md](../AGENTS.md) says they "are rare," yet it also says breaking changes belong on `prerelease/major` "only." No source says what qualifies as an exception or who approves one. See [0004](decisions/0004-breaking-api-changes-only-on-prerelease-major.md).
+- **Reopen when:** a breaking change is proposed for `support`, `master` or `prerelease/minor`, or a maintainer can state the rule.
+
+### What is the precedent for visual-only changes on master?
+
+- **Why it's open:** [AGENTS.md](../AGENTS.md) cites the v16 Sana visual update as an example, but the few v16 Sana PRs checked targeted `prerelease/major`, so the example is unconfirmed. See [0005](decisions/0005-visual-only-changes-may-land-on-master.md).
+- **Reopen when:** a maintainer names the PR that set the precedent, or the rule is applied to a real change.
+
+### Can the final milestone PR be merged with a merge commit?
+
+- **Why it's open:** [0006](decisions/0006-milestone-feature-branches-with-squash-merged-issue-prs.md) has the final milestone PR keep per-issue commits. The repo's GitHub settings allow merge commits and squash and disallow rebase merges, so a merge commit is the only mode that keeps them. `master`'s branch protection and rulesets haven't been checked. The text of the preserve-commits rule named in #4281 isn't in an accessible source.
+- **Reopen when:** the first milestone branch is ready to merge into its base.
+
+### Who decided the branching and release rules, and when?
+
+- **Why it's open:** decisions 0002–0006 are `proposed` with `decided-by: unknown`, because no source names who chose them. The `date:` on each is the earliest trace found, not a decision date.
+- **Reopen when:** the owner accepts the decisions and confirms or replaces `decided-by:` in review of the pull request that added them.
