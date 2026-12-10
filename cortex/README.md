@@ -94,6 +94,20 @@ and the disagreement is in [open-questions.md](open-questions.md).
 - [0015](decisions/0015-focus-visible-replaces-inputprovider.md): `:focus-visible` replaces `InputProvider` and `data-whatinput`.
 - [0016](decisions/0016-pair-pseudo-class-selectors-with-class-twins.md): pseudo-class selectors get class twins for static-state tests.
 
+### Agent tooling
+
+How agents are supported in this repo. All five decisions are `status: proposed` with
+`decided-by: unknown`: none is recorded as chosen by the owner, and each `date:` is the recording
+date (2026-12-09), not a decision date. Each separates the target policy from what is current on
+`master`, and cites sources pinned to a commit, as an earlier verified trace. Agent docs target
+`master`; older wording that says `support` is historical.
+
+- [0030: AGENTS.md is the agent entry point](decisions/0030-agents-md-is-the-agent-entry-point.md)
+- [0031: Keep consumer skills separate from maintainer tooling](decisions/0031-keep-consumer-skills-separate-from-maintainer-tooling.md)
+- [0032: Generate the MCP catalog and commit it](decisions/0032-generate-and-commit-the-mcp-catalog-json.md)
+- [0033: Never commit agent session artifacts](decisions/0033-never-commit-agent-session-artifacts.md)
+- [0034: Run milestones from a parent session with a child session per issue](decisions/0034-run-milestones-from-a-parent-session-with-child-sessions.md)
+
 ## Milestones
 
 ## Live status
