@@ -3,6 +3,13 @@
 All notable changes to this project will be documented in this file.
 See [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
 
+## [v16.2.29](https://github.com/Workday/canvas-kit/releases/tag/v16.2.29) (2026-12-10)
+
+### Other
+
+- chore: Standardize AI tooling and contributor docs ([#4320](https://github.com/Workday/canvas-kit/pull/4320)) ([@mannycarrera4](https://github.com/mannycarrera4), [@claude](https://github.com/claude), manuel.carrera, [@cursoragent](https://github.com/cursoragent))
+
+
 ## [v16.2.28](https://github.com/Workday/canvas-kit/releases/tag/v16.2.28) (2026-12-07)
 
 ### Documentation
