@@ -13,6 +13,7 @@ sections:
   - [Communicate on Issues](#communicate-on-issues)
   - [Git Guidelines](#git-guidelines)
     - [Branches](#branches)
+    - [Which Branch to Target](#which-branch-to-target)
     - [Commit Message Format](#commit-message-format)
     - [Commit Descriptions](#commit-descriptions)
     - [Pull Requests](#pull-requests)
@@ -83,6 +84,31 @@ major, and the next major version. These versions live in four branches:
 - `prerelease/minor` - the current major version - new features are added here and released in a new minor version.
 - `prerelease/major` - the next major version - patches, new features, and major breaking changes
 
+#### Which Branch to Target
+
+Pick the pull request base by the type of change. Fixes forward-merge automatically, so open them
+against the oldest branch that needs them.
+
+| Change                                                    | Target branch      |
+| --------------------------------------------------------- | ------------------ |
+| Bug fix (`fix:`)                                          | `support`          |
+| New, non-breaking feature (`feat:`)                       | `prerelease/minor` |
+| Breaking change (removed export, changed default or prop) | `prerelease/major` |
+
+After a release, the forward merge workflow carries changes from `support` to `master`, then to
+`prerelease/minor` and `prerelease/major`. The `verify-pull-request` check fails a `feat:` pull
+request that targets `support` or `master`, and a pull request with a `BREAKING CHANGES` section
+that does not target `prerelease/major`. See [Maintaining](/docs/guides-maintaining--docs) for the
+release workflows.
+
+All long-lived branches are protected:
+
+- Regular pull requests are merged via Squash and Merge (merge commits remain enabled for
+  forward-merge pull requests).
+- One approval from a code owner (`@workday/canvas-engineering`) is required.
+- Required status checks on `master` include `build`, `check`, `lint-pull-request`, `verify`,
+  `visual-test`, `Storybook Publish`, `UI Tests` and `UI Review`.
+
 #### Commit Message Format
 
 Canvas Kit relies on the
@@ -95,13 +121,15 @@ through the commit history. It also automates [semantic versioning](https://semv
 > **Examples**
 
 ```
-feat(Button): Add proper hover states for secondary buttons
+feat(button): Add proper hover states for secondary buttons
+fix(form-field): Remove bottom margin from FormField and FormFieldGroup
 fix: Add missing static class variable to PrimaryButton and Avatar
 ```
 
 > **DO**
 
-- Use the commit scope if your change is specific to a component or module
+- Use the commit scope if your change is specific to a component or module. Scopes are free-form
+  kebab-case component or package names, such as `tabs`, `form-field` or `labs-react`
 - When in doubt, leave scope out
 - Capitalize your description
 - Explain the additions/edits/fixes made in your staged changes. If you cannot describe it within
@@ -123,8 +151,20 @@ fix: Add missing static class variable to PrimaryButton and Avatar
 
 - We support creating a Draft Pull Request as soon as you have figured out a working implementation,
   for early feedback. It can later be marked Ready for Review.
-- Open a pull request from a feature branch on your fork against the master branch on the main
-  repository
+- Open a pull request from a feature branch on your fork against the branch that matches your change
+  (see [Which Branch to Target](#which-branch-to-target))
+- Fill out the
+  [pull request template](https://github.com/Workday/canvas-kit/blob/master/.github/PULL_REQUEST_TEMPLATE.md).
+  The `## Summary` and `## Release Category` sections are required by the `verify-pull-request`
+  check
+- The pull request title becomes the squashed commit message, so it follows the
+  [commit message format](#commit-message-format). The `lint-pull-request` check requires a
+  conventional-commit type and a subject that starts with a capital letter
+- Before writing or reviewing code, read
+  [CODING_STANDARDS.md](https://github.com/Workday/canvas-kit/blob/master/CODING_STANDARDS.md)
+- CodeRabbit reviews pull requests automatically (drafts, forward merges and release pull requests
+  are skipped). A code owner from `@workday/canvas-engineering` also reviews every pull request.
+  The `ready for review` label is optional
 - When a pull request passes all checks and reviews, a core maintainer merges via Squash and Merge
   with a link back to the PR
 - The branch will automatically be deleted on merge, but its commits and the branch reference are
@@ -144,14 +184,16 @@ Canvas Kit uses [Storybook](https://storybook.js.org/) for the component develop
 
 Canvas Kit uses Yarn for package management and takes advantage of its support for
 [Workspaces](https://yarnpkg.com/lang/en/docs/workspaces/) to connect all of its different modules
-within a single repository. It is recommended but not required over `npm`, unless you are updating
-dependencies, then it's required.
+within a single repository. Yarn (classic) is required: `yarn.lock` is the only lockfile, and `yarn lint`
+rejects a lockfile that resolves packages from a private registry. Install from the public npm
+registry.
 
 ### Testing
 
-Canvas Kit uses [Jest](https://jestjs.io/) and
+Canvas Kit uses [Vitest](https://vitest.dev/) and
 [React Testing Library](https://testing-library.com/docs/react-testing-library/intro) to unit test
-our React components. For more information about our testing strategy and how we write unit tests,
+our React components. Run `yarn test` for the full suite or `yarn test <path>` for one module. Under
+full-suite load, `utils/spec/publish-packages.spec.ts` can time out; it passes when run alone. For more information about our testing strategy and how we write unit tests,
 visit our [Testing Readme](/get-started/for-developers/documentation/testing/).
 
 Canvas Kit uses [Cypress](https://cypress.io) for UI tests. For info on why we chose Cypress, visit
@@ -161,10 +203,13 @@ information about how to write Cypress tests, visit
 
 ### Automation on Commit
 
-Upon commit, [lint-staged](https://github.com/okonet/lint-staged) will run your staged code through
-[Prettier](https://prettier.io) and [eslint](https://eslint.org).
+[lint-staged](https://github.com/okonet/lint-staged) is configured to run staged code through
+[Prettier](https://prettier.io) and [eslint](https://eslint.org) on commit. The hook is wired through
+husky 0.14 and is often not installed, so run `yarn lint` before you push.
 
 ### Releases
+
+See [Maintaining](/docs/guides-maintaining--docs) for the current release workflows. In short:
 
 - Releases are prepared by updating package versions with `lerna version`, and updating the
   [changelog](/docs/changelog--docs)
@@ -176,7 +221,8 @@ Upon commit, [lint-staged](https://github.com/okonet/lint-staged) will run your 
 
 ## Getting Started Developing
 
-1.  Clone the repository from your fork and run `yarn`
+1.  Clone the repository from your fork, run `nvm use` (the version is pinned in `.nvmrc`), then run
+    `yarn install --frozen-lockfile`
 2.  Run `yarn start` to start [Storybook](https://storybook.js.org/)
 3.  Visit [http://localhost:9001/](http://localhost:9001/)
 
@@ -226,7 +272,9 @@ Rules are enforced using [ESLint](https://eslint.org) and code formatting is pro
 To lint using ESLint, use `yarn lint`. To format and lint your code (careful - this can rewrite
 files), use `yarn format`.
 
-Code formatting will occur automatically before `git commit` for files staged using `git add`.
+Before you push, run `yarn lint`, `yarn depcheck`, `yarn typecheck` and `yarn test`. CI runs these
+plus Cypress and Chromatic visual tests, and the required `verify` check passes only when all of
+them pass.
 
 ### Canvas Kit Labs & Preview
 
