@@ -76,6 +76,14 @@ and the disagreement is in [open-questions.md](open-questions.md).
      the generated file and update its `# NNNN:` title to an unused number in the issue's reserved
      range before committing. -->
 
+### Branching and release
+
+- [0002: Maintain three majors across four long-lived branches](decisions/0002-maintain-three-majors-across-four-long-lived-branches.md)
+- [0003: Forward-merge in one direction only](decisions/0003-forward-merge-in-one-direction-only.md)
+- [0004: Breaking API changes only on prerelease/major](decisions/0004-breaking-api-changes-only-on-prerelease-major.md)
+- [0005: Visual-only changes that follow updated tokens may land on master](decisions/0005-visual-only-changes-may-land-on-master.md)
+- [0006: Milestone work uses a shared milestone branch with squash-merged issue PRs](decisions/0006-milestone-feature-branches-with-squash-merged-issue-prs.md)
+
 ## Milestones
 
 ## Live status
