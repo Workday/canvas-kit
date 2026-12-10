@@ -31,7 +31,7 @@ const emptyStateStyles = createStyles({
   margin: 0,
   color: system.color.fg.default,
   '&:is(.focus, :focus, :focus-visible)': {
-    outline: `2px solid ${system.legacy.color.brand.border.primary}`,
+    outline: `2px solid ${system.color.brand.border.primary}`,
     outlineOffset: '2px',
   },
 });

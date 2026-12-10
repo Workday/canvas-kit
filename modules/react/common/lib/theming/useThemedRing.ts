@@ -9,6 +9,10 @@ interface ContrastColors {
   inner?: string;
 }
 
+const LEGACY_FOCUS = '--cnvs-brand-focus-outline';
+const LEGACY_ALERT_INNER = '--cnvs-brand-alert-inner';
+const LEGACY_ALERT_OUTER = '--cnvs-brand-alert-outer';
+
 const getPaletteColorsFromTheme = (
   palette: CanvasTheme,
   fallbackColors?: ContrastColors,
@@ -16,27 +20,27 @@ const getPaletteColorsFromTheme = (
 ): ContrastColors => {
   if (errorType === 'error') {
     return {
-      outer: cssVar(brand.common.errorInner),
-      inner: cssVar(brand.common.errorInner),
+      outer: cssVar(brand.common.critical),
+      inner: cssVar(brand.common.critical),
     };
   } else if (errorType === 'alert') {
     return {
-      outer: cssVar(brand.common.alertOuter),
-      inner: cssVar(brand.common.alertInner),
+      outer: cssVar(brand.common.caution.outer, LEGACY_ALERT_OUTER),
+      inner: cssVar(brand.common.caution.inner, LEGACY_ALERT_INNER),
     };
   }
 
   // If specific fallback colors are provided (e.g., for success), prefer those
   if (fallbackColors && (fallbackColors.outer || fallbackColors.inner)) {
     return {
-      outer: fallbackColors.outer ?? cssVar(brand.common.focusOutline),
-      inner: fallbackColors.inner ?? fallbackColors.outer ?? cssVar(brand.common.focusOutline),
+      outer: fallbackColors.outer ?? cssVar(brand.common.focus),
+      inner: fallbackColors.inner ?? fallbackColors.outer ?? cssVar(brand.common.focus),
     };
   }
 
   return {
-    outer: cssVar(brand.common.focusOutline),
-    inner: cssVar(brand.common.focusOutline),
+    outer: cssVar(brand.common.focus, LEGACY_FOCUS),
+    inner: cssVar(brand.common.focus, LEGACY_FOCUS),
   };
 };
 
@@ -49,17 +53,17 @@ export function getPaletteColorsForFocusRing(
 ): ContrastColors {
   switch (type) {
     case 'error': {
-      return getPaletteColorsFromTheme(theme.canvas, {outer: brand.common.errorInner}, 'error');
+      return getPaletteColorsFromTheme(theme.canvas, {outer: brand.common.critical}, 'error');
     }
     case 'alert': {
-      return getPaletteColorsFromTheme(theme.canvas, {outer: brand.common.alertInner}, 'alert');
+      return getPaletteColorsFromTheme(theme.canvas, {outer: brand.common.caution.inner}, 'alert');
     }
     case 'success': {
       return getPaletteColorsFromTheme(theme.canvas, {
-        outer: cssVar(brand.success.dark),
+        outer: cssVar(brand.positive700),
         // The theme default for success.main is set to the darkest GreenApple
         // For our default ring, we need to override it so the inner ring is a bit lighter
-        inner: cssVar(brand.success.base),
+        inner: cssVar(brand.positive600),
       });
     }
     default: {
@@ -126,8 +130,8 @@ export const useThemedRing = (type: paletteSelection): CSSProperties => {
     '&:focus:not([disabled])': {
       borderColor: paletteColors.outer,
       boxShadow: `${errorBoxShadow},
-        0 0 0 2px ${cssVar(system.color.border.input.inverse)},
-        0 0 0 4px ${cssVar(brand.common.focusOutline)}`,
+        0 0 0 2px ${cssVar(system.color.border.inverse.default)},
+        0 0 0 4px ${cssVar(brand.common.focus, LEGACY_FOCUS)}`,
     },
   };
 };

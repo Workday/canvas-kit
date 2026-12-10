@@ -1,16 +1,20 @@
 import * as React from 'react';
 
 import {useListRenderItems} from '@workday/canvas-kit-react/collection';
-import {ExtractProps, createSubcomponent} from '@workday/canvas-kit-react/common';
-import {Grid} from '@workday/canvas-kit-react/layout';
-import {createStencil, handleCsProp} from '@workday/canvas-kit-styling';
+import {createSubcomponent} from '@workday/canvas-kit-react/common';
+import {CSProps, createStencil, handleCsProp} from '@workday/canvas-kit-styling';
 import {base, system} from '@workday/canvas-tokens-web';
 
 import {useSegmentedControlModel} from './hooks/useSegmentedControlModel';
 
-export interface SegmentedControlListProps<T = any>
-  extends Omit<Partial<ExtractProps<typeof Grid, never>>, 'children'> {
+export interface SegmentedControlListProps<T = any> extends CSProps {
+  /**
+   * The accessible name of the group of segmented control items.
+   */
   'aria-label': string;
+  /**
+   * The `SegmentedControl.Item` children, or a render function called for each item in the model.
+   */
   children: ((item: T) => React.ReactNode) | React.ReactNode;
 }
 
@@ -20,23 +24,23 @@ export const segmentedControlListStencil = createStencil({
   },
   base: {
     display: 'inline-grid',
-    backgroundColor: system.legacy.color.surface.alt.default,
+    backgroundColor: system.color.surface.alt.default,
     border: `0 solid ${system.color.border.transparent}`,
-    borderRadius: system.legacy.shape.full,
-    padding: system.legacy.padding.xxs,
-    gridGap: system.legacy.gap.xs,
+    borderRadius: system.shape.full,
+    padding: system.padding.xxs,
+    gridGap: system.gap.xs,
   },
   modifiers: {
     size: {
       large: {
-        padding: system.legacy.padding.xxs,
+        padding: system.padding.xxs,
       },
       medium: {
-        padding: base.legacy.size25,
+        padding: base.size25,
       },
       small: {
-        padding: base.legacy.size25,
-        gap: base.legacy.size25,
+        padding: base.size25,
+        gap: base.size25,
       },
     },
     orientation: {

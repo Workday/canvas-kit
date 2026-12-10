@@ -1,7 +1,7 @@
 import {CacheProvider, Theme, ThemeProvider} from '@emotion/react';
 import * as React from 'react';
 
-import {createStyles, getCache} from '@workday/canvas-kit-styling';
+import {createStyles, cssVar, getCache} from '@workday/canvas-kit-styling';
 import {base, brand, system} from '@workday/canvas-tokens-web';
 
 import {
@@ -16,6 +16,7 @@ import {
   useTheme,
 } from './theming';
 import {
+  LEGACY_BRAND_TOKENS,
   hasExplicitSemanticPalette,
   writeBrandScopeSemantic,
   writeNumericalTheme,
@@ -70,84 +71,152 @@ export interface CanvasProviderProps {
  * If you wish to reset the theme to the default, apply this class on the CanvasProvider.
  */
 export const defaultBranding = createStyles({
-  [brand.common.alertInner]: base.amber400,
-  [brand.common.alertOuter]: base.amber500,
-  [brand.common.errorInner]: base.red500,
-  [brand.common.focusOutline]: base.blue500,
-  [brand.neutral.accent]: base.neutral0,
-  [brand.neutral.darkest]: base.slate800,
-  [brand.neutral.dark]: base.slate700,
-  [brand.neutral.base]: base.slate600,
-  [brand.neutral.light]: base.slate200,
-  [brand.neutral.lighter]: base.slate50,
-  [brand.neutral.lightest]: base.slate25,
-  [brand.success.accent]: base.neutral0,
-  [brand.success.darkest]: base.green800,
-  [brand.success.dark]: base.green700,
-  [brand.success.base]: base.green600,
-  [brand.success.light]: base.green200,
-  [brand.success.lighter]: base.green50,
-  [brand.success.lightest]: base.green25,
-  [brand.error.accent]: base.neutral0,
-  [brand.error.darkest]: base.red800,
-  [brand.error.dark]: base.red700,
-  [brand.error.base]: base.red600,
-  [brand.error.light]: base.red200,
-  [brand.error.lighter]: base.red50,
-  [brand.error.lightest]: base.red25,
-  [brand.alert.accent]: base.neutral900,
-  [brand.alert.darkest]: base.amber600,
-  [brand.alert.dark]: base.amber500,
-  [brand.alert.base]: base.amber400,
-  [brand.alert.light]: base.amber200,
-  [brand.alert.lighter]: base.amber50,
-  [brand.alert.lightest]: base.amber25,
-  [brand.primary.accent]: base.neutral0,
-  [brand.primary.darkest]: base.blue800,
-  [brand.primary.dark]: base.blue700,
-  [brand.primary.base]: base.blue600,
-  [brand.primary.light]: base.blue200,
-  [brand.primary.lighter]: base.blue50,
-  [brand.primary.lightest]: base.blue25,
+  [LEGACY_BRAND_TOKENS.common.alertInner]: base.amber400,
+  [LEGACY_BRAND_TOKENS.common.alertOuter]: base.amber500,
+  [LEGACY_BRAND_TOKENS.common.errorInner]: base.red500,
+  [LEGACY_BRAND_TOKENS.common.focusOutline]: base.blue500,
+  [LEGACY_BRAND_TOKENS.neutral.accent]: base.neutral0,
+  [LEGACY_BRAND_TOKENS.neutral.darkest]: base.slate800,
+  [LEGACY_BRAND_TOKENS.neutral.dark]: base.slate700,
+  [LEGACY_BRAND_TOKENS.neutral.base]: base.slate600,
+  [LEGACY_BRAND_TOKENS.neutral.light]: base.slate200,
+  [LEGACY_BRAND_TOKENS.neutral.lighter]: base.slate50,
+  [LEGACY_BRAND_TOKENS.neutral.lightest]: base.slate25,
+  [LEGACY_BRAND_TOKENS.success.accent]: base.neutral0,
+  [LEGACY_BRAND_TOKENS.success.darkest]: base.green800,
+  [LEGACY_BRAND_TOKENS.success.dark]: base.green700,
+  [LEGACY_BRAND_TOKENS.success.base]: base.green600,
+  [LEGACY_BRAND_TOKENS.success.light]: base.green200,
+  [LEGACY_BRAND_TOKENS.success.lighter]: base.green50,
+  [LEGACY_BRAND_TOKENS.success.lightest]: base.green25,
+  [LEGACY_BRAND_TOKENS.error.accent]: base.neutral0,
+  [LEGACY_BRAND_TOKENS.error.darkest]: base.red800,
+  [LEGACY_BRAND_TOKENS.error.dark]: base.red700,
+  [LEGACY_BRAND_TOKENS.error.base]: base.red600,
+  [LEGACY_BRAND_TOKENS.error.light]: base.red200,
+  [LEGACY_BRAND_TOKENS.error.lighter]: base.red50,
+  [LEGACY_BRAND_TOKENS.error.lightest]: base.red25,
+  [LEGACY_BRAND_TOKENS.alert.accent]: base.neutral900,
+  [LEGACY_BRAND_TOKENS.alert.darkest]: base.amber600,
+  [LEGACY_BRAND_TOKENS.alert.dark]: base.amber500,
+  [LEGACY_BRAND_TOKENS.alert.base]: base.amber400,
+  [LEGACY_BRAND_TOKENS.alert.light]: base.amber200,
+  [LEGACY_BRAND_TOKENS.alert.lighter]: base.amber50,
+  [LEGACY_BRAND_TOKENS.alert.lightest]: base.amber25,
+  [LEGACY_BRAND_TOKENS.primary.accent]: base.neutral0,
+  [LEGACY_BRAND_TOKENS.primary.darkest]: base.blue800,
+  [LEGACY_BRAND_TOKENS.primary.dark]: base.blue700,
+  [LEGACY_BRAND_TOKENS.primary.base]: base.blue600,
+  [LEGACY_BRAND_TOKENS.primary.light]: base.blue200,
+  [LEGACY_BRAND_TOKENS.primary.lighter]: base.blue50,
+  [LEGACY_BRAND_TOKENS.primary.lightest]: base.blue25,
   [brand.gradient.primary]:
-    `linear-gradient(90deg, ${brand.primary.base} 0%, ${brand.primary.dark} 100%)`,
+    `linear-gradient(90deg, ${cssVar(LEGACY_BRAND_TOKENS.primary.base, brand.primary600)} 0%, ${cssVar(LEGACY_BRAND_TOKENS.primary.dark, brand.primary700)} 100%)`,
 
-  [system.color.brand.focus.primary]: brand.common.focusOutline,
-  [system.color.brand.border.primary]: brand.common.focusOutline,
-  [system.color.brand.accent.primary]: brand.primary.base,
+  [system.color.brand.focus.primary]: cssVar(
+    LEGACY_BRAND_TOKENS.common.focusOutline,
+    brand.common.focus
+  ),
+  [system.color.brand.border.primary]: cssVar(
+    LEGACY_BRAND_TOKENS.common.focusOutline,
+    brand.common.focus
+  ),
+  [system.color.brand.accent.primary]: cssVar(LEGACY_BRAND_TOKENS.primary.base, brand.primary600),
   ...(system.color.brand.accent.action
-    ? {[system.color.brand.accent.action]: brand.primary.base}
-    : {}),
-  [system.color.brand.accent.critical]: brand.error.base,
-  [system.color.brand.accent.caution]: brand.alert.base,
-  [system.color.brand.accent.positive]: brand.success.base,
-  [system.color.brand.fg.primary.default]: brand.primary.base,
-  [system.color.brand.fg.primary.strong]: brand.primary.dark,
-  [system.color.brand.fg.critical.default]: brand.error.base,
-  [system.color.brand.fg.critical.strong]: brand.error.dark,
-  [system.color.brand.fg.caution.default]: brand.alert.darkest,
-  [system.color.brand.fg.caution.strong]: brand.alert.darkest,
-  [system.color.brand.fg.positive.default]: brand.success.base,
-  [system.color.brand.fg.positive.strong]: brand.success.dark,
-  [system.color.brand.fg.selected]: brand.primary.dark,
-  [system.color.brand.focus.critical]: brand.error.dark,
-  [system.color.brand.border.critical]: brand.error.base,
-  ...(system.color.brand.focus.caution
     ? {
-        [system.color.brand.focus.caution.inner]: brand.common.alertInner,
-        [system.color.brand.focus.caution.outer]: brand.alert.dark,
+        [system.color.brand.accent.action]: cssVar(
+          LEGACY_BRAND_TOKENS.primary.base,
+          brand.primary600
+        ),
       }
     : {}),
-  [system.color.brand.border.caution]: brand.alert.dark,
-  [system.color.brand.surface.primary.default]: brand.primary.lightest,
-  [system.color.brand.surface.primary.strong]: brand.primary.lighter,
-  [system.color.brand.surface.critical.default]: brand.error.lightest,
-  [system.color.brand.surface.critical.strong]: brand.error.lighter,
-  [system.color.brand.surface.caution.default]: brand.alert.lightest,
-  [system.color.brand.surface.caution.strong]: brand.alert.lighter,
-  [system.color.brand.surface.positive.default]: brand.success.lightest,
-  [system.color.brand.surface.positive.strong]: brand.success.lighter,
-  [system.color.brand.surface.selected]: brand.primary.lighter,
+  [system.color.brand.accent.critical]: cssVar(LEGACY_BRAND_TOKENS.error.base, brand.critical600),
+  [system.color.brand.accent.caution]: cssVar(LEGACY_BRAND_TOKENS.alert.base, brand.caution400),
+  [system.color.brand.accent.positive]: cssVar(LEGACY_BRAND_TOKENS.success.base, brand.positive600),
+  [system.color.brand.fg.primary.default]: cssVar(
+    LEGACY_BRAND_TOKENS.primary.base,
+    brand.primary600
+  ),
+  [system.color.brand.fg.primary.strong]: cssVar(
+    LEGACY_BRAND_TOKENS.primary.dark,
+    brand.primary700
+  ),
+  [system.color.brand.fg.critical.default]: cssVar(
+    LEGACY_BRAND_TOKENS.error.base,
+    brand.critical600
+  ),
+  [system.color.brand.fg.critical.strong]: cssVar(
+    LEGACY_BRAND_TOKENS.error.dark,
+    brand.critical400
+  ),
+  [system.color.brand.fg.caution.default]: cssVar(
+    LEGACY_BRAND_TOKENS.alert.darkest,
+    brand.caution600
+  ),
+  [system.color.brand.fg.caution.strong]: cssVar(
+    LEGACY_BRAND_TOKENS.alert.darkest,
+    brand.caution600
+  ),
+  [system.color.brand.fg.positive.default]: cssVar(
+    LEGACY_BRAND_TOKENS.success.base,
+    brand.positive600
+  ),
+  [system.color.brand.fg.positive.strong]: cssVar(
+    LEGACY_BRAND_TOKENS.success.dark,
+    brand.positive700
+  ),
+  [system.color.brand.fg.selected]: cssVar(LEGACY_BRAND_TOKENS.primary.dark, brand.primary700),
+  [system.color.brand.focus.critical]: cssVar(LEGACY_BRAND_TOKENS.error.dark, brand.critical700),
+  [system.color.brand.border.critical]: cssVar(LEGACY_BRAND_TOKENS.error.base, brand.critical600),
+  ...(system.color.brand.focus.caution
+    ? {
+        [system.color.brand.focus.caution.inner]: cssVar(
+          LEGACY_BRAND_TOKENS.common.alertInner,
+          brand.common.caution.inner
+        ),
+        [system.color.brand.focus.caution.outer]: cssVar(
+          LEGACY_BRAND_TOKENS.alert.dark,
+          brand.caution500
+        ),
+      }
+    : {}),
+  [system.color.brand.border.caution]: cssVar(LEGACY_BRAND_TOKENS.alert.dark, brand.caution500),
+  [system.color.brand.surface.primary.default]: cssVar(
+    LEGACY_BRAND_TOKENS.primary.lightest,
+    brand.primary25
+  ),
+  [system.color.brand.surface.primary.strong]: cssVar(
+    LEGACY_BRAND_TOKENS.primary.lighter,
+    brand.primary50
+  ),
+  [system.color.brand.surface.critical.default]: cssVar(
+    LEGACY_BRAND_TOKENS.error.lightest,
+    brand.critical25
+  ),
+  [system.color.brand.surface.critical.strong]: cssVar(
+    LEGACY_BRAND_TOKENS.error.lighter,
+    brand.critical50
+  ),
+  [system.color.brand.surface.caution.default]: cssVar(
+    LEGACY_BRAND_TOKENS.alert.lightest,
+    brand.caution25
+  ),
+  [system.color.brand.surface.caution.strong]: cssVar(
+    LEGACY_BRAND_TOKENS.alert.lighter,
+    brand.caution50
+  ),
+  [system.color.brand.surface.positive.default]: cssVar(
+    LEGACY_BRAND_TOKENS.success.lightest,
+    brand.positive25
+  ),
+  [system.color.brand.surface.positive.strong]: cssVar(
+    LEGACY_BRAND_TOKENS.success.lighter,
+    brand.positive50
+  ),
+  [system.color.brand.surface.selected]: cssVar(
+    LEGACY_BRAND_TOKENS.primary.lighter,
+    brand.primary400
+  ),
 });
 
 /** Pure function — safe to call outside React hooks (e.g. usePopupStack). */
