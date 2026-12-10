@@ -3,6 +3,33 @@
 All notable changes to this project will be documented in this file.
 See [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
 
+## [v16.2.28](https://github.com/Workday/canvas-kit/releases/tag/v16.2.28) (2026-12-07)
+
+### Documentation
+
+- docs: Add tabular numerals note to upgrade guide ([#4316](https://github.com/Workday/canvas-kit/pull/4316)) ([@sheelah](https://github.com/sheelah))
+
+
+## [v16.2.27](https://github.com/Workday/canvas-kit/releases/tag/v16.2.27) (2026-12-07)
+
+### Components
+
+- fix: Set Sana Sans to use tabular numerals by default ([#4268](https://github.com/Workday/canvas-kit/pull/4268)) ([@sheelah](https://github.com/sheelah))
+  Sana Sans now renders tabular (fixed-width) numerals by default. Text containing digits in the Sana Canvas theme may change width slightly, so expect visual regression updates. To turn it off for an element, set `font-feature-settings: "tnum" 0`. `font-variant-numeric: normal` and `font-variant-numeric: proportional-nums` do **not** turn it off. If your app provides its own Sana Sans `@font-face` rules instead of using the `fonts` module, add `font-feature-settings: "tnum" 1;` to get the same behavior.
+
+
+## [v16.2.26](https://github.com/Workday/canvas-kit/releases/tag/v16.2.26) (2026-12-04)
+
+### Infrastructure
+
+- chore: Remove no-op gates from the PR pipeline ([#4264](https://github.com/Workday/canvas-kit/pull/4264)) ([@mannycarrera4](https://github.com/mannycarrera4), manuel.carrera, [@claude](https://github.com/claude))
+
+
+## [v15.1.24](https://github.com/Workday/canvas-kit/releases/tag/v15.1.24) (2026-12-04)
+
+### Infrastructure
+
+- chore: Remove no-op gates from the PR pipeline ([#4264](https://github.com/Workday/canvas-kit/pull/4264)) ([@mannycarrera4](https://github.com/mannycarrera4), manuel.carrera, [@claude](https://github.com/claude))
 ## [v16.2.25](https://github.com/Workday/canvas-kit/releases/tag/v16.2.25) (2026-12-02)
 
 ### Components

@@ -2,6 +2,7 @@
   font-family: 'Sana Sans VF';
   font-style: normal;
   font-weight: 100 700;
+  font-feature-settings: 'tnum' 1;
   src:
     local('Sana Sans LCG 05 VF'),
     local('SanaSansLCG05VF-Regular'),
@@ -13,6 +14,7 @@
   font-family: 'Sana Sans VF';
   font-style: italic;
   font-weight: 100 700;
+  font-feature-settings: 'tnum' 1;
   src:
     local('Sana Sans LCG 05 VF'),
     local('SanaSansLCG05VF-Regular'),

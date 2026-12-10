@@ -2,7 +2,7 @@
   "packages": [
     "modules/**"
   ],
-  "version": "16.2.25",
+  "version": "16.2.28",
   "npmClient": "yarn",
   "command": {
     "version": {
