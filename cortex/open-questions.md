@@ -92,3 +92,28 @@ names a home, it is the doc that is current; the other doc is the one that needs
 
 - **Why it's open:** decisions 0002–0006 are `proposed` with `decided-by: unknown`, because no source names who chose them. The `date:` on each is the earliest trace found, not a decision date.
 - **Reopen when:** the owner accepts the decisions and confirms or replaces `decided-by:` in review of the pull request that added them.
+
+## Are Box, Flex and Grid deprecated?
+
+- **Why it's open:** issue [#4277](https://github.com/Workday/canvas-kit/issues/4277) says they were deprecated in v14.1. The style-props overview dates only style props to v14.1, and the `Box`, `Flex` and `Grid` components have no `@deprecated` tag, both on `master` at `63cf447c4` (v16.2.28) and at the `support` release `ae62b8b94` (v15.1.24). They only carry a Storybook banner saying the page may be outdated, and [STYLE.md](https://github.com/Workday/canvas-kit/blob/63cf447c4839213140727e1fcd20ccd5362a5d4a/STYLE.md) says "Not formally deprecated". See [0011](decisions/0011-deprecate-style-props-and-discourage-box.md).
+- **Reopen when:** the owner confirms the intended status, or a release adds `@deprecated` to these components or documents their removal.
+
+## When will style props and `styled()` be removed?
+
+- **Why it's open:** the [Style Props Deprecation Overview](../modules/docs/mdx/style-props/stylePropsMigrationOverview.mdx) says removal is "not immediate" and migration is gradual, with no target version. See [0011](decisions/0011-deprecate-style-props-and-discourage-box.md).
+- **Reopen when:** a major release plans to remove style props or Emotion's runtime, or a consumer asks for a date.
+
+## Which token package versions must `system.legacy.*` keep supporting?
+
+- **Why it's open:** [0013](decisions/0013-library-code-prefers-system-legacy-tokens.md) says library code uses legacy tokens so components work with older `@workday/canvas-tokens-web` versions. The v16 upgrade guide lists Canvas Tokens v4.4.0 as required, and no source states the oldest supported token version or when the legacy namespace can go.
+- **Reopen when:** the supported token range is written down, or a Canvas Kit major raises the minimum `@workday/canvas-tokens-web` version.
+
+## When are the deprecated `data-whatinput` focus helpers removed?
+
+- **Why it's open:** `hideMouseFocus` and `mouseFocusBehavior` are still exported with `@deprecated` notes, though `InputProvider` was removed in v14. At the `support` release `ae62b8b94`, [`API_PATTERN_GUIDELINES.mdx`](https://github.com/Workday/canvas-kit/blob/ae62b8b9409bbf2775415c565d9d894334570179/modules/docs/mdx/API_PATTERN_GUIDELINES.mdx#L142-L159) still described `InputProvider`; `master` at `63cf447c4` replaced that section. See [0015](decisions/0015-focus-visible-replaces-inputprovider.md).
+- **Reopen when:** a major release removes the helpers, or the `support` copy is confirmed to match `master`.
+
+## Is the class-twin rule enforced anywhere but review?
+
+- **Why it's open:** [0016](decisions/0016-pair-pseudo-class-selectors-with-class-twins.md) says to pair pseudo-selectors with class twins, but the custom lint rules in `utils/custom-lint-rules` only cover imports, and no other check was found.
+- **Reopen when:** a stencil ships without a twin and visual tests miss a regression, or someone proposes a lint rule.
