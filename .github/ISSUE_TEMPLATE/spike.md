@@ -1,6 +1,6 @@
 ---
 name: 🔍 Spike / Exploration
-label: 'spike'
+labels: 'spike'
 about: Submit a suggestion for an area worth a technical spike or exploration
 ---
 

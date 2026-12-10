@@ -1,16 +1,213 @@
-# View CodeRabbit configuration reference: https://docs.coderabbit.ai/reference/configuration#general-settings
 # yaml-language-server: $schema=https://coderabbit.ai/integrations/schema.v2.json
+# View CodeRabbit configuration reference: https://docs.coderabbit.ai/reference/configuration
+# CodeRabbit always reviews the default branch (master). `base_branches` lists only the *other*
+# branches. CodeRabbit reads this file from the PR's base branch.
 language: "en-US"
-early_access: false
+# Required for slop_detection while it is early access.
+early_access: true
+tone_instructions: >-
+  Be direct and brief. When a comment relies on a repo rule, name the file it comes from
+  (CODING_STANDARDS.md, AGENTS.md, STYLE.md, DOCUMENTATION_GUIDELINES.mdx). Skip formatting nits that Prettier or
+  ESLint already enforce.
+
 reviews:
   profile: "chill"
   request_changes_workflow: false
   high_level_summary: true
   review_status: true
   review_details: false
+
+  # Flags low-effort or generated PRs from outside contributors in the walkthrough. Does not block
+  # merges; Dependabot and Renovate are exempt.
+  slop_detection:
+    enabled: true
+    include_all_authors: false
+
   auto_review:
     enabled: true
     drafts: false
     base_branches: ["support", "prerelease/minor", "prerelease/major"]
+    # Forward-merge and release PRs re-review code that was already reviewed upstream.
+    ignore_title_keywords:
+      - "Merge support into"
+      - "Merge master into"
+      - "Merge prerelease/minor into"
+      - "chore: Release v"
+    # Not gated on the `ready for review` label (`labels: [...]`) yet; see #4242.
+
+  path_filters:
+    - "!**/CHANGELOG.md"
+    - "!yarn.lock"
+    - "!modules/mcp/lib/*-index.json"
+    - "!docs/**"
+
+  path_instructions:
+    - path: "modules/**/lib/**/*.{ts,tsx}"
+      instructions: |
+        Published library source, consumed by many downstream apps.
+        - Any removed or renamed export, changed prop default, or changed behavior is breaking. It is only
+          allowed when the PR base is prerelease/major. On any other base, flag it as a blocker.
+        - Components use createComponent / createContainer / createSubcomponent / createModelHook /
+          createElemPropsHook from @workday/canvas-kit-react/common. Flag hand-rolled forwardRef + Context.
+        - Lists, menus, tabs, segmented controls and grids must use the collection system
+          (@workday/canvas-kit-react/collection). Flag hand-rolled selection, roving tabindex or list keyboard handling.
+        - Styling: createStyles / createStencil at module scope only, applied with handleCsProp (not mergeStyles).
+          No Box/Flex/Grid, style props, or Emotion styled()/css in new code.
+        - Tokens: use system.legacy.* when a legacy counterpart exists (lib/ must work on older token
+          versions). No hex colors or raw px/rem values. Wrap literal pixels in px2rem().
+        - Do not repeat boxSizing: 'border-box' in a createStencil base (it is injected).
+        - Every :hover / :focus-visible / :active / :disabled selector needs a class twin
+          ('&:hover, &.hover') so Chromatic StaticStates can capture it.
+        - Focus: '&:is(.focus, :focus-visible)' outline pattern. Never remove outline without a :focus-visible replacement.
+        - Radius md..xxxl uses cornerShapeStencil (or buttonStencil.vars.borderRadius when extending buttonStencil).
+        - No default exports, no TS enum (use string unions). Prop names do not repeat the component name
+          and avoid direction words (leftIcon -> startIcon).
+        - Every prop has JSDoc. Booleans: "If true, ..." plus @default. Enum-like props always have @default.
+        - @deprecated must say which version (from the package's package.json) and the migration path.
+          A new @deprecated with no change to the current *-UPGRADE-GUIDE.mdx is incomplete.
+        - Only add ARIA the APG pattern requires. Prefer native elements. Every interactive element needs
+          an accessible name (aria-labelledby > aria-label > visible text). Do not use title or placeholder as a label.
+
+    - path: "modules/**/stories/**/examples/**/*.tsx"
+      instructions: |
+        Storybook examples are copy-paste reference code for consumers.
+        - Each file is one standalone example named after the file. No shared helpers imported from sibling examples.
+        - Import components from public subpaths (@workday/canvas-kit-react/<component>), never /lib/.
+        - Use non-legacy system.* tokens here (system.legacy.* is for lib/ only).
+        - Style with createStyles / cs. No style props, Box/Flex styling shortcuts, or styled().
+
+    - path: "modules/**/stories/**/*.stories.{ts,tsx}"
+      instructions: |
+        CSF files: `export default {...} as Meta<typeof X>`, a local `type Story = StoryObj<typeof X>`,
+        and every story is `{render: ImportedExample}`. No inline JSX. Chromatic is opt-in via
+        `parameters: {chromatic: {disable: false}}`.
+
+    - path: "modules/**/stories/**/*.mdx"
+      instructions: |
+        Component doc page. Check the fixed structure from DOCUMENTATION_GUIDELINES.mdx: imports, <Meta of={...} />,
+        "# Canvas Kit [Component]", short description, "## Installation", "## Usage" whose first example is
+        titled exactly "Basic Example" and rendered with <ExampleCodeBlock code={...} />, "## Component API" with
+        <SymbolDoc>, then optional "## Specifications" (only if a Cypress spec exists).
+        Writing: plain, active voice, second person, short sentences (Google developer documentation style).
+        Placeholder text uses [brackets]. Code samples use public subpath imports.
+
+    - path: "modules/docs/mdx/*-UPGRADE-GUIDE.mdx"
+      instructions: |
+        Upgrade guides are what consumers read when they migrate. Every breaking change, removal and deprecation
+        needs: what changed, why, before/after code, and whether a codemod handles it (with its name).
+        Deprecations go under "## Deprecations". Check that table-of-contents links match the headings.
+
+    - path: "modules/docs/mdx/**/*.mdx"
+      instructions: |
+        Maintainer and consumer guides. Flag content that contradicts AGENTS.md, CODING_STANDARDS.md or STYLE.md (for example
+        Jest instead of Vitest, Box/styled() examples, deprecation text with no version, or npm instead of yarn).
+
+    - path: "modules/**/spec/**/*.{ts,tsx}"
+      instructions: |
+        Vitest + React Testing Library. Element-component specs start with verifyComponent(Component, {}).
+        Prefer role/ARIA queries and semantic assertions. No DOM snapshot tests, and no class-name or DOM-index assertions.
+
+    - path: "cypress/component/**/*.{ts,tsx}"
+      instructions: |
+        Mount an imported Storybook example, never ad hoc markup. Use describe/context/it nesting as
+        Given/When/Then in plain English. Every mounted example has
+        `it('should not have any axe errors', () => cy.checkA11y())`. Keyboard paths are tested, not just clicks.
+
+    - path: "modules/codemod/**"
+      instructions: |
+        Codemods must be idempotent and must have a spec with before/after fixtures. The upgrade guide entry
+        should name the codemod.
+
+    - path: "skills/**"
+      instructions: |
+        Agent skills. The frontmatter description says what the skill does and "Use when ...". No hardcoded
+        package versions that will go stale. Relative links must resolve after the skill folder is copied
+        into .claude/skills/. When adding or renaming a skill, skills/README.md and
+        modules/docs/mdx/agent-skills/Overview.mdx must change in the same PR.
+
+    - path: "{AGENTS.md,CODING_STANDARDS.md,STYLE.md,**/SKILL.md,.cursor/commands/**}"
+      instructions: |
+        Agent instructions. Every line should be something an agent cannot discover from the repo and that
+        changes its behavior. Flag lines that restate package.json scripts, .nvmrc or configs, and flag facts
+        duplicated from CONTRIBUTING or the MDX guides (they should be linked instead).
+
+    - path: "{.github/workflows/**,tsconfig*.json,*.config.{js,ts,mjs},babel.config.js,lerna.json}"
+      instructions: |
+        Shared config affects every published package and CI. The PR description must state which setting
+        changed, why, and the blast radius. Flag unrelated "while I'm here" config changes. In workflows:
+        pin third-party actions to a SHA, set timeout-minutes, and avoid adding serial jobs to the critical path.
+
+  pre_merge_checks:
+    title:
+      mode: "warning"
+      requirements: >-
+        Conventional commit format `type(scope): Subject`, where type is one of
+        feat|fix|docs|style|refactor|perf|test|build|ci|chore|revert, and Subject starts with a capital letter.
+    description:
+      mode: "warning"
+    custom_checks:
+      - name: "Deprecations documented"
+        mode: "warning"
+        instructions: >-
+          Pass if the diff adds no new `@deprecated` JSDoc tag. Otherwise, pass only if every new `@deprecated`
+          message names a version (for example "in v16") AND a file matching
+          modules/docs/mdx/*-UPGRADE-GUIDE.mdx is changed in this PR with a matching entry under "## Deprecations".
+      - name: "Breaking changes on prerelease/major"
+        mode: "warning"
+        instructions: >-
+          Fail if the PR removes or renames an export from modules/*/index.ts or modules/**/lib/**, removes a prop,
+          or changes a prop's @default value, AND the base branch is not prerelease/major. Otherwise pass.
+      - name: "Props have JSDoc"
+        mode: "warning"
+        instructions: >-
+          Fail if any prop added to an exported Props interface under modules/**/lib/** has no JSDoc comment.
+          Otherwise pass.
+      - name: "Cypress examples run axe"
+        mode: "warning"
+        instructions: >-
+          Pass if no file under cypress/component/ is added or changed. Otherwise, fail if a changed spec mounts
+          an example in a describe/context block that has no `cy.checkA11y()` assertion.
+
+  tools:
+    actionlint:
+      enabled: true
+    markdownlint:
+      enabled: true
+    yamllint:
+      enabled: true
+
+knowledge_base:
+  code_guidelines:
+    filePatterns:
+      - "**/AGENTS.md"
+      - "CODING_STANDARDS.md"
+      - "modules/docs/mdx/CONTRIBUTING.mdx"
+      - ".github/PULL_REQUEST_TEMPLATE.md"
+      - files: "STYLE.md"
+        applyTo: "modules/**/*.ts,modules/**/*.tsx"
+      - files: "modules/docs/mdx/API_PATTERN_GUIDELINES.mdx,modules/docs/mdx/CREATING_COMPOUND_COMPONENTS.mdx"
+        applyTo: "modules/**/lib/**"
+      - files: "modules/docs/mdx/DOCUMENTATION_GUIDELINES.mdx"
+        applyTo: "**/*.mdx,modules/**/stories/**"
+      - files: "modules/docs/mdx/TESTING.mdx"
+        applyTo: "modules/**/spec/**,cypress/**,modules/**/stories/**"
+      - files: "modules/docs/mdx/accessibility/**/*.mdx"
+        applyTo: "modules/**/lib/**,modules/**/stories/**,cypress/**"
+  linked_repositories:
+    - repository: "Workday/canvas-tokens"
+      instructions: >-
+        Source of @workday/canvas-tokens-web. Use it to check that referenced system/base/brand token paths
+        (including system.legacy.*) exist.
+
+code_generation:
+  docstrings:
+    path_instructions:
+      - path: "modules/**/lib/**/*.{ts,tsx}"
+        instructions: |
+          Canvas Kit JSDoc patterns. Plain value: "The value of the Checkbox." Function: "The function called when
+          <something happens>." Boolean: "If true, <behavior>." plus @default false. Three-state boolean: describe
+          all three states. Enum-like props always include @default. Subcomponent JSDoc goes inside the
+          container's subComponents object literal.
+
 chat:
   auto_reply: true
