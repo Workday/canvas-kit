@@ -139,3 +139,69 @@ names a home, it is the doc that is current; the other doc is the one that needs
 
 - **Why it's open:** [#4281](https://github.com/Workday/canvas-kit/issues/4281) says the operating model "exists only in a planning doc", which isn't linked or in the repo, so the reason for the split isn't recorded. See [0034](decisions/0034-run-milestones-from-a-parent-session-with-child-sessions.md).
 - **Reopen when:** the planning doc is found or #4281 merges with a rationale.
+
+**Component architecture and package tiers (issue #4278).**
+
+Questions left open by decisions [0020](decisions/0020-build-components-with-the-common-factories.md)
+to [0025](decisions/0025-import-from-public-subpaths-only.md). Each one is a place where the docs and
+code on `support` don't say why, or don't say where a rule stops.
+
+## When may a component bypass the factories?
+
+- **Why it's open:** [0020](decisions/0020-build-components-with-the-common-factories.md) says to use the
+  factories, and the `master` maintainer guide says not to hand-roll `forwardRef`. But
+  `modules/react/popup/lib/Popper.tsx` hand-writes `forwardRef`, and no doc says whether that's a
+  legacy leftover or a legitimate exception. The reason the project built its own factories rather than
+  using another approach isn't recorded either; [#946](https://github.com/Workday/canvas-kit/pull/946)
+  describes only what it added.
+- **Reopen when:** a component needs behavior a factory can't express, or someone can point to the
+  original discussion behind #946.
+
+## Where is a configuration-style API acceptable?
+
+- **Why it's open:** [0021](decisions/0021-prefer-compound-components-over-configuration-props.md) records a
+  strong preference ("we much prefer the compound component pattern"), not a ban, and
+  COMPOUND_COMPONENTS.mdx doesn't say where configuration props are fine. Nobody has audited existing
+  components against the preference.
+- **Reopen when:** a new component is proposed with an `items`-style or config-object API, or an audit
+  is requested.
+
+## What counts as a "list" for the collection rule, and when did it become mandatory?
+
+- **Why it's open:** [0022](decisions/0022-build-lists-menus-tabs-and-grids-on-the-collection-system.md)
+  rests on a `master` maintainer-guide rule, while the `support` docs only recommend the collection
+  system. No source says who made it mandatory, when, or why hand-rolling is off limits. No component
+  uses `useGridModel` yet, so the grid part is unproven. COMPOUND_COMPONENTS.mdx also names hooks
+  (`CursorModel`, `useKeyboardCursor`, `useRovingFocus`) that don't exist, and nobody has said whether
+  to fix the doc.
+- **Reopen when:** the first grid component is built, or a component with list-like behavior is
+  proposed outside the collection system.
+
+## What does promotion to Preview and Main require?
+
+- **Why it's open:** [0023](decisions/0023-tier-packages-as-main-preview-and-labs.md) records the tiers and
+  that Preview isn't yet at "the high code standards" of Main. No doc defines those standards, says who
+  approves a promotion, or says how long a component should stay in Preview. Why there are three tiers,
+  and who chose that, isn't recorded either.
+- **Reopen when:** a component is proposed for promotion, or a Preview or Labs component stalls.
+
+## Which API conventions are enforced, and what did the project weigh?
+
+- **Why it's open:** [0024](decisions/0024-api-conventions-no-default-exports-no-enums-neutral-prop-names.md)
+  has no recorded reason for the default-export rule or the rule against repeating the component name.
+  Nothing enforces any of the three conventions in ESLint. Two non-deprecated enums (`ErrorType` and
+  `BreakpointKey`) remain, and the docs on `support` still allow `as const` enum-like objects where the
+  `master` guide says only to use string unions.
+- **Reopen when:** a lint rule is proposed, someone proposes a new enum or enum-like object, or an owner
+  can supply the reasons.
+
+## What does "/lib isn't available in production" mean, and why subpaths over the barrel?
+
+- **Why it's open:** [0025](decisions/0025-import-from-public-subpaths-only.md) cites a lint message saying
+  `/lib` isn't available in production, but `modules/react/package.json` includes `*/lib/*` in its
+  published `files`. The `restricted-imports` pattern also doesn't match
+  `@workday/canvas-kit-preview-react` or `@workday/canvas-kit-labs-react`, so `/lib` imports from those
+  packages aren't flagged. Nobody has said whether that's intended. The reason for preferring subpath
+  imports over the barrel isn't recorded.
+- **Reopen when:** someone changes the lint rules or the package `files` list, or a consumer reports a
+  deep import breaking.
