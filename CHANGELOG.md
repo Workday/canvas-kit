@@ -3,6 +3,96 @@
 All notable changes to this project will be documented in this file.
 See [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
 
+## [v16.2.29](https://github.com/Workday/canvas-kit/releases/tag/v16.2.29) (2026-12-10)
+
+### Other
+
+- chore: Standardize AI tooling and contributor docs ([#4320](https://github.com/Workday/canvas-kit/pull/4320)) ([@mannycarrera4](https://github.com/mannycarrera4), [@claude](https://github.com/claude), manuel.carrera, [@cursoragent](https://github.com/cursoragent))
+
+
+## [v16.2.28](https://github.com/Workday/canvas-kit/releases/tag/v16.2.28) (2026-12-07)
+
+### Documentation
+
+- docs: Add tabular numerals note to upgrade guide ([#4316](https://github.com/Workday/canvas-kit/pull/4316)) ([@sheelah](https://github.com/sheelah))
+
+
+## [v16.2.27](https://github.com/Workday/canvas-kit/releases/tag/v16.2.27) (2026-12-07)
+
+### Components
+
+- fix: Set Sana Sans to use tabular numerals by default ([#4268](https://github.com/Workday/canvas-kit/pull/4268)) ([@sheelah](https://github.com/sheelah))
+  Sana Sans now renders tabular (fixed-width) numerals by default. Text containing digits in the Sana Canvas theme may change width slightly, so expect visual regression updates. To turn it off for an element, set `font-feature-settings: "tnum" 0`. `font-variant-numeric: normal` and `font-variant-numeric: proportional-nums` do **not** turn it off. If your app provides its own Sana Sans `@font-face` rules instead of using the `fonts` module, add `font-feature-settings: "tnum" 1;` to get the same behavior.
+
+
+## [v16.2.26](https://github.com/Workday/canvas-kit/releases/tag/v16.2.26) (2026-12-04)
+
+### Infrastructure
+
+- chore: Remove no-op gates from the PR pipeline ([#4264](https://github.com/Workday/canvas-kit/pull/4264)) ([@mannycarrera4](https://github.com/mannycarrera4), manuel.carrera, [@claude](https://github.com/claude))
+
+
+## [v15.1.24](https://github.com/Workday/canvas-kit/releases/tag/v15.1.24) (2026-12-04)
+
+### Infrastructure
+
+- chore: Remove no-op gates from the PR pipeline ([#4264](https://github.com/Workday/canvas-kit/pull/4264)) ([@mannycarrera4](https://github.com/mannycarrera4), manuel.carrera, [@claude](https://github.com/claude))
+## [v16.2.25](https://github.com/Workday/canvas-kit/releases/tag/v16.2.25) (2026-12-02)
+
+### Components
+
+- fix(form-field): Remove bottom margin from FormField and FormFieldGroup ([#4260](https://github.com/Workday/canvas-kit/pull/4260)) ([@alanbsmith](https://github.com/alanbsmith), [@cursoragent](https://github.com/cursoragent))
+  `FormField` and `FormFieldGroup` no longer add a bottom margin. This is a **visual change**. Fields that previously stacked using the built-in 24px margin (`system.gap.lg`) will now touch. Add `gap` to the parent container, for example `display: flex; flex-direction: column; gap: system.gap.lg`, to restore the previous spacing. Canvas Kit does not provide a `Form` component. Existing `margin: 0` overrides on `FormField` are harmless and can be removed. See the 16.0 upgrade guide, Form Field > Bottom Margin Removed. Expect Chromatic and visual regression diffs wherever `FormField`s are stacked or followed by other content.
+
+
+## [v16.2.24](https://github.com/Workday/canvas-kit/releases/tag/v16.2.24) (2026-12-02)
+
+### Components
+
+- fix(tabs): Prevent infinite render loop with empty items and an initial tab ([#4262](https://github.com/Workday/canvas-kit/pull/4262)) ([@vishalhabib99](https://github.com/vishalhabib99))
+
+
+## [v15.1.23](https://github.com/Workday/canvas-kit/releases/tag/v15.1.23) (2026-12-02)
+
+### Components
+
+- fix(tabs): Prevent infinite render loop with empty items and an initial tab ([#4262](https://github.com/Workday/canvas-kit/pull/4262)) ([@vishalhabib99](https://github.com/vishalhabib99))
+## [v16.2.23](https://github.com/Workday/canvas-kit/releases/tag/v16.2.23) (2026-12-02)
+
+### Documentation
+
+- docs(common): Move the common README into Storybook ([#4209](https://github.com/Workday/canvas-kit/pull/4209)) ([@hipuku](https://github.com/hipuku))
+
+
+## [v16.2.22](https://github.com/Workday/canvas-kit/releases/tag/v16.2.22) (2026-11-30)
+
+### Components
+
+- docs(combobox): Add accessibility guidance for code generation ([@](https://github.com/), Cursor)
+- docs(combobox): Keep accessibility guidance focused on accessible outcomes ([@](https://github.com/), Cursor)
+- docs(combobox): Correct accessibility examples and conditional requirements ([@](https://github.com/), Cursor)
+- docs(multiselect): Add accessibility guidance for code generation ([@](https://github.com/), Cursor)
+- docs(multiselect): Render the basic example from its story file ([@](https://github.com/), Cursor)
+- docs(multiselect): Omit selected-pill semantics pending a bug fix ([@](https://github.com/), Cursor)
+- docs(pill): Add accessibility guidance for code generation ([@](https://github.com/), Cursor)
+- docs(pill): Render a list of pills as a semantic list ([@](https://github.com/), Cursor)
+- docs(multiselect): Point remove-button names at Pill ([@](https://github.com/), Cursor)
+- docs(multiselect): Align accessibility guidance with keyboard behavior ([@](https://github.com/), Cursor)
+- docs(pill): Limit accessibility guidance to the name and control ([@](https://github.com/), Cursor)
+- docs(pill): Clarify removal focus, disabled, and avatar names ([@](https://github.com/), Cursor)
+- docs(pill): Move focus when a list pill is removed ([@](https://github.com/), Cursor)
+- docs(multi-select): Document Space toggling the active option ([@](https://github.com/), Cursor)
+- fix(pill): Move focus to an empty state when the last pill is removed ([@](https://github.com/), Cursor)
+- docs(combobox): Reformat Combobox.mdx prose and tables ([@](https://github.com/), Cursor)
+- fix(combobox): Label the Autocomplete listbox with its input ([@](https://github.com/), Cursor)
+- docs(combobox): Align listbox id with FormField input in minimum structure ([@](https://github.com/), Cursor)
+- docs(combobox): Scope the minimum accessible structure snippet ([@](https://github.com/), Cursor)
+
+### Documentation
+
+- docs: Point cross-page links at Canvas Kit Storybook ([@](https://github.com/), Cursor)
+
+
 ## [v16.2.21](https://github.com/Workday/canvas-kit/releases/tag/v16.2.21) (2026-11-10)
 
 ### Components
