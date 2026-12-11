@@ -8,16 +8,15 @@ the products that use them meet accessibility standards.
 
 ## Our approach
 
-- **Target:** Components are designed to support [WCAG 2.1 Level AA](https://www.w3.org/TR/WCAG21/).
-  <!-- TODO: confirm 2.1 vs 2.2. Repo docs
-  reference both. -->
+- **Target:** Components are designed to support [WCAG 2.2](https://www.w3.org/TR/WCAG22/) Level A
+  and AA success criteria.
 - **Native first:** We use native HTML elements and add only the ARIA that the matching
   [WAI-ARIA Authoring Practices](https://www.w3.org/WAI/ARIA/apg/) pattern requires.
 - **Keyboard and focus:** Every interaction is operable by keyboard. Popups manage focus and return
   it when they close.
 - **Visual adaptation:** Components support 400% zoom reflow, forced-colors (Windows High Contrast)
-  mode and `prefers-reduced-motion`. Color roles are built from token pairings meant to meet WCAG AA
-  contrast.
+  mode and `prefers-reduced-motion`. Color roles are built from token pairings meant to meet WCAG
+  2.2 AA contrast.
 - **Automated testing:** Component examples are checked with axe in Cypress. Automated checks catch
   only part of the problem, so pull requests that change components also get an accessibility
   review.
@@ -45,9 +44,8 @@ We have not published a formal conformance report for Canvas Kit. <!-- TODO: lin
 -->
 
 Known limitations are tracked as
-[issues labeled `bug`](https://github.com/Workday/canvas-kit/labels/bug) in this repository.
-
-<!-- TODO: consider a dedicated `accessibility` label and link it here. -->
+[open issues labeled `accessibility`](https://github.com/Workday/canvas-kit/issues?q=is%3Aissue+is%3Aopen+label%3Aaccessibility)
+in this repository.
 
 ## Report an accessibility barrier
 
