@@ -127,7 +127,7 @@ Only `bg.default` and `bg.alt.default` survive; prefer `surface.default` / `surf
 ## Accessible color pairings
 
 Contrast is baked into the semantic token pairs below — **pick a pairing, don't compose colors
-freely.** WCAG 2.1 AA requires 4.5:1 for text ≤ 18pt (3:1 for larger/bold text), 3:1 for non-text
+freely.** WCAG 2.2 AA requires 4.5:1 for text ≤ 18pt (3:1 for larger/bold text), 3:1 for non-text
 UI (icons, control borders, focus rings).
 
 ### Semantic pairs (default — always guaranteed)

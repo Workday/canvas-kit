@@ -12,7 +12,7 @@ ensure contrast ratios when applied.
 ## Understanding Contrast
 
 Contrast measures the difference in brightness between two colors, ensuring that content is
-perceivable and readable against backgrounds. WCAG 2.1 guidelines specify a minimum contrast ratio
+perceivable and readable against backgrounds. WCAG 2.2 guidelines specify a minimum contrast ratio
 of 4.5:1 for text, 3:1 for interactive elements, and 7:1 for high contrast. The
 [global palette](/guidelines/color/color-palette) and [tonal scale](/guidelines/color/color-scale)
 are designed with target contrast ratios baked in, making it straightforward to achieve compliant
