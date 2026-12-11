@@ -7,7 +7,7 @@ import {base} from '@workday/canvas-tokens-web';
 const customStyles = createStyles({
   cursor: 'pointer',
   backgroundColor: base.magenta300,
-  color: base.magenta700,
+  color: base.magenta800,
   borderRadius: '50%',
   border: 'none',
   padding: '0',

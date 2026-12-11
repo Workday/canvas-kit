@@ -25,8 +25,7 @@ describe('Avatar', () => {
     });
 
     it('should not have any axe errors', () => {
-      // TODO: re-enable color-contrast. The example's magenta700 initials on magenta300 measure 3.9:1 (needs 4.5:1).
-      cy.checkA11y(undefined, {rules: {'color-contrast': {enabled: false}}});
+      cy.checkA11y();
     });
 
     it('should name the button with the tooltip title', () => {
