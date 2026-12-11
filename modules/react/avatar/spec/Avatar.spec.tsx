@@ -1,4 +1,4 @@
-import {fireEvent, isInaccessible, render, waitFor} from '@testing-library/react';
+import {fireEvent, isInaccessible, render} from '@testing-library/react';
 import * as React from 'react';
 
 import {Avatar} from '../lib/Avatar';
@@ -69,12 +69,18 @@ describe('Avatar', () => {
     it('should initially show initials when url is provided but image not loaded', () => {
       const screen = render(<Avatar name="John Doe" url="https://picsum.photos/id/237/300/200" />);
 
-      // Before image loads, initials should be visible
+      // Before the image loads, the initials are visible and the image is not yet exposed
       expect(screen.getByText('JD')).toBeVisible();
-      waitFor(() => {
-        expect(screen.getByRole('presentation')).toBeInTheDocument();
-        expect(screen.getByText('JD')).not.toBeInTheDocument();
-      });
+      expect(screen.container.querySelector('img')).toBeInTheDocument();
+    });
+
+    it('should remove the initials once the image has loaded', () => {
+      const screen = render(<Avatar name="John Doe" url="https://picsum.photos/id/237/300/200" />);
+
+      fireEvent.load(screen.container.querySelector('img')!);
+
+      expect(screen.queryByText('JD')).not.toBeInTheDocument();
+      expect(screen.getByRole('img', {name: 'John Doe'})).toBeInTheDocument();
     });
 
     it('should show initials if image fails to load', () => {
@@ -82,6 +88,44 @@ describe('Avatar', () => {
         <Avatar name="Bob Wilson" url="https://example.com/invalid-image.jpg" />
       );
       expect(screen.getByText('BW')).toBeVisible();
+    });
+  });
+  describe('image accessible name', () => {
+    it('should name a non-decorative image with the name prop', () => {
+      const screen = render(<Avatar name="John Doe" url="/avatar.jpg" />);
+
+      fireEvent.load(screen.container.querySelector('img')!);
+
+      expect(screen.getByRole('img', {name: 'John Doe'})).toHaveAttribute('src', '/avatar.jpg');
+    });
+
+    it('should remove the alt text and hide the image when isDecorative is true', () => {
+      const screen = render(<Avatar name="John Doe" url="/avatar.jpg" isDecorative />);
+      const image = screen.container.querySelector('img')!;
+
+      expect(image).not.toHaveAttribute('alt');
+      expect(image).toHaveAttribute('aria-hidden', 'true');
+      expect(screen.queryByRole('img')).not.toBeInTheDocument();
+    });
+  });
+
+  describe('initials only', () => {
+    it('should expose only the initials and not the full name', () => {
+      const screen = render(<Avatar name="John Doe" />);
+
+      expect(screen.getByText('JD')).toBeVisible();
+      expect(screen.queryByText('John Doe')).not.toBeInTheDocument();
+      expect(screen.queryByRole('img')).not.toBeInTheDocument();
+    });
+
+    it('should not give the root an accessible name', () => {
+      const screen = render(<Avatar name="John Doe" data-testid="avatar" />);
+      const root = screen.getByTestId('avatar');
+
+      expect(root).not.toHaveAttribute('aria-label');
+      expect(root).not.toHaveAttribute('aria-labelledby');
+      expect(root).not.toHaveAttribute('title');
+      expect(root).toHaveTextContent(/^JD$/);
     });
   });
 });
