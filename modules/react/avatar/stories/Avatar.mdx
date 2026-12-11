@@ -90,11 +90,12 @@ The same applies when no image is provided:
 
 ## Accessibility
 
-The primary accessibility goal is that every Avatar either exposes the person's name to assistive
-technology or is hidden from it because the name is already available as text next to the Avatar.
-Use **`Avatar`** to represent a person with a photo or initials. **`Avatar`** is not interactive. To
-make an avatar clickable, render **`BaseAvatar`** as a `button` or link, as shown in
-[Advanced Custom Component](#advanced-custom-component).
+The primary accessibility goal is that every Avatar gives assistive technology a meaningful
+identification of the person, or is hidden from it because the name is already available as text
+next to the Avatar. An Avatar with a photo exposes **`name`** as the image `alt`. An Avatar with
+only initials exposes just the initials. Use **`Avatar`** to represent a person with a photo or
+initials. **`Avatar`** is not interactive. To make an avatar clickable, render **`BaseAvatar`** as a
+`button` or link, as shown in [Advanced Custom Component](#advanced-custom-component).
 
 ### Minimum Accessible Structure
 
@@ -124,22 +125,21 @@ Canvas Kit applies these automatically on **`Avatar`**. **Do not duplicate them*
 - **`isDecorative`**: Removes `alt` from the image and sets `aria-hidden` on both the image and the
   initials.
 - **Focus styling**: The Avatar stencil removes its own outline when the Avatar is inside a `button`
-  or link, so the interactive parent owns the focus boundary. When the Avatar itself is rendered as
-  a `button` or link, the stencil sets a `transparent` `:focus-visible` outline. That outline is
-  only visible in Windows forced-colors mode, so it does not show keyboard focus in other
-  environments. Supply a visible focus indicator yourself.
+  or link, so the interactive parent owns the focus boundary. It does not add a visible focus
+  indicator when the Avatar itself is rendered as a `button` or link.
 
 **Keyboard**:
 
 **`Avatar`** is not focusable and does not handle keyboard events. Any keyboard behavior comes from
 the native `button` or link it is rendered as, or placed inside.
 
-**Screen reader expectations** (_when built-in behaviors are used as intended_):
+**Screen reader expectations** (_based on the markup Canvas Kit renders when built-in behaviors are
+used as intended. Announcements vary by screen reader and browser._):
 
-- An Avatar with a loaded image is announced as an image named by **`name`**
-- An Avatar with only initials, or whose image has not loaded or failed, is announced as the
-  initials (for example, "JD"), not the full **`name`**
-- A decorative Avatar is not announced
+- An Avatar with a loaded image exposes **`name`** as the image's accessible name
+- An Avatar with only initials, or whose image has not loaded or failed, exposes the initials as
+  text (for example, "JD"), not the full **`name`**
+- A decorative Avatar exposes nothing
 
 ### Accessibility Requirements
 
@@ -147,48 +147,47 @@ Required in application code for an accessible Avatar. Rows marked _(conditional
 the situation matches—otherwise omit.
 
 **If no design spec is provided:** pass a non-empty **`name`**, and a **`url`** only when a photo is
-available. Omit **`isDecorative`** unless the person's name is rendered as text next to the Avatar.
-Omit **`preferredInitials`**, custom colors, and rendering as a `button` or link unless the spec
+available. Without a **`url`**, only the initials are exposed, so use that only when the initials
+are enough for the context. Omit **`isDecorative`** unless the person's name is rendered as text
+next to the Avatar. Omit **`preferredInitials`** and rendering as a `button` or link unless the spec
 requires them.
 
-| Requirement                        | How to satisfy                                                                                                                                                                                                                                                                                                                                                                                                                            |
-| ---------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Accessible name                    | Non-empty **`name`** on every **`Avatar`**. With a **`url`** it is the image `alt`. An empty string produces an empty `alt` and no initials, so use **`isDecorative`** instead.                                                                                                                                                                                                                                                           |
-| Decorative Avatar _(conditional)_  | **`isDecorative`** when the person's name is rendered as text next to the Avatar, so the name is not announced twice. Do not set it when the Avatar is the only representation of the person. See [Decorative Avatar](#decorative-avatar).                                                                                                                                                                                                |
-| Initials-only name _(conditional)_ | When the spec requires the full name to be available and there is no **`url`**, render the name as text next to the Avatar and set **`isDecorative`**. See **Screen reader expectations**.                                                                                                                                                                                                                                                |
-| Custom initials _(conditional)_    | **`preferredInitials`** changes only the displayed initials. Keep **`name`** as the person's full name because it is still used for the image `alt`. See [Basic Example](#basic-example).                                                                                                                                                                                                                                                 |
-| Interactive Avatar _(conditional)_ | **`BaseAvatar`** with `as="button"` or a link, wrapped in a **`Tooltip`** whose `title` describes the action. **`Tooltip`** sets the accessible name, because initials are not a meaningful name. Add a visible `:focus-visible` style, because the built-in outline is transparent. Only render it as a `button` or link when the spec requires the avatar to be activated. See [Advanced Custom Component](#advanced-custom-component). |
-| Custom colors _(conditional)_      | When overriding **`variant`** colors with `cs`, keep the initials at a 4.5:1 contrast ratio against the background.                                                                                                                                                                                                                                                                                                                       |
+| Requirement                        | How to satisfy                                                                                                                                                                                                                                                                                                                                                                                                                                                     |
+| ---------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| Accessible name                    | Non-empty **`name`** on every **`Avatar`**. With a **`url`** it is the image `alt`. An empty string produces an empty `alt` and no initials, so use **`isDecorative`** instead.                                                                                                                                                                                                                                                                                    |
+| Decorative Avatar _(conditional)_  | **`isDecorative`** when the person's name is rendered as text next to the Avatar, so the name is not announced twice. When there is no **`url`** and the spec requires the full name, render the name as text next to the Avatar and set **`isDecorative`**, because the initials alone do not expose it. See **Screen reader expectations**. Do not set it when the Avatar is the only representation of the person. See [Decorative Avatar](#decorative-avatar). |
+| Custom initials _(conditional)_    | **`preferredInitials`** changes only the displayed initials. Keep **`name`** as the person's full name because it is still used for the image `alt`. See [Basic Example](#basic-example).                                                                                                                                                                                                                                                                          |
+| Interactive Avatar _(conditional)_ | **`BaseAvatar`** with `as="button"` or a link, and an accessible name that describes the action. Initials alone are not a meaningful name. One way to supply it is to wrap the `button` in a **`Tooltip`** whose `title` describes the action. Add a visible `:focus-visible` style, as in the example. Only render it as a `button` or link when the spec requires the avatar to be activated. See [Advanced Custom Component](#advanced-custom-component).       |
 
 **Summary for code generation:**
 
 - **REQUIRED:** non-empty **`name`**
 - **CONDITIONAL:** **`url`** when a photo is available; **`isDecorative`** when the person's name is
-  rendered as text next to the Avatar; text next to an initials-only Avatar when the full name must
-  be available; **`BaseAvatar`** as a `button` or link wrapped in **`Tooltip`** when the avatar is
-  clickable; contrast check for custom colors
+  rendered as text next to the Avatar, including an initials-only Avatar when the full name must be
+  available; **`BaseAvatar`** as a `button` or link with an accessible name that describes the
+  action, for example via **`Tooltip`**, when the avatar is clickable
 
 ### Anti-Patterns
 
 Do **not** generate code that does the following (see **Accessibility Requirements** above for what
 to supply instead):
 
-- Pass `alt` or `aria-hidden` to **`Avatar`** — the root is a `div`, and Canvas Kit sets `alt` from
-  **`name`** and `aria-hidden` from **`isDecorative`** on the image and initials
+- Pass `alt` to **`Avatar`** — the root is a `div`, so it has no effect. Canvas Kit sets the image
+  `alt` from **`name`**
+- Pass `aria-hidden` to **`Avatar`** to hide it — use **`isDecorative`**, which also removes the
+  image `alt` and hides the initials
 - Omit **`isDecorative`** when the person's name is rendered as text next to the Avatar — the name
   is announced twice
 - Set **`isDecorative`** when the Avatar is the only representation of the person — it is hidden
   from assistive technology
 - Assume **`name`** is announced for an Avatar without a **`url`** — only the initials are exposed
   (see **Screen reader expectations**)
-- Pass an empty or placeholder **`name`**, or use **`preferredInitials`** in place of **`name`**
-- Render **`BaseAvatar`** as a `button` or link without a **`Tooltip`** — the initials become its
-  accessible name
+- Pass an empty or placeholder **`name`**
+- Use **`preferredInitials`** in place of **`name`**
+- Render **`BaseAvatar`** as a `button` or link without an accessible name that describes the action
+  — the initials become its accessible name. For example, wrap it in **`Tooltip`**.
 - Render a clickable **`Avatar`** by adding an `onClick` to a `div` — use **`BaseAvatar`** as a
   `button` or link
-- Rely on the built-in outline to show keyboard focus when **`BaseAvatar`** is rendered as a
-  `button` or link — it is transparent. Add a visible `:focus-visible` style, as in
-  [Advanced Custom Component](#advanced-custom-component)
 - Use **`BaseAvatar`** for a standard person avatar — use **`Avatar`**, which wires `alt`, initials,
   and **`isDecorative`**
 
