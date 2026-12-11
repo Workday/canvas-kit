@@ -94,6 +94,15 @@ and the disagreement is in [open-questions.md](open-questions.md).
 - [0015](decisions/0015-focus-visible-replaces-inputprovider.md): `:focus-visible` replaces `InputProvider` and `data-whatinput`.
 - [0016](decisions/0016-pair-pseudo-class-selectors-with-class-twins.md): pseudo-class selectors get class twins for static-state tests.
 
+### Component architecture and package tiers
+
+- [0020: Build components with the common factories](decisions/0020-build-components-with-the-common-factories.md)
+- [0021: Prefer compound components over configuration props](decisions/0021-prefer-compound-components-over-configuration-props.md)
+- [0022: Build lists, menus, tabs and grids on the collection system](decisions/0022-build-lists-menus-tabs-and-grids-on-the-collection-system.md)
+- [0023: Tier packages as Main, Preview and Labs](decisions/0023-tier-packages-as-main-preview-and-labs.md)
+- [0024: API conventions: no default exports, no enums, neutral prop names](decisions/0024-api-conventions-no-default-exports-no-enums-neutral-prop-names.md)
+- [0025: Import from public subpaths only](decisions/0025-import-from-public-subpaths-only.md)
+
 ### Agent tooling
 
 How agents are supported in this repo. All five decisions are `status: proposed` with
