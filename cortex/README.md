@@ -1,6 +1,6 @@
 ---
 summary: Start here. What the cortex holds, where everything else lives, and how to keep it current.
-updated: 2026-12-10
+updated: 2026-12-11
 ---
 
 # The cortex
@@ -19,7 +19,7 @@ and the disagreement is in [open-questions.md](open-questions.md).
 
 | Question                                    | One home                                                             |
 | ------------------------------------------- | -------------------------------------------------------------------- |
-| Which branch does my change target?         | `AGENTS.md`, section "Branching strategy"                            |
+| Which branch does my change target?         | `AGENTS.md`, section "Pick the target branch first"                   |
 | How does a fix reach the later branches?    | `modules/docs/mdx/MAINTAINING.mdx`, section "Forward Merge Workflow" |
 | How do I resolve a failed forward-merge PR? | `.cursor/skills/resolve-forward-merge/SKILL.md`                      |
 | How is a release cut?                       | `modules/docs/mdx/MAINTAINING.mdx`, section "Releases"               |
@@ -50,7 +50,7 @@ and the disagreement is in [open-questions.md](open-questions.md).
 
 | Question                                          | One home                                                   |
 | ------------------------------------------------- | ---------------------------------------------------------- |
-| How do I write unit, functional and visual tests? | `AGENTS.md`, section "Testing"                             |
+| How do I write unit, functional and visual tests? | `CODING_STANDARDS.md`, section "Tests"                    |
 | How do I write a Cypress test?                    | `cypress/README.md`                                        |
 | How do I document a component?                    | `modules/docs/mdx/DOCUMENTATION_GUIDELINES.mdx`            |
 | How do I deprecate an export?                     | `modules/docs/mdx/MAINTAINING.mdx`, section "Deprecations" |
@@ -63,7 +63,7 @@ and the disagreement is in [open-questions.md](open-questions.md).
 | Question                             | One home                                         |
 | ------------------------------------ | ------------------------------------------------ |
 | What does the MCP server expose?     | `modules/mcp/README.md`                          |
-| How do I regenerate the MCP catalog? | `AGENTS.md`, section "MCP catalog (modules/mcp)" |
+| How do I regenerate the MCP catalog? | `CODING_STANDARDS.md`, section "Canvas Kit rules" |
 | Which agent skill do I use?          | `skills/README.md`                               |
 | Which Node version do I use?         | `.nvmrc`                                         |
 | Which scripts can I run?             | `package.json`                                   |
