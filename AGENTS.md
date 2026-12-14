@@ -96,6 +96,8 @@ Use the maintainer skills for `modules/**` library source; the consumer skill
   [`sana-canvas-kit-contribute-component`](skills/sana-canvas-kit-contribute-component/SKILL.md).
 - Before adding or changing a consumer skill: [`skills/README.md`](./skills/README.md), and update
   [`agent-skills/Overview.mdx`](modules/docs/mdx/agent-skills/Overview.mdx) in the same PR.
+- Before making claims about Canvas Kit's accessibility or WCAG conformance:
+  [`.github/ACCESSIBILITY.md`](.github/ACCESSIBILITY.md). Don't state conformance beyond it.
 - Before filing an issue: the [`create-issue`](.claude/skills/create-issue/SKILL.md) skill.
 - Before resolving a forward-merge conflict:
   [`resolve-forward-merge`](.cursor/skills/resolve-forward-merge/SKILL.md).
