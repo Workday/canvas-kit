@@ -175,6 +175,8 @@ These rules come first.
 - Each Storybook example in `stories/examples/` is one standalone, copy-pasteable file named after
   the example. No helpers shared across example files. CSF stories are `{render: ImportedExample}`
   with no inline JSX.
+- Examples get copied, so they model accessible usage: every control named, inputs inside
+  `FormField`, and passing contrast, held to the same bar as the components.
 - Component MDX pages follow the fixed structure in
   [DOCUMENTATION_GUIDELINES.mdx](./modules/docs/mdx/DOCUMENTATION_GUIDELINES.mdx): the first usage
   example is titled exactly "Basic Example".
