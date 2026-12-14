@@ -84,8 +84,10 @@ These rules come first.
 
 - No ARIA is better than bad ARIA. Use the native element first (`button` for actions, `a` for
   navigation), and add only the ARIA the matching APG pattern requires.
-- Every interactive element has an accessible name (`aria-labelledby`, then `aria-label`, then
-  visible text). Never use `title` or `placeholder` as the only name.
+- Every interactive element has an accessible name. Prefer visible text or a native `<label>`, then
+  `aria-labelledby` pointing at visible text, then `aria-label` only when nothing is visible. An
+  ARIA name must contain the visible text (WCAG 2.5.3). Never use `title` or `placeholder` as the
+  only name.
 - Every interaction works by keyboard, including the extra keys the APG pattern calls for (arrows,
   Escape, Enter and Space). Popups manage focus and return it on close; reuse the patterns in
   `modules/docs/mdx/accessibility/Popups.mdx` and `AriaLiveRegions.mdx`.
