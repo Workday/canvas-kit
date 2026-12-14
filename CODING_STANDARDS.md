@@ -82,6 +82,9 @@ These rules come first.
 
 ## Accessibility
 
+- The target is WCAG 2.2 A and AA ([ACCESSIBILITY.md](./.github/ACCESSIBILITY.md)). New in 2.2 and
+  relevant to components: targets at least 24px (2.5.8), focus never fully hidden by sticky or
+  overlaid UI (2.4.11) and a non-drag alternative for every drag (2.5.7).
 - Use the native element first (`button` for actions, `a` for navigation). Add ARIA only when the
   matching APG pattern requires it; find the pattern in the component's MDX Accessibility section or
   `modules/docs/mdx/accessibility/`. If no pattern fits, don't invent ARIA: flag it in the PR.
