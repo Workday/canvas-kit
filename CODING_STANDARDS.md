@@ -99,9 +99,14 @@ These rules come first.
   `:focus-visible` replacement. `InputProvider` and `data-whatinput` were removed in v14.
 - Use `useUniqueId` for label and description IDs, `AriaLiveRegion` for dynamic updates and
   `AccessibleHide` for screen-reader-only text.
-- Support 400% zoom reflow, forced-colors mode and `prefers-reduced-motion`.
+- In `createStyles` and `createStencil`: keep borders, focus rings and selection visible under
+  `@media (forced-colors: active)` with system colors like `CanvasText` and `Highlight` (see
+  `WindowsHighContrastThemes.mdx`), reflow at 320px (400% zoom) without two-dimensional scrolling,
+  and pair any transition or animation you add with a `@media (prefers-reduced-motion: reduce)` rule
+  that disables or shortens it.
 - Axe passing is not enough. Reason about whether labels make sense, keyboard order is logical and
-  focus lands somewhere sensible after each action.
+  focus lands somewhere sensible after each action. You can't run a screen reader or toggle forced
+  colors, so list what you could not verify in the PR instead of implying it is done.
 
 ## Component API
 
