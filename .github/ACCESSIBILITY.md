@@ -1,8 +1,5 @@
 # Accessibility
 
-<!-- DRAFT: items marked TODO need a decision from the Canvas Kit team and Workday's accessibility
-and legal reviewers before this is merged. Remove this comment when they are resolved. -->
-
 Canvas Kit is Workday's design system. We build its components, tokens and styling utilities to help
 the products that use them meet accessibility standards.
 
@@ -36,12 +33,7 @@ Guidance is in the Canvas Kit documentation under **Accessibility**:
 
 ## Conformance and known limitations
 
-<!-- TODO: GitHub's guidance says a conformance claim needs an evaluation naming scope, date, method
-and evaluator. Until one exists, keep the wording below as "designed to support", not "conforms
-to". -->
-
-We have not published a formal conformance report for Canvas Kit. <!-- TODO: link one if it exists.
--->
+We have not published a formal conformance report for Canvas Kit.
 
 Known limitations are tracked as
 [open issues labeled `accessibility`](https://github.com/Workday/canvas-kit/issues?q=is%3Aissue+is%3Aopen+label%3Aaccessibility)
@@ -50,15 +42,9 @@ in this repository.
 ## Report an accessibility barrier
 
 If a Canvas Kit component or the documentation site is hard or impossible to use with assistive
-technology, tell us.
-
-- **Open an issue:** [Bug report](https://github.com/Workday/canvas-kit/issues/new?template=bug.md).
-  Include the component, version, browser, operating system and assistive technology (for example,
-  VoiceOver with Safari), and what you expected to happen.
-- **Workday teams:** <!-- TODO: add the internal accessibility intake channel. -->
-- **Private contact:** <!-- TODO: add an email or form for reports that should not be public. -->
-
-<!-- TODO: state a response-time expectation only if a team will own and honor it. -->
+technology, [open a bug report](https://github.com/Workday/canvas-kit/issues/new?template=bug.md).
+Include the component, version, browser, operating system and assistive technology (for example,
+VoiceOver with Safari), and what you expected to happen.
 
 ## Contributing accessible changes
 
