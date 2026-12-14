@@ -307,7 +307,8 @@ Branch: issue-<n>-<slug> (created from milestone/<slug>). Do not switch branches
    Run every command the issue's acceptance criteria name (for example `yarn cortex:check`, `yarn lint`). Report the exact output. If a check can't run, say so; do not call it passed.
 6. Commit locally on your branch. Use a conventional title (`type(scope): Subject`, subject starts with a capital). Add files by explicit path. Never stage `.cursor/plans/`, `.claude/`, or other agent session files.
 7. Do NOT: push, open a pull request, change labels, comment on or close issues, run `gh` write commands, or start subagents. This is a local task.
-8. STOP and tell me, without working around it, if you hit any stop condition in the issue, need a decision you can't source, or need to change anything outside the issue's scope. Start your reply with "NEEDS HUMAN:" and say exactly what you need.
+8. Leave the general end-of-session cortex updates (`cortex/now.md`, the milestone Log, decisions outside the issue's scope) to the parent. Report any proposed decisions and cortex update needs in your reply, and edit `cortex/` only when the issue explicitly puts that edit in scope.
+9. STOP and tell me, without working around it, if you hit any stop condition in the issue, need a decision you can't source, or need to change anything outside the issue's scope. Start your reply with "NEEDS HUMAN:" and say exactly what you need.
 
 When finished, reply with:
 - Commit SHA(s) (full) and `git diff --stat` against milestone/<slug>
