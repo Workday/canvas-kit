@@ -107,6 +107,10 @@ These rules come first.
 - Axe passing is not enough. Reason about whether labels make sense, keyboard order is logical and
   focus lands somewhere sensible after each action. You can't run a screen reader or toggle forced
   colors, so list what you could not verify in the PR instead of implying it is done.
+- Forms: use `FormField` and its `error` state, which wires `aria-invalid` and `aria-describedby`;
+  don't hand-add them. Errors need visible text, never color alone. Where a component offers
+  `aria-disabled`, use it instead of `disabled` so keyboard users can still find the control.
+- Contrast must hold in light, dark and Sana themes, not just the one you are looking at.
 
 ## Component API
 
