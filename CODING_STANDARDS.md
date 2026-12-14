@@ -143,7 +143,9 @@ These rules come first.
   element-component specs with `verifyComponent(Component, {})` from `test-utils`.
 - Cypress component tests mount an imported Storybook example, never ad hoc markup, read as
   Given/When/Then (`describe`/`context`/`it`), test keyboard paths as well as clicks, and give every
-  mounted example `it('should not have any axe errors', () => cy.checkA11y())`.
+  mounted example `it('should not have any axe errors', () => cy.checkA11y())`. Axe only sees what
+  is rendered, so also run it with each state open (popup open, error shown, item disabled) and
+  assert where focus lands and returns.
 - Select by role, label or ARIA. No DOM snapshot tests, and no class-name or DOM-index assertions.
 - Every hover, focus, active or disabled selector in a stencil has a class twin
   (`'&:hover, &.hover'`) so Chromatic `StaticStates` can capture it. Chromatic is opt-in per story
