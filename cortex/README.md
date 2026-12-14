@@ -1,6 +1,6 @@
 ---
 summary: Start here. What the cortex holds, where everything else lives, and how to keep it current.
-updated: 2026-12-11
+updated: 2026-12-13
 ---
 
 # The cortex
@@ -118,6 +118,15 @@ date (2026-12-09), not a decision date. Each separates the target policy from wh
 - [0034: Run milestones from a parent session with a child session per issue](decisions/0034-run-milestones-from-a-parent-session-with-child-sessions.md)
 
 ## Milestones
+
+Start with [the current focus](now.md) for what comes first and why. Each milestone page explains
+why it exists and what finishes it; follow its tracker links for live status.
+
+- [Repo intelligence](milestones/repo-intelligence.md)
+- [Deprecate and prepare for v17 removals](milestones/bloat-deprecate.md)
+- [Remove deprecated APIs in v17](milestones/bloat-remove.md)
+- [Unstyled components](milestones/unstyled.md)
+- [Component functionality gaps](milestones/component-gaps.md)
 
 ## Live status
 
