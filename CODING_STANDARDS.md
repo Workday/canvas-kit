@@ -82,8 +82,9 @@ These rules come first.
 
 ## Accessibility
 
-- No ARIA is better than bad ARIA. Use the native element first (`button` for actions, `a` for
-  navigation), and add only the ARIA the matching APG pattern requires.
+- Use the native element first (`button` for actions, `a` for navigation). Add ARIA only when the
+  matching APG pattern requires it; find the pattern in the component's MDX Accessibility section or
+  `modules/docs/mdx/accessibility/`. If no pattern fits, don't invent ARIA: flag it in the PR.
 - Every interactive element has an accessible name. Prefer visible text or a native `<label>`, then
   `aria-labelledby` pointing at visible text, then `aria-label` only when nothing is visible. An
   ARIA name must contain the visible text (WCAG 2.5.3). Never use `title` or `placeholder` as the
