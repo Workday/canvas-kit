@@ -64,14 +64,27 @@ export interface IconContainerProps extends CSProps {
  */
 export const iconContainerStencil = createStencil({
   extends: cornerShapeStencil,
-  base: {
+  vars: {
+    bgColor: '',
+    iconColor: '',
+    darkBgColor: '',
+    darkIconColor: '',
+  },
+  base: ({bgColor, iconColor, darkBgColor, darkIconColor}) => ({
     display: 'inline-flex',
     alignItems: 'center',
     justifyContent: 'center',
     flexShrink: 0,
     verticalAlign: 'middle',
     padding: 0,
-  },
+    backgroundColor: bgColor,
+    color: iconColor,
+    [systemIconStencil.vars.color]: cssVar(iconColor, system.color.fg.default),
+    '[data-color-mode="dark"] &': {
+      backgroundColor: darkBgColor,
+      [systemIconStencil.vars.color]: cssVar(darkIconColor, iconColor),
+    },
+  }),
   modifiers: {
     size: {
       '40': {
@@ -106,126 +119,99 @@ export const iconContainerStencil = createStencil({
       },
     },
     variant: {
-      default: {
-        backgroundColor: base.slateA100,
-        // `system.color.fg.default` flips on its own under `data-color-mode="dark"`.
-        [systemIconStencil.vars.color]: system.color.fg.default,
-        '[data-color-mode="dark"] &': {
-          backgroundColor: cssVar('--cnvs-base-palette-dark-slate-a150', base.slateA100),
-        },
-      },
-      blue: {
-        backgroundColor: base.blueA50,
-        [systemIconStencil.vars.color]: base.blue800,
-        '[data-color-mode="dark"] &': {
-          backgroundColor: cssVar('--cnvs-base-palette-dark-blue-a100', base.blueA50),
-          [systemIconStencil.vars.color]: cssVar('--cnvs-base-palette-dark-blue-600', base.blue800),
-        },
-      },
-      indigo: {
-        backgroundColor: base.indigoA50,
-        [systemIconStencil.vars.color]: base.indigo800,
-        '[data-color-mode="dark"] &': {
-          backgroundColor: cssVar('--cnvs-base-palette-dark-indigo-a50', base.indigoA50),
-          [systemIconStencil.vars.color]: cssVar(
-            '--cnvs-base-palette-dark-indigo-600',
-            base.indigo800
-          ),
-        },
-      },
-      purple: {
-        backgroundColor: base.purpleA50,
-        [systemIconStencil.vars.color]: base.purple800,
-        '[data-color-mode="dark"] &': {
-          backgroundColor: cssVar('--cnvs-base-palette-purple-a100', base.purpleA50),
-          [systemIconStencil.vars.color]: cssVar(
-            '--cnvs-base-palette-dark-purple-600',
-            base.purple800
-          ),
-        },
-      },
-      magenta: {
-        backgroundColor: base.magentaA50,
-        [systemIconStencil.vars.color]: base.magenta800,
-        '[data-color-mode="dark"] &': {
-          backgroundColor: cssVar('--cnvs-base-palette-magenta-a100', base.magentaA50),
-          [systemIconStencil.vars.color]: cssVar(
-            '--cnvs-base-palette-dark-magenta-600',
-            base.magenta800
-          ),
-        },
-      },
-      red: {
-        backgroundColor: base.redA50,
-        [systemIconStencil.vars.color]: base.red800,
-        '[data-color-mode="dark"] &': {
-          backgroundColor: cssVar('--cnvs-base-palette-red-a100', base.redA50),
-          [systemIconStencil.vars.color]: cssVar('--cnvs-base-palette-dark-red-600', base.red800),
-        },
-      },
-      coral: {
-        backgroundColor: base.coralA50,
-        [systemIconStencil.vars.color]: base.coral800,
-        '[data-color-mode="dark"] &': {
-          backgroundColor: cssVar('--cnvs-base-palette-coral-a100', base.coralA50),
-          [systemIconStencil.vars.color]: cssVar(
-            '--cnvs-base-palette-dark-coral-600',
-            base.coral800
-          ),
-        },
-      },
-      orange: {
-        backgroundColor: base.orangeA50,
-        [systemIconStencil.vars.color]: base.orange800,
-        '[data-color-mode="dark"] &': {
-          backgroundColor: cssVar('--cnvs-base-palette-orange-a50', base.orangeA50),
-          [systemIconStencil.vars.color]: cssVar(
-            '--cnvs-base-palette-dark-orange-600',
-            base.orange800
-          ),
-        },
-      },
-      amber: {
-        backgroundColor: base.amberA50,
-        [systemIconStencil.vars.color]: base.amber800,
-        '[data-color-mode="dark"] &': {
-          backgroundColor: cssVar('--cnvs-base-palette-amber-a25', base.amberA50),
-          [systemIconStencil.vars.color]: cssVar(
-            '--cnvs-base-palette-dark-amber-600',
-            base.amber800
-          ),
-        },
-      },
-      green: {
-        backgroundColor: base.greenA50,
-        [systemIconStencil.vars.color]: base.green800,
-        '[data-color-mode="dark"] &': {
-          backgroundColor: cssVar('--cnvs-base-palette-dark-green-a100', base.greenA50),
-          [systemIconStencil.vars.color]: cssVar(
-            '--cnvs-base-palette-dark-green-700',
-            base.green800
-          ),
-        },
-      },
-      teal: {
-        backgroundColor: base.tealA50,
-        [systemIconStencil.vars.color]: base.teal800,
-        '[data-color-mode="dark"] &': {
-          backgroundColor: cssVar('--cnvs-base-palette-dark-teal-a100', base.tealA50),
-          [systemIconStencil.vars.color]: cssVar('--cnvs-base-palette-dark-teal-700', base.teal800),
-        },
-      },
-      azure: {
-        backgroundColor: base.azureA50,
-        [systemIconStencil.vars.color]: base.azure800,
-        '[data-color-mode="dark"] &': {
-          backgroundColor: cssVar('--cnvs-base-palette-dark-azure-a100', base.azureA50),
-          [systemIconStencil.vars.color]: cssVar(
-            '--cnvs-base-palette-dark-azure-600',
-            base.azure800
-          ),
-        },
-      },
+      default: ({bgColor, darkBgColor}) => ({
+        [bgColor]: base.slateA100,
+        // TODO: Replace with appropriate dark mode variable when using v5 tokens
+        [darkBgColor]: cssVar('--cnvs-base-palette-dark-slate-a150', base.slateA100),
+      }),
+      blue: ({bgColor, iconColor, darkBgColor, darkIconColor}) => ({
+        [bgColor]: base.blueA50,
+        [iconColor]: base.blue800,
+        // TODO: Replace with appropriate dark mode variable when using v5 tokens
+        [darkBgColor]: cssVar('--cnvs-base-palette-dark-blue-a100', base.blueA50),
+        // TODO: Replace with appropriate dark mode variable when using v5 tokens
+        [darkIconColor]: cssVar('--cnvs-base-palette-dark-blue-600', base.blue800),
+      }),
+      indigo: ({bgColor, iconColor, darkBgColor, darkIconColor}) => ({
+        [bgColor]: base.indigoA50,
+        [iconColor]: base.indigo800,
+        // TODO: Replace with appropriate dark mode variable when using v5 tokens
+        [darkBgColor]: cssVar('--cnvs-base-palette-dark-indigo-a50', base.indigoA50),
+        // TODO: Replace with appropriate dark mode variable when using v5 tokens
+        [darkIconColor]: cssVar('--cnvs-base-palette-dark-indigo-600', base.indigo800),
+      }),
+      purple: ({bgColor, iconColor, darkBgColor, darkIconColor}) => ({
+        [bgColor]: base.purpleA50,
+        [iconColor]: base.purple800,
+        // TODO: Replace with appropriate dark mode variable when using v5 tokens
+        [darkBgColor]: cssVar('--cnvs-base-palette-purple-a100', base.purpleA50),
+        // TODO: Replace with appropriate dark mode variable when using v5 tokens
+        [darkIconColor]: cssVar('--cnvs-base-palette-dark-purple-600', base.purple800),
+      }),
+      magenta: ({bgColor, iconColor, darkBgColor, darkIconColor}) => ({
+        [bgColor]: base.magentaA50,
+        [iconColor]: base.magenta800,
+        // TODO: Replace with appropriate dark mode variable when using v5 tokens
+        [darkBgColor]: cssVar('--cnvs-base-palette-magenta-a100', base.magentaA50),
+        // TODO: Replace with appropriate dark mode variable when using v5 tokens
+        [darkIconColor]: cssVar('--cnvs-base-palette-dark-magenta-600', base.magenta800),
+      }),
+      red: ({bgColor, iconColor, darkBgColor, darkIconColor}) => ({
+        [bgColor]: base.redA50,
+        [iconColor]: base.red800,
+        // TODO: Replace with appropriate dark mode variable when using v5 tokens
+        [darkBgColor]: cssVar('--cnvs-base-palette-red-a100', base.redA50),
+        // TODO: Replace with appropriate dark mode variable when using v5 tokens
+        [darkIconColor]: cssVar('--cnvs-base-palette-dark-red-600', base.red800),
+      }),
+      coral: ({bgColor, iconColor, darkBgColor, darkIconColor}) => ({
+        [bgColor]: base.coralA50,
+        [iconColor]: base.coral800,
+        // TODO: Replace with appropriate dark mode variable when using v5 tokens
+        [darkBgColor]: cssVar('--cnvs-base-palette-coral-a100', base.coralA50),
+        // TODO: Replace with appropriate dark mode variable when using v5 tokens
+        [darkIconColor]: cssVar('--cnvs-base-palette-dark-coral-600', base.coral800),
+      }),
+      orange: ({bgColor, iconColor, darkBgColor, darkIconColor}) => ({
+        [bgColor]: base.orangeA50,
+        [iconColor]: base.orange800,
+        // TODO: Replace with appropriate dark mode variable when using v5 tokens
+        [darkBgColor]: cssVar('--cnvs-base-palette-orange-a50', base.orangeA50),
+        // TODO: Replace with appropriate dark mode variable when using v5 tokens
+        [darkIconColor]: cssVar('--cnvs-base-palette-dark-orange-600', base.orange800),
+      }),
+      amber: ({bgColor, iconColor, darkBgColor, darkIconColor}) => ({
+        [bgColor]: base.amberA50,
+        [iconColor]: base.amber800,
+        // TODO: Replace with appropriate dark mode variable when using v5 tokens
+        [darkBgColor]: cssVar('--cnvs-base-palette-amber-a25', base.amberA50),
+        // TODO: Replace with appropriate dark mode variable when using v5 tokens
+        [darkIconColor]: cssVar('--cnvs-base-palette-dark-amber-600', base.amber800),
+      }),
+      green: ({bgColor, iconColor, darkBgColor, darkIconColor}) => ({
+        [bgColor]: base.greenA50,
+        [iconColor]: base.green800,
+        // TODO: Replace with appropriate dark mode variable when using v5 tokens
+        [darkBgColor]: cssVar('--cnvs-base-palette-dark-green-a100', base.greenA50),
+        // TODO: Replace with appropriate dark mode variable when using v5 tokens
+        [darkIconColor]: cssVar('--cnvs-base-palette-dark-green-700', base.green800),
+      }),
+      teal: ({bgColor, iconColor, darkBgColor, darkIconColor}) => ({
+        [bgColor]: base.tealA50,
+        [iconColor]: base.teal800,
+        // TODO: Replace with appropriate dark mode variable when using v5 tokens
+        [darkBgColor]: cssVar('--cnvs-base-palette-dark-teal-a100', base.tealA50),
+        // TODO: Replace with appropriate dark mode variable when using v5 tokens
+        [darkIconColor]: cssVar('--cnvs-base-palette-dark-teal-700', base.teal800),
+      }),
+      azure: ({bgColor, iconColor, darkBgColor, darkIconColor}) => ({
+        [bgColor]: base.azureA50,
+        [iconColor]: base.azure800,
+        // TODO: Replace with appropriate dark mode variable when using v5 tokens
+        [darkBgColor]: cssVar('--cnvs-base-palette-dark-azure-a100', base.azureA50),
+        // TODO: Replace with appropriate dark mode variable when using v5 tokens
+        [darkIconColor]: cssVar('--cnvs-base-palette-dark-azure-600', base.azure800),
+      }),
     },
   },
   defaultModifiers: {
