@@ -11,8 +11,8 @@ import {createStyles} from '@workday/canvas-kit-styling';
 import {playCircleIcon, relatedActionsVerticalIcon} from '@workday/canvas-system-icons-web';
 import {brand} from '@workday/canvas-tokens-web';
 
-import {customColorTheme} from '../../../../../utils/storybook';
-import {Container, stateTableColumnProps} from './utils';
+import {TestCellContainer, customColorTheme} from '../../../../../utils/storybook';
+import {stateTableColumnProps} from './utils';
 
 export default {
   title: 'Testing/Buttons/Button/Primary Button',
@@ -31,8 +31,14 @@ const customActionTheme = createStyles({
   [brand.action.darkest]: 'hsla(180, 100%, 16%)',
 });
 
-const PrimaryButtonTest = (props: {theme?: PartialEmotionCanvasTheme}) => (
-  <StaticStates theme={props.theme}>
+const PrimaryButtonTest = ({
+  darkMode,
+  theme,
+}: {
+  theme?: PartialEmotionCanvasTheme;
+  darkMode?: boolean;
+}) => (
+  <StaticStates theme={theme}>
     <ComponentStatesTable
       rowProps={permutateProps(
         {
@@ -63,16 +69,22 @@ const PrimaryButtonTest = (props: {theme?: PartialEmotionCanvasTheme}) => (
       columnProps={stateTableColumnProps}
     >
       {props => (
-        <Container blue={props.variant === 'inverse'}>
+        <TestCellContainer darkMode={darkMode} variant={props.variant} centerize>
           <PrimaryButton {...props}>Test</PrimaryButton>
-        </Container>
+        </TestCellContainer>
       )}
     </ComponentStatesTable>
   </StaticStates>
 );
 
-const PrimaryIconButtonTest = (props: {theme?: PartialEmotionCanvasTheme}) => (
-  <StaticStates theme={props.theme}>
+const PrimaryIconButtonTest = ({
+  darkMode,
+  theme,
+}: {
+  theme?: PartialEmotionCanvasTheme;
+  darkMode?: boolean;
+}) => (
+  <StaticStates theme={theme}>
     <ComponentStatesTable
       rowProps={permutateProps({
         variant: [
@@ -90,9 +102,9 @@ const PrimaryIconButtonTest = (props: {theme?: PartialEmotionCanvasTheme}) => (
       columnProps={stateTableColumnProps}
     >
       {props => (
-        <Container blue={props.variant === 'inverse'}>
+        <TestCellContainer darkMode={darkMode} variant={props.variant} centerize>
           <PrimaryButton {...props} />
-        </Container>
+        </TestCellContainer>
       )}
     </ComponentStatesTable>
   </StaticStates>
@@ -122,4 +134,12 @@ export const PrimaryButtonThemedActionStates = {
 
 export const PrimaryIconButtonThemedStates = {
   render: () => <PrimaryIconButtonTest theme={{canvas: customColorTheme}} />,
+};
+
+export const PrimaryButtonStatesInDarkMode = {
+  render: () => <PrimaryButtonTest darkMode />,
+};
+
+export const PrimaryIconButtonStatesInDarkMode = {
+  render: () => <PrimaryIconButtonTest darkMode />,
 };

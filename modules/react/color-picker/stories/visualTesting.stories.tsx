@@ -8,7 +8,7 @@ import {
   permutateProps,
 } from '@workday/canvas-kit-react/testing';
 
-import {customColorTheme} from '../../../../utils/storybook';
+import {TestCellContainer, customColorTheme} from '../../../../utils/storybook';
 
 export default {
   title: 'Testing/Inputs/Color Picker/Color Input',
@@ -20,7 +20,7 @@ export default {
   },
 };
 
-export const ColorInputStates = () => (
+export const ColorInputStates = ({darkMode}: {darkMode?: boolean}) => (
   <StaticStates>
     <ComponentStatesTable
       rowProps={permutateProps(
@@ -77,13 +77,17 @@ export const ColorInputStates = () => (
       )}
     >
       {props => (
-        <FormField error={props.error}>
-          <FormField.Input as={ColorInput} {...props} />
-        </FormField>
+        <TestCellContainer darkMode={darkMode}>
+          <FormField error={props.error}>
+            <FormField.Input as={ColorInput} {...props} />
+          </FormField>
+        </TestCellContainer>
       )}
     </ComponentStatesTable>
   </StaticStates>
 );
+
+export const ColorInputStatesInDarkMode = () => <ColorInputStates darkMode />;
 
 export const ColorInputThemedStates = () => <ColorInputStates />;
 ColorInputThemedStates.parameters = {

@@ -1,7 +1,13 @@
 import React from 'react';
 
 import {InformationHighlight} from '@workday/canvas-kit-react/information-highlight';
-import {ComponentStatesTable, StaticStates} from '@workday/canvas-kit-react/testing';
+import {
+  ComponentStatesTable,
+  StaticStates,
+  permutateProps,
+} from '@workday/canvas-kit-react/testing';
+
+import {TestCellContainer} from '../../../../../utils/storybook';
 
 export default {
   title: 'Testing/Indicators/Information Highlight',
@@ -13,93 +19,66 @@ export default {
   },
 };
 
-export const InformationHighlightStates = () => {
+const InformationHighlightTest = ({darkMode}: {darkMode?: boolean}) => {
   return (
     <StaticStates>
       <ComponentStatesTable
-        rowProps={[
-          {
-            label: 'Full Information Highlight Low Emphasis',
-            props: {heading: true, body: true, link: true, emphasis: 'low'},
-          },
-          {
-            label: 'Full Information Highlight High Emphasis',
-            props: {heading: true, body: true, link: true, emphasis: 'high'},
-          },
-          {
-            label: 'Heading and Body Low Emphasis',
-            props: {heading: true, body: true, emphasis: 'low'},
-          },
-          {
-            label: 'Heading and Body High Emphasis',
-            props: {heading: true, body: true, emphasis: 'high'},
-          },
-
-          {
-            label: 'Heading and Link Low Emphasis',
-            props: {heading: true, link: true, emphasis: 'low'},
-          },
-          {
-            label: 'Heading and Link High Emphasis',
-            props: {heading: true, link: true, emphasis: 'high'},
-          },
-
-          {label: 'Body and Link Low Emphasis', props: {body: true, link: true, emphasis: 'low'}},
-          {
-            label: 'Body and Link High Emphasis',
-            props: {body: true, link: true, emphasis: 'high'},
-          },
-
-          {label: 'Only Heading Low Emphasis', props: {heading: true, emphasis: 'low'}},
-          {label: 'Only Heading High Emphasis', props: {heading: true, emphasis: 'high'}},
-
-          {label: 'Only Body Low Emphasis', props: {body: true, emphasis: 'low'}},
-          {label: 'Only Body High Emphasis', props: {body: true, emphasis: 'high'}},
-
-          {
-            label: 'Action Placement End Low Emphasis',
-            props: {heading: true, body: true, link: true, emphasis: 'low', actionPlacement: 'end'},
-          },
-          {
-            label: 'Action Placement End High Emphasis',
-            props: {
-              heading: true,
-              body: true,
-              link: true,
-              emphasis: 'high',
-              actionPlacement: 'end',
+        rowProps={permutateProps({
+          variant: [
+            {label: 'Default', value: 'default'},
+            {label: 'Informational', value: 'informational'},
+            {label: 'Caution', value: 'caution'},
+            {label: 'Critical', value: 'critical'},
+          ],
+          content: [
+            {label: 'Full', value: {heading: true, body: true, link: true}},
+            {label: 'Heading and Body', value: {heading: true, body: true}},
+            {label: 'Heading and Link', value: {heading: true, link: true}},
+            {label: 'Body and Link', value: {body: true, link: true}},
+            {label: 'Only Heading', value: {heading: true}},
+            {label: 'Only Body', value: {body: true}},
+            {
+              label: 'Action Placement End',
+              value: {heading: true, body: true, link: true, actionPlacement: 'end'},
             },
-          },
-        ]}
+          ],
+        })}
         columnProps={[
-          {label: 'Default', props: {variant: 'default'}},
-          {label: 'Informational', props: {variant: 'informational'}},
-          {label: 'Caution', props: {variant: 'caution'}},
-          {label: 'Critical', props: {variant: 'critical'}},
+          {label: 'Low Emphasis', props: {emphasis: 'low'}},
+          {label: 'High Emphasis', props: {emphasis: 'high'}},
         ]}
       >
         {props => {
-          const {variant, heading, body, link, emphasis, actionPlacement} = props;
+          const {variant, emphasis, content} = props;
+          const {heading, body, link, actionPlacement} = content;
           return (
-            <InformationHighlight
-              variant={variant}
-              emphasis={emphasis}
-              actionPlacement={actionPlacement}
-            >
-              <InformationHighlight.Icon />
-              {heading && <InformationHighlight.Heading>Lorem ipsum</InformationHighlight.Heading>}
-              {body && (
-                <InformationHighlight.Body>
-                  {' '}
-                  Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor
-                  incididunt ut labore et dolore magna aliqua.{' '}
-                </InformationHighlight.Body>
-              )}
-              {link && <InformationHighlight.Link>Link</InformationHighlight.Link>}
-            </InformationHighlight>
+            <TestCellContainer darkMode={darkMode}>
+              <InformationHighlight
+                variant={variant}
+                emphasis={emphasis}
+                actionPlacement={actionPlacement}
+              >
+                <InformationHighlight.Icon />
+                {heading && (
+                  <InformationHighlight.Heading>Lorem ipsum</InformationHighlight.Heading>
+                )}
+                {body && (
+                  <InformationHighlight.Body>
+                    {' '}
+                    Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor
+                    incididunt ut labore et dolore magna aliqua.{' '}
+                  </InformationHighlight.Body>
+                )}
+                {link && <InformationHighlight.Link>Link</InformationHighlight.Link>}
+              </InformationHighlight>
+            </TestCellContainer>
           );
         }}
       </ComponentStatesTable>
     </StaticStates>
   );
 };
+
+export const InformationHighlightStates = () => <InformationHighlightTest />;
+
+export const InformationHighlightStatesInDarkMode = () => <InformationHighlightTest darkMode />;

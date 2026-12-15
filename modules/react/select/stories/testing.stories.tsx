@@ -11,7 +11,7 @@ import {
 import {createStyles, px2rem} from '@workday/canvas-kit-styling';
 import {brand} from '@workday/canvas-tokens-web';
 
-import {customColorTheme} from '../../../../utils/storybook';
+import {TestCellContainer, customColorTheme} from '../../../../utils/storybook';
 
 export default {
   title: 'Testing/Inputs/Select',
@@ -37,18 +37,21 @@ const options = [
 
 const disabledItems = options.filter(item => item.disabled === true).map(item => item.id);
 
-export const SelectStates = (props: {theme?: PartialEmotionCanvasTheme}) => {
+export const SelectStates = ({theme}: {theme?: PartialEmotionCanvasTheme}) => {
   const model = useSelectModel({
     items: options,
     nonInteractiveIds: disabledItems,
   });
   return (
-    <StaticStates theme={props.theme}>
+    <StaticStates theme={theme}>
       <ComponentStatesTable
         rowProps={[
           {label: 'Default', props: {}},
           {label: 'Caution', props: {error: 'caution'}},
           {label: 'Error', props: {error: 'error'}},
+          {label: 'Default (Dark Mode)', props: {darkMode: true}},
+          {label: 'Caution (Dark Mode)', props: {error: 'caution', darkMode: true}},
+          {label: 'Error (Dark Mode)', props: {error: 'error', darkMode: true}},
         ]}
         columnProps={permutateProps(
           {
@@ -70,28 +73,30 @@ export const SelectStates = (props: {theme?: PartialEmotionCanvasTheme}) => {
           }
         )}
       >
-        {props => (
-          <FormField>
-            <FormField.Label>Contact</FormField.Label>
-            <Select model={model}>
-              <FormField.Input as={Select.Input} {...props} id="contact-select" />
-              <Select.Popper>
-                <Select.Card cs={{maxHeight: px2rem(200)}}>
-                  {model.state.items.length > 0 && (
-                    <Select.List>
-                      {item => {
-                        return (
-                          <Select.Item aria-disabled={item.disabled ? item.disabled : undefined}>
-                            {item.id}
-                          </Select.Item>
-                        );
-                      }}
-                    </Select.List>
-                  )}
-                </Select.Card>
-              </Select.Popper>
-            </Select>
-          </FormField>
+        {({darkMode, ...props}) => (
+          <TestCellContainer darkMode={darkMode}>
+            <FormField>
+              <FormField.Label>Contact</FormField.Label>
+              <Select model={model}>
+                <FormField.Input as={Select.Input} {...props} id="contact-select" />
+                <Select.Popper>
+                  <Select.Card cs={{maxHeight: px2rem(200)}}>
+                    {model.state.items.length > 0 && (
+                      <Select.List>
+                        {item => {
+                          return (
+                            <Select.Item aria-disabled={item.disabled ? item.disabled : undefined}>
+                              {item.id}
+                            </Select.Item>
+                          );
+                        }}
+                      </Select.List>
+                    )}
+                  </Select.Card>
+                </Select.Popper>
+              </Select>
+            </FormField>
+          </TestCellContainer>
         )}
       </ComponentStatesTable>
     </StaticStates>
@@ -100,9 +105,16 @@ export const SelectStates = (props: {theme?: PartialEmotionCanvasTheme}) => {
 
 export const StandaloneDisabledSelect = () => (
   <StaticStates>
-    <Select items={options}>
-      <Select.Input disabled aria-label="Contact" />
-    </Select>
+    <TestCellContainer>
+      <Select items={options}>
+        <Select.Input disabled aria-label="Contact" />
+      </Select>
+    </TestCellContainer>
+    <TestCellContainer darkMode>
+      <Select items={options}>
+        <Select.Input disabled aria-label="Contact" />
+      </Select>
+    </TestCellContainer>
   </StaticStates>
 );
 
@@ -128,36 +140,43 @@ export const SelectOpenMenuStates = (selectProps: {
     <div style={{height: 400}}>
       <StaticStates>
         <ComponentStatesTable
-          rowProps={[{label: '', props: {}}]}
+          rowProps={[
+            {label: 'Light Mode', props: {}},
+            {label: 'Dark Mode', props: {darkMode: true}},
+          ]}
           columnProps={[
             {label: 'Default', props: {}},
             {label: 'Caution', props: {error: 'caution'}},
             {label: 'Error', props: {error: 'error'}},
           ]}
         >
-          {props => (
-            <FormField>
-              <FormField.Label>Contact</FormField.Label>
-              <Select model={model}>
-                <FormField.Input as={Select.Input} {...props} id="contact-select" />
-                <Select.Popper>
-                  {/* We are only adding the custom theme via class name for testing purposes. Custom themes should be set on the :root element in CSS using CSS variables */}
-                  <Select.Card cs={{maxHeight: px2rem(200)}} className={selectProps.className}>
-                    {!!model.state.items.length && (
-                      <Select.List>
-                        {item => {
-                          return (
-                            <Select.Item aria-disabled={item.disabled ? item.disabled : undefined}>
-                              {item.id}
-                            </Select.Item>
-                          );
-                        }}
-                      </Select.List>
-                    )}
-                  </Select.Card>
-                </Select.Popper>
-              </Select>
-            </FormField>
+          {({darkMode, ...props}) => (
+            <TestCellContainer darkMode={darkMode}>
+              <FormField>
+                <FormField.Label>Contact</FormField.Label>
+                <Select model={model}>
+                  <FormField.Input as={Select.Input} {...props} id="contact-select" />
+                  <Select.Popper>
+                    {/* We are only adding the custom theme via class name for testing purposes. Custom themes should be set on the :root element in CSS using CSS variables */}
+                    <Select.Card cs={{maxHeight: px2rem(200)}} className={selectProps.className}>
+                      {!!model.state.items.length && (
+                        <Select.List>
+                          {item => {
+                            return (
+                              <Select.Item
+                                aria-disabled={item.disabled ? item.disabled : undefined}
+                              >
+                                {item.id}
+                              </Select.Item>
+                            );
+                          }}
+                        </Select.List>
+                      )}
+                    </Select.Card>
+                  </Select.Popper>
+                </Select>
+              </FormField>
+            </TestCellContainer>
           )}
         </ComponentStatesTable>
       </StaticStates>

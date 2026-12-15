@@ -28,7 +28,7 @@ export const segmentedControlListStencil = createStencil({
     border: `0 solid ${system.color.border.transparent}`,
     borderRadius: system.shape.full,
     padding: system.padding.xxs,
-    gridGap: system.gap.xs,
+    gap: system.gap.xs,
   },
   modifiers: {
     size: {
@@ -40,7 +40,6 @@ export const segmentedControlListStencil = createStencil({
       },
       small: {
         padding: base.size25,
-        gap: base.size25,
       },
     },
     orientation: {

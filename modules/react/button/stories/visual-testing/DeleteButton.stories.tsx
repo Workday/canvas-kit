@@ -9,8 +9,8 @@ import {
 } from '@workday/canvas-kit-react/testing';
 import {trashIcon} from '@workday/canvas-system-icons-web';
 
-import {customColorTheme} from '../../../../../utils/storybook';
-import {Container, stateTableColumnProps} from './utils';
+import {TestCellContainer, customColorTheme} from '../../../../../utils/storybook';
+import {stateTableColumnProps} from './utils';
 
 export default {
   title: 'Testing/Buttons/Button/Delete Button',
@@ -22,8 +22,14 @@ export default {
   },
 };
 
-const DeleteButtonTest = (props: {theme?: PartialEmotionCanvasTheme}) => (
-  <StaticStates theme={props.theme}>
+const DeleteButtonTest = ({
+  darkMode,
+  theme,
+}: {
+  theme?: PartialEmotionCanvasTheme;
+  darkMode?: boolean;
+}) => (
+  <StaticStates theme={theme}>
     <ComponentStatesTable
       rowProps={permutateProps(
         {
@@ -53,9 +59,9 @@ const DeleteButtonTest = (props: {theme?: PartialEmotionCanvasTheme}) => (
       columnProps={stateTableColumnProps}
     >
       {props => (
-        <Container>
+        <TestCellContainer darkMode={darkMode} centerize>
           <DeleteButton {...props}>Test</DeleteButton>
-        </Container>
+        </TestCellContainer>
       )}
     </ComponentStatesTable>
   </StaticStates>
@@ -67,4 +73,8 @@ export const DeleteButtonStates = {
 
 export const DeleteButtonThemedStates = {
   render: () => <DeleteButtonTest theme={{canvas: customColorTheme}} />,
+};
+
+export const DeleteButtonStatesInDarkMode = {
+  render: () => <DeleteButtonTest darkMode />,
 };

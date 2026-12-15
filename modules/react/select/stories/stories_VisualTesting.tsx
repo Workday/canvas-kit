@@ -9,7 +9,11 @@ import {
 } from '@workday/canvas-kit-react/testing';
 import {px2rem} from '@workday/canvas-kit-styling';
 
-import {customColorTheme, withSnapshotsEnabled} from '../../../../utils/storybook';
+import {
+  TestCellContainer,
+  customColorTheme,
+  withSnapshotsEnabled,
+} from '../../../../utils/storybook';
 
 export default withSnapshotsEnabled({
   title: 'Testing/Inputs/Select',
@@ -42,6 +46,9 @@ export const SelectStates = () => {
           {label: 'Default', props: {}},
           {label: 'Caution', props: {error: 'caution'}},
           {label: 'Error', props: {error: 'error'}},
+          {label: 'Default (Dark Mode)', props: {darkMode: true}},
+          {label: 'Caution (Dark Mode)', props: {error: 'caution', darkMode: true}},
+          {label: 'Error (Dark Mode)', props: {error: 'error', darkMode: true}},
         ]}
         columnProps={permutateProps(
           {
@@ -63,22 +70,24 @@ export const SelectStates = () => {
           }
         )}
       >
-        {props => (
-          <FormField>
-            <FormField.Label>Contact</FormField.Label>
-            <Select items={options} nonInteractiveIds={disabledItems}>
-              <FormField.Input as={Select.Input} {...props} id="contact-select" />
-              <Select.Popper>
-                <Select.Card cs={{maxHeight: px2rem(200)}}>
-                  <Select.List>
-                    {item => {
-                      return <Select.Item aria-disabled={item.disabled}>{item.id}</Select.Item>;
-                    }}
-                  </Select.List>
-                </Select.Card>
-              </Select.Popper>
-            </Select>
-          </FormField>
+        {({darkMode, ...props}) => (
+          <TestCellContainer darkMode={darkMode}>
+            <FormField>
+              <FormField.Label>Contact</FormField.Label>
+              <Select items={options} nonInteractiveIds={disabledItems}>
+                <FormField.Input as={Select.Input} {...props} id="contact-select" />
+                <Select.Popper>
+                  <Select.Card cs={{maxHeight: px2rem(200)}}>
+                    <Select.List>
+                      {item => {
+                        return <Select.Item aria-disabled={item.disabled}>{item.id}</Select.Item>;
+                      }}
+                    </Select.List>
+                  </Select.Card>
+                </Select.Popper>
+              </Select>
+            </FormField>
+          </TestCellContainer>
         )}
       </ComponentStatesTable>
     </StaticStates>
@@ -93,25 +102,30 @@ export const SelectOpenMenuStates = () => {
           {label: 'Default', props: {}},
           {label: 'Caution', props: {error: 'caution'}},
           {label: 'Error', props: {error: 'error'}},
+          {label: 'Default (Dark Mode)', props: {darkMode: true}},
+          {label: 'Caution (Dark Mode)', props: {error: 'caution', darkMode: true}},
+          {label: 'Error (Dark Mode)', props: {error: 'error', darkMode: true}},
         ]}
         columnProps={[{label: 'Default', props: {}}]}
       >
-        {props => (
-          <FormField cs={{marginBlockEnd: px2rem(250)}}>
-            <FormField.Label>Contact</FormField.Label>
-            <Select items={options} nonInteractiveIds={disabledItems} initialVisibility="visible">
-              <FormField.Input as={Select.Input} {...props} id="contact-select" />
-              <Select.Popper>
-                <Select.Card cs={{maxHeight: px2rem(200)}}>
-                  <Select.List>
-                    {item => {
-                      return <Select.Item aria-disabled={item.disabled}>{item.id}</Select.Item>;
-                    }}
-                  </Select.List>
-                </Select.Card>
-              </Select.Popper>
-            </Select>
-          </FormField>
+        {({darkMode, ...props}) => (
+          <TestCellContainer darkMode={darkMode}>
+            <FormField cs={{marginBlockEnd: px2rem(250)}}>
+              <FormField.Label>Contact</FormField.Label>
+              <Select items={options} nonInteractiveIds={disabledItems} initialVisibility="visible">
+                <FormField.Input as={Select.Input} {...props} id="contact-select" />
+                <Select.Popper>
+                  <Select.Card cs={{maxHeight: px2rem(200)}}>
+                    <Select.List>
+                      {item => {
+                        return <Select.Item aria-disabled={item.disabled}>{item.id}</Select.Item>;
+                      }}
+                    </Select.List>
+                  </Select.Card>
+                </Select.Popper>
+              </Select>
+            </FormField>
+          </TestCellContainer>
         )}
       </ComponentStatesTable>
     </StaticStates>
