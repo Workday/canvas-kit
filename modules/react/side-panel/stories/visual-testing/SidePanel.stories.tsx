@@ -2,7 +2,6 @@ import React from 'react';
 
 import {SidePanel} from '@workday/canvas-kit-react/side-panel';
 import {ComponentStatesTable, StaticStates} from '@workday/canvas-kit-react/testing';
-import {cssVar} from '@workday/canvas-kit-styling';
 import {system} from '@workday/canvas-tokens-web';
 
 import {TestCellContainer} from '../../../../../utils/storybook';

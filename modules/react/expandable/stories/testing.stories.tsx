@@ -1,5 +1,3 @@
-import {Meta} from '@storybook/react';
-
 import {CanvasProvider} from '@workday/canvas-kit-react/common';
 import {useDisclosureModel} from '@workday/canvas-kit-react/disclosure';
 import {Expandable} from '@workday/canvas-kit-react/expandable';

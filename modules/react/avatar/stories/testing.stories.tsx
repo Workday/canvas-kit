@@ -2,8 +2,6 @@ import React from 'react';
 
 import {Avatar} from '@workday/canvas-kit-react/avatar';
 import {ComponentStatesTable, StaticStates} from '@workday/canvas-kit-react/testing';
-import {createStyles} from '@workday/canvas-kit-styling';
-import {system} from '@workday/canvas-tokens-web';
 
 import {TestCellContainer} from '../../../../utils/storybook';
 

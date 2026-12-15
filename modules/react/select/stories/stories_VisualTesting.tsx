@@ -1,7 +1,7 @@
 import * as React from 'react';
 
 import {FormField} from '@workday/canvas-kit-react/form-field';
-import {Select, useSelectModel} from '@workday/canvas-kit-react/select';
+import {Select} from '@workday/canvas-kit-react/select';
 import {
   ComponentStatesTable,
   StaticStates,

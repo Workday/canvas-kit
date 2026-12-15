@@ -9,7 +9,6 @@ import {
   permutateProps,
 } from '@workday/canvas-kit-react/testing';
 import {createStyles, px2rem} from '@workday/canvas-kit-styling';
-import {brand} from '@workday/canvas-tokens-web';
 
 import {TestCellContainer, customColorTheme} from '../../../../utils/storybook';
 

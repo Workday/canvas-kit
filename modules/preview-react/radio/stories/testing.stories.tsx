@@ -10,7 +10,7 @@ import {
 import {cssVar} from '@workday/canvas-kit-styling';
 import {system} from '@workday/canvas-tokens-web';
 
-import {customColorTheme} from '../../../../utils/storybook';
+import {TestCellContainer, customColorTheme} from '../../../../utils/storybook';
 
 const hintText = 'Helpful text goes here.';
 const hintId = 'error-desc-id';
@@ -42,42 +42,42 @@ const testGroup = (
   </FormFieldGroup.List>
 );
 
-export const RadioStates = {
-  render: () => {
-    return (
-      <div>
-        <StaticStates>
-          <ComponentStatesTable
-            rowProps={permutateProps({
-              checked: [
-                {value: true, label: 'Checked'},
-                {value: false, label: 'Unchecked'},
+const RadioStatesTest = ({darkMode}: {darkMode?: boolean}) => {
+  return (
+    <div>
+      <StaticStates>
+        <ComponentStatesTable
+          rowProps={permutateProps({
+            checked: [
+              {value: true, label: 'Checked'},
+              {value: false, label: 'Unchecked'},
+            ],
+          })}
+          columnProps={permutateProps(
+            {
+              className: [
+                {label: 'Default', value: ''},
+                {label: 'Hover', value: 'hover'},
+                {label: 'Focus', value: 'focus'},
+                {label: 'Focus Hover', value: 'focus hover'},
+                {label: 'Active', value: 'active'},
+                {label: 'Active Hover', value: 'active hover'},
               ],
-            })}
-            columnProps={permutateProps(
-              {
-                className: [
-                  {label: 'Default', value: ''},
-                  {label: 'Hover', value: 'hover'},
-                  {label: 'Focus', value: 'focus'},
-                  {label: 'Focus Hover', value: 'focus hover'},
-                  {label: 'Active', value: 'active'},
-                  {label: 'Active Hover', value: 'active hover'},
-                ],
-                disabled: [
-                  {label: '', value: false},
-                  {label: 'Disabled', value: true},
-                ],
-              },
-              props => {
-                if (props.disabled && !['', 'hover'].includes(props.className)) {
-                  return false;
-                }
-                return true;
+              disabled: [
+                {label: '', value: false},
+                {label: 'Disabled', value: true},
+              ],
+            },
+            props => {
+              if (props.disabled && !['', 'hover'].includes(props.className)) {
+                return false;
               }
-            )}
-          >
-            {props => (
+              return true;
+            }
+          )}
+        >
+          {props => (
+            <TestCellContainer darkMode={darkMode}>
               <RadioGroup>
                 <RadioGroup.RadioButton disabled={props.disabled} {...props}>
                   Email
@@ -86,35 +86,37 @@ export const RadioStates = {
                   Phone
                 </RadioGroup.RadioButton>
               </RadioGroup>
-            )}
-          </ComponentStatesTable>
-        </StaticStates>
-        <h3>Radio Group</h3>
-        <StaticStates>
-          <ComponentStatesTable
-            rowProps={permutateProps({
-              error: [
-                {value: undefined, label: 'No Error'},
-                {value: 'caution', label: 'Caution'},
-                {value: 'error', label: 'Error'},
-              ],
-            })}
-            columnProps={[
-              {
-                label: 'Horizontal Start',
-                props: {label: 'Contact', labelPosition: 'horizontalStart'},
-              },
-              {
-                label: 'Top Label',
-                props: {label: 'Contact', labelPosition: 'vertical'},
-              },
-              {
-                label: 'Horizontal End',
-                props: {label: 'Contact', labelPosition: 'horizontalEnd'},
-              },
-            ]}
-          >
-            {props => (
+            </TestCellContainer>
+          )}
+        </ComponentStatesTable>
+      </StaticStates>
+      <h3>Radio Group</h3>
+      <StaticStates>
+        <ComponentStatesTable
+          rowProps={permutateProps({
+            error: [
+              {value: undefined, label: 'No Error'},
+              {value: 'caution', label: 'Caution'},
+              {value: 'error', label: 'Error'},
+            ],
+          })}
+          columnProps={[
+            {
+              label: 'Horizontal Start',
+              props: {label: 'Contact', labelPosition: 'horizontalStart'},
+            },
+            {
+              label: 'Top Label',
+              props: {label: 'Contact', labelPosition: 'vertical'},
+            },
+            {
+              label: 'Horizontal End',
+              props: {label: 'Contact', labelPosition: 'horizontalEnd'},
+            },
+          ]}
+        >
+          {props => (
+            <TestCellContainer darkMode={darkMode}>
               <FormFieldGroup id={hintId} orientation={props.labelPosition} error={props.error}>
                 <FormFieldGroup.Label>{props.label}</FormFieldGroup.Label>
                 <FormFieldGroup.Field>
@@ -124,27 +126,29 @@ export const RadioStates = {
                   </FormFieldGroup.Hint>
                 </FormFieldGroup.Field>
               </FormFieldGroup>
-            )}
-          </ComponentStatesTable>
-        </StaticStates>
-        <h3>Radio Group (grow)</h3>
-        <StaticStates>
-          <ComponentStatesTable
-            rowProps={permutateProps({
-              error: [
-                {value: undefined, label: 'No Error'},
-                {value: 'caution', label: 'Caution'},
-                {value: 'error', label: 'Error'},
-              ],
-            })}
-            columnProps={[
-              {
-                label: 'Grow',
-                props: {label: 'Contact', grow: true},
-              },
-            ]}
-          >
-            {props => (
+            </TestCellContainer>
+          )}
+        </ComponentStatesTable>
+      </StaticStates>
+      <h3>Radio Group (grow)</h3>
+      <StaticStates>
+        <ComponentStatesTable
+          rowProps={permutateProps({
+            error: [
+              {value: undefined, label: 'No Error'},
+              {value: 'caution', label: 'Caution'},
+              {value: 'error', label: 'Error'},
+            ],
+          })}
+          columnProps={[
+            {
+              label: 'Grow',
+              props: {label: 'Contact', grow: true},
+            },
+          ]}
+        >
+          {props => (
+            <TestCellContainer darkMode={darkMode}>
               <FormFieldGroup id={hintId} orientation={'vertical'} error={props.error}>
                 <FormFieldGroup.Label>{props.label}</FormFieldGroup.Label>
                 <FormFieldGroup.Field>
@@ -154,41 +158,54 @@ export const RadioStates = {
                   </FormFieldGroup.Hint>
                 </FormFieldGroup.Field>
               </FormFieldGroup>
-            )}
-          </ComponentStatesTable>
-        </StaticStates>
-        <h3>RadioGroup (wrapping)</h3>
-        <div
-          style={{
-            maxWidth: 480,
-            display: 'flex',
-            flexDirection: 'column',
-            gap: cssVar(system.gap.lg),
-          }}
-        >
-          <FormFieldGroup orientation="horizontalStart">
-            <FormFieldGroup.Label>
-              Really long label. Really long label. Really long label. Really long label. Really
-              long label. Really long label.
-            </FormFieldGroup.Label>
-            <FormFieldGroup.Field>{testGroup}</FormFieldGroup.Field>
-          </FormFieldGroup>
-          <FormFieldGroup>
-            <FormFieldGroup.Label>
-              Really long label. Really long label. Really long label. Really long label. Really
-              long label. Really long label. Really long label. Really long label. Really long
-              label. Really long label. Really long label. Really long label. Really long label.
-              Really long label. Really long label. Really long label. Really long label. Really
-              long label. Really long label. Really long label. Really long label. Really long
-              label. Really long label. Really long label. Really long label. Really long label.
-            </FormFieldGroup.Label>
-            <FormFieldGroup.Field>{testGroup}</FormFieldGroup.Field>
-          </FormFieldGroup>
-        </div>
-      </div>
-    );
-  },
+            </TestCellContainer>
+          )}
+        </ComponentStatesTable>
+      </StaticStates>
+      {!darkMode && (
+        <>
+          <h3>RadioGroup (wrapping)</h3>
+          <div
+            style={{
+              maxWidth: 480,
+              display: 'flex',
+              flexDirection: 'column',
+              gap: cssVar(system.gap.lg),
+            }}
+          >
+            <FormFieldGroup orientation="horizontalStart">
+              <FormFieldGroup.Label>
+                Really long label. Really long label. Really long label. Really long label. Really
+                long label. Really long label.
+              </FormFieldGroup.Label>
+              <FormFieldGroup.Field>{testGroup}</FormFieldGroup.Field>
+            </FormFieldGroup>
+            <FormFieldGroup>
+              <FormFieldGroup.Label>
+                Really long label. Really long label. Really long label. Really long label. Really
+                long label. Really long label. Really long label. Really long label. Really long
+                label. Really long label. Really long label. Really long label. Really long label.
+                Really long label. Really long label. Really long label. Really long label. Really
+                long label. Really long label. Really long label. Really long label. Really long
+                label. Really long label. Really long label. Really long label. Really long label.
+              </FormFieldGroup.Label>
+              <FormFieldGroup.Field>{testGroup}</FormFieldGroup.Field>
+            </FormFieldGroup>
+          </div>
+        </>
+      )}
+    </div>
+  );
 };
+
+export const RadioStates = {
+  render: () => <RadioStatesTest />,
+};
+
+export const RadioStatesInDarkMode = {
+  render: () => <RadioStatesTest darkMode />,
+};
+
 export const InverseRadioStates = {
   render: () => (
     <div>
@@ -224,13 +241,7 @@ export const InverseRadioStates = {
           )}
         >
           {({disabled, ...props}) => (
-            <div
-              style={{
-                backgroundColor: cssVar(system.color.surface.contrast.default),
-                padding: cssVar(system.padding.sm),
-                borderRadius: cssVar(system.shape.sm),
-              }}
-            >
+            <TestCellContainer variant="inverse">
               <RadioGroup>
                 <RadioGroup.Label disabled={disabled} variant="inverse">
                   <RadioGroup.Label.Input {...props} />
@@ -241,7 +252,7 @@ export const InverseRadioStates = {
                   <RadioGroup.Label.Text>Phone</RadioGroup.Label.Text>
                 </RadioGroup.Label>
               </RadioGroup>
-            </div>
+            </TestCellContainer>
           )}
         </ComponentStatesTable>
       </StaticStates>
