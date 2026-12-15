@@ -1,5 +1,6 @@
 import {serializeStyles as serializedStylesEmotion} from '@emotion/serialize';
 import crypto from 'node:crypto';
+import path from 'node:path';
 import {compile, serialize} from 'stylis';
 import ts from 'typescript';
 
@@ -97,7 +98,11 @@ export function serializeStyles(
  * Generate a deterministic hash that is unique to the seed +
  */
 export function getHash(node: ts.Node, context: TransformerContext) {
-  const content = context.seed + node.getStart() + node.getEnd();
+  const file = path
+    .relative(process.cwd(), node.getSourceFile().fileName)
+    .split(path.sep)
+    .join('/');
+  const content = `${context.seed}:${file}:${node.getStart()}:${node.getEnd()}`;
   // Convert content to a sha256 hash and then convert to a base36 number for better compression
   return Number(
     `0x${crypto.createHash('sha256').update(content).digest('hex').slice(0, 7)}`
