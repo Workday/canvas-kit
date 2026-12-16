@@ -120,7 +120,7 @@ tokens with the fallback being `brand.primary.**`.
 
 The primary accessibility goal is a visible, programmatically determinable name on a native control that performs an in-page action (submit, open, dismiss, and similar). This page covers **`PrimaryButton`**, **`SecondaryButton`**, **`TertiaryButton`**, and **`DeleteButton`**.
 
-Use [Hyperlink](/components/hyperlink/) when the control navigates to another URL or in-page location.
+Use [Hyperlink](/components/buttons/hyperlink/) when the control navigates to another URL or in-page location.
 
 For [Toolbar](/components/buttons/toolbar/) icon and dropdown controls, see that component’s documentation. For a control that opens a menu, dialog, or expandable, see [Menu accessibility](/components/popups/menu/#accessibility), [Dialog accessibility](/components/popups/dialog/#accessibility), and [Expandable accessibility](/components/containers/expandable/#accessibility).
 
@@ -194,7 +194,7 @@ Required in application code for an accessible button. Rows marked _(conditional
 | Menu trigger _(conditional)_           | Compose **`Menu`** with **`Menu.Target as={PrimaryButton}`** (**`Menu.Target`** defaults to **`SecondaryButton`**). Context menus: **`Menu.ContextTarget`**. See [Menu accessibility](/components/popups/menu/#accessibility) and **Menu trigger composition** below          |
 | Related button groups _(conditional)_  | Semantic grouping (`<ul>` / `<li>` or `<fieldset>` / `<legend>`) when several buttons share one question or legend; each control still needs its own accessible name  |
 | Disabled _(conditional)_               | Native **`disabled`** on the variant button when the spec marks the action unavailable  |
-| Navigation _(conditional)_           | [Hyperlink](/components/hyperlink/) instead of a variant button when the action is navigation  |
+| Navigation _(conditional)_           | [Hyperlink](/components/buttons/hyperlink/) instead of a variant button when the action is navigation  |
 | Programmatic focus _(conditional)_     | `ref` on the variant button and `focus()` only when the product must move focus after an action—omit by default  |
 
 **Menu trigger composition** _(conditional)_:
@@ -222,7 +222,7 @@ Do **not** generate code that does the following (see **Accessibility Requiremen
 to supply instead):
 
 - Use a `<div>`, `<span>`, `role="button"`, or other non-`<button>` with `onClick`, or suppress <kbd>Enter</kbd> / <kbd>Space</kbd> on a control that should act as a button—use **`PrimaryButton`**, **`SecondaryButton`**, **`TertiaryButton`**, or **`DeleteButton`** for native keyboard and assistive technology behavior
-- Use a variant button when the action is URL navigation—use [Hyperlink](/components/hyperlink/)
+- Use a variant button when the action is URL navigation—use [Hyperlink](/components/buttons/hyperlink/)
 - Leave icon-only buttons unnamed, rely on the icon alone, use **`Tooltip`** with `type="muted"`, or use **`aria-label`** when the spec allows **`Tooltip`** with `type="label"`—see **Icon-only name**
 - Nest a variant button inside **`Menu.Target`**, or hand-set **`aria-haspopup`** or **`aria-expanded`** when **`Menu.Target`**, **`Expandable.Target`**, or **`Dialog.Target`** owns that state—use **`Menu.Target as={…}`** (and the matching popup docs) instead
 - Set **`aria-pressed`** on one-shot actions (Save, Delete, Open) or on buttons whose visible label changes with state (for example Mute/Unmute)—see **Toggle pressed state**
