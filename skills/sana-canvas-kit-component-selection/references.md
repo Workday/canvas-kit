@@ -57,8 +57,7 @@ Never `@workday/canvas-kit-react/tokens`. Individual deprecated paths (`system.s
 ## How to verify in source
 
 **With the Canvas Kit MCP:** `get-canvas-component` (exports/props) and `validate-canvas-tokens`
-(token keys; only a few `system.space.*` keys are currently flagged as deprecated — cross-check with
-`docs://tokens/v4/v4.4-token-reference`). **Without it:**
+(token keys, deprecation, and replacement). **Without it:**
 
 ```bash
 # Export deprecation

@@ -213,6 +213,28 @@ test('enrichTokenValidation reports deprecated system.space.x4 with replacement'
   assert.equal(enriched.replacedBy, 'system.gap.md');
 });
 
+test('enrichTokenValidation uses the catalog deprecation replacement', () => {
+  const projectContext = buildProjectContext(null, 'none', '16.0.8');
+  const enriched = enrichTokenValidation(
+    {
+      key: 'system.color.bg.primary.default',
+      namespace: 'system',
+      value: 'var(--cnvs-base-palette-blue-600)',
+      type: 'color',
+      channel: 'production',
+      theme: 'canvas',
+      deprecated: true,
+      deprecationMessage: 'Use sys.color.brand.accent.primary instead',
+      replacedBy: 'system.color.brand.accent.primary',
+      aliases: [],
+    },
+    projectContext
+  );
+
+  assert.equal(enriched.deprecated, true);
+  assert.equal(enriched.replacedBy, 'system.color.brand.accent.primary');
+});
+
 test('verifyComponentAvailability flags missing preview package with fallback', () => {
   const previewStatusIndicator = {
     name: 'StatusIndicator',

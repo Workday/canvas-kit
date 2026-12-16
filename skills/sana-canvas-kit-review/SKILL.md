@@ -88,21 +88,19 @@ pre-existing debt that isn't this change's responsibility (mention it separately
 `{"filePath": "<changed file>", "projectPath": "<repo root>"}`. It reports:
 
 - `@workday/canvas-*` imports that don't resolve in the project's `node_modules`
-- imports of components the MCP catalog marks deprecated (e.g. `@workday/canvas-kit-react/layout`
-  for Box/Flex/Grid, Main `…/switch`, Main `…/radio`, Main `…/status-indicator`)
+- imports of deprecated components (e.g. Main `…/switch`, Main `…/radio`, Main
+  `…/status-indicator`) and deprecated named exports (e.g. `AccentIcon` from `…/icon`), including
+  imports split across lines
+- deprecated tokens (`system.space.*`, `system.color.text|icon|bg.*`, …) with the replacement from
+  the token package's JSDoc
 - raw hex colors
 - token keys not in the catalog (`invented-identifier` — also how `system.legacy.*` shows up) or
   not found in the installed `@workday/canvas-tokens-web` (`unverified-token`)
 
 Send any token keys you're unsure about to `validate-canvas-tokens`. **Still run the grep checklist.**
-`validate-canvas-code` does **not** check:
-
-- style props, JSX layout primitives, `cs` arrays, `mergeStyles`, render-time
-  `createStyles`/`createStencil`, focus-suppression helpers, or deprecated props like `isDisabled`
-- deprecated token families (`system.space.*`, `system.color.text|icon|bg.*`) — the current
-  catalog marks no token as deprecated, so these pass as valid
-- multi-line `import {…}` statements — it reads files one line at a time, so wrapped imports are
-  skipped
+`validate-canvas-code` does **not** check style props, `Box`/`Flex`/`Grid` usage, `cs` arrays,
+`mergeStyles`, render-time `createStyles`/`createStencil`, focus-suppression helpers, barrel or
+`@workday/canvas-kit-react/tokens` imports, or deprecated props like `isDisabled`.
 
 **Without it:** use the grep checklist only (it includes a raw-hex fallback).
 
@@ -218,7 +216,7 @@ Version context: Canvas Kit <X> (current/older), tokens-web <Y>
 - ❌ Running this skill without first getting version context (`get-canvas-project-context` or
   `/sana-canvas-kit-version`)
 - ❌ Treating a clean `validate-canvas-code` result as a pass — it skips style props, layout
-  primitives, deprecated token families, and multi-line imports
+  primitives, deprecated props, and barrel imports
 
 ## Decision guide
 

@@ -14,6 +14,7 @@ import packageJson from '../package.json';
 import {
   ACCESSIBILITY_COMPONENTS,
   ACCESSIBILITY_SCENARIOS,
+  getStorySlugForAccessibilityComponent,
   resolveAccessibilityScenarioSlugs,
 } from './accessibility-enums';
 import {loadCatalogBundle} from './catalog-loader';
@@ -131,15 +132,15 @@ export function getServer() {
       slug: 'windows-high-contrast',
     },
     'accessibility/tables/WithFormFields.mdx': {
-      title: 'Canvas Kit Form Accessibility',
+      title: 'Canvas Kit Form Fields in Tables Accessibility',
       description:
-        'Guidance from existing Canvas Kit accessibility documentation for form fields in table contexts.',
+        'Guidance from existing Canvas Kit accessibility documentation for form fields in table contexts. For standalone form components, read the component accessibility documentation.',
       slug: 'forms',
     },
-    'accessibility/WindowsHighContrastThemes.mdx#color-contrast': {
+    'tokens/color-contrast.md': {
       title: 'Canvas Kit Color Contrast Accessibility',
       description:
-        'Guidance from existing Canvas Kit accessibility documentation for contrast-sensitive UI behavior in high contrast themes.',
+        'WCAG contrast requirements for Canvas color pairings (4.5:1 text, 3:1 non-text) and the token step-difference framework for choosing accessible foreground/background combinations.',
       slug: 'color-contrast',
     },
   };
@@ -155,9 +156,7 @@ export function getServer() {
 
   function getAccessibilityResource(fileEntry: string | {source: string; slug: string}) {
     const entry = getAccessibilityFileEntry(fileEntry);
-    const metadataKey =
-      entry.slug === 'color-contrast' ? `${entry.source}#color-contrast` : entry.source;
-    const metadata = accessibilityResourceMetadata[metadataKey];
+    const metadata = accessibilityResourceMetadata[entry.source];
     if (!metadata) {
       throw new Error(`${entry.source} is not a valid accessibility resource`);
     }
@@ -621,7 +620,7 @@ Start with docs://tokens/v4/v4.4-token-reference for the current v4.4 token surf
 Use this tool when:
 - Choosing current system tokens (surface.*, fg.*, border.*, accent.*, brand.*)
 - Enabling the Sana Canvas theme (css/sana/_variables.css + data-theme="sana-canvas")
-- Migrating deprecated tokens (bg.* → surface.*, text.* → fg.*, icon.* → fg.*, space.x* → padding/gap)
+- Migrating deprecated tokens (bg.* → surface.* / brand.accent.* / brand.surface.* / accent.* by role, text.* → fg.*, icon.* → fg.*, space.x* → padding/gap)
 - Understanding t-shirt size scales for shape, size, padding, and gap
 - Finding historical migration guides (v2→v3, v3→v4, v13→v14)
 
@@ -821,19 +820,20 @@ Returns links to token documentation including the v4.4 current-state reference,
         };
       });
 
-      const componentStory = component ? stories[component] : null;
+      const storySlug = component ? getStorySlugForAccessibilityComponent(component) : null;
+      const componentStory = storySlug ? stories[storySlug] : null;
       const exampleDocumentation =
-        component && componentStory?.mdxProse
+        storySlug && componentStory?.mdxProse
           ? {
-              uri: `docs://examples/${component}`,
+              uri: `docs://examples/${storySlug}`,
               title: `${componentStory.title} Documentation & Sample Code`,
               description: `Documentation and code examples for ${componentStory.title}.`,
             }
           : null;
       const componentAccessibilityDocumentation =
-        component && componentStory?.accessibilityProse?.trim()
+        storySlug && componentStory?.accessibilityProse?.trim()
           ? {
-              uri: `docs://examples/${component}/accessibility`,
+              uri: `docs://examples/${storySlug}/accessibility`,
               title: `${componentStory.title} Accessibility Guidance`,
               description: `Accessibility section extracted from the ${componentStory.title} component documentation. Guidance only; this is not automated accessibility validation.`,
             }

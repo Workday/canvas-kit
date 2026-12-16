@@ -45,13 +45,13 @@ with `docs://tokens/v4/v4.4-token-reference`.
 4. **Pick color by role, then pair by role** — don't pick a foreground/background combination by
    eyeballing contrast; use the pairing rules below so contrast is guaranteed.
 5. **Never use internal namespaces** in application code — see [Off-limits](#off-limits).
-6. **Verify paths.** **With the Canvas Kit MCP:** pass `system.*` paths to `validate-canvas-tokens`
-   to catch non-existent or group paths (it indexes CSS-variable-style keys, so JS `base.*` names
-   like `base.size150` report "invalid" — ignore that for `base.*`). **Without it:** check the
-   installed package. Either way, the MCP token catalog has **no deprecation data** (only
-   `system.space.x2|x4|x6|x8` get a hard-coded replacement hint), so `@deprecated`
-   JSDoc in the installed `node_modules` package is the only deprecation check — and it always wins
-   over static tables. See [Verify deprecated paths](#verify-deprecated-paths).
+6. **Verify paths.** **With the Canvas Kit MCP:** pass `system.*` paths to `validate-canvas-tokens`.
+   It catches non-existent or group paths and reports `deprecated` plus `replacedBy` (taken from the
+   token package's `@deprecated` JSDoc). It indexes CSS-variable-style keys, so JS `base.*` names
+   like `base.size150` report "invalid" — ignore that for `base.*`. **Without it:** check the
+   installed package. The installed `@deprecated` JSDoc always wins over static tables, and over the
+   MCP catalog if the installed tokens version differs from the one the catalog was built from. See
+   [Verify deprecated paths](#verify-deprecated-paths).
 
 ## Namespaces
 
@@ -309,7 +309,7 @@ Do not compose `system.size` with `base.size` via `calc.add`.
 - [ ] Prefer system.* over base.*
 - [ ] Picking a color pair? Use a semantic pair from the table above, not a free combination
 - [ ] Path exists? (MCP validate-canvas-tokens for system.*, or check the installed package)
-- [ ] Path NOT @deprecated in the installed package (required — the MCP does not report this)
+- [ ] Path NOT @deprecated (MCP validate-canvas-tokens, or the installed package's JSDoc)
 - [ ] Apply via createStyles/createStencil (/sana-canvas-kit-styling)
 - [ ] Verify changed files (below)
 ```
@@ -317,11 +317,11 @@ Do not compose `system.size` with `base.size` via `calc.add`.
 ### Verify deprecated paths
 
 **With the Canvas Kit MCP:** run `validate-canvas-code` with `filePath` on each changed file. It
-flags non-existent tokens, raw hex colors, and unresolvable/deprecated Canvas imports. It does
-**not** flag deprecated tokens (the catalog has no deprecation data), and it may report JS-style
+flags deprecated tokens (with the replacement from the token package's JSDoc), non-existent
+tokens, raw hex colors, and unresolvable or deprecated Canvas imports. It may report JS-style
 `base.*` names (`base.size150`) and `system.type.*` spreads as unknown — confirm those manually.
 
-**Without it — and always, for deprecations:**
+**Without it** (or when the installed tokens version differs from the MCP catalog's):
 
 ```bash
 node -p "require('@workday/canvas-tokens-web/package.json').version"
@@ -382,5 +382,5 @@ Not on current generation?        → MCP get-canvas-upgrade-path, or /sana-canv
 - Component usage/dos-donts (choosing *which* component before styling it): `/sana-canvas-kit-design-principles`
 - MCP: `get-canvas-kit-tokens` → `docs://tokens/v4/v4.4-token-reference`, `docs://tokens/color-contrast`
   (where any doc disagrees with the installed package's `@deprecated` JSDoc, the JSDoc wins)
-- MCP checks: `validate-canvas-tokens` (path existence), `validate-canvas-code` (tokens, hex, imports) —
-  neither reports deprecated tokens yet
+- MCP checks: `validate-canvas-tokens` (path existence, deprecation, replacement),
+  `validate-canvas-code` (deprecated and unknown tokens, hex, imports)

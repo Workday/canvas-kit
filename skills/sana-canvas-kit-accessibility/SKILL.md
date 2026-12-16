@@ -280,14 +280,11 @@ Also returns `docs://examples/{component}` and `docs://examples/{component}/acce
 available. Prefer component accessibility sections for implementation-specific rules.
 
 Common scenarios: `overview`, `popups`, `tables`, `aria-live`, `page-structure`, `headers`,
-`side-panel`, `windows-high-contrast`. Two scenarios don't return what their names suggest:
+`side-panel`, `windows-high-contrast`, `color-contrast` (WCAG ratios and token pairings). `forms`
+is the *form fields inside tables* pattern — for general form guidance use
+`{"component": "form-field"}`.
 
-- `forms` returns the *table with form fields* pattern — for general form guidance use
-  `{"component": "form-field"}`
-- `color-contrast` currently returns the same Windows High Contrast doc as `windows-high-contrast` —
-  for contrast ratios use `get-canvas-kit-tokens` → `docs://tokens/color-contrast`
-
-Full slug lists and known gaps: [references.md](references.md).
+Full slug lists: [references.md](references.md).
 
 ## Anti-patterns
 

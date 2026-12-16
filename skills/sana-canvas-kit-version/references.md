@@ -38,7 +38,7 @@ node -p "require('@workday/canvas-expressive-icons-web/package.json').version" 2
 
 ## MCP tools
 
-- `get-canvas-upgrade-path` — guide URIs scoped to installed → target major. Its `codemods` field is
-  currently wrong; use `/sana-canvas-kit-migration` for codemod commands.
+- `get-canvas-upgrade-path` — guide URIs and per-major codemod commands scoped to installed → target
+  major. One-time codemods (`v14-tokens`, `v14.1`, …) are in `/sana-canvas-kit-migration`.
 - `get-canvas-kit-upgrade-guides` — resource links (`docs://upgrade-guides/{N}.0-UPGRADE-GUIDE`) for
   v9 through v16, plus `docs://llm-style-props-migration` and `docs://theming`.

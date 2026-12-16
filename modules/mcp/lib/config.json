@@ -91,7 +91,7 @@
       "slug": "forms"
     },
     {
-      "source": "accessibility/WindowsHighContrastThemes.mdx",
+      "source": "tokens/color-contrast.md",
       "slug": "color-contrast"
     }
   ]

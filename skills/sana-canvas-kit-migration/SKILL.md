@@ -33,8 +33,9 @@ How to apply styles after migration → `/sana-canvas-kit-styling`. Leftover dep
 For the full codemod command list, see [references.md](references.md). For upgrade-guide prose:
 **With the Canvas Kit MCP:** call `get-canvas-upgrade-path` (guides for your installed → target
 range) or `get-canvas-kit-upgrade-guides` (all), then read `docs://upgrade-guides/{N}.0-UPGRADE-GUIDE`.
-Take codemod commands from this skill, not from `get-canvas-upgrade-path`'s `codemods` field (it
-currently emits an invalid command). **Without it:**
+Its `codemods` field lists the per-major commands in order; add the one-time codemods
+(`v14-tokens`, `v14.1`, `v15-icons`, `icon-migration`) from this skill when they apply.
+**Without it:**
 `https://raw.githubusercontent.com/Workday/canvas-kit/master/modules/docs/mdx/{N}.0-UPGRADE-GUIDE.mdx`.
 
 ## Hard rules
@@ -51,7 +52,7 @@ currently emits an invalid command). **Without it:**
 
 ```
 - [ ] Record installed versions (canvas-kit-react, canvas-tokens-web, canvas-system-icons-web)
-- [ ] (MCP) get-canvas-upgrade-path → list of upgrade guides to read
+- [ ] (MCP) get-canvas-upgrade-path → upgrade guides to read and per-major codemods
 - [ ] Bump package.json dependencies to the target version (one major at a time)
 - [ ] Install with the project's package manager
 - [ ] Run npx @workday/canvas-kit-codemod@16 v<N> [path] for each major in the chain
@@ -173,7 +174,7 @@ For Sana theme setup, fonts, and component visual changes, see the v16 upgrade g
 
 ```
 Which major am I on?              → get-canvas-project-context (MCP) or node -p require('.../package.json').version
-Which guides apply?               → get-canvas-upgrade-path (MCP; ignore its codemods field)
+Which guides apply?               → get-canvas-upgrade-path (MCP; also lists per-major codemods)
 Upgrading one major?              → bump deps → codemod v<N> → upgrade guide checklist
 Crossing token system boundary?   → v14-tokens (then /sana-canvas-kit-tokens for leftovers)
 Crossing style-props boundary?    → v14.1 (then /sana-canvas-kit-styling)

@@ -78,9 +78,9 @@ installed means don't suggest importing from them).
 
 1. **With the Canvas Kit MCP:** call `get-canvas-upgrade-path` (optional `targetVersion`; defaults
    to the MCP's own Canvas Kit version). It returns `guides[].uri` for every major between the
-   installed and target versions — read each `docs://upgrade-guides/{N}.0-UPGRADE-GUIDE`. Ignore its
-   `codemods` field (it currently emits an invalid command); take codemod commands from
-   `/sana-canvas-kit-migration`. If no install is detected it returns every guide up to the target —
+   installed and target versions — read each `docs://upgrade-guides/{N}.0-UPGRADE-GUIDE` — plus the
+   per-major codemod commands (run them per `/sana-canvas-kit-migration`). If no install is detected
+   it returns every guide up to the target and no codemods —
    ask the user which major they're on. `get-canvas-kit-upgrade-guides` lists all v9–v16 guides
    (plus the style-props migration and theming guides) when you need one directly.
 2. **Without it:** fetch the raw file from GitHub:

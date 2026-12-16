@@ -27,13 +27,13 @@ Returns JSON summary + `docs://accessibility/{slug}` resource links. When availa
 | `headers`                   | Page/app headers                                                       |
 | `side-panel`                | Side panel navigation                                                  |
 | `windows-high-contrast`     | WHCM / forced-colors                                                   |
-| `color-contrast`            | Currently the same doc as `windows-high-contrast` — for contrast ratios use `get-canvas-kit-tokens` → `docs://tokens/color-contrast` |
+| `color-contrast`            | WCAG contrast ratios and the token step-difference framework for color pairings |
 
 ### Components (MCP slug → typical scenarios)
 
 | Component slug              | Auto-included scenarios        |
 | --------------------------- | ------------------------------ |
-| `form-field`, `text-input`, `text-area`, `checkbox`, `select`, `multi-select`, `radio`, `switch-(new)` | `forms`, `overview` |
+| `form-field`, `text-input`, `text-area`, `checkbox`, `select`, `multi-select`, `radio`, `switch-(new)` | `overview` (plus the component's own accessibility docs) |
 | `menu`, `modal`, `dialog`, `popup`, `popper`, `tooltip` | `popups`, `overview`           |
 | `table`                     | `tables` (all table patterns + `forms`), `overview` |
 | `tabs`, `card`, `breadcrumbs`, `side-panel`, `expandable` | `page-structure`, `overview` |
@@ -41,11 +41,10 @@ Returns JSON summary + `docs://accessibility/{slug}` resource links. When availa
 
 Use the exact slug from the MCP tool enum (e.g. `buttons`, not `button`).
 
-**Known gap:** `text-area`, `multi-select`, `switch-(new)`, and `tabs` are accepted by
-`get-accessibility-guidelines` but currently return only scenario docs — no
-`docs://examples/...` links. For those components' own docs, use `get-canvas-component` /
-`fetch-component-documentation-example` with the catalog slugs `textarea`, `multiselect`, `switch`,
-or `preview-tabs`.
+Some enum values differ from the component's story slug, so the returned `docs://examples/...`
+links use the story slug: `text-area` → `textarea`, `multi-select` → `multiselect`,
+`switch-(new)` → `switch`, `tabs` → `components-containers-tabs` (Main Tabs; Preview Tabs is
+`preview-tabs`).
 
 ### Example calls
 

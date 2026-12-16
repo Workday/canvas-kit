@@ -65,6 +65,24 @@ function resolveImportTarget(projectRoot: string, importPath: string): boolean {
   return candidates.some(candidate => fs.existsSync(candidate));
 }
 
+function parseNamedImports(statement: string): string[] {
+  const specifiers = statement.match(/\{([^}]+)\}/)?.[1];
+  if (!specifiers) {
+    return [];
+  }
+
+  return specifiers
+    .split(',')
+    .map(specifier =>
+      specifier
+        .trim()
+        .replace(/^type\s+/, '')
+        .split(/\s+as\s+/)[0]
+        .trim()
+    )
+    .filter(Boolean);
+}
+
 function readSource(input: {code?: string; filePath?: string}, projectRoot: string | null): string {
   if (input.code?.trim()) {
     return input.code;
@@ -118,33 +136,49 @@ export function validateCanvasCode(options: {
   const lines = source.split('\n');
   const projectRoot = projectContext.projectRoot;
 
+  // Imports are matched against the whole source so multi-line `import {...}` statements count.
+  for (const match of source.matchAll(CANVAS_IMPORT_PATTERN)) {
+    const importPath = match[1];
+    const lineNumber = source.slice(0, match.index ?? 0).split('\n').length;
+
+    if (projectRoot && !resolveImportTarget(projectRoot, importPath)) {
+      issues.push({
+        type: 'unresolvable-import',
+        message: `Import "${importPath}" does not resolve in the consumer project's node_modules.`,
+        line: lineNumber,
+        value: importPath,
+      });
+    }
+
+    const component = componentCatalog.components.find(
+      entry => entry.canonicalImport === importPath
+    );
+    if (component?.deprecated) {
+      issues.push({
+        type: 'deprecated-export',
+        message: `Component import "${importPath}" is deprecated in the MCP catalog.`,
+        line: lineNumber,
+        value: importPath,
+      });
+    } else if (component) {
+      for (const name of parseNamedImports(match[0])) {
+        const deprecatedExport = component.deprecatedExports.find(entry => entry.name === name);
+        if (deprecatedExport) {
+          issues.push({
+            type: 'deprecated-export',
+            message: `"${name}" from "${importPath}" is deprecated.`,
+            line: lineNumber,
+            value: name,
+            suggestion: deprecatedExport.message || undefined,
+          });
+        }
+      }
+    }
+  }
+
   for (let lineIndex = 0; lineIndex < lines.length; lineIndex += 1) {
     const line = lines[lineIndex];
     const lineNumber = lineIndex + 1;
-
-    for (const match of line.matchAll(CANVAS_IMPORT_PATTERN)) {
-      const importPath = match[1];
-      if (projectRoot && !resolveImportTarget(projectRoot, importPath)) {
-        issues.push({
-          type: 'unresolvable-import',
-          message: `Import "${importPath}" does not resolve in the consumer project's node_modules.`,
-          line: lineNumber,
-          value: importPath,
-        });
-      }
-
-      const component = componentCatalog.components.find(
-        entry => entry.canonicalImport === importPath
-      );
-      if (component?.deprecated) {
-        issues.push({
-          type: 'deprecated-export',
-          message: `Component import "${importPath}" is deprecated in the MCP catalog.`,
-          line: lineNumber,
-          value: importPath,
-        });
-      }
-    }
 
     for (const match of line.matchAll(RAW_HEX_PATTERN)) {
       issues.push({
@@ -174,15 +208,18 @@ export function validateCanvasCode(options: {
       if (entry.deprecated) {
         issues.push({
           type: 'deprecated-token',
-          message: `Token "${token}" is deprecated.`,
+          message: entry.deprecationMessage
+            ? `Token "${token}" is deprecated: ${entry.deprecationMessage}`
+            : `Token "${token}" is deprecated.`,
           line: lineNumber,
           value: token,
           suggestion:
-            token === 'system.space.x4'
+            entry.replacedBy ??
+            (token === 'system.space.x4'
               ? 'system.gap.md'
               : token.startsWith('system.space.')
                 ? 'system.gap.*'
-                : undefined,
+                : undefined),
         });
       } else if (projectRoot && !verifyTokenInProject(entry, projectContext)) {
         issues.push({

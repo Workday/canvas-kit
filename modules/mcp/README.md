@@ -56,8 +56,9 @@ Parameters:
 
 - `component` (optional) -- Canvas Kit component/story slug, such as `checkbox`, `table`, or
   `modal`.
-- `scenario` (optional) -- Accessibility scenario slug, such as `forms`, `tables`,
-  `nested-rows`, `popups`, or `page-structure`. Requesting `tables` also returns the table
+- `scenario` (optional) -- Accessibility scenario slug, such as `forms` (form fields inside
+  tables), `tables`, `nested-rows`, `popups`, `color-contrast`, or `page-structure`. Requesting
+  `tables` also returns the table
   pattern pages (expandable/nested/selectable rows, filterable/sortable headers, and tables
   with form fields).
 
@@ -108,10 +109,10 @@ Design token migration guides, color palette, roles, contrast, and scale documen
 
 ### `docs://accessibility/*`
 
-Accessibility guidance documentation for Canvas Kit scenarios, including overview, forms, page
-structure, tables (including expandable rows, nested rows, selectable rows, and filterable/sortable
-column headers), popups, ARIA live regions, headers, side panels, Windows High Contrast themes, and
-color contrast.
+Accessibility guidance documentation for Canvas Kit scenarios, including overview, page structure,
+tables (including expandable rows, nested rows, selectable rows, filterable/sortable column headers,
+and form fields in tables), popups, ARIA live regions, headers, side panels, Windows High Contrast
+themes, and color contrast (WCAG ratios and token pairings).
 
 ### `docs://examples/{slug}`
 

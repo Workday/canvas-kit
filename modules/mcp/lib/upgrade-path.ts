@@ -15,6 +15,8 @@ export interface UpgradePathResult {
   notes: string[];
 }
 
+const FIRST_CODEMOD_MAJOR = 5;
+
 const GUIDE_VERSION_PATTERN = /upgrade-guides\/(\d+)\.0-UPGRADE-GUIDE\.md$/;
 
 function parseGuideVersion(fileName: string): number | null {
@@ -63,13 +65,22 @@ export function getCanvasUpgradePath(options: {
   const codemods: string[] = [];
   const notes: string[] = [];
 
-  if (fromMajor !== null && toMajor - fromMajor >= 1) {
-    codemods.push('npx @workday/canvas-kit-codemod upgrade <target-version>');
+  if (fromMajor !== null) {
+    for (let major = Math.max(fromMajor + 1, FIRST_CODEMOD_MAJOR); major <= toMajor; major += 1) {
+      if (major !== 10) {
+        codemods.push(`npx @workday/canvas-kit-codemod@${toMajor} v${major} <path>`);
+      }
+    }
+    if (codemods.length > 0) {
+      notes.push(
+        'Run codemods one major at a time, in order, and commit after each. There is no v10 codemod; v11 covers v10 → v11.'
+      );
+    }
   }
 
   if (guides.some(guide => guide.version.startsWith('14'))) {
     notes.push(
-      'v14 migration moves tokens from @workday/canvas-kit-react/tokens to @workday/canvas-tokens-web. See llm-token-migration-14.txt.'
+      'v14 migration moves tokens from @workday/canvas-kit-react/tokens to @workday/canvas-tokens-web (codemod: v14-tokens). See docs://llm-token-migration-14.'
     );
   }
 
@@ -81,7 +92,7 @@ export function getCanvasUpgradePath(options: {
 
   if (guides.some(guide => guide.version.startsWith('16'))) {
     notes.push(
-      'v16 promotes preview components and updates token namespaces. Verify preview-only packages before adopting new imports.'
+      'v16 requires @workday/canvas-tokens-web ^4.4.0, adds the opt-in Sana Canvas theme (data-theme="sana-canvas"), and adds Tabs to Preview and KBD to Labs.'
     );
   }
 

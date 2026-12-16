@@ -45,9 +45,9 @@ docs page.
    static compilation. Use `createStyles`/`createStencil` instead.
 2. **Don't use `Box`, `Flex`, `Grid`, `Stack`, `HStack`, or `VStack` in new code.** `Stack`/`HStack`/
    `VStack` were removed in v9. The `Box`/`Flex`/`Grid` components carry no `@deprecated` JSDoc, but
-   don't reach for them as layout primitives — see [Layout](#layout). (The Canvas Kit MCP reports the
-   `@workday/canvas-kit-react/layout` subpath as deprecated — treat that as "don't use in new code",
-   consistent with this rule.)
+   don't reach for them as layout primitives — see [Layout](#layout). The Canvas Kit MCP doesn't
+   flag `@workday/canvas-kit-react/layout` imports (the components aren't `@deprecated`), so this
+   rule is on you.
 3. **Define styles at module level.** Never call `createStyles`/`createStencil` inside a render
    function.
 4. **Apply styles on the right surface:**
@@ -287,9 +287,9 @@ Building from Figma MCP (design-to-code) output? Run the fidelity pass in
 ## Verify
 
 **With the Canvas Kit MCP:** run `validate-canvas-code` with `filePath` on changed files — it flags
-raw hex colors, non-existent tokens, and unresolvable or deprecated Canvas imports (including the
-`layout` subpath). It does **not** flag deprecated tokens; use the check in
-`/sana-canvas-kit-tokens`. **Without it:** review against the anti-patterns below and run the
+raw hex colors, deprecated and non-existent tokens, and unresolvable or deprecated Canvas imports.
+It does **not** flag style props or `Box`/`Flex`/`Grid` usage, so still review against the
+anti-patterns below. **Without it:** review against the anti-patterns below and run the
 tokens skill's `rg` checks.
 
 ## Troubleshooting: styles not applying
@@ -347,5 +347,5 @@ RTL-safe directional spacing?              → logical properties in createStyle
 Need shadow + clip?                        → separate wrapper vs overflow layer
 Which token?                               → /sana-canvas-kit-tokens
 Migrating legacy Flex/Box + style props?   → createStyles first; replace Flex/Box when you touch the file
-Done writing styles?                       → MCP validate-canvas-code (+ tokens skill deprecation check)
+Done writing styles?                       → MCP validate-canvas-code + anti-pattern review
 ```

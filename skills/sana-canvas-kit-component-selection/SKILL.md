@@ -82,8 +82,8 @@ with `createStyles`/`createStencil` and tokens on a plain element.
 
 **With the Canvas Kit MCP:** `get-canvas-component` (or `search-canvas-components`) with the
 component name → check `deprecated`, `recommended`, `deprecatedExports`, `deprecatedProps` and
-`availability` against the installed project. Then confirm the replacement message in the installed
-JSDoc — catalog messages can be mis-extracted. For token keys use `validate-canvas-tokens`.
+`availability` against the installed project. If the installed version differs from the catalog's,
+confirm the replacement message in the installed JSDoc. For token keys use `validate-canvas-tokens`.
 **Without it:**
 
 ```bash
@@ -117,10 +117,11 @@ rg -B5 "@deprecated" node_modules/@workday/canvas-kit-react/<component>
 
 **With the Canvas Kit MCP:** call `validate-canvas-code` with `filePath` for each changed file. It
 reports unresolvable `@workday/canvas-*` imports, deprecated component entry points (e.g. Main
-`Radio`/`Switch`/`StatusIndicator`, Preview `SidePanel`, `/layout`), raw hex colors, and tokens
-missing from the catalog. It does **not** detect deprecated tokens (`system.space.*`), style props,
-barrel or legacy-token imports, `AccentIcon`/`AppletIcon`, `mergeStyles`, or imports split across
-lines, and it takes one file per call — so always run the pattern check below as well.
+`Radio`/`Switch`/`StatusIndicator`, Preview `SidePanel`), deprecated named exports
+(`AccentIcon`/`AppletIcon`), deprecated tokens (`system.space.*`), raw hex colors, and tokens
+missing from the catalog. It does **not** detect style props, `Box`/`Flex`/`Grid` usage, barrel or
+legacy-token imports, or `mergeStyles`, and it takes one file per call — so always run the pattern
+check below as well.
 
 **Pattern check (with or without the MCP):** from the project root, run
 `scripts/check-deprecated-usage.mjs` from this skill's directory (or save it locally from the
