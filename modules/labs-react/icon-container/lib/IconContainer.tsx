@@ -4,16 +4,16 @@ import {CSProps, createStencil, cssVar, handleCsProp} from '@workday/canvas-kit-
 import {base, system} from '@workday/canvas-tokens-web';
 
 /**
- * The size of a `IconContainer` tile in `px`. The icon glyph is always half the tile size
- * and the corner radius is always a quarter of it.
+ * The size of a `IconContainer` tile. The icon glyph is always half the tile size and the corner
+ * radius is always a quarter of it.
  *
- * * `40` — 40px tile, 20px icon, 10px radius
- * * `48` — 48px tile, 24px icon, 12px radius
- * * `56` — 56px tile, 28px icon, 14px radius
- * * `64` — 64px tile, 32px icon, 16px radius
- * * `72` — 72px tile, 36px icon, 18px radius
+ * * `xs` — 40px tile, 20px icon, 10px radius
+ * * `sm` — 48px tile, 24px icon, 12px radius
+ * * `md` — 56px tile, 28px icon, 14px radius
+ * * `lg` — 64px tile, 32px icon, 16px radius
+ * * `xl` — 72px tile, 36px icon, 18px radius
  */
-export type IconContainerSize = 40 | 48 | 56 | 64 | 72;
+export type IconContainerSize = 'xs' | 'sm' | 'md' | 'lg' | 'xl';
 
 /**
  * The color treatment of a `IconContainer`. Each variant pairs a translucent tile fill with
@@ -39,8 +39,8 @@ export interface IconContainerProps extends CSProps {
    */
   icon: SystemIconProps['icon'];
   /**
-   * The size of the tile in `px`. The icon and corner radius scale with the tile.
-   * @default 40
+   * The size of the tile. The icon and corner radius scale with the tile.
+   * @default 'xs'
    */
   size?: IconContainerSize;
   /**
@@ -60,7 +60,7 @@ export interface IconContainerProps extends CSProps {
  * by name and fall back to the light pair if that file is not loaded.
  *
  * Every dimension is a 1:4 / 1:2 ratio of the tile: radius = tile / 4 and icon = tile / 2. The
- * `48` tile uses `system.shape.lg` because that is the token the design binds to.
+ * `sm` tile uses `system.shape.lg` because that is the token the design binds to.
  */
 export const iconContainerStencil = createStencil({
   extends: cornerShapeStencil,
@@ -87,31 +87,31 @@ export const iconContainerStencil = createStencil({
   }),
   modifiers: {
     size: {
-      '40': {
+      xs: {
         width: base.size500,
         height: base.size500,
         [cornerShapeStencil.vars.shape]: base.size125,
         [systemIconStencil.vars.size]: base.size250,
       },
-      '48': {
+      sm: {
         width: base.size600,
         height: base.size600,
         [cornerShapeStencil.vars.shape]: system.shape.lg,
         [systemIconStencil.vars.size]: base.size300,
       },
-      '56': {
+      md: {
         width: base.size700,
         height: base.size700,
         [cornerShapeStencil.vars.shape]: base.size175,
         [systemIconStencil.vars.size]: base.size350,
       },
-      '64': {
+      lg: {
         width: base.size800,
         height: base.size800,
         [cornerShapeStencil.vars.shape]: base.size200,
         [systemIconStencil.vars.size]: base.size400,
       },
-      '72': {
+      xl: {
         width: base.size900,
         height: base.size900,
         [cornerShapeStencil.vars.shape]: base.size225,
@@ -215,7 +215,7 @@ export const iconContainerStencil = createStencil({
     },
   },
   defaultModifiers: {
-    size: '40',
+    size: 'xs',
     variant: 'default',
   },
 });
@@ -226,21 +226,18 @@ export const iconContainerStencil = createStencil({
  * foreground and background always keep their contrast.
  *
  * ```tsx
- * <IconContainer icon={calendarDaysIcon} size={48} variant="blue" />
+ * <IconContainer icon={calendarDaysIcon} size="sm" variant="blue" />
  * ```
  */
 export const IconContainer = createComponent('span')({
   displayName: 'IconContainer',
   Component: (
-    {icon, size = 40, variant = 'default', ...elemProps}: IconContainerProps,
+    {icon, size = 'xs', variant = 'default', ...elemProps}: IconContainerProps,
     ref,
     Element
   ) => {
     return (
-      <Element
-        ref={ref}
-        {...handleCsProp(elemProps, iconContainerStencil({size: `${size}`, variant}))}
-      >
+      <Element ref={ref} {...handleCsProp(elemProps, iconContainerStencil({size, variant}))}>
         <SystemIcon icon={icon} />
       </Element>
     );

@@ -10,7 +10,7 @@ const rowStyles = createStyles({
   flexWrap: 'wrap',
 });
 
-const sizes: IconContainerSize[] = [40, 48, 56, 64, 72];
+const sizes: IconContainerSize[] = ['xs', 'sm', 'md', 'lg', 'xl'];
 
 export const Sizes = () => (
   <div className={rowStyles}>
