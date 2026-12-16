@@ -12,7 +12,7 @@ description: >-
 # Contribute a Component to Canvas Kit
 
 Maintainer-only. This covers building a component **inside the canvas-kit repo**, where
-[AGENTS.md](../../AGENTS.md) and [STYLE.md](../../STYLE.md) apply (`system.legacy.*` in `lib/`,
+[AGENTS.md](../../AGENTS.md), [CODING_STANDARDS.md](../../CODING_STANDARDS.md) and [STYLE.md](../../STYLE.md) apply (`system.legacy.*` in `lib/`,
 `cornerShapeStencil`, Chromatic class twins, public API impact). For components in a consumer app,
 use `/sana-canvas-kit-builder` instead.
 

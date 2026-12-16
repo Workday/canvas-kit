@@ -136,7 +136,7 @@ Better yet, submit a pull request to address it.
 ## Feature Requests
 
 If you have an idea, we would love to hear about it. The best way to suggest a feature is to
-[open a feature issue](https://github.com/Workday/canvas-kit/issues/new?labels=feature&template=feature.md).
+[open a feature issue](https://github.com/Workday/canvas-kit/issues/new?labels=enhancement&template=feature.md).
 The Canvas Kit core team will take a look and discuss it with you.
 
 ## Contributing
@@ -144,6 +144,20 @@ The Canvas Kit core team will take a look and discuss it with you.
 Want to contribute to Canvas Kit React? Please read our
 [contributing guidelines](https://workday.github.io/canvas-kit/?path=/docs/guides-contributing--docs)
 to find out more and how to get started.
+
+### Developing Canvas Kit
+
+To work on Canvas Kit itself, use the Node version in [`.nvmrc`](./.nvmrc) and Yarn classic:
+
+```sh
+nvm use
+yarn install --frozen-lockfile
+yarn start   # Storybook at http://localhost:9001
+yarn test    # Vitest unit tests
+```
+
+Before opening a pull request, read [CONTRIBUTING.md](./CONTRIBUTING.md) for branch targets, commit
+format and the checks CI runs.
 
 ## Maintaining
 
