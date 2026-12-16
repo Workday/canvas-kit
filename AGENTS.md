@@ -4,6 +4,17 @@ Canvas Kit is Workday's published design-system library. Every exported symbol, 
 shared config file is public surface for downstream apps, so state the impact of a change and ask
 when unsure rather than guessing.
 
+## The cortex
+
+For planning or "why" questions, start at `cortex/README.md` and open only the files it points to;
+don't grep the repo first. At the end of a session, update `cortex/now.md` if the focus moved, add a
+line to the milestone's log in `cortex/milestones/` if there is one, and record any decision you
+made in `cortex/decisions/` as `status: proposed` (`npx repo-cortex@0.2 decision "<title>"`). Run
+`npx repo-cortex@0.2 check` after editing the cortex.
+
+In Canvas Kit the cortex records why the branches, styling and component architecture are built the
+way they are; see [cortex/README.md](./cortex/README.md).
+
 ## Pick the target branch first
 
 Three majors live in four long-lived branches. Changes forward-merge one way only: `support` →
@@ -96,6 +107,8 @@ Use the maintainer skills for `modules/**` library source; the consumer skill
   [`sana-canvas-kit-contribute-component`](skills/sana-canvas-kit-contribute-component/SKILL.md).
 - Before adding or changing a consumer skill: [`skills/README.md`](./skills/README.md), and update
   [`agent-skills/Overview.mdx`](modules/docs/mdx/agent-skills/Overview.mdx) in the same PR.
+- Before running an agent-led milestone: `/run-milestone <milestone name>`, defined in
+  [`run-milestone.md`](.cursor/commands/run-milestone.md).
 - Before filing an issue: the [`create-issue`](.claude/skills/create-issue/SKILL.md) skill.
 - Before resolving a forward-merge conflict:
   [`resolve-forward-merge`](.cursor/skills/resolve-forward-merge/SKILL.md).
