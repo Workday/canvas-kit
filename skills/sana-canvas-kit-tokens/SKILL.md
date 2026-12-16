@@ -199,20 +199,21 @@ Intent: `system.gap.*` is exterior space; `system.padding.*` is interior.
 
 ## Shape — t-shirt sizes only
 
-Pick by component type, not by matching a pixel value.
+Pick by component type, not by matching a pixel value. Shape values differ between themes and
+token versions (Sana and tokens-web 5.x use tighter radii and a different `full` value), so don't
+hard-code or reason from pixel values — the token path is the contract.
 
-| Token          | px (default) | px (Sana) | Typical use                           |
-| -------------- | ------------ | --------- | --------------------------------------- |
-| `shape.none`    | 0            | 0         | Full-width containers, side panels        |
-| `shape.sm`      | 4            | 6         | Pills, status indicators, checkboxes      |
-| `shape.md`      | 8            | 8         | Inputs, toasts, tooltips                  |
-| `shape.lg`      | 12           | 12        | Rich text editors                          |
-| `shape.xl`      | 16           | 16        | Compact cards                              |
-| `shape.xxl`     | 24           | 20        | Cards, list items                          |
-| `shape.xxxl`    | 32           | 28        | Modals, dialogs                            |
-| `shape.full`    | 600 (fully round) | same | Buttons, badges, avatars                |
-
-Sana values apply under `data-theme="sana-canvas"`; the JS path stays the same.
+| Token        | Typical use                                                    |
+| ------------ | -------------------------------------------------------------- |
+| `shape.none` | Persistent navigation and full-width containers, side panels   |
+| `shape.xs`   | Checkboxes (tokens-web 5.x; on 4.x use `shape.sm`)             |
+| `shape.sm`   | Compact components with small type: pills, status indicators   |
+| `shape.md`   | Form inputs, toasts, tooltips                                  |
+| `shape.lg`   | Rich text editors                                              |
+| `shape.xl`   | Compact cards, list items                                      |
+| `shape.xxl`  | Cards, menus                                                   |
+| `shape.xxxl` | Modals and other large elevated surfaces                       |
+| `shape.full` | Fully rounded interactive elements: buttons, badges, avatars   |
 
 Deprecated: `shape.zero`, `shape.half`, `shape.round`, `shape.x1`, `x1Half`, `x2`, etc. Use `none`
 (not `zero`) and `full` (not `round`).
