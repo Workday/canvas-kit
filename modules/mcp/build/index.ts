@@ -65,10 +65,6 @@ accessibilityFiles.forEach(file => {
   }
 });
 
-if ('skillFiles' in index && Array.isArray(index.skillFiles)) {
-  index.skillFiles.forEach((file: string) => copyFile(path.resolve(__dirname, '../lib'), file));
-}
-
 const catalogFiles = ['component-index.json', 'token-index.json', 'icon-index.json'];
 const catalogSourceDir = path.resolve(__dirname, '../lib');
 

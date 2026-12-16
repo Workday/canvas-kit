@@ -166,26 +166,9 @@ UI (icons, control borders, focus rings).
 - **Never use color alone** to convey state (error, required, success). Pair with an icon and text,
   not color alone — see `/sana-canvas-kit-accessibility` for the full accessible-names guidance.
 
-### Escape hatch: composing from `base` when no semantic pair fits
-
-If you're forced off `system.*` colors entirely (rare — usually only for data-visualization
-palettes), use the step-difference framework instead of eyeballing hex values:
-
-| Content type | WCAG level | Target ratio | Required step difference |
-| ------------- | ----------- | -------------- | --------------------------- |
-| Text          | AA          | 4.5:1           | 500+                         |
-| Text          | AAA         | 7:1             | 700+                         |
-| Non-text      | AA          | 3:1             | 400+ (when both steps > 200) |
-| Non-text      | AAA         | 4.5:1           | 500+                         |
-
-The `base` palette is a 0 (lightest) → 1000 (darkest) tonal scale per color family. Compare step
-numbers between foreground and background; the difference must meet the table above. Do not invent
-or estimate a contrast ratio from a hex value — use the step framework or a calculator, and prefer
-a `system.*` semantic pair whenever one exists.
-
-MCP: `get-canvas-kit-tokens` → `docs://tokens/color-contrast`. Full WCAG scenario guidance (forms,
-focus indicators, status messaging) lives in `/sana-canvas-kit-accessibility` — this skill only covers *which
-tokens* to pair.
+No semantic pair fits (rare — usually data-visualization palettes)? Use the `base` step-difference
+framework in [references.md](references.md#composing-colors-from-base-escape-hatch), never an
+estimated ratio. Full WCAG scenario guidance lives in `/sana-canvas-kit-accessibility`.
 
 ## Spacing — three families
 
@@ -251,28 +234,11 @@ const labelStyles = createStyles({
 - There is **no `system.font.*` namespace**; individual pieces live under
   `system.fontSize|lineHeight|fontFamily|fontWeight|letterSpacing.*` (prefer the whole level)
 
-## CSS variable imports (troubleshooting)
+## CSS variable imports
 
-Tokens resolve to CSS variable **names**, not raw values. If styles render as `undefined`, missing
-colors, or invalid values, check that CSS variables are imported at the app root:
-
-```tsx
-// App entry — import once, in this order
-import '@workday/canvas-tokens-web/css/base/_variables.css';
-import '@workday/canvas-tokens-web/css/brand/_variables.css';
-import '@workday/canvas-tokens-web/css/component/_variables.css';
-import '@workday/canvas-tokens-web/css/system/_variables.css';
-// If using the Sana Canvas theme, import Sana's overrides last so equal-specificity rules win:
-import '@workday/canvas-tokens-web/css/sana/_variables.css';
-```
-
-Checklist when tokens look broken:
-
-1. Are all four base `_variables.css` files imported at the app root (and Sana's, last, if used)?
-2. Is the JS import from `@workday/canvas-tokens-web` (not `@workday/canvas-kit-react/tokens`)?
-3. Outside `createStyles`/`createStencil` (inline `style={}`, plain CSS), did you wrap with
-   `` `var(${token})` `` manually?
-4. In Storybook/isolated demos, are the variable imports present in story setup or `preview` config?
+Tokens resolve to CSS variable **names**, not raw values, so the `_variables.css` files must be
+imported once at the app root (Sana's last, if used). Styles rendering as `undefined` or missing
+colors? See [references.md](references.md#css-variable-imports-troubleshooting).
 
 ## Sana Canvas theme
 
@@ -321,19 +287,8 @@ flags deprecated tokens (with the replacement from the token package's JSDoc), n
 tokens, raw hex colors, and unresolvable or deprecated Canvas imports. It may report JS-style
 `base.*` names (`base.size150`) and `system.type.*` spreads as unknown — confirm those manually.
 
-**Without it** (or when the installed tokens version differs from the MCP catalog's):
-
-```bash
-node -p "require('@workday/canvas-tokens-web/package.json').version"
-rg "system\.(space|shape\.(x\d|x1Half|half|zero|round))" src/
-# bg.default / bg.alt.default are still valid — every other hit needs migrating
-rg "system\.color\.(text|icon|bg|static)\.|system\.color\.fg\.(primary|critical|caution|positive)\." src/
-rg "system\.color\.(border\.(divider|container|primary|critical|caution|ai|input\.(strong|inverse|disabled)|contrast\.strong)|shadow\.(1|2|default))\b" src/
-rg "system\.legacy\." src/
-rg "canvas-kit-react/tokens" src/
-# Each @deprecated block is followed by the token key it applies to; the message names the replacement
-rg "@deprecated" node_modules/@workday/canvas-tokens-web/dist/es6/system/index.d.ts -A2
-```
+**Without it** (or when the installed tokens version differs from the MCP catalog's): run the `rg`
+checks in [references.md](references.md#verify-without-the-mcp).
 
 ## Anti-patterns
 
@@ -367,7 +322,7 @@ Border radius?                    → system.shape.* (by component type)
 Type preset?                      → ...system.type.{level}.{size}
 Choosing a color pairing?         → semantic pair table above, not free composition
 No system token fits?             → base.size* or px2rem
-No semantic color pair fits?      → base step-difference framework, not a guess
+No semantic color pair fits?      → base step-difference framework (references.md), not a guess
 How to apply in components?       → /sana-canvas-kit-styling
 Migrating a deprecated color?     → references.md mapping + the path's @deprecated JSDoc
 Not on current generation?        → MCP get-canvas-upgrade-path, or /sana-canvas-kit-migration
@@ -377,10 +332,7 @@ Not on current generation?        → MCP get-canvas-upgrade-path, or /sana-canv
 
 - Full color inventory and mapping tables (current generation): [references.md](references.md)
 - How to apply styles: `/sana-canvas-kit-styling`
-- Version detection: MCP `get-canvas-project-context`, or `/sana-canvas-kit-version`
 - Codemod for token migration: `/sana-canvas-kit-migration`
 - Component usage/dos-donts (choosing *which* component before styling it): `/sana-canvas-kit-design-principles`
 - MCP: `get-canvas-kit-tokens` → `docs://tokens/v4/v4.4-token-reference`, `docs://tokens/color-contrast`
   (where any doc disagrees with the installed package's `@deprecated` JSDoc, the JSDoc wins)
-- MCP checks: `validate-canvas-tokens` (path existence, deprecation, replacement),
-  `validate-canvas-code` (deprecated and unknown tokens, hex, imports)

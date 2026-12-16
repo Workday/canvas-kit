@@ -48,39 +48,11 @@ version, and version drift). **Without it:** run `/sana-canvas-kit-version`.
 
 ### Determine scope
 
-```bash
-git branch --show-current
-git fetch origin 2>/dev/null || true
-BASE_BRANCH=$(git symbolic-ref --quiet --short refs/remotes/origin/HEAD 2>/dev/null | sed 's|^origin/||')
-if [ -z "$BASE_BRANCH" ]; then
-  for candidate in main master develop; do
-    if git show-ref --verify --quiet "refs/remotes/origin/$candidate"; then
-      BASE_BRANCH=$candidate
-      break
-    fi
-  done
-fi
-MERGE_BASE=""
-if [ -n "$BASE_BRANCH" ]; then
-  MERGE_BASE=$(git merge-base "origin/$BASE_BRANCH" HEAD 2>/dev/null || git merge-base "$BASE_BRANCH" HEAD 2>/dev/null)
-fi
-if [ -z "$MERGE_BASE" ]; then
-  echo "Could not resolve merge base — using uncommitted changes only" >&2
-fi
-# Committed branch changes (if a merge base exists) + uncommitted staged/unstaged changes.
-# --diff-filter=d drops deleted files, which rg can't open.
-FILES=$( {
-  if [ -n "$MERGE_BASE" ]; then
-    git diff --name-only --diff-filter=d "$MERGE_BASE"...HEAD -- '*.tsx' '*.ts' '*.jsx' '*.js'
-  fi
-  git diff --name-only --diff-filter=d HEAD -- '*.tsx' '*.ts' '*.jsx' '*.js'
-} | sort -u)
-echo "$FILES"
-```
-
-Scope every grep below to this file list, not the whole repo — a repo-wide sweep surfaces
-pre-existing debt that isn't this change's responsibility (mention it separately if asked). If
-`$FILES` is empty, stop: `rg` with no path arguments searches the whole working directory.
+Build `$FILES` — the changed source files against the merge base, plus uncommitted changes — with
+the [scope script](references.md#scope-script). Scope every grep below to this file list, not the
+whole repo — a repo-wide sweep surfaces pre-existing debt that isn't this change's responsibility
+(mention it separately if asked). If `$FILES` is empty, stop: `rg` with no path arguments searches
+the whole working directory.
 
 ### MCP validation (when connected)
 
@@ -106,8 +78,9 @@ Send any token keys you're unsure about to `validate-canvas-tokens`. **Still run
 
 ### Grep checklist
 
-Run each against the changed-file list (`rg -n '<pattern>' -- $FILES`). All patterns work with
-`rg`'s default engine (no lookaround).
+Run each against the changed-file list (`rg -n '<pattern>' -- $FILES`); all of them as one block:
+[grep checklist commands](references.md#grep-checklist-commands). All patterns work with `rg`'s
+default engine (no lookaround).
 
 | Pattern | Flags | What it means | Sub-skill |
 | ------- | ----- | -------------- | --------- |
@@ -133,31 +106,6 @@ Don't flag Preview imports in general — Preview is where several recommended r
 API); note them, don't block on them. **With the Canvas Kit MCP:** confirm any import you're unsure
 about with `get-canvas-component` (`deprecated`, `deprecatedProps`).
 
-```bash
-if [ -z "$FILES" ]; then
-  echo "No changed source files — nothing to review"
-else
-  rg -n "canvas-kit-react/tokens|system\.space\.|mergeStyles\(" -- $FILES
-  rg -n "\b(system|base|brand|component)\.(legacy|sana)\." -- $FILES
-  rg -n "system\.color\.(text|icon)\." -- $FILES
-  rg -n "system\.color\.bg\." -- $FILES | rg -v "bg\.(default|alt\.default)\b"
-  rg -n "#[0-9a-fA-F]{3,8}\b" -- $FILES
-  rg -n "<(Flex|Box|Grid|Stack|HStack|VStack)\b" -- $FILES
-  rg -n '\b(padding|margin)\w*=["{]|\b(gap|rowGap|columnGap|depth|backgroundColor|background|border\w*|flexDirection|alignItems|justifyContent|display)=["{]' -- $FILES
-  rg -n "createStyles\(|createStencil\(" -- $FILES
-  rg -n "cs=\{\[" -- $FILES
-  rg -n "data-whatinput|hideMouseFocus|mouseFocusBehavior" -- $FILES
-  rg -n "placeholder=" -- $FILES
-  rg -n "\bisDisabled\b" -- $FILES
-  rg -n "<Menu\.Item\b[^>]*\bdisabled\b" -- $FILES
-  rg -n "@workday/canvas-kit-react/(switch|radio|status-indicator)['\"]|@workday/canvas-kit-preview-react/side-panel['\"]" -- $FILES
-fi
-```
-
-`$FILES` is intentionally unquoted so each path becomes its own argument (assumes no spaces in
-paths). The `bg.*` filter drops a whole line, so a line holding both `bg.default` and a deprecated
-`bg.*` token is missed — read `bg.default` hits if in doubt.
-
 Review `createStyles`/`createStencil` hits manually — only flag definitions inside a function body
 (render-time), not module-scope stencils. Review `placeholder=` hits by reading the surrounding JSX.
 
@@ -181,30 +129,9 @@ Read the actual JSX/TSX for changed files, not just grep matches:
 ## Report format
 
 Group findings by sub-skill, not by file. For each finding: `file:line`, the pattern/issue, and one
-line on the fix (don't apply it). End with a version-context line (from [Version context](#version-context))
-so the reader knows which generation's rules were applied.
-
-```
-## Canvas Kit Review — <branch/PR>
-
-Version context: Canvas Kit <X> (current/older), tokens-web <Y>
-
-### /sana-canvas-kit-styling
-- src/Foo.tsx:42 — `<Flex gap="m">` (deprecated style prop) → createStyles + cs
-- src/Bar.tsx:10 — createStencil called inside render → hoist to module scope
-
-### /sana-canvas-kit-tokens
-- src/Foo.tsx:18 — `system.color.bg.critical.default` (deprecated `bg.*`) → `system.color.surface.*`
-- src/Foo.tsx:31 — `#d93025` raw hex → semantic token
-
-### /sana-canvas-kit-accessibility
-- src/Baz.tsx:55 — icon-only TertiaryButton with no aria-label/Tooltip
-
-### /sana-canvas-kit-design-principles
-- src/Form.tsx:70 — two PrimaryButtons in the same view
-
-(none) if a category has no findings — don't list empty categories with no context.
-```
+line on the fix (don't apply it). Start with a version-context line (from
+[Version context](#version-context)) so the reader knows which generation's rules were applied.
+Omit categories with no findings. See the [example report](references.md#example-report).
 
 ## Anti-patterns
 
@@ -233,10 +160,5 @@ User asks to fix what was found?                         → apply the linked su
 
 ## Additional resources
 
-- Styling rules: `/sana-canvas-kit-styling`
-- Token rules: `/sana-canvas-kit-tokens`
-- Accessibility rules: `/sana-canvas-kit-accessibility`
-- Deprecation/package tiers: `/sana-canvas-kit-component-selection`
-- Component usage/dos-donts: `/sana-canvas-kit-design-principles`
-- Version detection: `/sana-canvas-kit-version` (or MCP `get-canvas-project-context`)
+- Scope script, grep commands, and example report: [references.md](references.md)
 - Automated checks: MCP `validate-canvas-code`, `validate-canvas-tokens`, `get-canvas-component`

@@ -7,7 +7,8 @@
 > `get-canvas-kit-tokens` (or the matching upgrade guide) instead. Even on current generation, JSDoc
 > `@deprecated` on the installed package always wins over these tables.
 
-Version check and deprecation-verification commands live in [SKILL.md](SKILL.md#verify-deprecated-paths).
+For the MCP-based check, see [SKILL.md](SKILL.md#verify-deprecated-paths). The manual fallback is
+[Verify without the MCP](#verify-without-the-mcp) below.
 
 ## Deprecated color families (v4.4)
 
@@ -214,3 +215,63 @@ import {system} from '@workday/canvas-tokens-web';
 `size175`=14 · `size200`=16 · `size225`=18 · `size250`=20 · `size300`=24 · `size350`=28 ·
 `size400`=32 · `size450`=36 · `size500`=40 · `size600`=48 · `size700`=56 · `size800`=64 ·
 `size900`=72 · `size1000`=80 · `size1100`=88 · `size1200`=96 · `size1300`=104 · `size1400`=112
+
+## Composing colors from `base` (escape hatch)
+
+If you're forced off `system.*` colors entirely (rare — usually only for data-visualization
+palettes), use the step-difference framework instead of eyeballing hex values:
+
+| Content type | WCAG level | Target ratio | Required step difference     |
+| ------------ | ---------- | ------------ | ---------------------------- |
+| Text         | AA         | 4.5:1        | 500+                         |
+| Text         | AAA        | 7:1          | 700+                         |
+| Non-text     | AA         | 3:1          | 400+ (when both steps > 200) |
+| Non-text     | AAA        | 4.5:1        | 500+                         |
+
+The `base` palette is a 0 (lightest) → 1000 (darkest) tonal scale per color family. Compare step
+numbers between foreground and background; the difference must meet the table above. Do not invent
+or estimate a contrast ratio from a hex value — use the step framework or a calculator, and prefer
+a `system.*` semantic pair whenever one exists.
+
+MCP: `get-canvas-kit-tokens` → `docs://tokens/color-contrast`, or `get-accessibility-guidelines`
+with `{"scenario": "color-contrast"}`.
+
+## CSS variable imports (troubleshooting)
+
+If styles render as `undefined`, missing colors, or invalid values, check that CSS variables are
+imported at the app root:
+
+```tsx
+// App entry — import once, in this order
+import '@workday/canvas-tokens-web/css/base/_variables.css';
+import '@workday/canvas-tokens-web/css/brand/_variables.css';
+import '@workday/canvas-tokens-web/css/component/_variables.css';
+import '@workday/canvas-tokens-web/css/system/_variables.css';
+// If using the Sana Canvas theme, import Sana's overrides last so equal-specificity rules win:
+import '@workday/canvas-tokens-web/css/sana/_variables.css';
+```
+
+Checklist when tokens look broken:
+
+1. Are all four base `_variables.css` files imported at the app root (and Sana's, last, if used)?
+2. Is the JS import from `@workday/canvas-tokens-web` (not `@workday/canvas-kit-react/tokens`)?
+3. Outside `createStyles`/`createStencil` (inline `style={}`, plain CSS), did you wrap with
+   `` `var(${token})` `` manually?
+4. In Storybook/isolated demos, are the variable imports present in story setup or `preview` config?
+
+## Verify without the MCP
+
+Use these when the Canvas Kit MCP isn't connected, or when the installed tokens version differs from
+the MCP catalog's:
+
+```bash
+node -p "require('@workday/canvas-tokens-web/package.json').version"
+rg "system\.(space|shape\.(x\d|x1Half|half|zero|round))" src/
+# bg.default / bg.alt.default are still valid — every other hit needs migrating
+rg "system\.color\.(text|icon|bg|static)\.|system\.color\.fg\.(primary|critical|caution|positive)\." src/
+rg "system\.color\.(border\.(divider|container|primary|critical|caution|ai|input\.(strong|inverse|disabled)|contrast\.strong)|shadow\.(1|2|default))\b" src/
+rg "system\.legacy\." src/
+rg "canvas-kit-react/tokens" src/
+# Each @deprecated block is followed by the token key it applies to; the message names the replacement
+rg "@deprecated" node_modules/@workday/canvas-tokens-web/dist/es6/system/index.d.ts -A2
+```
