@@ -66,6 +66,10 @@ export const useComboboxKeyboardTypeAhead = createElemPropsHook(useComboboxModel
       : 0;
 
   const handleKeyboardTypeAhead = (key: string, numOptions: number) => {
+    if (numOptions === 0) {
+      return;
+    }
+
     // If the starting point is beyond the list of options, reset it
     // to the beginning of the list
     const startNumber = keySoFar.current.length === 0 ? currentItemIndex + 1 : currentItemIndex;
