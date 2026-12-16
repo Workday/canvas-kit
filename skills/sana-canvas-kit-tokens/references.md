@@ -1,32 +1,100 @@
 # Canvas Token Reference
 
 > **Current generation only (`@workday/canvas-tokens-web` 4.4+).** Every table below assumes the
-> version reported by `/sana-canvas-kit-version` is "current." If that skill reports an older install,
-> these inventories and mapping tables are not authoritative — use MCP `get-canvas-kit-tokens` and
-> the matching upgrade guide instead. Even on current generation, JSDoc `@deprecated` on the
-> installed package always wins over these tables.
+> installed version is "current." **With the Canvas Kit MCP:** confirm with
+> `get-canvas-project-context`. **Without it:** run `/sana-canvas-kit-version`. On an older install,
+> these inventories and mapping tables are not authoritative — use MCP `get-canvas-upgrade-path` and
+> `get-canvas-kit-tokens` (or the matching upgrade guide) instead. Even on current generation, JSDoc
+> `@deprecated` on the installed package always wins over these tables.
 
-## Installed package check
-
-```bash
-node -p "require('@workday/canvas-tokens-web/package.json').version"
-```
+Version check and deprecation-verification commands live in [SKILL.md](SKILL.md#verify-deprecated-paths).
 
 ## Deprecated color families (v4.4)
 
-| Don't write                      | Write                                      |
-| -------------------------------- | ------------------------------------------ |
-| `system.color.bg.*`              | `system.color.surface.*`                   |
-| `system.color.text.*`            | `system.color.fg.*`                        |
-| `system.color.icon.*`            | `system.color.fg.*`                        |
-| `system.color.border.divider`    | `system.color.border.default`              |
-| `system.color.border.container`  | `system.color.border.strong`               |
-| `system.color.border.primary.default` | `system.color.brand.border.primary`   |
-| `system.color.fg.primary.*`      | `system.color.brand.fg.primary.*`          |
-| `system.color.shadow.1` / `.2`   | `system.color.shadow.base` / `.ambient`    |
-| `system.color.static.*`          | A `base` palette ramp                    |
+There is **no single family-to-family rename**. Replacements depend on the token's role, and each
+deprecated path's `@deprecated` JSDoc names its exact replacement — read it for the path you are
+migrating. Some replacements pair a base token with an overlay for hover/pressed states
+(`… with sys.color.accent.overlay.hover`); apply the overlay as a separate layer, don't invent a
+combined path.
+
+### `system.color.bg.*` (49 of 51 deprecated)
+
+| Deprecated                                                      | Replacement                                                                                  |
+| --------------------------------------------------------------- | -------------------------------------------------------------------------------------------- |
+| `bg.alt.soft`, `bg.alt.stronger`                                 | `surface.alt.default` (`stronger` + `surface.overlay.pressed.default`)                         |
+| `bg.alt.softer`                                                  | `surface.raised`                                                                              |
+| `bg.alt.strong`                                                  | `surface.default` + `surface.overlay.hover.default`                                            |
+| `bg.transparent.default` / `.strong` / `.stronger`               | `surface.transparent` / `surface.overlay.hover.default` / `surface.overlay.pressed.default`     |
+| `bg.overlay`                                                     | `surface.overlay.scrim`                                                                       |
+| `bg.translucent`, `bg.contrast.default`                          | `surface.contrast.default`                                                                    |
+| `bg.contrast.strong`                                             | `surface.contrast.strong` + `accent.overlay.hover`                                             |
+| `bg.muted.softer` / `.soft`                                      | `accent.muted.soft`                                                                           |
+| `bg.muted.default` / `.strong`                                   | `accent.muted.default` (`strong` + `accent.overlay.hover`)                                     |
+| `bg.primary.softest` / `.soft`                                   | `brand.surface.primary.default`                                                               |
+| `bg.primary.softer`                                              | `brand.surface.primary.strong`                                                                |
+| `bg.primary.default` / `.strong` / `.stronger`                   | `brand.accent.primary` (+ `accent.overlay.hover` / `.pressed`)                                 |
+| `bg.critical.softest` / `.softer`                                | `brand.surface.critical.default` / `.strong`                                                  |
+| `bg.critical.soft`                                               | `surface.danger.default`                                                                      |
+| `bg.critical.default` / `.strong` / `.stronger`                  | `brand.accent.critical` (+ `accent.overlay.hover` / `.pressed`)                                |
+| `bg.caution.softest` / `.softer`                                 | `brand.surface.caution.default` / `.strong`                                                   |
+| `bg.caution.soft`                                                | `surface.warning.default`                                                                     |
+| `bg.caution.default` / `.strong` / `.stronger`                   | `brand.accent.caution` (+ `accent.overlay.hover` / `.pressed`)                                 |
+| `bg.positive.softest`                                            | `surface.success.default`                                                                     |
+| `bg.positive.softer` / `.soft`                                   | `brand.surface.positive.strong` / `.default`                                                  |
+| `bg.positive.default`                                            | `accent.success`                                                                              |
+| `bg.positive.strong` / `.stronger`                               | `brand.accent.positive` + `accent.overlay.hover` / `.pressed`                                  |
+| `bg.info.softest` / `.soft`                                      | `surface.info.default`                                                                        |
+| `bg.info.softer`                                                 | `surface.info.strong`                                                                         |
+| `bg.info.default` / `.strong` / `.stronger`                      | `accent.info` (+ `accent.overlay.hover` / `.pressed`)                                          |
+| `bg.ai.default` / `.strong` / `.stronger`                        | `surface.ai.default` / `.hover` / `.pressed`                                                  |
+| `bg.ai.strongest`                                                | `accent.ai`                                                                                   |
 
 Only `bg.default` and `bg.alt.default` survive; prefer `surface.default` / `surface.alt.default`.
+
+### `system.color.text.*` / `icon.*` / deprecated `fg.*` roles
+
+| Deprecated                                                                   | Replacement                                                       |
+| ---------------------------------------------------------------------------- | ----------------------------------------------------------------- |
+| `text.default`, `icon.default`                                               | `fg.default`                                                      |
+| `text.strong`, `text.stronger`                                               | `fg.strong`                                                       |
+| `text.hint`, `icon.soft`                                                     | `fg.muted.default`                                                |
+| `icon.strong`                                                                | `fg.muted.strong`                                                 |
+| `text.inverse`, `icon.inverse`                                               | `fg.inverse`                                                      |
+| `text.disabled`                                                              | `system.opacity.disabled` (no `fg` equivalent)                    |
+| `icon.disabled`                                                              | `fg.disabled`                                                     |
+| `text.ai`                                                                    | `fg.ai`                                                           |
+| `{text,icon,fg}.primary.default` / `.strong` / `.stronger`                    | `brand.fg.primary.default` / `.strong` / `.strong`                |
+| `{text,icon,fg}.primary.soft` / `.softer`                                     | `fg.info.default`                                                 |
+| `{text,icon,fg}.positive.default` / `.strong` / `.stronger`                   | `brand.fg.positive.default` / `.strong` / `.strong`               |
+| `{text,icon,fg}.positive.soft` / `.softer`                                    | `fg.success.default`                                              |
+| `{text,fg}.critical.default` / `.strong`, `text.critical.stronger`, `icon.critical.default` | `brand.fg.critical.default` / `.strong` / `.strong` / `.default` |
+| `{text,icon,fg}.critical.soft` / `.softer`, `fg.critical.stronger`            | `fg.danger.default`                                               |
+| `icon.critical.strong` / `.stronger`                                         | `fg.danger.strong`                                                |
+| `{text,icon,fg}.caution.soft` / `.softer`, `text.caution.default`             | `fg.warning.default`                                              |
+| `fg.caution.default` / `.strong`, `icon.caution.strong` / `.stronger`        | `brand.fg.caution.default` / `.strong`                            |
+| `text.caution.strong` / `.stronger`                                          | `fg.contrast.strong`                                              |
+| `icon.caution.default`                                                       | `fg.contrast.default`                                             |
+| `fg.caution.stronger`                                                        | `fg.warning.strong`                                               |
+| `text.info.*`, `icon.info.*`                                                 | `fg.info.default` (`strong`/`stronger` → `fg.info.strong`)        |
+
+### Other deprecated color paths
+
+| Deprecated                                    | Replacement                                         |
+| --------------------------------------------- | --------------------------------------------------- |
+| `border.divider`                              | `border.default`                                    |
+| `border.container`                            | `border.strong`                                     |
+| `border.primary.default`                      | `brand.border.primary`                              |
+| `border.critical.default`                     | `brand.border.critical`                             |
+| `border.caution.default` / `.strong`          | `brand.focus.caution.inner` / `.outer`              |
+| `border.input.strong`                         | `border.input.hover`                                |
+| `border.input.inverse`                        | `border.inverse.default`                            |
+| `border.input.disabled`                       | `fg.disabled`                                       |
+| `border.contrast.strong`                      | `border.contrast.default`                           |
+| `border.ai`                                   | `accent.ai`                                         |
+| `shadow.1`, `shadow.default` / `shadow.2`     | `shadow.base` / `shadow.ambient`                    |
+| `static.*`                                    | A `base` palette token (e.g. `base.neutral0`)       |
+
+All paths above are relative to `system.color.` unless they start with `system.` or `base.`.
 
 ## Space migration (old → v4)
 
@@ -142,14 +210,7 @@ import {system} from '@workday/canvas-tokens-web';
 
 ## `base.size*` px scale
 
-`size0`=0 · `size25`=2 · `size50`=4 · `size75`=6 · `size100`=8 · `size150`=12 · `size200`=16 ·
-`size250`=20 · `size300`=24 · `size400`=32 · `size500`=40 · `size600`=48 · `size700`=56 ·
-`size800`=64 · `size900`=72 (4.5rem) · `size1000`=80 (5rem)
-
-## How to verify in source
-
-```bash
-rg "@deprecated" node_modules/@workday/canvas-tokens-web/dist/es6/system/index.d.ts -A3
-rg "system\.legacy\." src/
-rg "canvas-kit-react/tokens" src/
-```
+`size0`=0 · `size25`=2 · `size50`=4 · `size75`=6 · `size100`=8 · `size125`=10 · `size150`=12 ·
+`size175`=14 · `size200`=16 · `size225`=18 · `size250`=20 · `size300`=24 · `size350`=28 ·
+`size400`=32 · `size450`=36 · `size500`=40 · `size600`=48 · `size700`=56 · `size800`=64 ·
+`size900`=72 · `size1000`=80 · `size1100`=88 · `size1200`=96 · `size1300`=104 · `size1400`=112

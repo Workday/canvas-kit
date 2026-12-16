@@ -5,15 +5,18 @@
 
 ## Installed package check
 
+**With the Canvas Kit MCP:** `get-canvas-project-context`. **Without it:**
+
 ```bash
-node -p "require('./node_modules/@workday/canvas-kit-react/package.json').version"
-node -p "require('./node_modules/@workday/canvas-kit-preview-react/package.json').version"
+node -p "require('@workday/canvas-kit-react/package.json').version"
+node -p "require('@workday/canvas-kit-preview-react/package.json').version"
 ```
 
-Validation script (prints versions at start):
+Validation script (prints versions at start) — run `scripts/check-deprecated-usage.mjs` from this
+skill's directory (or save it locally from the skill's resources):
 
 ```bash
-node skills/sana-canvas-kit-component-selection/scripts/check-deprecated-usage.mjs src/
+node <path-to-this-skill>/scripts/check-deprecated-usage.mjs src/
 ```
 
 ## Component tier migrations (hints)
@@ -27,15 +30,16 @@ node skills/sana-canvas-kit-component-selection/scripts/check-deprecated-usage.m
 | `AccentIcon`, `AppletIcon` | Main    | `ExpressiveIcon`  | Main                                              |
 | `SidePanel`                | Preview | `SidePanel`       | **Main** (`@workday/canvas-kit-react/side-panel`) |
 
-> Labs is not installed in this template. If JSDoc still points at Labs, check Main first.
+> Labs may not be installed. If JSDoc still points at Labs, check Main first.
 
 ## Component prop deprecations (examples)
 
 | Component        | Deprecated prop            | Replacement                       |
 | ---------------- | -------------------------- | --------------------------------- |
-| `MenuItem`       | `disabled` / `isDisabled`  | `aria-disabled`                   |
-| `Svg`            | `width`, `height` (legacy) | `size`                            |
-| `CanvasProvider` | `theme`                    | CSS variables / `defaultBranding` |
+| `MenuItem`       | `isDisabled`               | `aria-disabled`                   |
+| `CanvasProvider` | `theme`                    | CSS variables from `@workday/canvas-tokens-web` (global `:root` theming) |
+
+`defaultBranding` replaces the deprecated `defaultCanvasTheme` export, not the `theme` prop.
 
 Always read the component’s `*Props` interface.
 
@@ -52,6 +56,10 @@ Never `@workday/canvas-kit-react/tokens`. Individual deprecated paths (`system.s
 
 ## How to verify in source
 
+**With the Canvas Kit MCP:** `get-canvas-component` (exports/props) and `validate-canvas-tokens`
+(token keys; only a few `system.space.*` keys are currently flagged as deprecated — cross-check with
+`docs://tokens/v4/v4.4-token-reference`). **Without it:**
+
 ```bash
 # Export deprecation
 rg -B8 "export.*Switch" node_modules/@workday/canvas-kit-react/switch -n
@@ -63,5 +71,5 @@ rg -B5 "@deprecated" node_modules/@workday/canvas-kit-react/menu
 rg "@deprecated" node_modules/@workday/canvas-kit-react/layout/lib/utils/ -B1
 
 # Deprecated token paths
-rg "@deprecated" node_modules/@workday/canvas-tokens-web/dist/es6 -B3
+rg "@deprecated" node_modules/@workday/canvas-tokens-web/dist/es6 -A2
 ```

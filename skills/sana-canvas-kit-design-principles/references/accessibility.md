@@ -1,7 +1,9 @@
 # Canvas Accessibility Guidelines (Snapshot)
 
-> **Snapshot, not a live source.** Captured 2026-09-02. Do not fetch anything at runtime to refresh
-> or supplement this content -- not a design site, not an MCP server -- read this file only.
+> **Snapshot, not a live source.** Design guidance captured 2026-09-02. Don't try to refresh it from
+> the original design-docs source. For implementation details, the Canvas Kit MCP resources
+> (`docs://examples/{slug}/accessibility`, `get-accessibility-guidelines`, `get-canvas-component`)
+> and the installed package's source JSDoc are authoritative and win over this file.
 > Component-specific accessibility guidance (keyboard interaction, screen reader behavior, design
 > annotations per component) lives in [components.md](components.md); this file covers the
 > cross-cutting guidelines.
@@ -14,7 +16,7 @@
 ### Design Philosophy
 
 We are guided by the
-Web Content Accessibility Guidelines (WCAG) 2.1 A/AA in how users
+[Web Content Accessibility Guidelines (WCAG)](https://www.w3.org/TR/WCAG22/) A/AA in how users
 access and consume our content. The principles of the WCAG are a technology-neutral approach to
 ensure that users can find, access, and manipulate information reliably across a range of devices.
 Workday strives to ensure those principles are included in every step of our design process.
@@ -68,8 +70,8 @@ should remain accessible.
 
 - **Example:** Does the button work reliably and predictably across broad range of devices?
 
-More detail on these categories and on the rest of the guidelines can be found at
-Web Content Accessibility Guidelines (WCAG) 2.1
+More detail on these categories and on the rest of the guidelines can be found in the
+[Web Content Accessibility Guidelines (WCAG)](https://www.w3.org/TR/WCAG22/).
 
 ### Approach
 
@@ -85,7 +87,6 @@ To do this, we:
 - Solicit feedback on features and functionality from a diverse range of people, including those
   with disabilities
 - Host workshops facilitated by accessibility specialists
-- Encourage use of our accessibility research and training lab
 
 ## Accessible Color
 
@@ -160,9 +161,7 @@ be confusing for some users and may lead to higher form error rate.
 
 #### Hidden, Read-Only, & Disabled Form Controls
 
-All disabled form controls are explicitly exempt from the
-minimum contrast guidelines set
-in WCAG 2.2. The low contrast colors are likely to be difficult for low vision and color blind users
+All disabled form controls are explicitly exempt from the WCAG minimum contrast guidelines. The low contrast colors are likely to be difficult for low vision and color blind users
 to perceive the values of the disabled control.
 
 Disabling Buttons that submit a form to block the submission of invalid data carries a risk of
@@ -191,10 +190,10 @@ variety of alternative input devices including a keyboard, a custom switch contr
 interpreting users voice commands.
 
 For more information about various input devices, refer to
-Alternate Input Devices.
+[Alternate Input Devices](#alternate-input-devices).
 
 For more information about keyboard interactions, please refer to the Accessibility Guidelines
-section for each individual component.
+section for each individual component in [components.md](components.md).
 
 #### Label Placement
 
@@ -286,12 +285,11 @@ alt-text.
 
 #### Example:
 
-_Sticky notes are a great tool for brainstorming._
-
-```
-
-  Sticky notes are a great tool for brainstorming.
-
+```html
+<figure>
+  <img src="..." alt="Photo of a woman placing sticky notes on a wall in a meeting" />
+  <figcaption>Sticky notes are a great tool for brainstorming.</figcaption>
+</figure>
 ```
 
 #### Best Practices for Writing Alt-Text
@@ -319,12 +317,11 @@ _Sticky notes are a great tool for brainstorming._
   skipped by screen readers.
 
 For more information on how and when to use alt-text, check out
-W3C’s alt Decision Tree.
+[W3C’s alt Decision Tree](https://www.w3.org/WAI/tutorials/images/decision-tree/).
 
 #### Alt-Text Example:
 
-_Photo by You X Ventures via
-Unsplash_
+For a photo of a group of coworkers in a meeting room, one placing sticky notes on a wall:
 
 - **✅ Do:** Provide a high level overview of the image's value. Ex. "photo of woman placing sticky notes on wall in a meeting"
 
@@ -332,8 +329,9 @@ Unsplash_
 
 #### Decorative Image Example:
 
-The gradient banner at the top of the Workday homepage is decorative. It does not provide any
-additional information to users so it does not have alt-text and is marked as decorative.
+A purely decorative gradient banner at the top of a home page does not provide any additional
+information to users, so it does not have alt-text and is marked as decorative (for example
+`alt=""` on an `<img>`).
 
 ### What Is Non-Text Content?
 
@@ -365,16 +363,11 @@ alt-text, labels for non-text content are not visible in the UI.
   content description might be represented with a table. Adding a caption can be useful for
   describing the analysis of, or main take-away from, the data visualization.
 
-For a deep dive into how the brain processes data visually and how you can leverage different senses
-to provide an equivalent experience for people with disabilities, check out
-Data Verbalization by Doug Scheppers from Tenon’s
-Technica11y webcast series.
-
 ### Non-Text Content Label Examples:
 
 #### Icon Button Examples
 
-- **✅ Do:** Describe the purpose of the icon or the action that it performs. Ex “Related Actions Allison Hunter”
+- **✅ Do:** Describe the purpose of the icon or the action that it performs. Ex “Related Actions Jane Doe”
 
 - **❌ Don't:** Describe what the icon looks like. Ex “rectangle with three dots”
 
@@ -394,9 +387,9 @@ Now that you have an understanding of how to write alt-text and labels, you’ll
 align with development teams and ensure the labels are properly included in the code. A great way to
 do this is to include labels for non-text content as a part of the design spec.
 
-In the following example from Enter Time, the designer used annotation bubbles to number each piece
-of non-text content in the UI screen and then included a legend on the side with the same numbering
-system to list out the label that corresponds to each element.
+For example, on a time-entry screen a designer can use annotation bubbles to number each piece of
+non-text content in the UI and then include a legend on the side with the same numbering system to
+list out the label that corresponds to each element.
 
 #### Best Practices for Alt-Text and Non-Text Content Label Documentation:
 
@@ -442,7 +435,7 @@ It is recommended to use focus styling that has:
 Keyboard navigation is a linear experience, meaning users may only navigate forward through the
 interactive controls on a screen, or backward. Navigating among the controls (focus order) is
 required to be “logical and predictable.” In most cases, this is interpreted to mean following the
-natural flow of content from right-to-left, top-to-bottom in RTL languages.
+natural flow of content from left-to-right, top-to-bottom (right-to-left in RTL languages).
 
 #### Skip Content
 
@@ -456,21 +449,21 @@ navigate between the two panels of content.
 #### Hover Text (Tooltips)
 
 Any information provided on mouse hover must also be accessible without using a mouse. Canvas
-provides an accessible Tooltip component with 3 variants
+provides an accessible Tooltip component with 3 variants (set with the `type` prop)
 designed for all scenarios that will work with keyboards and screen readers. What are the 3 variants
 for?
 
-- **Default:** Use this when the tooltip text is describing the purpose of the applied control
-- **Describe:** Use this when tooltip text is supplementary to the applied control
-- **Muted:** Use this when tooltip text is redundant to the text displayed from the applied control
+- **`label` (default):** Use this when the tooltip text is describing the purpose of the applied
+  control
+- **`description`:** Use this when tooltip text is supplementary to the applied control
+- **`muted`:** Use this when tooltip text is redundant to the text displayed from the applied
+  control
 
 - **✅ Do:** Use tooltips to explain purpose of icon buttons
 
 - **❌ Don't:** Use tooltips on truncated headings and paragraphs
 
-Refer to the
-Accessibility Guidelines for Tooltips
-for more detail.
+Refer to the Tooltip section of [components.md](components.md#tooltip) for more detail.
 
 #### Keyboard Shortcuts
 
@@ -543,13 +536,12 @@ The HTML `title` attribute **is not an acceptable hover text** for two primary r
 2. `title` text often causes redundant (double) description by screen readers.
 
 Canvas Kit’s Tooltip component was developed to address these
-accessibility gaps. The Tooltip component has three variants:
+accessibility gaps. The Tooltip component's `type` prop has three variants:
 
-- `default:` Applies the tooltip text to an `aria-label` string on the wrapped component.
-- `describe:` Applies the tooltip text to an `aria-description` string on the wrapped component.
-- `muted:` No changes applied to the wrapped component. This variant will not be announced by screen
+- `label` (default): Applies the tooltip text to an `aria-label` string on the wrapped component.
+- `description`: Applies the tooltip text to an `aria-description` string on the wrapped component.
+  (`describe`, which sets `aria-describedby`, is deprecated -- use `description`.)
+- `muted`: No changes applied to the wrapped component. This variant will not be announced by screen
   readers.
 
-Refer to the
-Accessibility Guidelines for Tooltips
-for more detail.
+Refer to the Tooltip section of [components.md](components.md#tooltip) for more detail.

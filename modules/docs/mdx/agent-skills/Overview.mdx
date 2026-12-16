@@ -29,7 +29,7 @@ match what's installed in `node_modules`.
 | ----- | -------- | ---------------- |
 | [Version Detection](../../../../skills/sana-canvas-kit-version/SKILL.md) | Detect installed Canvas Kit / tokens-web versions; lookup upgrade guides | [references.md](../../../../skills/sana-canvas-kit-version/references.md) |
 | [Tokens](../../../../skills/sana-canvas-kit-tokens/SKILL.md) | Pick tokens by role; accessible color pairings; CSS-variable troubleshooting | [references.md](../../../../skills/sana-canvas-kit-tokens/references.md) |
-| [Styling](../../../../skills/sana-canvas-kit-styling/SKILL.md) | `createStyles`, `createStencil`, `cs`, layout without `Box`/`Flex` | — |
+| [Styling](../../../../skills/sana-canvas-kit-styling/SKILL.md) | `createStyles`, `createStencil`, `cs`, layout without `Box`/`Flex` | [references.md](../../../../skills/sana-canvas-kit-styling/references.md) |
 | [Design Principles](../../../../skills/sana-canvas-kit-design-principles/SKILL.md) | Which component fits a use case; dos/don'ts snapshot | [references/components.md](../../../../skills/sana-canvas-kit-design-principles/references/components.md) |
 | [Accessibility](../../../../skills/sana-canvas-kit-accessibility/SKILL.md) | Labels, keyboard, focus, popups, forms, live regions | [references.md](../../../../skills/sana-canvas-kit-accessibility/references.md) |
 | [Component Selection](../../../../skills/sana-canvas-kit-component-selection/SKILL.md) | Avoid `@deprecated` exports; Main vs Preview vs Labs | [references.md](../../../../skills/sana-canvas-kit-component-selection/references.md) |
@@ -58,4 +58,7 @@ migration → review
 
 - **Canvas Kit MCP** — runtime docs, upgrade guides, and accessibility scenarios for agents.
   See [MCP Docs](../../../mcp/stories/mdx/MCPDocs.mdx) (under **AI For LLMs** in the sidebar).
+  Consumer skills call its tools and `docs://` resources first when it's connected, and fall back
+  to manual checks when it isn't. Only consumer skills are planned for MCP distribution; the
+  maintainer-only skills stay in this repository.
 - **Maintainer agent guide** — [`AGENTS.md`](../../../../AGENTS.md) for contributing to this repo.

@@ -4,7 +4,7 @@
  * Usage: node check-deprecated-usage.mjs <file-or-dir> [more paths...]
  */
 import {readFileSync, statSync, readdirSync} from 'node:fs';
-import {join, extname} from 'node:path';
+import {join, extname, isAbsolute, relative} from 'node:path';
 
 const ROOT = process.cwd();
 const TARGETS = process.argv.slice(2);
@@ -36,8 +36,8 @@ const RULES = [
   },
   {
     id: 'barrel-import',
-    pattern: /from ['"]@workday\/canvas-kit-react['"]/,
-    message: 'Barrel import — use @workday/canvas-kit-react/<component>',
+    pattern: /from ['"]@workday\/canvas-kit-(?:react|preview-react|labs-react)['"]/,
+    message: 'Barrel import — use @workday/canvas-kit-<package>/<component>',
   },
   {
     id: 'layout-primitive',
@@ -46,7 +46,7 @@ const RULES = [
   },
   {
     id: 'style-prop',
-    pattern: /\b(?:padding|margin|gap|depth|backgroundColor)=["{]/,
+    pattern: /<(?:Box|Flex|Grid|Text)\b[^>]*\s(?:padding|margin|gap|depth|backgroundColor)=["{]/,
     message: 'Deprecated style prop — use cs + createStyles/createStencil',
   },
   {
@@ -69,7 +69,7 @@ const RULES = [
 const CODE_EXT = new Set(['.ts', '.tsx', '.js', '.jsx', '.mjs', '.cjs']);
 
 function collectFiles(path) {
-  const abs = join(ROOT, path);
+  const abs = isAbsolute(path) ? path : join(ROOT, path);
   const st = statSync(abs);
   if (st.isFile()) {
     return CODE_EXT.has(extname(abs)) ? [abs] : [];
@@ -77,7 +77,7 @@ function collectFiles(path) {
   const out = [];
   for (const entry of readdirSync(abs, {withFileTypes: true})) {
     if (entry.name === 'node_modules' || entry.name.startsWith('.')) continue;
-    out.push(...collectFiles(join(path, entry.name)));
+    out.push(...collectFiles(join(abs, entry.name)));
   }
   return out;
 }
@@ -86,7 +86,7 @@ let findings = 0;
 
 for (const target of TARGETS) {
   for (const file of collectFiles(target)) {
-    const rel = file.slice(ROOT.length + 1);
+    const rel = relative(ROOT, file).startsWith('..') ? file : relative(ROOT, file);
     const lines = readFileSync(file, 'utf8').split('\n');
     lines.forEach((line, index) => {
       for (const rule of RULES) {

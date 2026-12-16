@@ -1,7 +1,7 @@
 # Canvas Kit Codemod Reference
 
 > Commands from `@workday/canvas-kit-codemod`. Run with
-> `npx @workday/canvas-kit-codemod@16.0.6 <transform> [path]` (pin to the version you tested).
+> `npx @workday/canvas-kit-codemod@16 <transform> [path]` (pin to the major you are targeting).
 
 ## General options
 
@@ -28,19 +28,21 @@ Run in order. Do not skip majors. There is no `v10` transform.
 | `v11`     | v10 → v11   | Styles icon prop replacement               |
 | `v12`     | v11 → v12   | FormField promote                          |
 | `v13`     | v12 → v13   | Expandable promote, dub logos              |
-| `v13.2`   | —           | React tokens → canvas-tokens-web v2        |
 | `v14`     | v13 → v14   | StatusIndicator preview, pill/expandable   |
-| `v14.1`   | v14 → v14.1 | Deprecated style props → `cs`                |
-| `v15`     | v14.1 → v15 | SidePanel promote, Switch preview, pill    |
+| `v15`     | v14 → v15   | SidePanel promote, Switch preview, pill    |
 | `v16`     | v15 → v16   | Hyperlink props, card variant, side panel  |
 
 ## Sub-codemods (run when crossing their boundary)
 
 | Transform        | Scope                                                        | Prerequisite                               |
 | ---------------- | ------------------------------------------------------------ | ------------------------------------------ |
-| `v14-tokens`     | `@workday/canvas-kit-react/tokens` → `@workday/canvas-tokens-web` v3 | `@workday/canvas-kit-styling`, `@workday/canvas-tokens-web` |
+| `v14-tokens`     | `@workday/canvas-kit-react/tokens` or tokens v2 → `@workday/canvas-tokens-web` v3 (re-runs all `v13.2` transforms) | `@workday/canvas-kit-styling`, `@workday/canvas-tokens-web` |
+| `v13.2`          | React tokens → canvas-tokens-web v2 (superseded by `v14-tokens`) | `@workday/canvas-tokens-web` v2           |
+| `v14.1`          | Deprecated style props → `cs`                                | v14.1+                                     |
 | `v15-icons`      | Accent, applet, expressive icon APIs                         | v15 upgrade                                |
-| `icon-migration` | `@workday/canvas-system-icons-web` deprecated exports        | Icons package v5 installed first           |
+| `icon-migration` | `@workday/canvas-system-icons-web` deprecated exports        | Icons package `^5.0.3` installed first     |
+
+There is no codemod for tokens v3 → v4.
 
 ## v16 transforms (detail)
 
@@ -65,14 +67,14 @@ other icon packages. For accent/applet/expressive, use `v15-icons` instead.
 ## Example: v14 → v16
 
 ```sh
-# After bumping package.json to each target and yarn install:
+# After bumping package.json to each target and installing:
 
-npx @workday/canvas-kit-codemod@16.0.6 v15 src/
+npx @workday/canvas-kit-codemod@16 v15 src/
 # → review v15 upgrade guide, manual steps, commit
 
-npx @workday/canvas-kit-codemod@16.0.6 v16 src/
-yarn add @workday/canvas-system-icons-web@^5
-npx @workday/canvas-kit-codemod@16.0.6 icon-migration src/
+npx @workday/canvas-kit-codemod@16 v16 src/
+yarn add @workday/canvas-system-icons-web@^5.0.3
+npx @workday/canvas-kit-codemod@16 icon-migration src/
 # → review v16 upgrade guide, commit
 ```
 

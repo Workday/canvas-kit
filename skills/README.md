@@ -76,6 +76,32 @@ flowchart TD
 Start with `/sana-canvas-kit-version` whenever a table in another skill might be version-specific —
 every skill above that says "REQUIRED SUB-SKILL" expects it to have run first.
 
+## Skill metadata
+
+Each `SKILL.md` declares its audience and dependencies in frontmatter `metadata`, so tooling can read
+them without parsing the table above:
+
+```yaml
+metadata:
+  audience: consumer # or maintainer
+  depends-on: sana-canvas-kit-version sana-canvas-kit-tokens # space-separated skill names
+  canvas-kit-version: '16' # consumer skills: generation the tables are written for
+  canvas-tokens-web-version: '4.4'
+```
+
+Keep `metadata` in sync with the **Depends on** column when you add or change a skill.
+
+## Canvas Kit MCP
+
+The Canvas Kit MCP server (`@workday/canvas-kit-mcp`) will serve **consumer skills only** — those
+with `audience: consumer`. Maintainer skills (`sana-canvas-kit-contribute-component`,
+`sana-canvas-a11y-pr-review`) depend on this repository's files and workflows, so they stay
+repo-only and are never published in the MCP package.
+
+Consumer skills must work outside this repository: reference MCP tools and `docs://` resources
+first, with a fallback that doesn't need the MCP, and don't point at repo-relative paths like
+`modules/...`.
+
 ## Scope notes
 
 - **Design principles are a static snapshot**, not a live lookup. `sana-canvas-kit-design-principles`

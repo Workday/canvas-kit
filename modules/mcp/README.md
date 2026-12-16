@@ -39,7 +39,8 @@ claude mcp add --scope project --transport stdio canvas-kit -- npx -y @workday/c
 
 ### `get-canvas-kit-upgrade-guides`
 
-Returns Canvas Kit upgrade guide documentation (v9 through v14) as resource links.
+Returns Canvas Kit upgrade guide documentation (v9 through v16), plus the style props migration and
+theming guides, as resource links.
 
 ### `get-canvas-kit-tokens`
 
@@ -99,7 +100,7 @@ preview.
 
 ### `docs://upgrade-guides/*`
 
-Markdown upgrade guides for Canvas Kit major versions (v9-v14).
+Markdown upgrade guides for Canvas Kit major versions (v9-v16).
 
 ### `docs://tokens/*`
 

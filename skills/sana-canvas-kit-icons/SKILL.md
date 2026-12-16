@@ -6,6 +6,11 @@ description: >-
   icon-migration codemod. Use when adding icons, replacing deprecated AccentIcon/AppletIcon, or
   migrating @workday/canvas-system-icons-web to v5. For package tiers and deprecated exports see
   /sana-canvas-kit-component-selection; for codemod sequencing see /sana-canvas-kit-migration.
+metadata:
+  audience: consumer
+  depends-on: sana-canvas-kit-version sana-canvas-kit-component-selection
+  canvas-kit-version: '16'
+  canvas-tokens-web-version: '4.4'
 ---
 
 # Canvas Kit Icons
@@ -19,7 +24,7 @@ Deprecated exports (`AccentIcon`, `AppletIcon`, old system icon names) →
 
 ## When to apply
 
-- Adding an icon to a Button, IconButton, Menu, Pill, or other Canvas component
+- Adding an icon to a Button (e.g. `TertiaryButton` with `icon`), Menu, Pill, or other Canvas component
 - Replacing `AccentIcon`, `AppletIcon`, or deprecated `@workday/canvas-system-icons-web` exports
 - Migrating to `@workday/canvas-system-icons-web` v5 (Sana Canvas Assets)
 - Choosing between `SystemIcon`, `ExpressiveIcon`, and component `icon` props
@@ -37,8 +42,9 @@ Do not import icons from `@workday/canvas-kit-react` itself.
 
 ## Core rules
 
-1. **Use `size`, not `width`/`height`.** `Svg` and icon components accept a `size` prop tied to
-   design tokens — legacy `width`/`height` on `Svg` are deprecated.
+1. **Use the `size` prop on `SystemIcon` / `ExpressiveIcon`**, not CSS width/height. `Svg` has no
+   size props; if you style a raw `Svg`, set `svgStencil`'s `size` var (its `width`/`height` vars
+   are deprecated).
 2. **Pair icon-only controls with an accessible name.** Icon-only buttons need `aria-label`
    or `aria-labelledby`. Add a `Tooltip` only as supplementary help — see
    `/sana-canvas-kit-accessibility`.
@@ -46,8 +52,14 @@ Do not import icons from `@workday/canvas-kit-react` itself.
    static tables.
 4. **Run codemods before hand-editing icon imports.** `icon-migration` reads
    `system.deprecated.metadata.json` from the installed icons package.
-5. **Upgrade the icons package first.** Install `@workday/canvas-system-icons-web@^5` before running
-   `icon-migration`.
+5. **Upgrade the icons package first.** Install `@workday/canvas-system-icons-web@^5.0.3` before
+   running `icon-migration`.
+
+**With the Canvas Kit MCP:** `search-canvas-icons` confirms an icon export exists in the installed
+`@workday/canvas-system-icons-web` and resolves old/migration names; `get-canvas-kit-icon-migration`
+returns `docs://icons/icon-migration` (full deprecated → replacement table) and
+`docs://icons/icon-migration-codemod`. Use these before hand-searching `node_modules`. **Without
+it:** read `dist/metadata/system.deprecated.metadata.json` in the installed icons package.
 
 ## Sizing
 
@@ -55,18 +67,20 @@ Do not import icons from `@workday/canvas-kit-react` itself.
 import {SystemIcon} from '@workday/canvas-kit-react/icon';
 import {plusIcon} from '@workday/canvas-system-icons-web';
 
-<SystemIcon icon={plusIcon} size="m" />
+<SystemIcon icon={plusIcon} size="md" />
 ```
 
-Prefer token-backed `size` values (`xs`, `s`, `m`, `l`, etc.) over raw pixel dimensions.
+Prefer the named sizes over raw pixel values — `SystemIcon`: `xxs` 14px, `xs` 16px, `sm` 18px,
+`md` 20px, `lg` 24px (default), `xl` 32px; `ExpressiveIcon`: `xs`–`xl`. Any other string is passed
+through as raw CSS (`size="m"` produces invalid CSS).
 
 ## Migration
 
 ### System icons (v5)
 
 ```sh
-yarn add @workday/canvas-system-icons-web@^5
-npx @workday/canvas-kit-codemod@16.0.6 icon-migration src/
+yarn add @workday/canvas-system-icons-web@^5.0.3
+npx @workday/canvas-kit-codemod@16 icon-migration src/
 ```
 
 `icon-migration` only touches `@workday/canvas-system-icons-web`. It does not handle dynamic icon
@@ -75,7 +89,7 @@ selection built from runtime strings.
 ### Accent, applet, expressive (v15)
 
 ```sh
-npx @workday/canvas-kit-codemod@16.0.6 v15-icons src/
+npx @workday/canvas-kit-codemod@16 v15-icons src/
 ```
 
 Use this for `AccentIcon` / `AppletIcon` → `ExpressiveIcon` and related v15 icon API changes.
@@ -86,7 +100,8 @@ Use this for `AccentIcon` / `AppletIcon` → `ExpressiveIcon` and related v15 ic
 - [ ] /sana-canvas-kit-version — confirm icons package generation
 - [ ] Pick SystemIcon vs ExpressiveIcon
 - [ ] Import the asset from the icon package; pass via icon={...}
-- [ ] Use size prop; avoid width/height on Svg
+- [ ] Confirm the icon export exists (MCP `search-canvas-icons`, or the installed package)
+- [ ] Use the size prop on SystemIcon/ExpressiveIcon; no CSS width/height overrides
 - [ ] Verify export is not @deprecated (/sana-canvas-kit-component-selection)
 - [ ] Icon-only control has an accessible name (/sana-canvas-kit-accessibility)
 - [ ] For bulk renames, run icon-migration or v15-icons before manual edits
@@ -95,7 +110,7 @@ Use this for `AccentIcon` / `AppletIcon` → `ExpressiveIcon` and related v15 ic
 ## Anti-patterns
 
 - ❌ `AccentIcon` / `AppletIcon` in new code
-- ❌ `width` / `height` on `Svg` instead of `size`
+- ❌ CSS `width` / `height` on icons instead of the `size` prop; `size="m"` / `size="s"` (not valid sizes)
 - ❌ Icon-only button with no accessible name
 - ❌ Hand-renaming dozens of icon imports before running `icon-migration`
 - ❌ `icon-migration` before upgrading `@workday/canvas-system-icons-web` to v5
@@ -103,7 +118,13 @@ Use this for `AccentIcon` / `AppletIcon` → `ExpressiveIcon` and related v15 ic
 
 ## Additional resources
 
-- Icon migration codemod: `modules/docs/mdx/icon-migration-codemod.mdx`
-- Component examples: `modules/react/icon/stories/Assets.mdx`
-- v15 icon transforms: `modules/docs/mdx/15.0-UPGRADE-GUIDE.mdx`
+- Icon migration codemod: **With the Canvas Kit MCP:** `docs://icons/icon-migration-codemod`.
+  **Without it:**
+  `https://raw.githubusercontent.com/Workday/canvas-kit/master/modules/docs/mdx/icon-migration-codemod.mdx`
+- Icon component exports/deprecations: **With the Canvas Kit MCP:** `get-canvas-component` with
+  `Icon`. Component examples:
+  `https://raw.githubusercontent.com/Workday/canvas-kit/master/modules/react/icon/stories/Assets.mdx`
+- v15 icon transforms: **With the Canvas Kit MCP:** `docs://upgrade-guides/15.0-UPGRADE-GUIDE`
+  ("Codemod Transformations for Icons"). **Without it:**
+  `https://raw.githubusercontent.com/Workday/canvas-kit/master/modules/docs/mdx/15.0-UPGRADE-GUIDE.mdx`
 - v16 icon package bump: `/sana-canvas-kit-migration`

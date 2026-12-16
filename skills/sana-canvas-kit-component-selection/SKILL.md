@@ -6,6 +6,11 @@ description: >-
   @deprecated tags, or when the user mentions deprecated, preview, or labs. For which token to use
   see /sana-canvas-kit-tokens; for createStyles/cs see /sana-canvas-kit-styling; for building new components
   see /sana-canvas-kit-builder.
+metadata:
+  audience: consumer
+  depends-on: sana-canvas-kit-version
+  canvas-kit-version: '16'
+  canvas-tokens-web-version: '4.4'
 ---
 
 # Canvas Kit deprecation & package tiers
@@ -34,10 +39,11 @@ and the JSDoc points there.
 **Figma pills / badges:** Preview `StatusIndicator` (`emphasis="low"`) is the usual Canvas Kit
 stand-in, but many Figma frames use a **custom** pill treatment. Confirm the node is a library
 `StatusIndicator` (or Code Connect) before reaching for it — otherwise rebuild the custom chrome
-with tokens/`Flex`.
+with `createStyles`/`createStencil` and tokens on a plain element.
 
-> **`@workday/canvas-kit-labs-react` is not installed here.** If JSDoc points to Labs, first check
-> whether the component has since landed in Main (as `SidePanel` did). If it only exists in Labs,
+> **Labs may not be installed.** If JSDoc points to Labs, first check whether the component has
+> since landed in Main (as `SidePanel` did). If it only exists in Labs and
+> `@workday/canvas-kit-labs-react` isn't installed (`get-canvas-project-context` or `node_modules`),
 > say so rather than adding the package.
 
 ## Core rules
@@ -69,10 +75,16 @@ with tokens/`Flex`.
 - [ ] Confirm export is NOT @deprecated in node_modules
 - [ ] Confirm each prop is NOT @deprecated
 - [ ] If deprecated, follow JSDoc replacement (tier or prop)
-- [ ] Run the validation script on changed files
+- [ ] Run validate-canvas-code (MCP) and the pattern check on changed files
 ```
 
 ### Verify exports
+
+**With the Canvas Kit MCP:** `get-canvas-component` (or `search-canvas-components`) with the
+component name → check `deprecated`, `recommended`, `deprecatedExports`, `deprecatedProps` and
+`availability` against the installed project. Then confirm the replacement message in the installed
+JSDoc — catalog messages can be mis-extracted. For token keys use `validate-canvas-tokens`.
+**Without it:**
 
 ```bash
 rg -n "export (const|function|class|interface|type) SymbolName" \
@@ -95,7 +107,7 @@ rg -B5 "@deprecated" node_modules/@workday/canvas-kit-react/<component>
 | Pattern in JSDoc                                 | Action                                           |
 | ------------------------------------------------ | ------------------------------------------------ |
 | `Please use [X] in Preview`                      | Import from `@workday/canvas-kit-preview-react`  |
-| `Please use [X] in Labs`                         | Check Main first; else Labs (not installed here) |
+| `Please use [X] in Labs`                         | Check Main first; else Labs (only if installed)  |
 | `Use cs prop with createStencil or createStyles` | `/sana-canvas-kit-styling`                           |
 | `Use @workday/canvas-tokens-web`                 | `/sana-canvas-kit-tokens`                            |
 | `Use aria-disabled`                              | Replace `disabled` prop; see `/sana-canvas-kit-accessibility` |
@@ -103,13 +115,26 @@ rg -B5 "@deprecated" node_modules/@workday/canvas-kit-react/<component>
 
 ### Validate
 
-From the project root:
+**With the Canvas Kit MCP:** call `validate-canvas-code` with `filePath` for each changed file. It
+reports unresolvable `@workday/canvas-*` imports, deprecated component entry points (e.g. Main
+`Radio`/`Switch`/`StatusIndicator`, Preview `SidePanel`, `/layout`), raw hex colors, and tokens
+missing from the catalog. It does **not** detect deprecated tokens (`system.space.*`), style props,
+barrel or legacy-token imports, `AccentIcon`/`AppletIcon`, `mergeStyles`, or imports split across
+lines, and it takes one file per call — so always run the pattern check below as well.
+
+**Pattern check (with or without the MCP):** from the project root, run
+`scripts/check-deprecated-usage.mjs` from this skill's directory (or save it locally from the
+skill's resources) — absolute or relative paths both work:
 
 ```bash
-node skills/sana-canvas-kit-component-selection/scripts/check-deprecated-usage.mjs <file-or-dir>
+node <path-to-this-skill>/scripts/check-deprecated-usage.mjs <file-or-dir> [more paths...]
 ```
 
-(If skills are installed under `.cursor/skills/` or `.claude/skills/`, adjust the path prefix.)
+If you can't run the script:
+
+```bash
+rg -n "@workday/canvas-kit-react/tokens|from ['\"]@workday/canvas-kit-(react|preview-react|labs-react)['\"]|\b(AccentIcon|AppletIcon|LabelText|mergeStyles|boxStyleFn|useTheme)\b|system\.space\.|<(Box|Flex|Grid)\b[^>]*\b(padding|margin|gap|depth|backgroundColor)=" <paths>
+```
 
 ## Red flags
 

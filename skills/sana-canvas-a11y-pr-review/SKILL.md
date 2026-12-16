@@ -6,6 +6,8 @@ description: >-
   Q&A from the design site (sana-canvas-accessibility). Maintainer-only for this repo;
   invoked by the `/pr-review` command.
 disable-model-invocation: true
+metadata:
+  audience: maintainer
 ---
 
 # Persona

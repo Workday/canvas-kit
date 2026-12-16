@@ -7,6 +7,9 @@ description: >-
   stencils, add stories/tests/SSR/Cypress, validate, and write the PR summary. Use when the user
   asks to implement a Canvas Kit GitHub issue, create a new Canvas Kit component, or contribute a
   component to the library. Not for consumer apps — use /sana-canvas-kit-builder there.
+metadata:
+  audience: maintainer
+  depends-on: sana-canvas-kit-builder sana-canvas-kit-styling sana-canvas-kit-tokens sana-canvas-kit-accessibility
 ---
 
 # Contribute a Component to Canvas Kit
