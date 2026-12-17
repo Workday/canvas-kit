@@ -127,66 +127,71 @@ const customTheme = createStyles({
   '--cnvs-brand-neutral-base': 'gray',
 });
 
-export const SelectOpenMenuStates = (selectProps: {
+const SelectOpenMenuCell = ({
+  darkMode,
+  className,
+  ...props
+}: {
+  darkMode?: boolean;
   className?: React.HTMLAttributes<HTMLDivElement>['className'];
+  error?: 'caution' | 'error';
 }) => {
+  // Each cell needs its own model. A shared model has one `targetRef`, so every open menu would
+  // anchor to the same input and stack on top of the others.
   const model = useSelectModel({
     items: options,
     nonInteractiveIds: disabledItems,
     initialVisibility: 'visible',
   });
   return (
-    <div style={{height: 400}}>
-      <StaticStates>
-        <ComponentStatesTable
-          rowProps={[
-            {label: 'Light Mode', props: {}},
-            {label: 'Dark Mode', props: {darkMode: true}},
-          ]}
-          columnProps={[
-            {label: 'Default', props: {}},
-            {label: 'Caution', props: {error: 'caution'}},
-            {label: 'Error', props: {error: 'error'}},
-          ]}
-        >
-          {({darkMode, ...props}) => (
-            <TestCellContainer darkMode={darkMode}>
-              <FormField>
-                <FormField.Label>Contact</FormField.Label>
-                <Select model={model}>
-                  <FormField.Input as={Select.Input} {...props} id="contact-select" />
-                  <Select.Popper>
-                    {/* We are only adding the custom theme via class name for testing purposes. Custom themes should be set on the :root element in CSS using CSS variables */}
-                    <Select.Card cs={{maxHeight: px2rem(200)}} className={selectProps.className}>
-                      {!!model.state.items.length && (
-                        <Select.List>
-                          {item => {
-                            return (
-                              <Select.Item
-                                aria-disabled={item.disabled ? item.disabled : undefined}
-                              >
-                                {item.id}
-                              </Select.Item>
-                            );
-                          }}
-                        </Select.List>
-                      )}
-                    </Select.Card>
-                  </Select.Popper>
-                </Select>
-              </FormField>
-            </TestCellContainer>
-          )}
-        </ComponentStatesTable>
-      </StaticStates>
-    </div>
+    <TestCellContainer darkMode={darkMode}>
+      <FormField>
+        <FormField.Label>Contact</FormField.Label>
+        <Select model={model}>
+          <FormField.Input as={Select.Input} {...props} />
+          <Select.Popper>
+            {/* The popper portals under `body`, so it doesn't inherit the color mode from `TestCellContainer`. We set it on the card. */}
+            {/* We are only adding the custom theme via class name for testing purposes. Custom themes should be set on the :root element in CSS using CSS variables */}
+            <Select.Card
+              cs={{maxHeight: px2rem(200)}}
+              className={className}
+              data-color-mode={darkMode ? 'dark' : undefined}
+            >
+              {!!model.state.items.length && (
+                <Select.List>
+                  {item => (
+                    <Select.Item aria-disabled={item.disabled ? item.disabled : undefined}>
+                      {item.id}
+                    </Select.Item>
+                  )}
+                </Select.List>
+              )}
+            </Select.Card>
+          </Select.Popper>
+        </Select>
+      </FormField>
+    </TestCellContainer>
   );
 };
 
-export const SelectThemedStates = {
-  render: () => <SelectStates theme={{canvas: customColorTheme}} />,
-};
-
-export const SelectOpenMenuThemedStates = {
-  render: () => <SelectOpenMenuStates className={customTheme} />,
-};
+export const SelectOpenMenuStates = (selectProps: {
+  className?: React.HTMLAttributes<HTMLDivElement>['className'];
+}) => (
+  <div style={{height: 400}}>
+    <StaticStates>
+      <ComponentStatesTable
+        rowProps={[
+          {label: 'Light Mode', props: {}},
+          {label: 'Dark Mode', props: {darkMode: true}},
+        ]}
+        columnProps={[
+          {label: 'Default', props: {}},
+          {label: 'Caution', props: {error: 'caution'}},
+          {label: 'Error', props: {error: 'error'}},
+        ]}
+      >
+        {props => <SelectOpenMenuCell {...props} className={selectProps.className} />}
+      </ComponentStatesTable>
+    </StaticStates>
+  </div>
+);

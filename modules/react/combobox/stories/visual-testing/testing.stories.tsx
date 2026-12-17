@@ -53,7 +53,8 @@ export const ComboboxStates = {
                 <Combobox model={model} {...props}>
                   <Combobox.Input />
                   <Combobox.Menu.Popper>
-                    <Combobox.Menu.Card>
+                    {/* Portaled under `body`, so set the color mode on the card itself */}
+                    <Combobox.Menu.Card data-color-mode={darkMode ? 'dark' : undefined}>
                       <Combobox.Menu.List cs={{maxHeight: px2rem(200)}}>
                         <Combobox.Menu.Item className="focus">Option 1</Combobox.Menu.Item>
                         <Combobox.Menu.Item>Option 2</Combobox.Menu.Item>
