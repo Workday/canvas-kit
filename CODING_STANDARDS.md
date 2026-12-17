@@ -82,10 +82,16 @@ These rules come first.
 
 ## Accessibility
 
-- No ARIA is better than bad ARIA. Use the native element first (`button` for actions, `a` for
-  navigation), and add only the ARIA the matching APG pattern requires.
-- Every interactive element has an accessible name (`aria-labelledby`, then `aria-label`, then
-  visible text). Never use `title` or `placeholder` as the only name.
+- The target is WCAG 2.2 A and AA ([ACCESSIBILITY.md](./.github/ACCESSIBILITY.md)). New in 2.2 and
+  relevant to components: targets at least 24px (2.5.8), focus never fully hidden by sticky or
+  overlaid UI (2.4.11) and a non-drag alternative for every drag (2.5.7).
+- Use the native element first (`button` for actions, `a` for navigation). Add ARIA only when the
+  matching APG pattern requires it; find the pattern in the component's MDX Accessibility section or
+  `modules/docs/mdx/accessibility/`. If no pattern fits, don't invent ARIA: flag it in the PR.
+- Every interactive element has an accessible name. Prefer visible text or a native `<label>`, then
+  `aria-labelledby` pointing at visible text, then `aria-label` only when nothing is visible. An
+  ARIA name must contain the visible text (WCAG 2.5.3). Never use `title` or `placeholder` as the
+  only name.
 - Every interaction works by keyboard, including the extra keys the APG pattern calls for (arrows,
   Escape, Enter and Space). Popups manage focus and return it on close; reuse the patterns in
   `modules/docs/mdx/accessibility/Popups.mdx` and `AriaLiveRegions.mdx`.
@@ -93,9 +99,18 @@ These rules come first.
   `:focus-visible` replacement. `InputProvider` and `data-whatinput` were removed in v14.
 - Use `useUniqueId` for label and description IDs, `AriaLiveRegion` for dynamic updates and
   `AccessibleHide` for screen-reader-only text.
-- Support 400% zoom reflow, forced-colors mode and `prefers-reduced-motion`.
+- In `createStyles` and `createStencil`: keep borders, focus rings and selection visible under
+  `@media (forced-colors: active)` with system colors like `CanvasText` and `Highlight` (see
+  `WindowsHighContrastThemes.mdx`), reflow at 320px (400% zoom) without two-dimensional scrolling,
+  and pair any transition or animation you add with a `@media (prefers-reduced-motion: reduce)` rule
+  that disables or shortens it.
 - Axe passing is not enough. Reason about whether labels make sense, keyboard order is logical and
-  focus lands somewhere sensible after each action.
+  focus lands somewhere sensible after each action. You can't run a screen reader or toggle forced
+  colors, so list what you could not verify in the PR instead of implying it is done.
+- Forms: use `FormField` and its `error` state, which wires `aria-invalid` and `aria-describedby`;
+  don't hand-add them. Errors need visible text, never color alone. Where a component offers
+  `aria-disabled`, use it instead of `disabled` so keyboard users can still find the control.
+- Contrast must hold in light, dark and Sana themes, not just the one you are looking at.
 
 ## Component API
 
@@ -140,7 +155,9 @@ These rules come first.
   element-component specs with `verifyComponent(Component, {})` from `test-utils`.
 - Cypress component tests mount an imported Storybook example, never ad hoc markup, read as
   Given/When/Then (`describe`/`context`/`it`), test keyboard paths as well as clicks, and give every
-  mounted example `it('should not have any axe errors', () => cy.checkA11y())`.
+  mounted example `it('should not have any axe errors', () => cy.checkA11y())`. Axe only sees what
+  is rendered, so also run it with each state open (popup open, error shown, item disabled) and
+  assert where focus lands and returns.
 - Select by role, label or ARIA. No DOM snapshot tests, and no class-name or DOM-index assertions.
 - Every hover, focus, active or disabled selector in a stencil has a class twin
   (`'&:hover, &.hover'`) so Chromatic `StaticStates` can capture it. Chromatic is opt-in per story
@@ -158,6 +175,8 @@ These rules come first.
 - Each Storybook example in `stories/examples/` is one standalone, copy-pasteable file named after
   the example. No helpers shared across example files. CSF stories are `{render: ImportedExample}`
   with no inline JSX.
+- Examples get copied, so they model accessible usage: every control named, inputs inside
+  `FormField`, and passing contrast, held to the same bar as the components.
 - Component MDX pages follow the fixed structure in
   [DOCUMENTATION_GUIDELINES.mdx](./modules/docs/mdx/DOCUMENTATION_GUIDELINES.mdx): the first usage
   example is titled exactly "Basic Example".
