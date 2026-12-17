@@ -3,6 +3,14 @@
 All notable changes to this project will be documented in this file.
 See [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
 
+## [v16.2.30](https://github.com/Workday/canvas-kit/releases/tag/v16.2.30) (2026-12-16)
+
+### Documentation
+
+- docs(tabs): Add accessibility section for AI codegen ([#4261](https://github.com/Workday/canvas-kit/pull/4261)) ([@purvas12](https://github.com/purvas12), [@cursoragent](https://github.com/cursoragent), [@claude](https://github.com/claude))
+  Storybook Tabs docs now include AI codegen accessibility guidance for MCP and agent consumers.
+
+
 ## [v16.2.29](https://github.com/Workday/canvas-kit/releases/tag/v16.2.29) (2026-12-10)
 
 ### Other
