@@ -1,6 +1,7 @@
 import {ColorPicker} from '@workday/canvas-kit-preview-react/color-picker';
 import {ComponentStatesTable, StaticStates} from '@workday/canvas-kit-react/testing';
 
+import {TestCellContainer} from '../../../../../utils/storybook';
 import {defaultColorSet} from '../../lib/defaultColorSet';
 import {InputInteraction as InputInteractionExample} from '../examples/InputInteraction';
 
@@ -47,9 +48,16 @@ export const ColorPickerStates = {
             },
           },
         ]}
-        columnProps={[{label: 'Default', props: {}}]}
+        columnProps={[
+          {label: 'Default', props: {}},
+          {label: 'Dark Mode', props: {darkMode: true}},
+        ]}
       >
-        {props => <ColorPicker {...props} onColorChange={noop} />}
+        {({darkMode, ...props}) => (
+          <TestCellContainer darkMode={darkMode}>
+            <ColorPicker {...props} onColorChange={noop} />
+          </TestCellContainer>
+        )}
       </ComponentStatesTable>
     </StaticStates>
   ),

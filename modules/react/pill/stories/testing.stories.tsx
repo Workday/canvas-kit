@@ -2,6 +2,7 @@ import {stateTableColumnProps} from '@workday/canvas-kit-react/button/stories/vi
 import {Pill} from '@workday/canvas-kit-react/pill';
 import {ComponentStatesTable, StaticStates} from '@workday/canvas-kit-react/testing';
 
+import {TestCellContainer} from '../../../../utils/storybook';
 // @ts-ignore: Cannot find module error
 import testAvatar from './examples/test-avatar.png';
 
@@ -19,23 +20,22 @@ export const ReadOnlyPillStates = () => {
   return (
     <StaticStates>
       <ComponentStatesTable
-        rowProps={[{label: 'Default', props: {}}]}
+        rowProps={[
+          {label: 'Default read only', props: {}},
+          {label: 'With max width', props: {maxWidth: 200}},
+        ]}
         columnProps={[
-          {
-            label: 'Default read only',
-            props: {},
-          },
-          {
-            label: 'With max width',
-            props: {maxWidth: 200},
-          },
+          {label: 'Light Mode', props: {}},
+          {label: 'Dark Mode', props: {darkMode: true}},
         ]}
       >
-        {({maxWidth}) => {
+        {({maxWidth, darkMode}) => {
           return (
-            <Pill variant="readOnly" maxWidth={maxWidth}>
-              {maxWidth ? 'This is a super long te that should overflow' : 'PillLabel'}
-            </Pill>
+            <TestCellContainer darkMode={darkMode}>
+              <Pill variant="readOnly" maxWidth={maxWidth}>
+                {maxWidth ? 'This is a super long te that should overflow' : 'PillLabel'}
+              </Pill>
+            </TestCellContainer>
           );
         }}
       </ComponentStatesTable>
@@ -47,20 +47,20 @@ export const PillStates = () => {
   return (
     <StaticStates>
       <ComponentStatesTable
-        rowProps={[
-          {
-            label: 'With Icon',
-            props: {},
-          },
+        rowProps={stateTableColumnProps}
+        columnProps={[
+          {label: 'With Icon (Light Mode)', props: {}},
+          {label: 'With Icon (Dark Mode)', props: {darkMode: true}},
         ]}
-        columnProps={stateTableColumnProps}
       >
-        {props => {
+        {({darkMode, ...props}) => {
           return (
-            <Pill onClick={() => console.warn('clicked')} {...props}>
-              <Pill.Icon aria-label="add" />
-              <Pill.Label>Regina Skeltor</Pill.Label>
-            </Pill>
+            <TestCellContainer darkMode={darkMode}>
+              <Pill onClick={() => console.warn('clicked')} {...props}>
+                <Pill.Icon aria-label="add" />
+                <Pill.Label>Regina Skeltor</Pill.Label>
+              </Pill>
+            </TestCellContainer>
           );
         }}
       </ComponentStatesTable>
@@ -72,20 +72,20 @@ export const PillStatesAvatar = () => {
   return (
     <StaticStates>
       <ComponentStatesTable
-        rowProps={[
-          {
-            label: 'With Avatar',
-            props: {},
-          },
+        rowProps={stateTableColumnProps}
+        columnProps={[
+          {label: 'Light Mode', props: {}},
+          {label: 'Dark Mode', props: {darkMode: true}},
         ]}
-        columnProps={stateTableColumnProps}
       >
-        {props => {
+        {({darkMode, ...props}) => {
           return (
-            <Pill onClick={() => console.warn('clicked')} {...props}>
-              <Pill.Avatar name="Avatar" url={testAvatar} />
-              <Pill.Label>Regina Skeltor</Pill.Label>
-            </Pill>
+            <TestCellContainer darkMode={darkMode}>
+              <Pill onClick={() => console.warn('clicked')} {...props}>
+                <Pill.Avatar name="Avatar" url={testAvatar} />
+                <Pill.Label>Regina Skeltor</Pill.Label>
+              </Pill>
+            </TestCellContainer>
           );
         }}
       </ComponentStatesTable>
@@ -97,20 +97,20 @@ export const PillStatesCount = () => {
   return (
     <StaticStates>
       <ComponentStatesTable
-        rowProps={[
-          {
-            label: 'With Count',
-            props: {count: true},
-          },
+        rowProps={stateTableColumnProps}
+        columnProps={[
+          {label: 'With Count (Light Mode)', props: {count: true}},
+          {label: 'With Count (Dark Mode)', props: {count: true, darkMode: true}},
         ]}
-        columnProps={stateTableColumnProps}
       >
-        {props => {
+        {({darkMode, ...props}) => {
           return (
-            <Pill onClick={() => console.warn('clicked')} {...props}>
-              <Pill.Label>Shoes</Pill.Label>
-              <Pill.Count>30</Pill.Count>
-            </Pill>
+            <TestCellContainer darkMode={darkMode}>
+              <Pill onClick={() => console.warn('clicked')} {...props}>
+                <Pill.Label>Shoes</Pill.Label>
+                <Pill.Count>30</Pill.Count>
+              </Pill>
+            </TestCellContainer>
           );
         }}
       </ComponentStatesTable>
@@ -123,32 +123,28 @@ export const RemovablePillStates = () => {
     <StaticStates>
       <ComponentStatesTable
         rowProps={[
-          {
-            label: 'Removable',
-            props: {},
-          },
-          {
-            label: 'With Avatar',
-            props: {avatar: true},
-          },
-          {
-            label: 'With Max Width',
-            props: {maxWidth: 250},
-          },
+          {label: 'Removable', props: {}},
+          {label: 'With Avatar', props: {avatar: true}},
+          {label: 'With Max Width', props: {maxWidth: 250}},
+          {label: 'Removable (Dark Mode)', props: {darkMode: true}},
+          {label: 'With Avatar (Dark Mode)', props: {avatar: true, darkMode: true}},
+          {label: 'With Max Width (Dark Mode)', props: {maxWidth: 250, darkMode: true}},
         ]}
         columnProps={stateTableColumnProps}
       >
-        {({avatar, maxWidth, ...props}) => {
+        {({avatar, maxWidth, darkMode, ...props}) => {
           return (
-            <Pill variant="removable" {...props}>
-              {avatar && <Pill.Avatar name="Avatar" url={testAvatar} />}
-              {maxWidth ? (
-                <Pill.Label>This is a super long text that should overflow</Pill.Label>
-              ) : (
-                <Pill.Label>PillLabel</Pill.Label>
-              )}
-              <Pill.IconButton aria-label="Remove" {...props} />
-            </Pill>
+            <TestCellContainer darkMode={darkMode}>
+              <Pill variant="removable" {...props}>
+                {avatar && <Pill.Avatar name="Avatar" url={testAvatar} />}
+                {maxWidth ? (
+                  <Pill.Label>This is a super long text that should overflow</Pill.Label>
+                ) : (
+                  <Pill.Label>PillLabel</Pill.Label>
+                )}
+                <Pill.IconButton aria-label="Remove" {...props} />
+              </Pill>
+            </TestCellContainer>
           );
         }}
       </ComponentStatesTable>

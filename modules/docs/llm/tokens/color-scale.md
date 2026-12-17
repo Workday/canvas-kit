@@ -171,7 +171,7 @@ Visual structures for non-interactive surfaces.
 
 - Use reduced contrast for disabled states and non-interactive elements
 - Apply accessible contrast for input borders and interactive elements
-- Meet minimum WCAG 2.1 AA compliance requirements
+- Meet minimum WCAG 2.2 AA compliance requirements
 - Leverage peak saturation for vibrant accent colors
 
 

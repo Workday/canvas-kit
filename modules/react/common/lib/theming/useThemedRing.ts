@@ -9,6 +9,10 @@ interface ContrastColors {
   inner?: string;
 }
 
+const LEGACY_FOCUS = '--cnvs-brand-common-focus-outline';
+const LEGACY_ALERT_INNER = '--cnvs-brand-common-alert-inner';
+const LEGACY_ALERT_OUTER = '--cnvs-brand-common-alert-outer';
+
 const getPaletteColorsFromTheme = (
   palette: CanvasTheme,
   fallbackColors?: ContrastColors,
@@ -16,32 +20,32 @@ const getPaletteColorsFromTheme = (
 ): ContrastColors => {
   if (errorType === 'error') {
     return {
-      outer: cssVar(brand.common.errorInner),
-      inner: cssVar(brand.common.errorInner),
+      outer: cssVar(brand.common.critical),
+      inner: cssVar(brand.common.critical),
     };
   } else if (errorType === 'alert') {
     return {
-      outer: cssVar(brand.common.alertOuter),
-      inner: cssVar(brand.common.alertInner),
+      outer: cssVar(LEGACY_ALERT_OUTER, brand.common.caution.outer),
+      inner: cssVar(LEGACY_ALERT_INNER, brand.common.caution.inner),
     };
   }
 
   // If specific fallback colors are provided (e.g., for success), prefer those
   if (fallbackColors && (fallbackColors.outer || fallbackColors.inner)) {
     return {
-      outer: fallbackColors.outer ?? cssVar(brand.common.focusOutline),
-      inner: fallbackColors.inner ?? fallbackColors.outer ?? cssVar(brand.common.focusOutline),
+      outer: fallbackColors.outer ?? cssVar(brand.common.focus),
+      inner: fallbackColors.inner ?? fallbackColors.outer ?? cssVar(brand.common.focus),
     };
   }
 
   return {
-    outer: cssVar(brand.common.focusOutline),
-    inner: cssVar(brand.common.focusOutline),
+    outer: cssVar(LEGACY_FOCUS, brand.common.focus),
+    inner: cssVar(LEGACY_FOCUS, brand.common.focus),
   };
 };
 
 /**
- * @deprecated ⚠️ `getPaletteColorsForFocusRing` is deprecated and will be removed in a future major version. Please use the `brand.common.focusRing` CSS variable to theme focus rings. For more information, view our [CSS tokens](https://workday.github.io/canvas-tokens/?path=/docs/docs-brand-tokens--docs).
+ * @deprecated ⚠️ `getPaletteColorsForFocusRing` is deprecated and will be removed in a future major version. Please use the `brand.common.focus` CSS variable to theme focus rings. For more information, view our [CSS tokens](https://workday.github.io/canvas-tokens/?path=/docs/docs-brand-tokens--docs).
  */
 export function getPaletteColorsForFocusRing(
   type: paletteSelection,
@@ -49,17 +53,17 @@ export function getPaletteColorsForFocusRing(
 ): ContrastColors {
   switch (type) {
     case 'error': {
-      return getPaletteColorsFromTheme(theme.canvas, {outer: brand.common.errorInner}, 'error');
+      return getPaletteColorsFromTheme(theme.canvas, {outer: brand.common.critical}, 'error');
     }
     case 'alert': {
-      return getPaletteColorsFromTheme(theme.canvas, {outer: brand.common.alertInner}, 'alert');
+      return getPaletteColorsFromTheme(theme.canvas, {outer: brand.common.caution.inner}, 'alert');
     }
     case 'success': {
       return getPaletteColorsFromTheme(theme.canvas, {
-        outer: cssVar(brand.success.dark),
+        outer: cssVar(brand.positive700),
         // The theme default for success.main is set to the darkest GreenApple
         // For our default ring, we need to override it so the inner ring is a bit lighter
-        inner: cssVar(brand.success.base),
+        inner: cssVar(brand.positive600),
       });
     }
     default: {
@@ -102,7 +106,7 @@ export function getPaletteColorsForFocusRing(
  *  );
  * };
  *```
- * @deprecated `useThemedRing` is deprecated and will be removed in a future major version. Please use `brand.common.focusOutline` CSS variable instead. View our [CSS tokens](https://workday.github.io/canvas-tokens/?path=/docs/docs-brand-tokens--docs) for more information.
+ * @deprecated `useThemedRing` is deprecated and will be removed in a future major version. Please use `brand.common.focus` CSS variable instead. View our [CSS tokens](https://workday.github.io/canvas-tokens/?path=/docs/docs-brand-tokens--docs) for more information.
  */
 export const useThemedRing = (type: paletteSelection): CSSProperties => {
   const theme = useTheme();
@@ -126,8 +130,8 @@ export const useThemedRing = (type: paletteSelection): CSSProperties => {
     '&:focus:not([disabled])': {
       borderColor: paletteColors.outer,
       boxShadow: `${errorBoxShadow},
-        0 0 0 2px ${cssVar(system.color.border.input.inverse)},
-        0 0 0 4px ${cssVar(brand.common.focusOutline)}`,
+        0 0 0 2px ${cssVar(system.color.border.inverse.default)},
+        0 0 0 4px ${cssVar(LEGACY_FOCUS, brand.common.focus)}`,
     },
   };
 };
