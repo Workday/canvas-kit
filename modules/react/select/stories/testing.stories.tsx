@@ -1,6 +1,6 @@
 import * as React from 'react';
 
-import {PartialEmotionCanvasTheme} from '@workday/canvas-kit-react/common';
+import {ErrorType, PartialEmotionCanvasTheme} from '@workday/canvas-kit-react/common';
 import {FormField} from '@workday/canvas-kit-react/form-field';
 import {Select, useSelectModel} from '@workday/canvas-kit-react/select';
 import {
@@ -46,11 +46,11 @@ export const SelectStates = ({theme}: {theme?: PartialEmotionCanvasTheme}) => {
       <ComponentStatesTable
         rowProps={[
           {label: 'Default', props: {}},
-          {label: 'Caution', props: {error: 'caution'}},
-          {label: 'Error', props: {error: 'error'}},
+          {label: 'Caution', props: {error: ErrorType.Caution}},
+          {label: 'Error', props: {error: ErrorType.Error}},
           {label: 'Default (Dark Mode)', props: {darkMode: true}},
-          {label: 'Caution (Dark Mode)', props: {error: 'caution', darkMode: true}},
-          {label: 'Error (Dark Mode)', props: {error: 'error', darkMode: true}},
+          {label: 'Caution (Dark Mode)', props: {error: ErrorType.Caution, darkMode: true}},
+          {label: 'Error (Dark Mode)', props: {error: ErrorType.Error, darkMode: true}},
         ]}
         columnProps={permutateProps(
           {
@@ -134,7 +134,7 @@ const SelectOpenMenuCell = ({
 }: {
   darkMode?: boolean;
   className?: React.HTMLAttributes<HTMLDivElement>['className'];
-  error?: 'caution' | 'error';
+  error?: ErrorType;
 }) => {
   // Each cell needs its own model. A shared model has one `targetRef`, so every open menu would
   // anchor to the same input and stack on top of the others.
@@ -186,8 +186,8 @@ export const SelectOpenMenuStates = (selectProps: {
         ]}
         columnProps={[
           {label: 'Default', props: {}},
-          {label: 'Caution', props: {error: 'caution'}},
-          {label: 'Error', props: {error: 'error'}},
+          {label: 'Caution', props: {error: ErrorType.Caution}},
+          {label: 'Error', props: {error: ErrorType.Error}},
         ]}
       >
         {props => <SelectOpenMenuCell {...props} className={selectProps.className} />}
