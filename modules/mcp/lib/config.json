@@ -28,7 +28,6 @@
     "tokens/v4/size.md",
     "tokens/v4/space.md"
   ],
-  "skillFiles": ["skills/canvas-component-selection.md"],
   "accessibilityFiles": [
     {
       "source": "accessibility/AccessibilityOverview.mdx",
@@ -91,7 +90,7 @@
       "slug": "forms"
     },
     {
-      "source": "accessibility/WindowsHighContrastThemes.mdx",
+      "source": "tokens/color-contrast.md",
       "slug": "color-contrast"
     }
   ]

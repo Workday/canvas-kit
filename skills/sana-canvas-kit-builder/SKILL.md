@@ -6,6 +6,11 @@ description: >-
   createElemPropsHook; designing compound component APIs; or adding shared state/behavior. For styling
   see /sana-canvas-kit-styling; for tokens see /sana-canvas-kit-tokens; for accessibility see
   /sana-canvas-kit-accessibility; for avoiding deprecated exports see /sana-canvas-kit-component-selection.
+metadata:
+  audience: consumer
+  depends-on: sana-canvas-kit-styling sana-canvas-kit-tokens sana-canvas-kit-accessibility sana-canvas-kit-design-principles
+  canvas-kit-version: '16'
+  canvas-tokens-web-version: '4.4'
 ---
 
 # Canvas Kit Component Builder
@@ -17,7 +22,7 @@ the factory pattern — not contributing a component into the canvas-kit repo it
 Styling → `/sana-canvas-kit-styling`. Tokens → `/sana-canvas-kit-tokens`. Accessibility →
 `/sana-canvas-kit-accessibility`. Deprecated exports when composing existing components →
 `/sana-canvas-kit-component-selection`. Version detection (which factory APIs are available) →
-`/sana-canvas-kit-version`. Deciding whether a Canvas component already covers the use case before
+`/sana-canvas-kit-version` (**with the Canvas Kit MCP:** `get-canvas-project-context`). Deciding whether a Canvas component already covers the use case before
 building your own → `/sana-canvas-kit-design-principles`.
 
 ## When to apply
@@ -48,12 +53,16 @@ building your own → `/sana-canvas-kit-design-principles`.
 
 `createModelHook` gives you `should<Event>` guards and `on<Event>` callbacks for free.
 
+The example is named `Toggle` on purpose: Canvas Kit already exports a `useDisclosureModel` from
+`@workday/canvas-kit-react/disclosure` with a different API (`initialVisibility: 'hidden' | 'visible'`,
+`state.visibility`). Don't mix the two.
+
 ```tsx
-// useDisclosureModel.ts
+// useToggleModel.ts
 import * as React from 'react';
 import {createModelHook, useUniqueId} from '@workday/canvas-kit-react/common';
 
-export const useDisclosureModel = createModelHook({
+export const useToggleModel = createModelHook({
   defaultConfig: {
     id: undefined as string | undefined,
     initialVisible: false,
@@ -79,22 +88,22 @@ export const useDisclosureModel = createModelHook({
 ### Container
 
 ```tsx
-// Disclosure.tsx
+// Toggle.tsx
 import {createContainer} from '@workday/canvas-kit-react/common';
-import {useDisclosureModel} from './useDisclosureModel';
-import {DisclosureTarget} from './DisclosureTarget';
-import {DisclosureContent} from './DisclosureContent';
+import {useToggleModel} from './useToggleModel';
+import {ToggleTarget} from './ToggleTarget';
+import {ToggleContent} from './ToggleContent';
 
-export interface DisclosureProps {}
+export interface ToggleProps {}
 
-export const Disclosure = createContainer()({
-  displayName: 'Disclosure',
-  modelHook: useDisclosureModel,
+export const Toggle = createContainer()({
+  displayName: 'Toggle',
+  modelHook: useToggleModel,
   subComponents: {
-    Target: DisclosureTarget,
-    Content: DisclosureContent,
+    Target: ToggleTarget,
+    Content: ToggleContent,
   },
-})<DisclosureProps>(({children}) => <>{children}</>);
+})<ToggleProps>(({children}) => <>{children}</>);
 ```
 
 `createContainer` adds `children`, `model`, `ref`, and `as` to the prop types automatically. Do not
@@ -104,12 +113,12 @@ on the container.
 ### Subcomponent with elemProps hook
 
 ```tsx
-// useDisclosureTarget.ts
+// useToggleTarget.ts
 import {composeHooks, createElemPropsHook} from '@workday/canvas-kit-react/common';
-import {useDisclosureModel} from './useDisclosureModel';
+import {useToggleModel} from './useToggleModel';
 
-export const useDisclosureTarget = composeHooks(
-  createElemPropsHook(useDisclosureModel)(model => ({
+export const useToggleTarget = composeHooks(
+  createElemPropsHook(useToggleModel)(model => ({
     type: 'button',
     'aria-expanded': model.state.visible,
     'aria-controls': model.state.id,
@@ -123,24 +132,38 @@ export const useDisclosureTarget = composeHooks(
   }))
 );
 
-// DisclosureTarget.tsx
+// ToggleTarget.tsx
 import {createSubcomponent} from '@workday/canvas-kit-react/common';
-import {useDisclosureModel} from './useDisclosureModel';
-import {useDisclosureTarget} from './useDisclosureTarget';
+import {useToggleModel} from './useToggleModel';
+import {useToggleTarget} from './useToggleTarget';
 
-export interface DisclosureTargetProps {}
+export interface ToggleTargetProps {}
 
-export const DisclosureTarget = createSubcomponent('button')({
-  modelHook: useDisclosureModel,
-  elemPropsHook: useDisclosureTarget,
-})<DisclosureTargetProps>((elemProps, Element) => <Element {...elemProps} />);
+export const ToggleTarget = createSubcomponent('button')({
+  modelHook: useToggleModel,
+  elemPropsHook: useToggleTarget,
+})<ToggleTargetProps>((elemProps, Element) => <Element {...elemProps} />);
+
+// ToggleContent.tsx
+import {createElemPropsHook, createSubcomponent} from '@workday/canvas-kit-react/common';
+import {useToggleModel} from './useToggleModel';
+
+export const useToggleContent = createElemPropsHook(useToggleModel)(model => ({
+  id: model.state.id,
+  hidden: !model.state.visible,
+}));
+
+export const ToggleContent = createSubcomponent('div')({
+  modelHook: useToggleModel,
+  elemPropsHook: useToggleContent,
+})((elemProps, Element) => <Element {...elemProps} />);
 ```
 
 ### Static subcomponent (no behavior)
 
 ```tsx
 import {createComponent} from '@workday/canvas-kit-react/common';
-import {createStyles, handleCsProp} from '@workday/canvas-kit-styling';
+import {CSProps, createStyles, handleCsProp} from '@workday/canvas-kit-styling';
 import {system} from '@workday/canvas-tokens-web';
 
 const headingStyles = createStyles({
@@ -148,12 +171,12 @@ const headingStyles = createStyles({
   color: system.color.fg.strong,
 });
 
+export interface CardHeadingProps extends CSProps {}
+
 export const CardHeading = createComponent('h3')({
   displayName: 'Card.Heading',
-  Component: ({children, ...elemProps}, ref, Element) => (
-    <Element ref={ref} {...handleCsProp(elemProps, headingStyles)}>
-      {children}
-    </Element>
+  Component: (elemProps: CardHeadingProps, ref, Element) => (
+    <Element ref={ref} {...handleCsProp(elemProps, headingStyles)} />
   ),
 });
 ```
@@ -166,22 +189,36 @@ export const CardHeading = createComponent('h3')({
    `mergeProps` for hand-rolled props; `handleCsProp` for `cs` in reusable styled components
    (`/sana-canvas-kit-styling`).
 3. **Don't declare `children`, `model`, `ref`, or `as` on Props** — factories add them.
-4. **No default exports** in library modules.
+4. **No default exports** in shared component modules (recommended; keeps names greppable).
 5. **No TS `enum`** — use disjoint string unions (`size: 'small' | 'medium' | 'large'`).
 6. **Prop names never repeat the component name** (`type`, not `buttonType`).
 7. **Avoid direction/color-coupled names** (`startIcon`, not `leftIcon` — breaks under RTL).
 8. **JSDoc every prop** — include `@default` on booleans and enum props.
-9. **Import from public subpaths** — `@workday/canvas-kit-react/<component>`, never the package barrel
-   or `/lib/`.
+9. **Import from public subpaths** — prefer `@workday/canvas-kit-react/<component>` over the root
+   package barrel; never import from `/lib/`.
 10. **Define styles at module level** — `createStyles`/`createStencil` + `cs`, not style props
     (`/sana-canvas-kit-styling`).
 
 ## Model composition
 
-Compose smaller models when behavior is reusable (e.g. `useIDModel` for `id` + `aria-controls`):
+Compose smaller models when behavior is reusable (e.g. an id model for `id` + `aria-controls`).
+Canvas Kit does **not** export a `useIDModel` — define it once in your app with `createModelHook`
+(which attaches the `defaultConfig` you spread below):
 
 ```tsx
-export const useDisclosureModel = createModelHook({
+// useIDModel.ts
+import {createModelHook, useUniqueId} from '@workday/canvas-kit-react/common';
+
+export const useIDModel = createModelHook({
+  defaultConfig: {id: undefined as string | undefined},
+})(config => ({state: {id: useUniqueId(config.id)}, events: {}}));
+
+// useToggleModel.ts
+import * as React from 'react';
+import {createModelHook} from '@workday/canvas-kit-react/common';
+import {useIDModel} from './useIDModel';
+
+export const useToggleModel = createModelHook({
   defaultConfig: {
     ...useIDModel.defaultConfig,
     initialVisible: false,
@@ -208,17 +245,17 @@ selection/`useState` for the item set:
 
 - Models: `useListModel`, `useGridModel`, `useOverflowListModel`
 - Item hooks: `useListItemRegister`, `useListItemSelect`, `useListItemRovingFocus` (compose via
-  `composeHooks`; register last unless overriding a prop register sets)
+  `composeHooks` with `useListItemRegister` as the **last** argument — `composeHooks` runs the last
+  argument first)
 - Selection managers: `singleSelectionManager`, `multiSelectionManager`
 
-Keep a plain `createModelHook` (like the disclosure example above) for non-collection state
-(visibility, ids, form flags). For contributing a collection-based component into the canvas-kit
-repo, see `/sana-canvas-kit-contribute-component`.
+Keep a plain `createModelHook` (like the toggle example above) for non-collection state
+(visibility, ids, form flags).
 
 ## Accessibility
 
 Wire a11y in `createElemPropsHook` (e.g. `aria-expanded`, `aria-controls`, `id` from
-`useIDModel`). Full patterns — naming, keyboard, popups, forms, live regions, MCP lookup →
+`useUniqueId` or your own `useIDModel`). Full patterns — naming, keyboard, popups, forms, live regions, MCP lookup →
 `/sana-canvas-kit-accessibility`.
 
 ## Workflow
@@ -229,7 +266,9 @@ Wire a11y in `createElemPropsHook` (e.g. `aria-expanded`, `aria-controls`, `id` 
 - [ ] Extract elemProps into createElemPropsHook (module scope)
 - [ ] Style with createStyles/createStencil + cs (/sana-canvas-kit-styling)
 - [ ] Use system tokens (/sana-canvas-kit-tokens)
-- [ ] Verify composed Canvas Kit imports are not @deprecated (/sana-canvas-kit-component-selection)
+- [ ] Verify composed Canvas Kit imports are not @deprecated — with the Canvas Kit MCP:
+      get-canvas-component (check `deprecated`, `deprecatedExports`, and `deprecatedProps`); without it:
+      /sana-canvas-kit-component-selection
 - [ ] JSDoc every prop; run a11y checklist (/sana-canvas-kit-accessibility)
 ```
 
@@ -238,11 +277,11 @@ Wire a11y in `createElemPropsHook` (e.g. `aria-expanded`, `aria-controls`, `id` 
 Compound APIs are verbose by design. Apps often wrap them into tighter interfaces:
 
 ```tsx
-export const Expandable = ({targetText, children}: ExpandableProps) => (
-  <Disclosure>
-    <Disclosure.Target>{targetText}</Disclosure.Target>
-    <Disclosure.Content>{children}</Disclosure.Content>
-  </Disclosure>
+export const ToggleSection = ({targetText, children}: ToggleSectionProps) => (
+  <Toggle>
+    <Toggle.Target>{targetText}</Toggle.Target>
+    <Toggle.Content>{children}</Toggle.Content>
+  </Toggle>
 );
 ```
 
@@ -259,7 +298,7 @@ This is encouraged when the app knows its context (translations, test ids, analy
 - ❌ `enum` for prop types
 - ❌ `leftIcon` / `blueVariant` prop names
 - ❌ Default exports
-- ❌ Importing from `@workday/canvas-kit-react` barrel or `/lib/`
+- ❌ Importing from `/lib/` (and avoid the `@workday/canvas-kit-react` root barrel)
 
 ## Decision guide
 
@@ -270,7 +309,7 @@ List/grid with selection or roving focus?→ extend useListModel / collection it
 Child reads model from context?          → createSubcomponent
 Reusable ARIA/event props for an element?→ createElemPropsHook
 Combining multiple elemProps hooks?      → composeHooks (module scope)
-Need id refs for a11y?                   → compose useIDModel into your model
+Need id refs for a11y?                   → useUniqueId in your model (or your own useIDModel)
 How to style?                            → /sana-canvas-kit-styling
 Which token?                             → /sana-canvas-kit-tokens
 Composing existing Canvas components?    → /sana-canvas-kit-component-selection
@@ -280,6 +319,10 @@ Does a Canvas component already do this?→ /sana-canvas-kit-design-principles (
 
 ## Additional resources
 
-- Full walkthrough: `modules/docs/mdx/CREATING_COMPOUND_COMPONENTS.mdx`
-- API patterns: `modules/docs/mdx/API_PATTERN_GUIDELINES.mdx`
-- Accessibility: `modules/docs/mdx/accessibility/AccessibilityOverview.mdx`
+Canvas Kit Storybook pages (search by title):
+
+- Full walkthrough: "Guides/Creating Compound Components"
+- Factory reference: "Hooks and Utilities/Compound Components"
+- API patterns: "Guides/API & Pattern Guidelines"
+- Accessibility: `docs://accessibility/overview` with the Canvas Kit MCP; otherwise
+  "Guides/Accessibility/Overview"

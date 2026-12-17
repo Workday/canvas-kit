@@ -200,14 +200,14 @@ export function enrichTokenValidation(
   entry: TokenCatalogEntry,
   projectContext: ProjectContext
 ): VerifiedTokenResult {
-  const replacedBy = TOKEN_REPLACEMENTS[entry.key];
-  const deprecated = Boolean(entry.deprecated || replacedBy);
+  const replacedBy = TOKEN_REPLACEMENTS[entry.key] ?? entry.replacedBy;
+  const deprecated = Boolean(entry.deprecated || TOKEN_REPLACEMENTS[entry.key]);
 
   return {
     token: entry.key,
     entry,
     deprecated,
-    replacedBy: replacedBy ?? (entry.deprecated ? undefined : undefined),
+    replacedBy,
     verifiedInProject: verifyTokenInProject(entry, projectContext),
   };
 }

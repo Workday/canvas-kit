@@ -6,6 +6,11 @@ description: >-
   color pairings; migrating deprecated token names (bg.*, text.*, space.*); or deciding base vs
   system vs brand. For how to apply tokens in CSS see /sana-canvas-kit-styling; for deprecated
   components/props see /sana-canvas-kit-component-selection.
+metadata:
+  audience: consumer
+  depends-on: sana-canvas-kit-version
+  canvas-kit-version: '16'
+  canvas-tokens-web-version: '4.4'
 ---
 
 # Canvas Kit Tokens
@@ -13,10 +18,11 @@ description: >-
 **Which** token to use, by role — not a single version's path list. For **how** to apply tokens
 (`createStyles`, `createStencil`, `cs`), see `/sana-canvas-kit-styling`.
 
-**REQUIRED SUB-SKILL:** `/sana-canvas-kit-version`. Run it first. This skill's path tables and family
+**Check the installed version first.** **With the Canvas Kit MCP:** `get-canvas-project-context`.
+**Without it:** `/sana-canvas-kit-version` (REQUIRED SUB-SKILL). This skill's path tables and family
 names assume **current generation** (`@workday/canvas-kit-react` 16.x + `@workday/canvas-tokens-web`
-4.4+, Sana Canvas). If the version skill reports an older install, do **not** apply the tables
-below as current truth — use MCP `get-canvas-kit-tokens` plus the matching upgrade guide instead.
+4.4+, Sana Canvas). On an older install, do **not** apply the tables below as current truth — use
+MCP `get-canvas-upgrade-path` and `get-canvas-kit-tokens` (or the matching upgrade guide) instead.
 
 ## When to apply
 
@@ -32,15 +38,22 @@ with `docs://tokens/v4/v4.4-token-reference`.
 
 ## Core rules
 
-1. **Run `/sana-canvas-kit-version` first** — these tables are current-generation only.
+1. **Check the installed version first** — these tables are current-generation only.
 2. **Default to `system.*`** — semantic, themeable tokens for almost everything.
 3. **Match the CSS property to the spacing family** — wrong family is a semantic error even when
    the pixel value matches.
 4. **Pick color by role, then pair by role** — don't pick a foreground/background combination by
    eyeballing contrast; use the pairing rules below so contrast is guaranteed.
 5. **Never use internal namespaces** in application code — see [Off-limits](#off-limits).
-6. **Verify in installed `node_modules`** — `@deprecated` JSDoc on token paths always wins over
-   static tables.
+6. **Verify paths.** **With the Canvas Kit MCP:** pass `system.*` paths to `validate-canvas-tokens`.
+   It catches non-existent or group paths and reports `deprecated` plus `replacedBy` where known.
+   Treat replacements as hints: they come from package JSDoc or catalog mappings. Match the
+   replacement to the CSS property (e.g. `gap` vs. `padding` when replacing `system.space.x4`).
+   It indexes CSS-variable-style keys, so JS `base.*` names
+   like `base.size150` report "invalid" — ignore that for `base.*`. **Without it:** check the
+   installed package. The installed `@deprecated` JSDoc always wins over static tables, and over the
+   MCP catalog if the installed tokens version differs from the one the catalog was built from. See
+   [Verify deprecated paths](#verify-deprecated-paths).
 
 ## Namespaces
 
@@ -63,8 +76,10 @@ const styles = createStyles({
 });
 ```
 
-Each token is a CSS variable **name**, not a raw value. `createStyles` wraps whole property values
-in `var()` automatically. In template literals, wrap manually: `` `1px solid var(${token})` ``.
+Each token is a CSS variable **name**, not a raw value. `createStyles`/`createStencil` wrap bare
+`--vars` in `var()` anywhere in a value, including template literals
+(`` `1px solid ${token}` `` works). Wrap manually with `` `var(${token})` `` only outside them
+(inline `style={}`, plain CSS, other CSS-in-JS).
 
 ### Off-limits
 
@@ -106,21 +121,20 @@ Within a family, intensity is short: `default`, `strong`, and `stronger` (on `fg
 | Divider between sections     | `system.color.border.default`                                |
 | Strong container border      | `system.color.border.strong`                                 |
 | Input field border           | `system.color.border.input.default`                          |
-| Status (neutral words)       | `fg.danger\|warning\|success\|info` + matching `surface.*`     |
+| Status (neutral words)       | `fg.{danger\|warning\|success\|info}.default` + matching `surface.{…}.default` |
 | Tenant primary actions       | `system.color.brand.accent.primary`                          |
 | Elevation                    | `boxShadow: system.depth[1]`–`[6]` (whole token)               |
 
 ### Deprecated color families
 
-| Don't write                      | Write                                       |
-| ---------------------------------- | --------------------------------------------- |
-| `system.color.bg.*`                 | `system.color.surface.*`                      |
-| `system.color.text.*`               | `system.color.fg.*` (brand text → `brand.fg.*`) |
-| `system.color.icon.*`                | `system.color.fg.*`                            |
-| `system.color.border.divider`         | `system.color.border.default`                  |
-| `system.color.border.container`       | `system.color.border.strong`                   |
-| `system.color.fg.primary.*`           | `system.color.brand.fg.primary.*`               |
-| `system.color.static.*`               | A `base` palette ramp                          |
+`system.color.bg.*`, `text.*`, `icon.*`, `static.*`, `fg.{primary|critical|caution|positive}.*`, and
+several `border.*`/`shadow.*` paths are deprecated. **There is no family-wide rename** — e.g.
+`bg.primary.default` → `brand.accent.primary`, `bg.muted.default` → `accent.muted.default`,
+`bg.caution.softest` → `brand.surface.caution.default`. For `text.disabled`, use
+`system.color.fg.disabled` when the property needs a foreground color; use `system.opacity.disabled`
+only with `opacity` for the whole disabled element.
+Look up each path in the mapping tables in [references.md](references.md#deprecated-color-families-v44)
+and confirm against the path's `@deprecated` JSDoc (it names the replacement).
 
 Only `bg.default` and `bg.alt.default` survive; prefer `surface.default` / `surface.alt.default`.
 
@@ -137,7 +151,7 @@ UI (icons, control borders, focus rings).
 | `surface.default`, `surface.alt.default`   | `fg.default`, `fg.muted.default`, `fg.strong`/`stronger` | The default pairing for body content            |
 | `surface.info\|danger\|warning\|success.default` | matching `fg.info\|danger\|warning\|success.default` | Status surfaces pair with status foregrounds     |
 | `brand.accent.primary` (and other solid brand accents) | `fg.inverse`                    | Default on solid brand/accent fills               |
-| `brand.accent.caution` (and other light brand accents) | `fg.contrast` — **not** `fg.inverse` | Light accents fail with inverse foreground      |
+| `brand.accent.caution`, `accent.warning` (light accents) | `fg.contrast.default` — **not** `fg.inverse` | Light accents fail with inverse foreground |
 | `surface.contrast.default`                  | `fg.inverse`                           | Dark/contrast surfaces                            |
 
 ### Rules
@@ -145,8 +159,8 @@ UI (icons, control borders, focus rings).
 - **Match `fg` intensity to its surface/background modifier.** `bg.default`/`surface.default` use
   `fg.default`, `fg.muted.default`, or the stronger foregrounds listed in the semantic-pair table;
   `brand.surface.primary.*` uses `brand.fg.primary.*`. Don't use a foreground from another family.
-- **`fg.inverse` is for solid accent/brand fills** — except light brand accents such as
-  `brand.accent.caution`, which use `fg.contrast` instead.
+- **`fg.inverse` is for solid accent/brand fills** — except light accents such as
+  `brand.accent.caution` and `accent.warning`, which use `fg.contrast.default` instead.
 - **Don't put accent fills on alt surfaces** — never `accent.*` on `surface.alt`/`bg.alt`, even if
   a contrast calculator says it passes. This is a design-system rule, not just a math check.
 - **Don't mix overlay families** — `surface.overlay.*` is for neutral surfaces; `accent.overlay.*`
@@ -156,26 +170,9 @@ UI (icons, control borders, focus rings).
 - **Never use color alone** to convey state (error, required, success). Pair with an icon and text,
   not color alone — see `/sana-canvas-kit-accessibility` for the full accessible-names guidance.
 
-### Escape hatch: composing from `base` when no semantic pair fits
-
-If you're forced off `system.*` colors entirely (rare — usually only for data-visualization
-palettes), use the step-difference framework instead of eyeballing hex values:
-
-| Content type | WCAG level | Target ratio | Required step difference |
-| ------------- | ----------- | -------------- | --------------------------- |
-| Text          | AA          | 4.5:1           | 500+                         |
-| Text          | AAA         | 7:1             | 700+                         |
-| Non-text      | AA          | 3:1             | 400+ (when both steps > 200) |
-| Non-text      | AAA         | 4.5:1           | 500+                         |
-
-The `base` palette is a 0 (lightest) → 1000 (darkest) tonal scale per color family. Compare step
-numbers between foreground and background; the difference must meet the table above. Do not invent
-or estimate a contrast ratio from a hex value — use the step framework or a calculator, and prefer
-a `system.*` semantic pair whenever one exists.
-
-MCP: `get-canvas-kit-tokens` → `docs://tokens/color-contrast`. Full WCAG scenario guidance (forms,
-focus indicators, status messaging) lives in `/sana-canvas-kit-accessibility` — this skill only covers *which
-tokens* to pair.
+No semantic pair fits (rare — usually data-visualization palettes)? Use the `base` step-difference
+framework in [references.md](references.md#composing-colors-from-base-escape-hatch), never an
+estimated ratio. Full WCAG scenario guidance lives in `/sana-canvas-kit-accessibility`.
 
 ## Spacing — three families
 
@@ -206,18 +203,21 @@ Intent: `system.gap.*` is exterior space; `system.padding.*` is interior.
 
 ## Shape — t-shirt sizes only
 
-Pick by component type, not by matching a pixel value.
+Pick by component type, not by matching a pixel value. Sana overrides some radii in tokens-web 4.4,
+but both 4.4 themes use the same `shape.full`. Tokens-web 5.x changes `shape.full` at the package
+level. Use tokens instead of hard-coding their values.
 
-| Token          | px    | Typical use                           |
-| -------------- | ----- | --------------------------------------- |
-| `shape.none`    | 0     | Full-width containers, side panels        |
-| `shape.sm`      | 4     | Pills, status indicators, checkboxes      |
-| `shape.md`      | 8     | Inputs, toasts, tooltips                  |
-| `shape.lg`      | 12    | Rich text editors                          |
-| `shape.xl`      | 16    | Compact cards                              |
-| `shape.xxl`     | 24    | Cards, list items                          |
-| `shape.xxxl`    | 32    | Modals, dialogs                            |
-| `shape.full`    | 999   | Buttons, badges, avatars                   |
+| Token        | Typical use                                                    |
+| ------------ | -------------------------------------------------------------- |
+| `shape.none` | Persistent navigation and full-width containers, side panels   |
+| `shape.xs`   | Checkboxes (tokens-web 5.x; on 4.x use `shape.sm`)             |
+| `shape.sm`   | Compact components with small type: pills, status indicators   |
+| `shape.md`   | Form inputs, toasts, tooltips                                  |
+| `shape.lg`   | Rich text editors                                              |
+| `shape.xl`   | Compact cards; list items where specified by the 5.x guidance   |
+| `shape.xxl`  | Cards, menus; list items in tokens-web 4.4                      |
+| `shape.xxxl` | Modals and other large elevated surfaces                       |
+| `shape.full` | Fully rounded interactive elements: buttons, badges, avatars   |
 
 Deprecated: `shape.zero`, `shape.half`, `shape.round`, `shape.x1`, `x1Half`, `x2`, etc. Use `none`
 (not `zero`) and `full` (not `round`).
@@ -236,29 +236,14 @@ const labelStyles = createStyles({
 
 - Levels: `system.type.{subtext|body|heading|title}.{sm|md|lg}`
 - **`.small` / `.medium` / `.large` are deprecated** — use `.sm` / `.md` / `.lg`
-- There is **no `system.font.*` namespace**
+- There is **no `system.font.*` namespace**; individual pieces live under
+  `system.fontSize|lineHeight|fontFamily|fontWeight|letterSpacing.*` (prefer the whole level)
 
-## CSS variable imports (troubleshooting)
+## CSS variable imports
 
-Tokens resolve to CSS variable **names**, not raw values. If styles render as `undefined`, missing
-colors, or invalid values, check that CSS variables are imported at the app root:
-
-```tsx
-// App entry — import once, in this order
-import '@workday/canvas-tokens-web/css/base/_variables.css';
-import '@workday/canvas-tokens-web/css/brand/_variables.css';
-import '@workday/canvas-tokens-web/css/component/_variables.css';
-import '@workday/canvas-tokens-web/css/system/_variables.css';
-// If using the Sana Canvas theme, import Sana's overrides last so equal-specificity rules win:
-import '@workday/canvas-tokens-web/css/sana/_variables.css';
-```
-
-Checklist when tokens look broken:
-
-1. Are all four base `_variables.css` files imported at the app root (and Sana's, last, if used)?
-2. Is the JS import from `@workday/canvas-tokens-web` (not `@workday/canvas-kit-react/tokens`)?
-3. In template literals, did you wrap with `` `var(${token})` `` manually?
-4. In Storybook/isolated demos, are the variable imports present in story setup or `preview` config?
+Tokens resolve to CSS variable **names**, not raw values, so the `_variables.css` files must be
+imported once at the app root (Sana's last, if used). Styles rendering as `undefined` or missing
+colors? See [references.md](references.md#css-variable-imports-troubleshooting).
 
 ## Sana Canvas theme
 
@@ -290,38 +275,40 @@ Do not compose `system.size` with `base.size` via `calc.add`.
 ## Workflow
 
 ```
-- [ ] Run /sana-canvas-kit-version — confirm current generation before trusting these tables
+- [ ] Confirm current generation (MCP get-canvas-project-context, or /sana-canvas-kit-version)
 - [ ] Identify CSS property → pick spacing/color/shape family
 - [ ] Prefer system.* over base.*
 - [ ] Picking a color pair? Use a semantic pair from the table above, not a free combination
-- [ ] Confirm path is NOT @deprecated in node_modules
+- [ ] Path exists? (MCP validate-canvas-tokens for system.*, or check the installed package)
+- [ ] Path NOT @deprecated (MCP validate-canvas-tokens, or the installed package's JSDoc)
 - [ ] Apply via createStyles/createStencil (/sana-canvas-kit-styling)
-- [ ] Run verification rg commands below on changed files
+- [ ] Verify changed files (below)
 ```
 
 ### Verify deprecated paths
 
-```bash
-node -p "require('@workday/canvas-tokens-web/package.json').version"
-rg "system\.(space|shape\.(x\d|x1Half|half|zero|round))" src/
-rg "system\.color\.(text|icon|bg)\." src/
-rg "system\.legacy\." src/
-rg "canvas-kit-react/tokens" src/
-rg "@deprecated" node_modules/@workday/canvas-tokens-web/dist/es6 -B3
-```
+**With the Canvas Kit MCP:** run `validate-canvas-code` with `filePath` on each changed file. It
+flags deprecated tokens (with a replacement hint when available), non-existent
+tokens, raw hex colors, and unresolvable or deprecated Canvas imports. It may report JS-style
+`base.*` names (`base.size150`) and `system.type.*` spreads as unknown — confirm those manually.
+
+**Without it** (or when the installed tokens version differs from the MCP catalog's): run the `rg`
+checks in [references.md](references.md#verify-without-the-mcp).
 
 ## Anti-patterns
 
 - ❌ `system.legacy.*` or `system.sana.*` in app code
 - ❌ `@workday/canvas-kit-react/tokens`
-- ❌ `system.space.*` or `system.color.bg/text/icon.*`
+- ❌ `system.space.*` or `system.color.bg/text/icon.*` (except `bg.default` / `bg.alt.default`)
+- ❌ Blanket-renaming `bg.*` → `surface.*` or `icon.*` → `fg.*` — map each path by role
+  ([references.md](references.md#deprecated-color-families-v44))
 - ❌ `base.neutral0` when `system.color.surface.default` fits
 - ❌ `gap` token for `padding`, or `padding` token for `margin`
 - ❌ Matching shape tokens to pixel values instead of component type
 - ❌ Mixing individual `fontSize`/`fontWeight` when `system.type.body.md` spread works
 - ❌ Stacking alpha `surface.*` backgrounds
 - ❌ Putting accent fills on `surface.alt`/`bg.alt` because a calculator says it passes
-- ❌ Using `fg.inverse` on `accent.warning`/`accent.caution` (use `fg.contrast`)
+- ❌ Using `fg.inverse` on `accent.warning`/`brand.accent.caution` (use `fg.contrast.default`)
 - ❌ Color alone to convey error/required/status
 - ❌ Applying this skill's tables to an older (non-current-generation) install
 
@@ -340,16 +327,17 @@ Border radius?                    → system.shape.* (by component type)
 Type preset?                      → ...system.type.{level}.{size}
 Choosing a color pairing?         → semantic pair table above, not free composition
 No system token fits?             → base.size* or px2rem
-No semantic color pair fits?      → base step-difference framework, not a guess
+No semantic color pair fits?      → base step-difference framework (references.md), not a guess
 How to apply in components?       → /sana-canvas-kit-styling
-Not on current generation?        → /sana-canvas-kit-migration (run version skill first)
+Migrating a deprecated color?     → references.md mapping + the path's @deprecated JSDoc
+Not on current generation?        → MCP get-canvas-upgrade-path, or /sana-canvas-kit-migration
 ```
 
 ## Additional resources
 
 - Full color inventory and mapping tables (current generation): [references.md](references.md)
 - How to apply styles: `/sana-canvas-kit-styling`
-- Version detection: `/sana-canvas-kit-version`
 - Codemod for token migration: `/sana-canvas-kit-migration`
 - Component usage/dos-donts (choosing *which* component before styling it): `/sana-canvas-kit-design-principles`
 - MCP: `get-canvas-kit-tokens` → `docs://tokens/v4/v4.4-token-reference`, `docs://tokens/color-contrast`
+  (where any doc disagrees with the installed package's `@deprecated` JSDoc, the JSDoc wins)

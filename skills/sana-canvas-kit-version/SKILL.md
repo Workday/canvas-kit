@@ -6,6 +6,10 @@ description: >-
   /sana-canvas-kit-migration, or /sana-canvas-kit-design-principles when their tables assume a specific
   release; when the user mentions upgrading, a version number, or "what version am I on"; or when
   token/prop guidance doesn't match what's actually installed.
+metadata:
+  audience: consumer
+  canvas-kit-version: '16'
+  canvas-tokens-web-version: '4.4'
 ---
 
 # Canvas Kit Version Detection
@@ -34,7 +38,7 @@ matching upgrade guide instead.
 ## Workflow
 
 ```
-- [ ] Read installed versions from node_modules (not just package.json/lockfile ranges)
+- [ ] Read installed versions (MCP `get-canvas-project-context`, or node_modules — not just package.json/lockfile ranges)
 - [ ] Classify: current generation vs older
 - [ ] If older: do not trust this skill set's default tables; note the target upgrade path
 - [ ] Load the matching upgrade guide (MCP first, GitHub fallback)
@@ -43,6 +47,12 @@ matching upgrade guide instead.
 
 ### 1. Read installed versions
 
+**With the Canvas Kit MCP:** call `get-canvas-project-context` (pass `projectPath` = the absolute
+project root if `projectContext.projectRoot` comes back `null`). Use `packages[*].installedVersion`
+(resolved from `node_modules`), not `declaredRange`. It covers canvas-kit-react, -preview-react,
+-labs-react, -styling, canvas-tokens-web and canvas-system-icons-web. **Without it:** run the
+commands below.
+
 ```bash
 node -p "require('@workday/canvas-kit-react/package.json').version"
 node -p "require('@workday/canvas-kit-preview-react/package.json').version" 2>/dev/null
@@ -50,6 +60,7 @@ node -p "require('@workday/canvas-kit-labs-react/package.json').version" 2>/dev/
 node -p "require('@workday/canvas-tokens-web/package.json').version"
 node -p "require('@workday/canvas-kit-styling/package.json').version" 2>/dev/null
 node -p "require('@workday/canvas-system-icons-web/package.json').version" 2>/dev/null
+node -p "require('@workday/canvas-expressive-icons-web/package.json').version" 2>/dev/null
 ```
 
 If a package isn't installed, the command errors — that's a signal too (e.g. no Preview/Labs
@@ -61,20 +72,22 @@ installed means don't suggest importing from them).
 | --------------------------------------------------------- | ----------- | -------------------------------------------------------------- |
 | CK `16.x` + tokens-web `4.4+`                              | **Current** | Use this skill set's tables as-is                              |
 | CK `9.x`–`15.x`, or tokens-web `< 4.4`                     | **Older**   | Don't trust current-gen tables; use MCP + upgrade guide instead |
-| CK `< 9`                                                   | **Legacy**  | Flag explicitly — pre-`createStyles` era, most guidance here doesn't apply; recommend upgrading before adding new patterns |
+| CK `< 9`                                                   | **Legacy**  | Flag explicitly — pre-`createStyles` era (added in v10), most guidance here doesn't apply; recommend upgrading before adding new patterns |
 
 ### 3. Load the matching upgrade guide
 
-1. **MCP first** (if `canvas-kit-mcp` is configured): call `get-canvas-kit-upgrade-guides`. It
-   returns resource links for v9 through v16 — despite older docs saying "v9 through v14," the
-   tool covers the full range. Read `docs://upgrade-guides/{N}.0-UPGRADE-GUIDE`.
-2. **If MCP is unavailable or fails**, fetch the public GitHub source directly:
-   - Already in the `Workday/canvas-kit` repo: read `modules/docs/mdx/{N}.0-UPGRADE-GUIDE.mdx`
-     (source) or `modules/docs/llm/upgrade-guides/{N}.0-UPGRADE-GUIDE.md` (LLM-flattened copy).
-   - Otherwise fetch the raw file from GitHub:
-     `https://raw.githubusercontent.com/Workday/canvas-kit/master/modules/docs/mdx/{N}.0-UPGRADE-GUIDE.mdx`
-3. Pick `{N}` = the next major above the installed version, and repeat for each major in the chain
-   if the user is jumping multiple majors (see `/sana-canvas-kit-migration` for the full chain order).
+1. **With the Canvas Kit MCP:** call `get-canvas-upgrade-path` (optional `targetVersion`; defaults
+   to the MCP's own Canvas Kit version). It returns `guides[].uri` for every major between the
+   installed and target versions — read each `docs://upgrade-guides/{N}.0-UPGRADE-GUIDE` — plus the
+   per-major codemod commands (run them per `/sana-canvas-kit-migration`). If no install is detected
+   it returns every guide up to the target and no codemods —
+   ask the user which major they're on. `get-canvas-kit-upgrade-guides` lists all v9–v16 guides
+   (plus the style-props migration and theming guides) when you need one directly.
+2. **Without it:** fetch the raw file from GitHub:
+   `https://raw.githubusercontent.com/Workday/canvas-kit/master/modules/docs/mdx/{N}.0-UPGRADE-GUIDE.mdx`
+3. Without the MCP, pick `{N}` = the next major above the installed version, and repeat for each
+   major in the chain if the user is jumping multiple majors (see `/sana-canvas-kit-migration` for
+   the full chain order).
 
 ### 4. Report session context
 
@@ -94,8 +107,8 @@ Upgrade guide consulted: <docs://upgrade-guides/N.0-UPGRADE-GUIDE | raw GitHub U
 - ❌ Applying `/sana-canvas-kit-tokens` v4.4 color-family tables (`surface.*`/`fg.*`) to an install on
   tokens-web `< 4.4`
 - ❌ Recommending Labs imports when Labs isn't installed
-- ❌ Re-deriving the upgrade-guide URL pattern from memory instead of checking `modules/docs/mdx/`
-  or calling the MCP tool
+- ❌ Re-deriving the upgrade-guide URL pattern from memory instead of calling the MCP tool or using
+  the raw GitHub URL pattern above
 
 ## Decision guide
 
@@ -110,4 +123,4 @@ Don't know which major to target?                              → ask the user,
 
 - Version/upgrade-guide matrix: [references.md](references.md)
 - Migration workflow: `/sana-canvas-kit-migration`
-- MCP: `get-canvas-kit-upgrade-guides`
+- MCP: `get-canvas-project-context`, `get-canvas-upgrade-path`, `get-canvas-kit-upgrade-guides`

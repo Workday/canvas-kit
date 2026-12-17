@@ -7,14 +7,22 @@ description: >-
   MultiSelect, Tabs vs Segmented Control, etc.), when deciding component composition/placement, or
   when reviewing a UI for design-system consistency. Cross-reference /sana-canvas-kit-tokens for color
   pairing and /sana-canvas-kit-accessibility for ARIA/keyboard implementation.
+metadata:
+  audience: consumer
+  depends-on: sana-canvas-kit-tokens sana-canvas-kit-accessibility
+  canvas-kit-version: '16'
+  canvas-tokens-web-version: '4.4'
 ---
 
 # Canvas Design Principles
 
 **Which** component fits a use case, and the component-specific dos/don'ts that keep a UI
-consistent with the design system. This skill is a **static, embedded snapshot** — see
-[Provenance](#provenance) below. Do not try to fetch fresher content from a design site or an MCP
-server on this skill's behalf; read only the bundled reference files.
+consistent with the design system. This skill is a **static, embedded snapshot** of design
+guidance — see [Provenance](#provenance) below. Don't try to refresh it from the original
+design-docs source. For implementation details (imports, props, examples, per-component
+accessibility markup), the Canvas Kit MCP resources (`docs://examples/{slug}`,
+`docs://examples/{slug}/accessibility`, `get-accessibility-guidelines`, `get-canvas-component`) and
+the installed package's source JSDoc are authoritative and win over this snapshot.
 
 ## When to apply
 
@@ -52,8 +60,13 @@ a section on the same page. Don't use a Button styled as a link for navigation.
 | 0–7 options, select any number     | `Checkbox` group                      |
 | 2–7 options, select exactly one     | `Radio` group                          |
 | 8+ options, select one              | `Select`                              |
-| 8+ options, select multiple         | `MultiSelect`                         |
-| Large/unknown option count          | Prompt (search + folders)             |
+| 8+ options, select multiple         | `MultiSelect` (Preview)               |
+| Large/unknown option count          | `Combobox` with filtering, or `MultiSelect` + `MultiSelect.SearchInput` (Preview) with a filtering loader or consumer-filtered items |
+
+The original design guidance recommends "Prompt" for large or unknown option lists. Prompt is a
+Workday product pattern, not a Canvas Kit component — in Canvas Kit, use `Combobox`
+(`@workday/canvas-kit-react/combobox`) or `MultiSelect` (`@workday/canvas-kit-preview-react/multi-select`)
+wherever the reference files mention a Prompt.
 
 **Wrap every input in `FormField`.** Inputs on a form should be wrapped in `FormField` — it's how
 labels, hints, and error states meet accessibility requirements. Don't hand-roll label/input
@@ -75,8 +88,10 @@ doesn't.
 (Tooltip for icon-only affordance, Pagination for paged data, Skeleton/LoadingDots for loading
 states), use it instead of a custom implementation — accessibility behavior is already built in.
 
-**Icon-only variants need an accessible name.** Any icon-only Button/IconButton must have an
-accessible name — prefer a Canvas `Tooltip`, which sets it automatically, over a bare `aria-label`.
+**Icon-only variants need an accessible name.** Any icon-only `PrimaryButton`/`SecondaryButton`/
+`TertiaryButton` (`icon` prop, no children) must have an accessible name. Use a Canvas `Tooltip`
+with its default `type="label"` to name it and show the label on focus or hover. If the tooltip
+instead provides a description, use `aria-labelledby` for the control's name.
 
 ## Quick decision guide
 
@@ -89,8 +104,8 @@ Binary yes/no toggle?             → Switch
 0-7 options, multi-select?        → Checkbox group
 2-7 options, single-select?       → Radio group
 8+ options, single-select?        → Select
-8+ options, multi-select?         → MultiSelect
-Unknown/large option list?        → Prompt
+8+ options, multi-select?         → MultiSelect (Preview)
+Unknown/large option list?        → Combobox (or MultiSelect with SearchInput)
 Confirm/alert without blocking?   → Dialog
 Confirm/alert, blocking?          → Modal
 Low-priority transient status?    → Toast
@@ -127,17 +142,25 @@ Need a component and not sure?    → Check references/components.md for that co
 - ❌ Disabling a submit Button to prevent invalid submission
 - ❌ Color as the only signal for error/required/status
 - ❌ Modal or Dialog for a dense Table or a simple dismissible message
-- ❌ An icon-only Button/IconButton with no accessible name
+- ❌ An icon-only Button with no accessible name
 - ❌ More than ~6–7 Tabs, or Tabs used for unrelated content that needs simultaneous comparison
 - ❌ Hand-rolled loading/pagination/tooltip markup when a Canvas component already covers it
 
 ## Provenance
 
-Content below is a **static snapshot** as of **2026-09-02**, not a live feed. Do not tell an agent
-to fetch anything at runtime to refresh or supplement it — not a design site, not Sana MCP, not
-`sana.canvas.workdaydesign.com`. If this snapshot goes stale (new components, changed guidance),
-refresh it manually as a deliberate maintenance task, update the snapshot date in the reference
-files, and re-review the "Always-on decision rules" above for drift.
+Content below is a **static snapshot** of design guidance as of **2026-09-02**, not a live feed.
+Don't try to refresh it from the original design-docs source at runtime. Where it disagrees with
+the Canvas Kit MCP resources (`docs://examples/{slug}`, `docs://examples/{slug}/accessibility`,
+`get-accessibility-guidelines`, `get-canvas-component`) or the installed package's source JSDoc,
+those win for implementation details (imports, props, deprecations, ARIA markup). If this snapshot
+goes stale (new components, changed guidance), refresh it manually as a deliberate maintenance
+task, update the snapshot date in the reference files, and re-review the "Always-on decision rules"
+above for drift.
+
+**Not covered by this snapshot:** `Combobox`, `Disclosure`, `InformationHighlight`, `Text`, `Icon`,
+`Divider`, `LoadingSparkles`, Preview `ColorPicker`, Labs `AiIngressButton`, `Kbd`,
+`SelectionGroup`, and `Accessory`, plus implementation details for `Expandable`. For those, use
+`search-canvas-components` / `get-canvas-component` and `docs://examples/{slug}`.
 
 Trimmed from the original guidance: anatomy diagrams, Content Guidelines (writing/UI-text style —
 out of scope for this skill), and mobile-only sections. Kept: Usage Guidance, When to Use / When to

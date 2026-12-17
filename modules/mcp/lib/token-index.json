@@ -1,7 +1,7 @@
 {
   "meta": {
-    "generatedAt": "2026-08-24T23:06:08.118Z",
-    "canvasKitVersion": "16.0.8",
+    "generatedAt": "2026-12-16T17:56:21.196Z",
+    "canvasKitVersion": "16.2.29",
     "releaseChannel": "prerelease/major",
     "storybookUrl": "https://5d854c26ba934e0020f5e98a-edwwbsoyhb.chromatic.com/",
     "sources": [
@@ -5328,7 +5328,10 @@
       "channel": "production",
       "theme": "canvas",
       "cssVariable": "--cnvs-brand-alert-accent",
-      "aliases": []
+      "aliases": [],
+      "deprecated": true,
+      "deprecationMessage": "replace alert.accent with `sys.color.fg.contrast.default`",
+      "replacedBy": "system.color.fg.contrast.default"
     },
     {
       "key": "brand.alert.base",
@@ -5338,7 +5341,9 @@
       "channel": "production",
       "theme": "canvas",
       "cssVariable": "--cnvs-brand-alert-base",
-      "aliases": []
+      "aliases": [],
+      "deprecated": true,
+      "deprecationMessage": "replace alert.base with `brand.caution.400`"
     },
     {
       "key": "brand.alert.dark",
@@ -5348,7 +5353,9 @@
       "channel": "production",
       "theme": "canvas",
       "cssVariable": "--cnvs-brand-alert-dark",
-      "aliases": []
+      "aliases": [],
+      "deprecated": true,
+      "deprecationMessage": "replace alert.dark with `brand.caution.500`"
     },
     {
       "key": "brand.alert.darkest",
@@ -5358,7 +5365,9 @@
       "channel": "production",
       "theme": "canvas",
       "cssVariable": "--cnvs-brand-alert-darkest",
-      "aliases": []
+      "aliases": [],
+      "deprecated": true,
+      "deprecationMessage": "replace alert.darkest with `brand.caution.600`"
     },
     {
       "key": "brand.alert.light",
@@ -5368,7 +5377,9 @@
       "channel": "production",
       "theme": "canvas",
       "cssVariable": "--cnvs-brand-alert-light",
-      "aliases": []
+      "aliases": [],
+      "deprecated": true,
+      "deprecationMessage": "replace alert.light with `brand.caution.200`"
     },
     {
       "key": "brand.alert.lighter",
@@ -5378,7 +5389,9 @@
       "channel": "production",
       "theme": "canvas",
       "cssVariable": "--cnvs-brand-alert-lighter",
-      "aliases": []
+      "aliases": [],
+      "deprecated": true,
+      "deprecationMessage": "replace alert.lighter with `brand.caution.50`"
     },
     {
       "key": "brand.alert.lightest",
@@ -5388,7 +5401,9 @@
       "channel": "production",
       "theme": "canvas",
       "cssVariable": "--cnvs-brand-alert-lightest",
-      "aliases": []
+      "aliases": [],
+      "deprecated": true,
+      "deprecationMessage": "replace alert.lightest with `brand.caution.25`"
     },
     {
       "key": "brand.caution.100",
@@ -5568,7 +5583,9 @@
       "channel": "production",
       "theme": "canvas",
       "cssVariable": "--cnvs-brand-common-alert-inner",
-      "aliases": []
+      "aliases": [],
+      "deprecated": true,
+      "deprecationMessage": "replace alert-inner with `brand.common.caution.inner`"
     },
     {
       "key": "brand.common.alert.outer",
@@ -5578,7 +5595,9 @@
       "channel": "production",
       "theme": "canvas",
       "cssVariable": "--cnvs-brand-common-alert-outer",
-      "aliases": []
+      "aliases": [],
+      "deprecated": true,
+      "deprecationMessage": "replace alert-outer with `brand.common.caution.outer`"
     },
     {
       "key": "brand.common.caution.inner",
@@ -5618,7 +5637,9 @@
       "channel": "production",
       "theme": "canvas",
       "cssVariable": "--cnvs-brand-common-error-inner",
-      "aliases": []
+      "aliases": [],
+      "deprecated": true,
+      "deprecationMessage": "replace error-inner with `brand.common.critical`"
     },
     {
       "key": "brand.common.focus",
@@ -5638,7 +5659,9 @@
       "channel": "production",
       "theme": "canvas",
       "cssVariable": "--cnvs-brand-common-focus-outline",
-      "aliases": []
+      "aliases": [],
+      "deprecated": true,
+      "deprecationMessage": "replace focus-outline with `brand.common.focus`"
     },
     {
       "key": "brand.critical.100",
@@ -5818,7 +5841,10 @@
       "channel": "production",
       "theme": "canvas",
       "cssVariable": "--cnvs-brand-error-accent",
-      "aliases": []
+      "aliases": [],
+      "deprecated": true,
+      "deprecationMessage": "replace error.accent with `sys.color.fg.inverse`",
+      "replacedBy": "system.color.fg.inverse"
     },
     {
       "key": "brand.error.base",
@@ -5828,7 +5854,9 @@
       "channel": "production",
       "theme": "canvas",
       "cssVariable": "--cnvs-brand-error-base",
-      "aliases": []
+      "aliases": [],
+      "deprecated": true,
+      "deprecationMessage": "replace error.base with `brand.critical.600`"
     },
     {
       "key": "brand.error.dark",
@@ -5838,7 +5866,9 @@
       "channel": "production",
       "theme": "canvas",
       "cssVariable": "--cnvs-brand-error-dark",
-      "aliases": []
+      "aliases": [],
+      "deprecated": true,
+      "deprecationMessage": "replace error.dark with `brand.critical.700`"
     },
     {
       "key": "brand.error.darkest",
@@ -5848,7 +5878,9 @@
       "channel": "production",
       "theme": "canvas",
       "cssVariable": "--cnvs-brand-error-darkest",
-      "aliases": []
+      "aliases": [],
+      "deprecated": true,
+      "deprecationMessage": "replace error.darkest with `brand.critical.800`"
     },
     {
       "key": "brand.error.light",
@@ -5858,7 +5890,9 @@
       "channel": "production",
       "theme": "canvas",
       "cssVariable": "--cnvs-brand-error-light",
-      "aliases": []
+      "aliases": [],
+      "deprecated": true,
+      "deprecationMessage": "replace error.light with `brand.critical.200`"
     },
     {
       "key": "brand.error.lighter",
@@ -5868,7 +5902,9 @@
       "channel": "production",
       "theme": "canvas",
       "cssVariable": "--cnvs-brand-error-lighter",
-      "aliases": []
+      "aliases": [],
+      "deprecated": true,
+      "deprecationMessage": "replace error.lighter with `brand.critical.50`"
     },
     {
       "key": "brand.error.lightest",
@@ -5878,7 +5914,9 @@
       "channel": "production",
       "theme": "canvas",
       "cssVariable": "--cnvs-brand-error-lightest",
-      "aliases": []
+      "aliases": [],
+      "deprecated": true,
+      "deprecationMessage": "replace error.lightest with `brand.critical.25`"
     },
     {
       "key": "brand.gradient.primary",
@@ -6158,7 +6196,10 @@
       "channel": "production",
       "theme": "canvas",
       "cssVariable": "--cnvs-brand-neutral-accent",
-      "aliases": []
+      "aliases": [],
+      "deprecated": true,
+      "deprecationMessage": "replace neutral.accent with `sys.color.fg.inverse`",
+      "replacedBy": "system.color.fg.inverse"
     },
     {
       "key": "brand.neutral.base",
@@ -6168,7 +6209,9 @@
       "channel": "production",
       "theme": "canvas",
       "cssVariable": "--cnvs-brand-neutral-base",
-      "aliases": []
+      "aliases": [],
+      "deprecated": true,
+      "deprecationMessage": "replace neutral.base with `brand.neutral.600`"
     },
     {
       "key": "brand.neutral.dark",
@@ -6178,7 +6221,9 @@
       "channel": "production",
       "theme": "canvas",
       "cssVariable": "--cnvs-brand-neutral-dark",
-      "aliases": []
+      "aliases": [],
+      "deprecated": true,
+      "deprecationMessage": "replace neutral.dark with `brand.neutral.700`"
     },
     {
       "key": "brand.neutral.darkest",
@@ -6188,7 +6233,9 @@
       "channel": "production",
       "theme": "canvas",
       "cssVariable": "--cnvs-brand-neutral-darkest",
-      "aliases": []
+      "aliases": [],
+      "deprecated": true,
+      "deprecationMessage": "replace neutral.darkest with `brand.neutral.800`"
     },
     {
       "key": "brand.neutral.light",
@@ -6198,7 +6245,9 @@
       "channel": "production",
       "theme": "canvas",
       "cssVariable": "--cnvs-brand-neutral-light",
-      "aliases": []
+      "aliases": [],
+      "deprecated": true,
+      "deprecationMessage": "replace neutral.light with `brand.neutral.200`"
     },
     {
       "key": "brand.neutral.lighter",
@@ -6208,7 +6257,9 @@
       "channel": "production",
       "theme": "canvas",
       "cssVariable": "--cnvs-brand-neutral-lighter",
-      "aliases": []
+      "aliases": [],
+      "deprecated": true,
+      "deprecationMessage": "replace neutral.lighter with `brand.neutral.50`"
     },
     {
       "key": "brand.neutral.lightest",
@@ -6218,7 +6269,9 @@
       "channel": "production",
       "theme": "canvas",
       "cssVariable": "--cnvs-brand-neutral-lightest",
-      "aliases": []
+      "aliases": [],
+      "deprecated": true,
+      "deprecationMessage": "replace neutral.lightest with `brand.neutral.25`"
     },
     {
       "key": "brand.positive.100",
@@ -6568,7 +6621,10 @@
       "channel": "production",
       "theme": "canvas",
       "cssVariable": "--cnvs-brand-primary-accent",
-      "aliases": []
+      "aliases": [],
+      "deprecated": true,
+      "deprecationMessage": "replace primary.accent with `sys.color.fg.inverse`",
+      "replacedBy": "system.color.fg.inverse"
     },
     {
       "key": "brand.primary.base",
@@ -6578,7 +6634,9 @@
       "channel": "production",
       "theme": "canvas",
       "cssVariable": "--cnvs-brand-primary-base",
-      "aliases": []
+      "aliases": [],
+      "deprecated": true,
+      "deprecationMessage": "replace primary.base with `brand.primary.600`"
     },
     {
       "key": "brand.primary.dark",
@@ -6588,7 +6646,9 @@
       "channel": "production",
       "theme": "canvas",
       "cssVariable": "--cnvs-brand-primary-dark",
-      "aliases": []
+      "aliases": [],
+      "deprecated": true,
+      "deprecationMessage": "replace primary.dark with `brand.primary.700`"
     },
     {
       "key": "brand.primary.darkest",
@@ -6598,7 +6658,9 @@
       "channel": "production",
       "theme": "canvas",
       "cssVariable": "--cnvs-brand-primary-darkest",
-      "aliases": []
+      "aliases": [],
+      "deprecated": true,
+      "deprecationMessage": "replace primary.darkest with `brand.primary.800`"
     },
     {
       "key": "brand.primary.light",
@@ -6608,7 +6670,9 @@
       "channel": "production",
       "theme": "canvas",
       "cssVariable": "--cnvs-brand-primary-light",
-      "aliases": []
+      "aliases": [],
+      "deprecated": true,
+      "deprecationMessage": "replace primary.light with `brand.primary.200`"
     },
     {
       "key": "brand.primary.lighter",
@@ -6618,7 +6682,9 @@
       "channel": "production",
       "theme": "canvas",
       "cssVariable": "--cnvs-brand-primary-lighter",
-      "aliases": []
+      "aliases": [],
+      "deprecated": true,
+      "deprecationMessage": "replace primary.lighter with `brand.primary.50`"
     },
     {
       "key": "brand.primary.lightest",
@@ -6628,7 +6694,9 @@
       "channel": "production",
       "theme": "canvas",
       "cssVariable": "--cnvs-brand-primary-lightest",
-      "aliases": []
+      "aliases": [],
+      "deprecated": true,
+      "deprecationMessage": "replace primary.lightest with `brand.primary.25`"
     },
     {
       "key": "brand.success.accent",
@@ -6638,7 +6706,10 @@
       "channel": "production",
       "theme": "canvas",
       "cssVariable": "--cnvs-brand-success-accent",
-      "aliases": []
+      "aliases": [],
+      "deprecated": true,
+      "deprecationMessage": "replace success.accent with `sys.color.fg.inverse`",
+      "replacedBy": "system.color.fg.inverse"
     },
     {
       "key": "brand.success.base",
@@ -6648,7 +6719,9 @@
       "channel": "production",
       "theme": "canvas",
       "cssVariable": "--cnvs-brand-success-base",
-      "aliases": []
+      "aliases": [],
+      "deprecated": true,
+      "deprecationMessage": "replace success.base with `brand.positive.600`"
     },
     {
       "key": "brand.success.dark",
@@ -6658,7 +6731,9 @@
       "channel": "production",
       "theme": "canvas",
       "cssVariable": "--cnvs-brand-success-dark",
-      "aliases": []
+      "aliases": [],
+      "deprecated": true,
+      "deprecationMessage": "replace success.dark with `brand.positive.700`"
     },
     {
       "key": "brand.success.darkest",
@@ -6668,7 +6743,9 @@
       "channel": "production",
       "theme": "canvas",
       "cssVariable": "--cnvs-brand-success-darkest",
-      "aliases": []
+      "aliases": [],
+      "deprecated": true,
+      "deprecationMessage": "replace success.darkest with `brand.positive.800`"
     },
     {
       "key": "brand.success.light",
@@ -6678,7 +6755,9 @@
       "channel": "production",
       "theme": "canvas",
       "cssVariable": "--cnvs-brand-success-light",
-      "aliases": []
+      "aliases": [],
+      "deprecated": true,
+      "deprecationMessage": "replace success.light with `brand.positive.200`"
     },
     {
       "key": "brand.success.lighter",
@@ -6688,7 +6767,9 @@
       "channel": "production",
       "theme": "canvas",
       "cssVariable": "--cnvs-brand-success-lighter",
-      "aliases": []
+      "aliases": [],
+      "deprecated": true,
+      "deprecationMessage": "replace success.lighter with `brand.positive.50`"
     },
     {
       "key": "brand.success.lightest",
@@ -6698,7 +6779,9 @@
       "channel": "production",
       "theme": "canvas",
       "cssVariable": "--cnvs-brand-success-lightest",
-      "aliases": []
+      "aliases": [],
+      "deprecated": true,
+      "deprecationMessage": "replace success.lightest with `brand.positive.25`"
     },
     {
       "key": "component.expressive.icon.color.accent",
@@ -6870,7 +6953,9 @@
       "cssVariable": "--cnvs-sys-breakpoints-l",
       "aliases": [
         "sys.breakpoints.l"
-      ]
+      ],
+      "deprecated": true,
+      "deprecationMessage": "Deprecated."
     },
     {
       "key": "system.breakpoints.lg",
@@ -6894,7 +6979,9 @@
       "cssVariable": "--cnvs-sys-breakpoints-m",
       "aliases": [
         "sys.breakpoints.m"
-      ]
+      ],
+      "deprecated": true,
+      "deprecationMessage": "Deprecated."
     },
     {
       "key": "system.breakpoints.md",
@@ -6918,7 +7005,9 @@
       "cssVariable": "--cnvs-sys-breakpoints-s",
       "aliases": [
         "sys.breakpoints.s"
-      ]
+      ],
+      "deprecated": true,
+      "deprecationMessage": "Deprecated."
     },
     {
       "key": "system.breakpoints.sm",
@@ -7098,7 +7187,10 @@
       "cssVariable": "--cnvs-sys-color-bg-ai-default",
       "aliases": [
         "sys.color.bg.ai.default"
-      ]
+      ],
+      "deprecated": true,
+      "deprecationMessage": "Use sys.color.surface.ai.default instead",
+      "replacedBy": "system.color.surface.ai.default"
     },
     {
       "key": "system.color.bg.ai.strong",
@@ -7110,7 +7202,10 @@
       "cssVariable": "--cnvs-sys-color-bg-ai-strong",
       "aliases": [
         "sys.color.bg.ai.strong"
-      ]
+      ],
+      "deprecated": true,
+      "deprecationMessage": "Use sys.color.surface.ai.hover instead",
+      "replacedBy": "system.color.surface.ai.hover"
     },
     {
       "key": "system.color.bg.ai.stronger",
@@ -7122,7 +7217,10 @@
       "cssVariable": "--cnvs-sys-color-bg-ai-stronger",
       "aliases": [
         "sys.color.bg.ai.stronger"
-      ]
+      ],
+      "deprecated": true,
+      "deprecationMessage": "Use sys.color.surface.ai.pressed instead",
+      "replacedBy": "system.color.surface.ai.pressed"
     },
     {
       "key": "system.color.bg.ai.strongest",
@@ -7134,7 +7232,10 @@
       "cssVariable": "--cnvs-sys-color-bg-ai-strongest",
       "aliases": [
         "sys.color.bg.ai.strongest"
-      ]
+      ],
+      "deprecated": true,
+      "deprecationMessage": "Use sys.color.accent.ai instead",
+      "replacedBy": "system.color.accent.ai"
     },
     {
       "key": "system.color.bg.alt.default",
@@ -7158,7 +7259,10 @@
       "cssVariable": "--cnvs-sys-color-bg-alt-soft",
       "aliases": [
         "sys.color.bg.alt.soft"
-      ]
+      ],
+      "deprecated": true,
+      "deprecationMessage": "Use sys.color.surface.alt.default instead",
+      "replacedBy": "system.color.surface.alt.default"
     },
     {
       "key": "system.color.bg.alt.softer",
@@ -7170,7 +7274,10 @@
       "cssVariable": "--cnvs-sys-color-bg-alt-softer",
       "aliases": [
         "sys.color.bg.alt.softer"
-      ]
+      ],
+      "deprecated": true,
+      "deprecationMessage": "Use sys.color.surface.raised tokens instead",
+      "replacedBy": "system.color.surface.raised"
     },
     {
       "key": "system.color.bg.alt.strong",
@@ -7182,7 +7289,10 @@
       "cssVariable": "--cnvs-sys-color-bg-alt-strong",
       "aliases": [
         "sys.color.bg.alt.strong"
-      ]
+      ],
+      "deprecated": true,
+      "deprecationMessage": "Use sys.color.surface.default tokens instead with sys.color.surface.overlay.hover.default",
+      "replacedBy": "system.color.surface.default"
     },
     {
       "key": "system.color.bg.alt.stronger",
@@ -7194,7 +7304,10 @@
       "cssVariable": "--cnvs-sys-color-bg-alt-stronger",
       "aliases": [
         "sys.color.bg.alt.stronger"
-      ]
+      ],
+      "deprecated": true,
+      "deprecationMessage": "Use sys.color.surface.alt.default with sys.color.surface.overlay.pressed.default",
+      "replacedBy": "system.color.surface.alt.default"
     },
     {
       "key": "system.color.bg.caution.default",
@@ -7206,7 +7319,10 @@
       "cssVariable": "--cnvs-sys-color-bg-caution-default",
       "aliases": [
         "sys.color.bg.caution.default"
-      ]
+      ],
+      "deprecated": true,
+      "deprecationMessage": "Use sys.color.brand.accent.caution instead",
+      "replacedBy": "system.color.brand.accent.caution"
     },
     {
       "key": "system.color.bg.caution.soft",
@@ -7218,7 +7334,10 @@
       "cssVariable": "--cnvs-sys-color-bg-caution-soft",
       "aliases": [
         "sys.color.bg.caution.soft"
-      ]
+      ],
+      "deprecated": true,
+      "deprecationMessage": "Use sys.color.surface.warning.default tokens instead",
+      "replacedBy": "system.color.surface.warning.default"
     },
     {
       "key": "system.color.bg.caution.softer",
@@ -7230,7 +7349,10 @@
       "cssVariable": "--cnvs-sys-color-bg-caution-softer",
       "aliases": [
         "sys.color.bg.caution.softer"
-      ]
+      ],
+      "deprecated": true,
+      "deprecationMessage": "Use sys.color.brand.surface.caution.strong tokens instead",
+      "replacedBy": "system.color.brand.surface.caution.strong"
     },
     {
       "key": "system.color.bg.caution.softest",
@@ -7242,7 +7364,10 @@
       "cssVariable": "--cnvs-sys-color-bg-caution-softest",
       "aliases": [
         "sys.color.bg.caution.softest"
-      ]
+      ],
+      "deprecated": true,
+      "deprecationMessage": "Use sys.color.brand.surface.caution.default tokens instead",
+      "replacedBy": "system.color.brand.surface.caution.default"
     },
     {
       "key": "system.color.bg.caution.strong",
@@ -7254,7 +7379,10 @@
       "cssVariable": "--cnvs-sys-color-bg-caution-strong",
       "aliases": [
         "sys.color.bg.caution.strong"
-      ]
+      ],
+      "deprecated": true,
+      "deprecationMessage": "Use sys.color.brand.accent.caution instead with sys.color.accent.overlay.hover",
+      "replacedBy": "system.color.brand.accent.caution"
     },
     {
       "key": "system.color.bg.caution.stronger",
@@ -7266,7 +7394,10 @@
       "cssVariable": "--cnvs-sys-color-bg-caution-stronger",
       "aliases": [
         "sys.color.bg.caution.stronger"
-      ]
+      ],
+      "deprecated": true,
+      "deprecationMessage": "Use sys.color.brand.accent.caution instead with sys.color.accent.overlay.pressed",
+      "replacedBy": "system.color.brand.accent.caution"
     },
     {
       "key": "system.color.bg.contrast.default",
@@ -7278,7 +7409,10 @@
       "cssVariable": "--cnvs-sys-color-bg-contrast-default",
       "aliases": [
         "sys.color.bg.contrast.default"
-      ]
+      ],
+      "deprecated": true,
+      "deprecationMessage": "Use sys.color.surface.contrast.default instead",
+      "replacedBy": "system.color.surface.contrast.default"
     },
     {
       "key": "system.color.bg.contrast.strong",
@@ -7290,7 +7424,10 @@
       "cssVariable": "--cnvs-sys-color-bg-contrast-strong",
       "aliases": [
         "sys.color.bg.contrast.strong"
-      ]
+      ],
+      "deprecated": true,
+      "deprecationMessage": "Use sys.color.surface.contrast.strong with sys.color.accent.overlay.hover",
+      "replacedBy": "system.color.surface.contrast.strong"
     },
     {
       "key": "system.color.bg.critical.default",
@@ -7302,7 +7439,10 @@
       "cssVariable": "--cnvs-sys-color-bg-critical-default",
       "aliases": [
         "sys.color.bg.critical.default"
-      ]
+      ],
+      "deprecated": true,
+      "deprecationMessage": "Use sys.color.brand.accent.critical instead",
+      "replacedBy": "system.color.brand.accent.critical"
     },
     {
       "key": "system.color.bg.critical.soft",
@@ -7314,7 +7454,10 @@
       "cssVariable": "--cnvs-sys-color-bg-critical-soft",
       "aliases": [
         "sys.color.bg.critical.soft"
-      ]
+      ],
+      "deprecated": true,
+      "deprecationMessage": "Use sys.color.surface.danger.default tokens instead",
+      "replacedBy": "system.color.surface.danger.default"
     },
     {
       "key": "system.color.bg.critical.softer",
@@ -7326,7 +7469,10 @@
       "cssVariable": "--cnvs-sys-color-bg-critical-softer",
       "aliases": [
         "sys.color.bg.critical.softer"
-      ]
+      ],
+      "deprecated": true,
+      "deprecationMessage": "Use sys.color.brand.surface.critical.strong tokens instead",
+      "replacedBy": "system.color.brand.surface.critical.strong"
     },
     {
       "key": "system.color.bg.critical.softest",
@@ -7338,7 +7484,10 @@
       "cssVariable": "--cnvs-sys-color-bg-critical-softest",
       "aliases": [
         "sys.color.bg.critical.softest"
-      ]
+      ],
+      "deprecated": true,
+      "deprecationMessage": "Use sys.color.brand.surface.critical.default tokens instead",
+      "replacedBy": "system.color.brand.surface.critical.default"
     },
     {
       "key": "system.color.bg.critical.strong",
@@ -7350,7 +7499,10 @@
       "cssVariable": "--cnvs-sys-color-bg-critical-strong",
       "aliases": [
         "sys.color.bg.critical.strong"
-      ]
+      ],
+      "deprecated": true,
+      "deprecationMessage": "Use sys.color.brand.accent.critical instead with sys.color.accent.overlay.hover",
+      "replacedBy": "system.color.brand.accent.critical"
     },
     {
       "key": "system.color.bg.critical.stronger",
@@ -7362,7 +7514,10 @@
       "cssVariable": "--cnvs-sys-color-bg-critical-stronger",
       "aliases": [
         "sys.color.bg.critical.stronger"
-      ]
+      ],
+      "deprecated": true,
+      "deprecationMessage": "Use sys.color.brand.accent.critical instead with sys.color.accent.overlay.pressed",
+      "replacedBy": "system.color.brand.accent.critical"
     },
     {
       "key": "system.color.bg.default",
@@ -7386,7 +7541,10 @@
       "cssVariable": "--cnvs-sys-color-bg-info-default",
       "aliases": [
         "sys.color.bg.info.default"
-      ]
+      ],
+      "deprecated": true,
+      "deprecationMessage": "Use sys.color.accent.info instead",
+      "replacedBy": "system.color.accent.info"
     },
     {
       "key": "system.color.bg.info.soft",
@@ -7398,7 +7556,10 @@
       "cssVariable": "--cnvs-sys-color-bg-info-soft",
       "aliases": [
         "sys.color.bg.info.soft"
-      ]
+      ],
+      "deprecated": true,
+      "deprecationMessage": "Use sys.color.surface.info.default tokens instead",
+      "replacedBy": "system.color.surface.info.default"
     },
     {
       "key": "system.color.bg.info.softer",
@@ -7410,7 +7571,10 @@
       "cssVariable": "--cnvs-sys-color-bg-info-softer",
       "aliases": [
         "sys.color.bg.info.softer"
-      ]
+      ],
+      "deprecated": true,
+      "deprecationMessage": "Use sys.color.surface.info.strong instead",
+      "replacedBy": "system.color.surface.info.strong"
     },
     {
       "key": "system.color.bg.info.softest",
@@ -7422,7 +7586,10 @@
       "cssVariable": "--cnvs-sys-color-bg-info-softest",
       "aliases": [
         "sys.color.bg.info.softest"
-      ]
+      ],
+      "deprecated": true,
+      "deprecationMessage": "Use sys.color.surface.info.default instead",
+      "replacedBy": "system.color.surface.info.default"
     },
     {
       "key": "system.color.bg.info.strong",
@@ -7434,7 +7601,10 @@
       "cssVariable": "--cnvs-sys-color-bg-info-strong",
       "aliases": [
         "sys.color.bg.info.strong"
-      ]
+      ],
+      "deprecated": true,
+      "deprecationMessage": "Use sys.color.accent.info instead with sys.color.accent.overlay.hover",
+      "replacedBy": "system.color.accent.info"
     },
     {
       "key": "system.color.bg.info.stronger",
@@ -7446,7 +7616,10 @@
       "cssVariable": "--cnvs-sys-color-bg-info-stronger",
       "aliases": [
         "sys.color.bg.info.stronger"
-      ]
+      ],
+      "deprecated": true,
+      "deprecationMessage": "Use sys.color.accent.info instead with sys.color.accent.overlay.pressed",
+      "replacedBy": "system.color.accent.info"
     },
     {
       "key": "system.color.bg.muted.default",
@@ -7458,7 +7631,10 @@
       "cssVariable": "--cnvs-sys-color-bg-muted-default",
       "aliases": [
         "sys.color.bg.muted.default"
-      ]
+      ],
+      "deprecated": true,
+      "deprecationMessage": "Use sys.color.accent.muted.default instead",
+      "replacedBy": "system.color.accent.muted.default"
     },
     {
       "key": "system.color.bg.muted.soft",
@@ -7470,7 +7646,10 @@
       "cssVariable": "--cnvs-sys-color-bg-muted-soft",
       "aliases": [
         "sys.color.bg.muted.soft"
-      ]
+      ],
+      "deprecated": true,
+      "deprecationMessage": "Use sys.color.accent.muted.soft token instead",
+      "replacedBy": "system.color.accent.muted.soft"
     },
     {
       "key": "system.color.bg.muted.softer",
@@ -7482,7 +7661,10 @@
       "cssVariable": "--cnvs-sys-color-bg-muted-softer",
       "aliases": [
         "sys.color.bg.muted.softer"
-      ]
+      ],
+      "deprecated": true,
+      "deprecationMessage": "Use sys.color.accent.muted.soft token instead",
+      "replacedBy": "system.color.accent.muted.soft"
     },
     {
       "key": "system.color.bg.muted.strong",
@@ -7494,7 +7676,10 @@
       "cssVariable": "--cnvs-sys-color-bg-muted-strong",
       "aliases": [
         "sys.color.bg.muted.strong"
-      ]
+      ],
+      "deprecated": true,
+      "deprecationMessage": "Use sys.color.accent.muted.default token instead with sys.color.accent.overlay.hover",
+      "replacedBy": "system.color.accent.muted.default"
     },
     {
       "key": "system.color.bg.overlay",
@@ -7506,7 +7691,10 @@
       "cssVariable": "--cnvs-sys-color-bg-overlay",
       "aliases": [
         "sys.color.bg.overlay"
-      ]
+      ],
+      "deprecated": true,
+      "deprecationMessage": "Use sys.color.surface.overlay.scrim instead",
+      "replacedBy": "system.color.surface.overlay.scrim"
     },
     {
       "key": "system.color.bg.positive.default",
@@ -7518,7 +7706,10 @@
       "cssVariable": "--cnvs-sys-color-bg-positive-default",
       "aliases": [
         "sys.color.bg.positive.default"
-      ]
+      ],
+      "deprecated": true,
+      "deprecationMessage": "Use sys.color.accent.success instead",
+      "replacedBy": "system.color.accent.success"
     },
     {
       "key": "system.color.bg.positive.soft",
@@ -7530,7 +7721,10 @@
       "cssVariable": "--cnvs-sys-color-bg-positive-soft",
       "aliases": [
         "sys.color.bg.positive.soft"
-      ]
+      ],
+      "deprecated": true,
+      "deprecationMessage": "Use sys.color.brand.surface.positive.default tokens instead",
+      "replacedBy": "system.color.brand.surface.positive.default"
     },
     {
       "key": "system.color.bg.positive.softer",
@@ -7542,7 +7736,10 @@
       "cssVariable": "--cnvs-sys-color-bg-positive-softer",
       "aliases": [
         "sys.color.bg.positive.softer"
-      ]
+      ],
+      "deprecated": true,
+      "deprecationMessage": "Use sys.color.brand.surface.positive.strong tokens instead",
+      "replacedBy": "system.color.brand.surface.positive.strong"
     },
     {
       "key": "system.color.bg.positive.softest",
@@ -7554,7 +7751,10 @@
       "cssVariable": "--cnvs-sys-color-bg-positive-softest",
       "aliases": [
         "sys.color.bg.positive.softest"
-      ]
+      ],
+      "deprecated": true,
+      "deprecationMessage": "Use sys.color.surface.success.default tokens instead",
+      "replacedBy": "system.color.surface.success.default"
     },
     {
       "key": "system.color.bg.positive.strong",
@@ -7566,7 +7766,10 @@
       "cssVariable": "--cnvs-sys-color-bg-positive-strong",
       "aliases": [
         "sys.color.bg.positive.strong"
-      ]
+      ],
+      "deprecated": true,
+      "deprecationMessage": "Use sys.color.brand.accent.positive instead with sys.color.accent.overlay.hover",
+      "replacedBy": "system.color.brand.accent.positive"
     },
     {
       "key": "system.color.bg.positive.stronger",
@@ -7578,7 +7781,10 @@
       "cssVariable": "--cnvs-sys-color-bg-positive-stronger",
       "aliases": [
         "sys.color.bg.positive.stronger"
-      ]
+      ],
+      "deprecated": true,
+      "deprecationMessage": "Use sys.color.brand.accent.positive instead with sys.color.accent.overlay.pressed",
+      "replacedBy": "system.color.brand.accent.positive"
     },
     {
       "key": "system.color.bg.primary.default",
@@ -7590,7 +7796,10 @@
       "cssVariable": "--cnvs-sys-color-bg-primary-default",
       "aliases": [
         "sys.color.bg.primary.default"
-      ]
+      ],
+      "deprecated": true,
+      "deprecationMessage": "Use sys.color.brand.accent.primary instead",
+      "replacedBy": "system.color.brand.accent.primary"
     },
     {
       "key": "system.color.bg.primary.soft",
@@ -7602,7 +7811,10 @@
       "cssVariable": "--cnvs-sys-color-bg-primary-soft",
       "aliases": [
         "sys.color.bg.primary.soft"
-      ]
+      ],
+      "deprecated": true,
+      "deprecationMessage": "Use sys.color.brand.surface.primary.default tokens instead",
+      "replacedBy": "system.color.brand.surface.primary.default"
     },
     {
       "key": "system.color.bg.primary.softer",
@@ -7614,7 +7826,10 @@
       "cssVariable": "--cnvs-sys-color-bg-primary-softer",
       "aliases": [
         "sys.color.bg.primary.softer"
-      ]
+      ],
+      "deprecated": true,
+      "deprecationMessage": "Use sys.color.brand.surface.primary.strong tokens instead",
+      "replacedBy": "system.color.brand.surface.primary.strong"
     },
     {
       "key": "system.color.bg.primary.softest",
@@ -7626,7 +7841,10 @@
       "cssVariable": "--cnvs-sys-color-bg-primary-softest",
       "aliases": [
         "sys.color.bg.primary.softest"
-      ]
+      ],
+      "deprecated": true,
+      "deprecationMessage": "Use sys.color.brand.surface.primary.default instead",
+      "replacedBy": "system.color.brand.surface.primary.default"
     },
     {
       "key": "system.color.bg.primary.strong",
@@ -7638,7 +7856,10 @@
       "cssVariable": "--cnvs-sys-color-bg-primary-strong",
       "aliases": [
         "sys.color.bg.primary.strong"
-      ]
+      ],
+      "deprecated": true,
+      "deprecationMessage": "Use sys.color.brand.accent.primary instead with sys.color.accent.overlay.hover",
+      "replacedBy": "system.color.brand.accent.primary"
     },
     {
       "key": "system.color.bg.primary.stronger",
@@ -7650,7 +7871,10 @@
       "cssVariable": "--cnvs-sys-color-bg-primary-stronger",
       "aliases": [
         "sys.color.bg.primary.stronger"
-      ]
+      ],
+      "deprecated": true,
+      "deprecationMessage": "Use sys.color.brand.accent.primary instead with sys.color.accent.overlay.pressed",
+      "replacedBy": "system.color.brand.accent.primary"
     },
     {
       "key": "system.color.bg.translucent",
@@ -7662,7 +7886,10 @@
       "cssVariable": "--cnvs-sys-color-bg-translucent",
       "aliases": [
         "sys.color.bg.translucent"
-      ]
+      ],
+      "deprecated": true,
+      "deprecationMessage": "Use sys.color.surface.contrast.default tokens instead",
+      "replacedBy": "system.color.surface.contrast.default"
     },
     {
       "key": "system.color.bg.transparent.default",
@@ -7674,7 +7901,10 @@
       "cssVariable": "--cnvs-sys-color-bg-transparent-default",
       "aliases": [
         "sys.color.bg.transparent.default"
-      ]
+      ],
+      "deprecated": true,
+      "deprecationMessage": "Use sys.color.surface.transparent instead",
+      "replacedBy": "system.color.surface.transparent"
     },
     {
       "key": "system.color.bg.transparent.strong",
@@ -7686,7 +7916,10 @@
       "cssVariable": "--cnvs-sys-color-bg-transparent-strong",
       "aliases": [
         "sys.color.bg.transparent.strong"
-      ]
+      ],
+      "deprecated": true,
+      "deprecationMessage": "Use sys.color.surface.overlay.hover.default tokens instead",
+      "replacedBy": "system.color.surface.overlay.hover.default"
     },
     {
       "key": "system.color.bg.transparent.stronger",
@@ -7698,7 +7931,10 @@
       "cssVariable": "--cnvs-sys-color-bg-transparent-stronger",
       "aliases": [
         "sys.color.bg.transparent.stronger"
-      ]
+      ],
+      "deprecated": true,
+      "deprecationMessage": "Use sys.color.surface.overlay.pressed.default tokens instead",
+      "replacedBy": "system.color.surface.overlay.pressed.default"
     },
     {
       "key": "system.color.border.ai",
@@ -7710,7 +7946,10 @@
       "cssVariable": "--cnvs-sys-color-border-ai",
       "aliases": [
         "sys.color.border.ai"
-      ]
+      ],
+      "deprecated": true,
+      "deprecationMessage": "Use sys.color.accent.ai instead",
+      "replacedBy": "system.color.accent.ai"
     },
     {
       "key": "system.color.border.caution.default",
@@ -7722,7 +7961,10 @@
       "cssVariable": "--cnvs-sys-color-border-caution-default",
       "aliases": [
         "sys.color.border.caution.default"
-      ]
+      ],
+      "deprecated": true,
+      "deprecationMessage": "Use sys.color.brand.focus.caution.inner instead",
+      "replacedBy": "system.color.brand.focus.caution.inner"
     },
     {
       "key": "system.color.border.caution.strong",
@@ -7734,7 +7976,10 @@
       "cssVariable": "--cnvs-sys-color-border-caution-strong",
       "aliases": [
         "sys.color.border.caution.strong"
-      ]
+      ],
+      "deprecated": true,
+      "deprecationMessage": "Use sys.color.brand.focus.caution.outer instead",
+      "replacedBy": "system.color.brand.focus.caution.outer"
     },
     {
       "key": "system.color.border.container",
@@ -7746,7 +7991,10 @@
       "cssVariable": "--cnvs-sys-color-border-container",
       "aliases": [
         "sys.color.border.container"
-      ]
+      ],
+      "deprecated": true,
+      "deprecationMessage": "Use sys.color.border.strong instead",
+      "replacedBy": "system.color.border.strong"
     },
     {
       "key": "system.color.border.contrast.default",
@@ -7770,7 +8018,10 @@
       "cssVariable": "--cnvs-sys-color-border-contrast-strong",
       "aliases": [
         "sys.color.border.contrast.strong"
-      ]
+      ],
+      "deprecated": true,
+      "deprecationMessage": "Use sys.color.border.contrast.default instead",
+      "replacedBy": "system.color.border.contrast.default"
     },
     {
       "key": "system.color.border.critical.default",
@@ -7782,7 +8033,10 @@
       "cssVariable": "--cnvs-sys-color-border-critical-default",
       "aliases": [
         "sys.color.border.critical.default"
-      ]
+      ],
+      "deprecated": true,
+      "deprecationMessage": "Use sys.color.brand.border.critical instead",
+      "replacedBy": "system.color.brand.border.critical"
     },
     {
       "key": "system.color.border.danger",
@@ -7818,7 +8072,10 @@
       "cssVariable": "--cnvs-sys-color-border-divider",
       "aliases": [
         "sys.color.border.divider"
-      ]
+      ],
+      "deprecated": true,
+      "deprecationMessage": "Use sys.color.border.default instead",
+      "replacedBy": "system.color.border.default"
     },
     {
       "key": "system.color.border.info.default",
@@ -7854,7 +8111,10 @@
       "cssVariable": "--cnvs-sys-color-border-input-disabled",
       "aliases": [
         "sys.color.border.input.disabled"
-      ]
+      ],
+      "deprecated": true,
+      "deprecationMessage": "Use sys.color.fg.disabled instead",
+      "replacedBy": "system.color.fg.disabled"
     },
     {
       "key": "system.color.border.input.hover",
@@ -7878,7 +8138,10 @@
       "cssVariable": "--cnvs-sys-color-border-input-inverse",
       "aliases": [
         "sys.color.border.input.inverse"
-      ]
+      ],
+      "deprecated": true,
+      "deprecationMessage": "Use sys.color.border.inverse.default instead",
+      "replacedBy": "system.color.border.inverse.default"
     },
     {
       "key": "system.color.border.input.strong",
@@ -7890,7 +8153,10 @@
       "cssVariable": "--cnvs-sys-color-border-input-strong",
       "aliases": [
         "sys.color.border.input.strong"
-      ]
+      ],
+      "deprecated": true,
+      "deprecationMessage": "Use sys.color.border.input.hover instead",
+      "replacedBy": "system.color.border.input.hover"
     },
     {
       "key": "system.color.border.inverse.default",
@@ -7926,7 +8192,10 @@
       "cssVariable": "--cnvs-sys-color-border-primary-default",
       "aliases": [
         "sys.color.border.primary.default"
-      ]
+      ],
+      "deprecated": true,
+      "deprecationMessage": "Use sys.color.brand.border.primary instead",
+      "replacedBy": "system.color.brand.border.primary"
     },
     {
       "key": "system.color.border.strong",
@@ -8346,7 +8615,10 @@
       "cssVariable": "--cnvs-sys-color-fg-caution-default",
       "aliases": [
         "sys.color.fg.caution.default"
-      ]
+      ],
+      "deprecated": true,
+      "deprecationMessage": "Use sys.color.brand.fg.caution.default instead",
+      "replacedBy": "system.color.brand.fg.caution.default"
     },
     {
       "key": "system.color.fg.caution.soft",
@@ -8358,7 +8630,10 @@
       "cssVariable": "--cnvs-sys-color-fg-caution-soft",
       "aliases": [
         "sys.color.fg.caution.soft"
-      ]
+      ],
+      "deprecated": true,
+      "deprecationMessage": "Use sys.color.fg.warning.default instead",
+      "replacedBy": "system.color.fg.warning.default"
     },
     {
       "key": "system.color.fg.caution.softer",
@@ -8370,7 +8645,10 @@
       "cssVariable": "--cnvs-sys-color-fg-caution-softer",
       "aliases": [
         "sys.color.fg.caution.softer"
-      ]
+      ],
+      "deprecated": true,
+      "deprecationMessage": "Use sys.color.fg.warning.default instead",
+      "replacedBy": "system.color.fg.warning.default"
     },
     {
       "key": "system.color.fg.caution.strong",
@@ -8382,7 +8660,10 @@
       "cssVariable": "--cnvs-sys-color-fg-caution-strong",
       "aliases": [
         "sys.color.fg.caution.strong"
-      ]
+      ],
+      "deprecated": true,
+      "deprecationMessage": "Use sys.color.brand.fg.caution.strong instead with sys.color.accent.overlay.hover",
+      "replacedBy": "system.color.brand.fg.caution.strong"
     },
     {
       "key": "system.color.fg.caution.stronger",
@@ -8394,7 +8675,10 @@
       "cssVariable": "--cnvs-sys-color-fg-caution-stronger",
       "aliases": [
         "sys.color.fg.caution.stronger"
-      ]
+      ],
+      "deprecated": true,
+      "deprecationMessage": "Use sys.color.fg.warning.strong instead",
+      "replacedBy": "system.color.fg.warning.strong"
     },
     {
       "key": "system.color.fg.contrast.default",
@@ -8430,7 +8714,10 @@
       "cssVariable": "--cnvs-sys-color-fg-critical-default",
       "aliases": [
         "sys.color.fg.critical.default"
-      ]
+      ],
+      "deprecated": true,
+      "deprecationMessage": "Use sys.color.brand.fg.critical.default instead",
+      "replacedBy": "system.color.brand.fg.critical.default"
     },
     {
       "key": "system.color.fg.critical.soft",
@@ -8442,7 +8729,10 @@
       "cssVariable": "--cnvs-sys-color-fg-critical-soft",
       "aliases": [
         "sys.color.fg.critical.soft"
-      ]
+      ],
+      "deprecated": true,
+      "deprecationMessage": "Use sys.color.fg.danger.default instead",
+      "replacedBy": "system.color.fg.danger.default"
     },
     {
       "key": "system.color.fg.critical.softer",
@@ -8454,7 +8744,10 @@
       "cssVariable": "--cnvs-sys-color-fg-critical-softer",
       "aliases": [
         "sys.color.fg.critical.softer"
-      ]
+      ],
+      "deprecated": true,
+      "deprecationMessage": "Use sys.color.fg.danger.default instead",
+      "replacedBy": "system.color.fg.danger.default"
     },
     {
       "key": "system.color.fg.critical.strong",
@@ -8466,7 +8759,10 @@
       "cssVariable": "--cnvs-sys-color-fg-critical-strong",
       "aliases": [
         "sys.color.fg.critical.strong"
-      ]
+      ],
+      "deprecated": true,
+      "deprecationMessage": "Use sys.color.brand.fg.critical.strong instead with sys.color.accent.overlay.hover",
+      "replacedBy": "system.color.brand.fg.critical.strong"
     },
     {
       "key": "system.color.fg.critical.stronger",
@@ -8478,7 +8774,10 @@
       "cssVariable": "--cnvs-sys-color-fg-critical-stronger",
       "aliases": [
         "sys.color.fg.critical.stronger"
-      ]
+      ],
+      "deprecated": true,
+      "deprecationMessage": "Use sys.color.fg.danger.default tokens instead",
+      "replacedBy": "system.color.fg.danger.default"
     },
     {
       "key": "system.color.fg.danger.default",
@@ -8550,7 +8849,10 @@
       "cssVariable": "--cnvs-sys-color-fg-info-soft",
       "aliases": [
         "sys.color.fg.info.soft"
-      ]
+      ],
+      "deprecated": true,
+      "deprecationMessage": "Use sys.color.fg.info.default instead",
+      "replacedBy": "system.color.fg.info.default"
     },
     {
       "key": "system.color.fg.info.softer",
@@ -8562,7 +8864,10 @@
       "cssVariable": "--cnvs-sys-color-fg-info-softer",
       "aliases": [
         "sys.color.fg.info.softer"
-      ]
+      ],
+      "deprecated": true,
+      "deprecationMessage": "Use sys.color.fg.ai instead",
+      "replacedBy": "system.color.fg.ai"
     },
     {
       "key": "system.color.fg.info.strong",
@@ -8586,7 +8891,10 @@
       "cssVariable": "--cnvs-sys-color-fg-info-stronger",
       "aliases": [
         "sys.color.fg.info.stronger"
-      ]
+      ],
+      "deprecated": true,
+      "deprecationMessage": "Use sys.color.fg.info.strong instead",
+      "replacedBy": "system.color.fg.info.strong"
     },
     {
       "key": "system.color.fg.inverse",
@@ -8598,6 +8906,30 @@
       "cssVariable": "--cnvs-sys-color-fg-inverse",
       "aliases": [
         "sys.color.fg.inverse"
+      ]
+    },
+    {
+      "key": "system.color.fg.link.default",
+      "namespace": "system",
+      "value": "var(--cnvs-base-palette-blue-600)",
+      "type": "color",
+      "channel": "production",
+      "theme": "canvas",
+      "cssVariable": "--cnvs-sys-color-fg-link-default",
+      "aliases": [
+        "sys.color.fg.link.default"
+      ]
+    },
+    {
+      "key": "system.color.fg.link.hover",
+      "namespace": "system",
+      "value": "var(--cnvs-base-palette-blue-700)",
+      "type": "color",
+      "channel": "production",
+      "theme": "canvas",
+      "cssVariable": "--cnvs-sys-color-fg-link-hover",
+      "aliases": [
+        "sys.color.fg.link.hover"
       ]
     },
     {
@@ -8622,7 +8954,10 @@
       "cssVariable": "--cnvs-sys-color-fg-muted-soft",
       "aliases": [
         "sys.color.fg.muted.soft"
-      ]
+      ],
+      "deprecated": true,
+      "deprecationMessage": "Use sys.color.fg.muted.default instead",
+      "replacedBy": "system.color.fg.muted.default"
     },
     {
       "key": "system.color.fg.muted.strong",
@@ -8646,7 +8981,10 @@
       "cssVariable": "--cnvs-sys-color-fg-muted-stronger",
       "aliases": [
         "sys.color.fg.muted.stronger"
-      ]
+      ],
+      "deprecated": true,
+      "deprecationMessage": "Use sys.color.fg.muted.strong instead",
+      "replacedBy": "system.color.fg.muted.strong"
     },
     {
       "key": "system.color.fg.positive.default",
@@ -8658,7 +8996,10 @@
       "cssVariable": "--cnvs-sys-color-fg-positive-default",
       "aliases": [
         "sys.color.fg.positive.default"
-      ]
+      ],
+      "deprecated": true,
+      "deprecationMessage": "Use sys.color.brand.fg.positive.default instead",
+      "replacedBy": "system.color.brand.fg.positive.default"
     },
     {
       "key": "system.color.fg.positive.soft",
@@ -8670,7 +9011,10 @@
       "cssVariable": "--cnvs-sys-color-fg-positive-soft",
       "aliases": [
         "sys.color.fg.positive.soft"
-      ]
+      ],
+      "deprecated": true,
+      "deprecationMessage": "Use sys.color.fg.success.default instead",
+      "replacedBy": "system.color.fg.success.default"
     },
     {
       "key": "system.color.fg.positive.softer",
@@ -8682,7 +9026,10 @@
       "cssVariable": "--cnvs-sys-color-fg-positive-softer",
       "aliases": [
         "sys.color.fg.positive.softer"
-      ]
+      ],
+      "deprecated": true,
+      "deprecationMessage": "Use sys.color.fg.success.default instead",
+      "replacedBy": "system.color.fg.success.default"
     },
     {
       "key": "system.color.fg.positive.strong",
@@ -8694,7 +9041,10 @@
       "cssVariable": "--cnvs-sys-color-fg-positive-strong",
       "aliases": [
         "sys.color.fg.positive.strong"
-      ]
+      ],
+      "deprecated": true,
+      "deprecationMessage": "Use sys.color.brand.fg.positive.strong instead with sys.color.accent.overlay.hover",
+      "replacedBy": "system.color.brand.fg.positive.strong"
     },
     {
       "key": "system.color.fg.positive.stronger",
@@ -8706,7 +9056,10 @@
       "cssVariable": "--cnvs-sys-color-fg-positive-stronger",
       "aliases": [
         "sys.color.fg.positive.stronger"
-      ]
+      ],
+      "deprecated": true,
+      "deprecationMessage": "Use sys.color.brand.fg.positive.strong instead with sys.color.accent.overlay.pressed",
+      "replacedBy": "system.color.brand.fg.positive.strong"
     },
     {
       "key": "system.color.fg.primary.default",
@@ -8718,7 +9071,10 @@
       "cssVariable": "--cnvs-sys-color-fg-primary-default",
       "aliases": [
         "sys.color.fg.primary.default"
-      ]
+      ],
+      "deprecated": true,
+      "deprecationMessage": "Use sys.color.brand.fg.primary.default instead",
+      "replacedBy": "system.color.brand.fg.primary.default"
     },
     {
       "key": "system.color.fg.primary.soft",
@@ -8730,7 +9086,10 @@
       "cssVariable": "--cnvs-sys-color-fg-primary-soft",
       "aliases": [
         "sys.color.fg.primary.soft"
-      ]
+      ],
+      "deprecated": true,
+      "deprecationMessage": "Use sys.color.fg.info.default or sys.color.brand.fg.primary.default instead",
+      "replacedBy": "system.color.fg.info.default"
     },
     {
       "key": "system.color.fg.primary.softer",
@@ -8742,7 +9101,10 @@
       "cssVariable": "--cnvs-sys-color-fg-primary-softer",
       "aliases": [
         "sys.color.fg.primary.softer"
-      ]
+      ],
+      "deprecated": true,
+      "deprecationMessage": "Use sys.color.fg.info.default or sys.color.brand.fg.primary.default instead",
+      "replacedBy": "system.color.fg.info.default"
     },
     {
       "key": "system.color.fg.primary.strong",
@@ -8754,7 +9116,10 @@
       "cssVariable": "--cnvs-sys-color-fg-primary-strong",
       "aliases": [
         "sys.color.fg.primary.strong"
-      ]
+      ],
+      "deprecated": true,
+      "deprecationMessage": "Use sys.color.brand.fg.primary.strong instead",
+      "replacedBy": "system.color.brand.fg.primary.strong"
     },
     {
       "key": "system.color.fg.primary.stronger",
@@ -8766,7 +9131,10 @@
       "cssVariable": "--cnvs-sys-color-fg-primary-stronger",
       "aliases": [
         "sys.color.fg.primary.stronger"
-      ]
+      ],
+      "deprecated": true,
+      "deprecationMessage": "Use sys.color.brand.fg.primary.strong instead",
+      "replacedBy": "system.color.brand.fg.primary.strong"
     },
     {
       "key": "system.color.fg.strong",
@@ -8874,7 +9242,10 @@
       "cssVariable": "--cnvs-sys-color-icon-caution-default",
       "aliases": [
         "sys.color.icon.caution.default"
-      ]
+      ],
+      "deprecated": true,
+      "deprecationMessage": "Use sys.color.fg.contrast.default instead",
+      "replacedBy": "system.color.fg.contrast.default"
     },
     {
       "key": "system.color.icon.caution.soft",
@@ -8886,7 +9257,10 @@
       "cssVariable": "--cnvs-sys-color-icon-caution-soft",
       "aliases": [
         "sys.color.icon.caution.soft"
-      ]
+      ],
+      "deprecated": true,
+      "deprecationMessage": "Use sys.color.fg.warning.default instead",
+      "replacedBy": "system.color.fg.warning.default"
     },
     {
       "key": "system.color.icon.caution.softer",
@@ -8898,7 +9272,10 @@
       "cssVariable": "--cnvs-sys-color-icon-caution-softer",
       "aliases": [
         "sys.color.icon.caution.softer"
-      ]
+      ],
+      "deprecated": true,
+      "deprecationMessage": "Use sys.color.fg.warning.default instead",
+      "replacedBy": "system.color.fg.warning.default"
     },
     {
       "key": "system.color.icon.caution.strong",
@@ -8910,7 +9287,10 @@
       "cssVariable": "--cnvs-sys-color-icon-caution-strong",
       "aliases": [
         "sys.color.icon.caution.strong"
-      ]
+      ],
+      "deprecated": true,
+      "deprecationMessage": "Use sys.color.brand.fg.caution.default instead",
+      "replacedBy": "system.color.brand.fg.caution.default"
     },
     {
       "key": "system.color.icon.caution.stronger",
@@ -8922,7 +9302,10 @@
       "cssVariable": "--cnvs-sys-color-icon-caution-stronger",
       "aliases": [
         "sys.color.icon.caution.stronger"
-      ]
+      ],
+      "deprecated": true,
+      "deprecationMessage": "Use sys.color.brand.fg.caution.strong instead",
+      "replacedBy": "system.color.brand.fg.caution.strong"
     },
     {
       "key": "system.color.icon.critical.default",
@@ -8934,7 +9317,10 @@
       "cssVariable": "--cnvs-sys-color-icon-critical-default",
       "aliases": [
         "sys.color.icon.critical.default"
-      ]
+      ],
+      "deprecated": true,
+      "deprecationMessage": "Use sys.color.brand.fg.critical.default instead",
+      "replacedBy": "system.color.brand.fg.critical.default"
     },
     {
       "key": "system.color.icon.critical.soft",
@@ -8946,7 +9332,10 @@
       "cssVariable": "--cnvs-sys-color-icon-critical-soft",
       "aliases": [
         "sys.color.icon.critical.soft"
-      ]
+      ],
+      "deprecated": true,
+      "deprecationMessage": "Use sys.color.fg.danger.default instead",
+      "replacedBy": "system.color.fg.danger.default"
     },
     {
       "key": "system.color.icon.critical.softer",
@@ -8958,7 +9347,10 @@
       "cssVariable": "--cnvs-sys-color-icon-critical-softer",
       "aliases": [
         "sys.color.icon.critical.softer"
-      ]
+      ],
+      "deprecated": true,
+      "deprecationMessage": "Use sys.color.fg.danger.default instead",
+      "replacedBy": "system.color.fg.danger.default"
     },
     {
       "key": "system.color.icon.critical.strong",
@@ -8970,7 +9362,10 @@
       "cssVariable": "--cnvs-sys-color-icon-critical-strong",
       "aliases": [
         "sys.color.icon.critical.strong"
-      ]
+      ],
+      "deprecated": true,
+      "deprecationMessage": "Use sys.color.fg.danger.strong instead",
+      "replacedBy": "system.color.fg.danger.strong"
     },
     {
       "key": "system.color.icon.critical.stronger",
@@ -8982,7 +9377,10 @@
       "cssVariable": "--cnvs-sys-color-icon-critical-stronger",
       "aliases": [
         "sys.color.icon.critical.stronger"
-      ]
+      ],
+      "deprecated": true,
+      "deprecationMessage": "Use sys.color.fg.danger.strong instead",
+      "replacedBy": "system.color.fg.danger.strong"
     },
     {
       "key": "system.color.icon.default",
@@ -8994,7 +9392,10 @@
       "cssVariable": "--cnvs-sys-color-icon-default",
       "aliases": [
         "sys.color.icon.default"
-      ]
+      ],
+      "deprecated": true,
+      "deprecationMessage": "Use sys.color.fg.default instead",
+      "replacedBy": "system.color.fg.default"
     },
     {
       "key": "system.color.icon.disabled",
@@ -9006,7 +9407,10 @@
       "cssVariable": "--cnvs-sys-color-icon-disabled",
       "aliases": [
         "sys.color.icon.disabled"
-      ]
+      ],
+      "deprecated": true,
+      "deprecationMessage": "Use sys.color.fg.disabled instead",
+      "replacedBy": "system.color.fg.disabled"
     },
     {
       "key": "system.color.icon.info.default",
@@ -9018,7 +9422,10 @@
       "cssVariable": "--cnvs-sys-color-icon-info-default",
       "aliases": [
         "sys.color.icon.info.default"
-      ]
+      ],
+      "deprecated": true,
+      "deprecationMessage": "Use sys.color.fg.info.default instead",
+      "replacedBy": "system.color.fg.info.default"
     },
     {
       "key": "system.color.icon.info.strong",
@@ -9030,7 +9437,10 @@
       "cssVariable": "--cnvs-sys-color-icon-info-strong",
       "aliases": [
         "sys.color.icon.info.strong"
-      ]
+      ],
+      "deprecated": true,
+      "deprecationMessage": "Use sys.color.fg.info.strong instead",
+      "replacedBy": "system.color.fg.info.strong"
     },
     {
       "key": "system.color.icon.info.stronger",
@@ -9042,7 +9452,10 @@
       "cssVariable": "--cnvs-sys-color-icon-info-stronger",
       "aliases": [
         "sys.color.icon.info.stronger"
-      ]
+      ],
+      "deprecated": true,
+      "deprecationMessage": "Use sys.color.fg.info.strong instead",
+      "replacedBy": "system.color.fg.info.strong"
     },
     {
       "key": "system.color.icon.inverse",
@@ -9054,7 +9467,10 @@
       "cssVariable": "--cnvs-sys-color-icon-inverse",
       "aliases": [
         "sys.color.icon.inverse"
-      ]
+      ],
+      "deprecated": true,
+      "deprecationMessage": "Use sys.color.fg.inverse instead",
+      "replacedBy": "system.color.fg.inverse"
     },
     {
       "key": "system.color.icon.positive.default",
@@ -9066,7 +9482,10 @@
       "cssVariable": "--cnvs-sys-color-icon-positive-default",
       "aliases": [
         "sys.color.icon.positive.default"
-      ]
+      ],
+      "deprecated": true,
+      "deprecationMessage": "Use sys.color.brand.fg.positive.default instead",
+      "replacedBy": "system.color.brand.fg.positive.default"
     },
     {
       "key": "system.color.icon.positive.soft",
@@ -9078,7 +9497,10 @@
       "cssVariable": "--cnvs-sys-color-icon-positive-soft",
       "aliases": [
         "sys.color.icon.positive.soft"
-      ]
+      ],
+      "deprecated": true,
+      "deprecationMessage": "Use sys.color.fg.success.default instead",
+      "replacedBy": "system.color.fg.success.default"
     },
     {
       "key": "system.color.icon.positive.softer",
@@ -9090,7 +9512,10 @@
       "cssVariable": "--cnvs-sys-color-icon-positive-softer",
       "aliases": [
         "sys.color.icon.positive.softer"
-      ]
+      ],
+      "deprecated": true,
+      "deprecationMessage": "Use sys.color.fg.success.default instead",
+      "replacedBy": "system.color.fg.success.default"
     },
     {
       "key": "system.color.icon.positive.strong",
@@ -9102,7 +9527,10 @@
       "cssVariable": "--cnvs-sys-color-icon-positive-strong",
       "aliases": [
         "sys.color.icon.positive.strong"
-      ]
+      ],
+      "deprecated": true,
+      "deprecationMessage": "Use sys.color.brand.fg.positive.strong instead with sys.color.accent.overlay.hover",
+      "replacedBy": "system.color.brand.fg.positive.strong"
     },
     {
       "key": "system.color.icon.positive.stronger",
@@ -9114,7 +9542,10 @@
       "cssVariable": "--cnvs-sys-color-icon-positive-stronger",
       "aliases": [
         "sys.color.icon.positive.stronger"
-      ]
+      ],
+      "deprecated": true,
+      "deprecationMessage": "Use sys.color.brand.fg.positive.strong instead with sys.color.accent.overlay.pressed",
+      "replacedBy": "system.color.brand.fg.positive.strong"
     },
     {
       "key": "system.color.icon.primary.default",
@@ -9126,7 +9557,10 @@
       "cssVariable": "--cnvs-sys-color-icon-primary-default",
       "aliases": [
         "sys.color.icon.primary.default"
-      ]
+      ],
+      "deprecated": true,
+      "deprecationMessage": "Use sys.color.brand.fg.primary.default instead",
+      "replacedBy": "system.color.brand.fg.primary.default"
     },
     {
       "key": "system.color.icon.primary.soft",
@@ -9138,7 +9572,10 @@
       "cssVariable": "--cnvs-sys-color-icon-primary-soft",
       "aliases": [
         "sys.color.icon.primary.soft"
-      ]
+      ],
+      "deprecated": true,
+      "deprecationMessage": "Use sys.color.fg.info.default instead",
+      "replacedBy": "system.color.fg.info.default"
     },
     {
       "key": "system.color.icon.primary.softer",
@@ -9150,7 +9587,10 @@
       "cssVariable": "--cnvs-sys-color-icon-primary-softer",
       "aliases": [
         "sys.color.icon.primary.softer"
-      ]
+      ],
+      "deprecated": true,
+      "deprecationMessage": "Use sys.color.fg.info.default instead",
+      "replacedBy": "system.color.fg.info.default"
     },
     {
       "key": "system.color.icon.primary.strong",
@@ -9162,7 +9602,10 @@
       "cssVariable": "--cnvs-sys-color-icon-primary-strong",
       "aliases": [
         "sys.color.icon.primary.strong"
-      ]
+      ],
+      "deprecated": true,
+      "deprecationMessage": "Use sys.color.brand.fg.primary.strong instead",
+      "replacedBy": "system.color.brand.fg.primary.strong"
     },
     {
       "key": "system.color.icon.primary.stronger",
@@ -9174,7 +9617,10 @@
       "cssVariable": "--cnvs-sys-color-icon-primary-stronger",
       "aliases": [
         "sys.color.icon.primary.stronger"
-      ]
+      ],
+      "deprecated": true,
+      "deprecationMessage": "Use sys.color.brand.fg.primary.strong instead",
+      "replacedBy": "system.color.brand.fg.primary.strong"
     },
     {
       "key": "system.color.icon.soft",
@@ -9186,7 +9632,10 @@
       "cssVariable": "--cnvs-sys-color-icon-soft",
       "aliases": [
         "sys.color.icon.soft"
-      ]
+      ],
+      "deprecated": true,
+      "deprecationMessage": "Use sys.color.fg.muted.default instead",
+      "replacedBy": "system.color.fg.muted.default"
     },
     {
       "key": "system.color.icon.strong",
@@ -9198,7 +9647,10 @@
       "cssVariable": "--cnvs-sys-color-icon-strong",
       "aliases": [
         "sys.color.icon.strong"
-      ]
+      ],
+      "deprecated": true,
+      "deprecationMessage": "Use sys.color.fg.muted.strong instead",
+      "replacedBy": "system.color.fg.muted.strong"
     },
     {
       "key": "system.color.shadow.1",
@@ -9210,7 +9662,10 @@
       "cssVariable": "--cnvs-sys-color-shadow-1",
       "aliases": [
         "sys.color.shadow.1"
-      ]
+      ],
+      "deprecated": true,
+      "deprecationMessage": "Use sys.color.shadow.base instead",
+      "replacedBy": "system.color.shadow.base"
     },
     {
       "key": "system.color.shadow.2",
@@ -9222,7 +9677,10 @@
       "cssVariable": "--cnvs-sys-color-shadow-2",
       "aliases": [
         "sys.color.shadow.2"
-      ]
+      ],
+      "deprecated": true,
+      "deprecationMessage": "Use sys.color.shadow.ambient instead",
+      "replacedBy": "system.color.shadow.ambient"
     },
     {
       "key": "system.color.shadow.ambient",
@@ -9258,7 +9716,10 @@
       "cssVariable": "--cnvs-sys-color-shadow-default",
       "aliases": [
         "sys.color.shadow.default"
-      ]
+      ],
+      "deprecated": true,
+      "deprecationMessage": "Use sys.color.shadow.base instead",
+      "replacedBy": "system.color.shadow.base"
     },
     {
       "key": "system.color.static.amber.default",
@@ -9270,7 +9731,10 @@
       "cssVariable": "--cnvs-sys-color-static-amber-default",
       "aliases": [
         "sys.color.static.amber.default"
-      ]
+      ],
+      "deprecated": true,
+      "deprecationMessage": "Use sys.color.accent.warning token instead",
+      "replacedBy": "system.color.accent.warning"
     },
     {
       "key": "system.color.static.amber.soft",
@@ -9282,7 +9746,10 @@
       "cssVariable": "--cnvs-sys-color-static-amber-soft",
       "aliases": [
         "sys.color.static.amber.soft"
-      ]
+      ],
+      "deprecated": true,
+      "deprecationMessage": "Use sys.color.surface.warning.strong instead",
+      "replacedBy": "system.color.surface.warning.strong"
     },
     {
       "key": "system.color.static.amber.softer",
@@ -9294,7 +9761,9 @@
       "cssVariable": "--cnvs-sys-color-static-amber-softer",
       "aliases": [
         "sys.color.static.amber.softer"
-      ]
+      ],
+      "deprecated": true,
+      "deprecationMessage": "Use palette.amber tokens directly instead"
     },
     {
       "key": "system.color.static.amber.softest",
@@ -9306,7 +9775,10 @@
       "cssVariable": "--cnvs-sys-color-static-amber-softest",
       "aliases": [
         "sys.color.static.amber.softest"
-      ]
+      ],
+      "deprecated": true,
+      "deprecationMessage": "Use sys.color.accent.warning instead",
+      "replacedBy": "system.color.accent.warning"
     },
     {
       "key": "system.color.static.amber.strong",
@@ -9318,7 +9790,10 @@
       "cssVariable": "--cnvs-sys-color-static-amber-strong",
       "aliases": [
         "sys.color.static.amber.strong"
-      ]
+      ],
+      "deprecated": true,
+      "deprecationMessage": "Use sys.color.accent.warning instead",
+      "replacedBy": "system.color.accent.warning"
     },
     {
       "key": "system.color.static.amber.stronger",
@@ -9330,7 +9805,10 @@
       "cssVariable": "--cnvs-sys-color-static-amber-stronger",
       "aliases": [
         "sys.color.static.amber.stronger"
-      ]
+      ],
+      "deprecated": true,
+      "deprecationMessage": "Use sys.color.accent.warning instead",
+      "replacedBy": "system.color.accent.warning"
     },
     {
       "key": "system.color.static.amber.strongest",
@@ -9342,7 +9820,10 @@
       "cssVariable": "--cnvs-sys-color-static-amber-strongest",
       "aliases": [
         "sys.color.static.amber.strongest"
-      ]
+      ],
+      "deprecated": true,
+      "deprecationMessage": "Use sys.color.fg.warning.strong instead",
+      "replacedBy": "system.color.fg.warning.strong"
     },
     {
       "key": "system.color.static.black",
@@ -9354,7 +9835,9 @@
       "cssVariable": "--cnvs-sys-color-static-black",
       "aliases": [
         "sys.color.static.black"
-      ]
+      ],
+      "deprecated": true,
+      "deprecationMessage": "Use palette.neutral.1000 directly instead"
     },
     {
       "key": "system.color.static.blue.default",
@@ -9366,7 +9849,10 @@
       "cssVariable": "--cnvs-sys-color-static-blue-default",
       "aliases": [
         "sys.color.static.blue.default"
-      ]
+      ],
+      "deprecated": true,
+      "deprecationMessage": "Use sys.color.accent.info instead",
+      "replacedBy": "system.color.accent.info"
     },
     {
       "key": "system.color.static.blue.soft",
@@ -9378,7 +9864,9 @@
       "cssVariable": "--cnvs-sys-color-static-blue-soft",
       "aliases": [
         "sys.color.static.blue.soft"
-      ]
+      ],
+      "deprecated": true,
+      "deprecationMessage": "Use palette.blue tokens directly instead"
     },
     {
       "key": "system.color.static.blue.softer",
@@ -9390,7 +9878,9 @@
       "cssVariable": "--cnvs-sys-color-static-blue-softer",
       "aliases": [
         "sys.color.static.blue.softer"
-      ]
+      ],
+      "deprecated": true,
+      "deprecationMessage": "Use palette.blue tokens directly instead"
     },
     {
       "key": "system.color.static.blue.softest",
@@ -9402,7 +9892,9 @@
       "cssVariable": "--cnvs-sys-color-static-blue-softest",
       "aliases": [
         "sys.color.static.blue.softest"
-      ]
+      ],
+      "deprecated": true,
+      "deprecationMessage": "Use palette.blue tokens directly instead"
     },
     {
       "key": "system.color.static.blue.strong",
@@ -9414,7 +9906,9 @@
       "cssVariable": "--cnvs-sys-color-static-blue-strong",
       "aliases": [
         "sys.color.static.blue.strong"
-      ]
+      ],
+      "deprecated": true,
+      "deprecationMessage": "Use palette.blue tokens directly instead"
     },
     {
       "key": "system.color.static.blue.stronger",
@@ -9426,7 +9920,9 @@
       "cssVariable": "--cnvs-sys-color-static-blue-stronger",
       "aliases": [
         "sys.color.static.blue.stronger"
-      ]
+      ],
+      "deprecated": true,
+      "deprecationMessage": "Use palette.blue tokens directly instead"
     },
     {
       "key": "system.color.static.blue.strongest",
@@ -9438,7 +9934,9 @@
       "cssVariable": "--cnvs-sys-color-static-blue-strongest",
       "aliases": [
         "sys.color.static.blue.strongest"
-      ]
+      ],
+      "deprecated": true,
+      "deprecationMessage": "Use palette.blue tokens directly instead"
     },
     {
       "key": "system.color.static.gold.stronger",
@@ -9450,7 +9948,10 @@
       "cssVariable": "--cnvs-sys-color-static-gold-stronger",
       "aliases": [
         "sys.color.static.gold.stronger"
-      ]
+      ],
+      "deprecated": true,
+      "deprecationMessage": "replace static.gold.stronger with {sys.color.static.amber.stronger}. Prefer to replace with `sys.color.bg.caution.stronger` if used as a background color.",
+      "replacedBy": "system.color.static.amber.stronger"
     },
     {
       "key": "system.color.static.gray.default",
@@ -9462,7 +9963,9 @@
       "cssVariable": "--cnvs-sys-color-static-gray-default",
       "aliases": [
         "sys.color.static.gray.default"
-      ]
+      ],
+      "deprecated": true,
+      "deprecationMessage": "Use palette.slate tokens directly instead"
     },
     {
       "key": "system.color.static.gray.soft",
@@ -9474,7 +9977,9 @@
       "cssVariable": "--cnvs-sys-color-static-gray-soft",
       "aliases": [
         "sys.color.static.gray.soft"
-      ]
+      ],
+      "deprecated": true,
+      "deprecationMessage": "Use palette.slate tokens directly instead"
     },
     {
       "key": "system.color.static.gray.softer",
@@ -9486,7 +9991,9 @@
       "cssVariable": "--cnvs-sys-color-static-gray-softer",
       "aliases": [
         "sys.color.static.gray.softer"
-      ]
+      ],
+      "deprecated": true,
+      "deprecationMessage": "Use palette.slate tokens directly instead"
     },
     {
       "key": "system.color.static.gray.softest",
@@ -9498,7 +10005,9 @@
       "cssVariable": "--cnvs-sys-color-static-gray-softest",
       "aliases": [
         "sys.color.static.gray.softest"
-      ]
+      ],
+      "deprecated": true,
+      "deprecationMessage": "Use palette.slate tokens directly instead"
     },
     {
       "key": "system.color.static.gray.strong",
@@ -9510,7 +10019,9 @@
       "cssVariable": "--cnvs-sys-color-static-gray-strong",
       "aliases": [
         "sys.color.static.gray.strong"
-      ]
+      ],
+      "deprecated": true,
+      "deprecationMessage": "Use palette.slate tokens directly instead"
     },
     {
       "key": "system.color.static.gray.stronger",
@@ -9522,7 +10033,9 @@
       "cssVariable": "--cnvs-sys-color-static-gray-stronger",
       "aliases": [
         "sys.color.static.gray.stronger"
-      ]
+      ],
+      "deprecated": true,
+      "deprecationMessage": "Use palette.slate tokens directly instead"
     },
     {
       "key": "system.color.static.gray.strongest",
@@ -9534,7 +10047,9 @@
       "cssVariable": "--cnvs-sys-color-static-gray-strongest",
       "aliases": [
         "sys.color.static.gray.strongest"
-      ]
+      ],
+      "deprecated": true,
+      "deprecationMessage": "Use palette.slate tokens directly instead"
     },
     {
       "key": "system.color.static.green.default",
@@ -9546,7 +10061,9 @@
       "cssVariable": "--cnvs-sys-color-static-green-default",
       "aliases": [
         "sys.color.static.green.default"
-      ]
+      ],
+      "deprecated": true,
+      "deprecationMessage": "Use palette.green tokens directly instead"
     },
     {
       "key": "system.color.static.green.soft",
@@ -9558,7 +10075,9 @@
       "cssVariable": "--cnvs-sys-color-static-green-soft",
       "aliases": [
         "sys.color.static.green.soft"
-      ]
+      ],
+      "deprecated": true,
+      "deprecationMessage": "Use palette.green tokens directly instead"
     },
     {
       "key": "system.color.static.green.softer",
@@ -9570,7 +10089,9 @@
       "cssVariable": "--cnvs-sys-color-static-green-softer",
       "aliases": [
         "sys.color.static.green.softer"
-      ]
+      ],
+      "deprecated": true,
+      "deprecationMessage": "Use palette.green tokens directly instead"
     },
     {
       "key": "system.color.static.green.softest",
@@ -9582,7 +10103,9 @@
       "cssVariable": "--cnvs-sys-color-static-green-softest",
       "aliases": [
         "sys.color.static.green.softest"
-      ]
+      ],
+      "deprecated": true,
+      "deprecationMessage": "Use palette.green tokens directly instead"
     },
     {
       "key": "system.color.static.green.strong",
@@ -9594,7 +10117,9 @@
       "cssVariable": "--cnvs-sys-color-static-green-strong",
       "aliases": [
         "sys.color.static.green.strong"
-      ]
+      ],
+      "deprecated": true,
+      "deprecationMessage": "Use palette.green tokens directly instead"
     },
     {
       "key": "system.color.static.green.stronger",
@@ -9606,7 +10131,9 @@
       "cssVariable": "--cnvs-sys-color-static-green-stronger",
       "aliases": [
         "sys.color.static.green.stronger"
-      ]
+      ],
+      "deprecated": true,
+      "deprecationMessage": "Use palette.green tokens directly instead"
     },
     {
       "key": "system.color.static.green.strongest",
@@ -9618,7 +10145,9 @@
       "cssVariable": "--cnvs-sys-color-static-green-strongest",
       "aliases": [
         "sys.color.static.green.strongest"
-      ]
+      ],
+      "deprecated": true,
+      "deprecationMessage": "Use palette.green tokens directly instead"
     },
     {
       "key": "system.color.static.orange.default",
@@ -9630,7 +10159,10 @@
       "cssVariable": "--cnvs-sys-color-static-orange-default",
       "aliases": [
         "sys.color.static.orange.default"
-      ]
+      ],
+      "deprecated": true,
+      "deprecationMessage": "replace static.orange.default with {sys.color.static.amber.default}. Prefer to replace with `sys.color.bg.caution.default` if used as a background color.",
+      "replacedBy": "system.color.static.amber.default"
     },
     {
       "key": "system.color.static.orange.soft",
@@ -9642,7 +10174,10 @@
       "cssVariable": "--cnvs-sys-color-static-orange-soft",
       "aliases": [
         "sys.color.static.orange.soft"
-      ]
+      ],
+      "deprecated": true,
+      "deprecationMessage": "replace static.orange.soft with {sys.color.static.amber.soft}. Prefer to replace with `sys.color.bg.caution.soft` if used as a background color.",
+      "replacedBy": "system.color.static.amber.soft"
     },
     {
       "key": "system.color.static.orange.strong",
@@ -9654,7 +10189,10 @@
       "cssVariable": "--cnvs-sys-color-static-orange-strong",
       "aliases": [
         "sys.color.static.orange.strong"
-      ]
+      ],
+      "deprecated": true,
+      "deprecationMessage": "replace static.orange.strong with {sys.color.static.amber.strong}. Prefer to replace with `sys.color.bg.caution.strong` if used as a background color.",
+      "replacedBy": "system.color.static.amber.strong"
     },
     {
       "key": "system.color.static.red.default",
@@ -9666,7 +10204,9 @@
       "cssVariable": "--cnvs-sys-color-static-red-default",
       "aliases": [
         "sys.color.static.red.default"
-      ]
+      ],
+      "deprecated": true,
+      "deprecationMessage": "Use palette.red tokens directly instead"
     },
     {
       "key": "system.color.static.red.soft",
@@ -9678,7 +10218,9 @@
       "cssVariable": "--cnvs-sys-color-static-red-soft",
       "aliases": [
         "sys.color.static.red.soft"
-      ]
+      ],
+      "deprecated": true,
+      "deprecationMessage": "Use palette.red tokens directly instead"
     },
     {
       "key": "system.color.static.red.softer",
@@ -9690,7 +10232,9 @@
       "cssVariable": "--cnvs-sys-color-static-red-softer",
       "aliases": [
         "sys.color.static.red.softer"
-      ]
+      ],
+      "deprecated": true,
+      "deprecationMessage": "Use palette.red tokens directly instead"
     },
     {
       "key": "system.color.static.red.softest",
@@ -9702,7 +10246,9 @@
       "cssVariable": "--cnvs-sys-color-static-red-softest",
       "aliases": [
         "sys.color.static.red.softest"
-      ]
+      ],
+      "deprecated": true,
+      "deprecationMessage": "Use palette.red tokens directly instead"
     },
     {
       "key": "system.color.static.red.strong",
@@ -9714,7 +10260,9 @@
       "cssVariable": "--cnvs-sys-color-static-red-strong",
       "aliases": [
         "sys.color.static.red.strong"
-      ]
+      ],
+      "deprecated": true,
+      "deprecationMessage": "Use palette.red tokens directly instead"
     },
     {
       "key": "system.color.static.red.stronger",
@@ -9726,7 +10274,9 @@
       "cssVariable": "--cnvs-sys-color-static-red-stronger",
       "aliases": [
         "sys.color.static.red.stronger"
-      ]
+      ],
+      "deprecated": true,
+      "deprecationMessage": "Use palette.red tokens directly instead"
     },
     {
       "key": "system.color.static.red.strongest",
@@ -9738,7 +10288,9 @@
       "cssVariable": "--cnvs-sys-color-static-red-strongest",
       "aliases": [
         "sys.color.static.red.strongest"
-      ]
+      ],
+      "deprecated": true,
+      "deprecationMessage": "Use palette.red tokens directly instead"
     },
     {
       "key": "system.color.static.white",
@@ -9750,7 +10302,9 @@
       "cssVariable": "--cnvs-sys-color-static-white",
       "aliases": [
         "sys.color.static.white"
-      ]
+      ],
+      "deprecated": true,
+      "deprecationMessage": "Use palette.neutral.0 directly instead"
     },
     {
       "key": "system.color.surface.ai.default",
@@ -10110,7 +10664,10 @@
       "cssVariable": "--cnvs-sys-color-text-ai",
       "aliases": [
         "sys.color.text.ai"
-      ]
+      ],
+      "deprecated": true,
+      "deprecationMessage": "Use sys.color.fg.ai instead",
+      "replacedBy": "system.color.fg.ai"
     },
     {
       "key": "system.color.text.caution.default",
@@ -10122,7 +10679,10 @@
       "cssVariable": "--cnvs-sys-color-text-caution-default",
       "aliases": [
         "sys.color.text.caution.default"
-      ]
+      ],
+      "deprecated": true,
+      "deprecationMessage": "Use sys.color.fg.warning.default instead",
+      "replacedBy": "system.color.fg.warning.default"
     },
     {
       "key": "system.color.text.caution.soft",
@@ -10134,7 +10694,10 @@
       "cssVariable": "--cnvs-sys-color-text-caution-soft",
       "aliases": [
         "sys.color.text.caution.soft"
-      ]
+      ],
+      "deprecated": true,
+      "deprecationMessage": "Use sys.color.fg.warning.default instead",
+      "replacedBy": "system.color.fg.warning.default"
     },
     {
       "key": "system.color.text.caution.softer",
@@ -10146,7 +10709,10 @@
       "cssVariable": "--cnvs-sys-color-text-caution-softer",
       "aliases": [
         "sys.color.text.caution.softer"
-      ]
+      ],
+      "deprecated": true,
+      "deprecationMessage": "Use sys.color.fg.warning.default instead",
+      "replacedBy": "system.color.fg.warning.default"
     },
     {
       "key": "system.color.text.caution.strong",
@@ -10158,7 +10724,10 @@
       "cssVariable": "--cnvs-sys-color-text-caution-strong",
       "aliases": [
         "sys.color.text.caution.strong"
-      ]
+      ],
+      "deprecated": true,
+      "deprecationMessage": "Use sys.color.fg.contrast.strong instead",
+      "replacedBy": "system.color.fg.contrast.strong"
     },
     {
       "key": "system.color.text.caution.stronger",
@@ -10170,7 +10739,10 @@
       "cssVariable": "--cnvs-sys-color-text-caution-stronger",
       "aliases": [
         "sys.color.text.caution.stronger"
-      ]
+      ],
+      "deprecated": true,
+      "deprecationMessage": "Use sys.color.fg.contrast.strong instead",
+      "replacedBy": "system.color.fg.contrast.strong"
     },
     {
       "key": "system.color.text.critical.default",
@@ -10182,7 +10754,10 @@
       "cssVariable": "--cnvs-sys-color-text-critical-default",
       "aliases": [
         "sys.color.text.critical.default"
-      ]
+      ],
+      "deprecated": true,
+      "deprecationMessage": "Use sys.color.brand.fg.critical.default instead",
+      "replacedBy": "system.color.brand.fg.critical.default"
     },
     {
       "key": "system.color.text.critical.soft",
@@ -10194,7 +10769,10 @@
       "cssVariable": "--cnvs-sys-color-text-critical-soft",
       "aliases": [
         "sys.color.text.critical.soft"
-      ]
+      ],
+      "deprecated": true,
+      "deprecationMessage": "Use sys.color.fg.danger.default instead",
+      "replacedBy": "system.color.fg.danger.default"
     },
     {
       "key": "system.color.text.critical.softer",
@@ -10206,7 +10784,10 @@
       "cssVariable": "--cnvs-sys-color-text-critical-softer",
       "aliases": [
         "sys.color.text.critical.softer"
-      ]
+      ],
+      "deprecated": true,
+      "deprecationMessage": "Use sys.color.fg.danger.default instead",
+      "replacedBy": "system.color.fg.danger.default"
     },
     {
       "key": "system.color.text.critical.strong",
@@ -10218,7 +10799,10 @@
       "cssVariable": "--cnvs-sys-color-text-critical-strong",
       "aliases": [
         "sys.color.text.critical.strong"
-      ]
+      ],
+      "deprecated": true,
+      "deprecationMessage": "Use sys.color.brand.fg.critical.strong instead",
+      "replacedBy": "system.color.brand.fg.critical.strong"
     },
     {
       "key": "system.color.text.critical.stronger",
@@ -10230,7 +10814,10 @@
       "cssVariable": "--cnvs-sys-color-text-critical-stronger",
       "aliases": [
         "sys.color.text.critical.stronger"
-      ]
+      ],
+      "deprecated": true,
+      "deprecationMessage": "Use sys.color.brand.fg.critical.strong instead",
+      "replacedBy": "system.color.brand.fg.critical.strong"
     },
     {
       "key": "system.color.text.default",
@@ -10242,7 +10829,10 @@
       "cssVariable": "--cnvs-sys-color-text-default",
       "aliases": [
         "sys.color.text.default"
-      ]
+      ],
+      "deprecated": true,
+      "deprecationMessage": "Use sys.color.fg.default instead",
+      "replacedBy": "system.color.fg.default"
     },
     {
       "key": "system.color.text.disabled",
@@ -10254,7 +10844,10 @@
       "cssVariable": "--cnvs-sys-color-text-disabled",
       "aliases": [
         "sys.color.text.disabled"
-      ]
+      ],
+      "deprecated": true,
+      "deprecationMessage": "Use sys.opacity.disabled instead",
+      "replacedBy": "system.opacity.disabled"
     },
     {
       "key": "system.color.text.hint",
@@ -10266,7 +10859,10 @@
       "cssVariable": "--cnvs-sys-color-text-hint",
       "aliases": [
         "sys.color.text.hint"
-      ]
+      ],
+      "deprecated": true,
+      "deprecationMessage": "Use sys.color.fg.muted.default instead",
+      "replacedBy": "system.color.fg.muted.default"
     },
     {
       "key": "system.color.text.info.default",
@@ -10278,7 +10874,10 @@
       "cssVariable": "--cnvs-sys-color-text-info-default",
       "aliases": [
         "sys.color.text.info.default"
-      ]
+      ],
+      "deprecated": true,
+      "deprecationMessage": "Use sys.color.fg.info.default instead",
+      "replacedBy": "system.color.fg.info.default"
     },
     {
       "key": "system.color.text.info.soft",
@@ -10290,7 +10889,10 @@
       "cssVariable": "--cnvs-sys-color-text-info-soft",
       "aliases": [
         "sys.color.text.info.soft"
-      ]
+      ],
+      "deprecated": true,
+      "deprecationMessage": "Use sys.color.fg.info.default instead",
+      "replacedBy": "system.color.fg.info.default"
     },
     {
       "key": "system.color.text.info.softer",
@@ -10302,7 +10904,10 @@
       "cssVariable": "--cnvs-sys-color-text-info-softer",
       "aliases": [
         "sys.color.text.info.softer"
-      ]
+      ],
+      "deprecated": true,
+      "deprecationMessage": "Use sys.color.fg.info.default instead",
+      "replacedBy": "system.color.fg.info.default"
     },
     {
       "key": "system.color.text.info.strong",
@@ -10314,7 +10919,10 @@
       "cssVariable": "--cnvs-sys-color-text-info-strong",
       "aliases": [
         "sys.color.text.info.strong"
-      ]
+      ],
+      "deprecated": true,
+      "deprecationMessage": "Use sys.color.fg.info.strong instead",
+      "replacedBy": "system.color.fg.info.strong"
     },
     {
       "key": "system.color.text.info.stronger",
@@ -10326,7 +10934,10 @@
       "cssVariable": "--cnvs-sys-color-text-info-stronger",
       "aliases": [
         "sys.color.text.info.stronger"
-      ]
+      ],
+      "deprecated": true,
+      "deprecationMessage": "Use sys.color.fg.info.strong instead",
+      "replacedBy": "system.color.fg.info.strong"
     },
     {
       "key": "system.color.text.inverse",
@@ -10338,7 +10949,10 @@
       "cssVariable": "--cnvs-sys-color-text-inverse",
       "aliases": [
         "sys.color.text.inverse"
-      ]
+      ],
+      "deprecated": true,
+      "deprecationMessage": "Use sys.color.fg.inverse instead",
+      "replacedBy": "system.color.fg.inverse"
     },
     {
       "key": "system.color.text.positive.default",
@@ -10350,7 +10964,10 @@
       "cssVariable": "--cnvs-sys-color-text-positive-default",
       "aliases": [
         "sys.color.text.positive.default"
-      ]
+      ],
+      "deprecated": true,
+      "deprecationMessage": "Use sys.color.brand.fg.positive.default instead",
+      "replacedBy": "system.color.brand.fg.positive.default"
     },
     {
       "key": "system.color.text.positive.soft",
@@ -10362,7 +10979,10 @@
       "cssVariable": "--cnvs-sys-color-text-positive-soft",
       "aliases": [
         "sys.color.text.positive.soft"
-      ]
+      ],
+      "deprecated": true,
+      "deprecationMessage": "Use sys.color.fg.success.default instead",
+      "replacedBy": "system.color.fg.success.default"
     },
     {
       "key": "system.color.text.positive.softer",
@@ -10374,7 +10994,10 @@
       "cssVariable": "--cnvs-sys-color-text-positive-softer",
       "aliases": [
         "sys.color.text.positive.softer"
-      ]
+      ],
+      "deprecated": true,
+      "deprecationMessage": "Use sys.color.fg.success.default instead",
+      "replacedBy": "system.color.fg.success.default"
     },
     {
       "key": "system.color.text.positive.strong",
@@ -10386,7 +11009,10 @@
       "cssVariable": "--cnvs-sys-color-text-positive-strong",
       "aliases": [
         "sys.color.text.positive.strong"
-      ]
+      ],
+      "deprecated": true,
+      "deprecationMessage": "Use sys.color.brand.fg.positive.strong instead",
+      "replacedBy": "system.color.brand.fg.positive.strong"
     },
     {
       "key": "system.color.text.positive.stronger",
@@ -10398,7 +11024,10 @@
       "cssVariable": "--cnvs-sys-color-text-positive-stronger",
       "aliases": [
         "sys.color.text.positive.stronger"
-      ]
+      ],
+      "deprecated": true,
+      "deprecationMessage": "Use sys.color.brand.fg.positive.strong instead",
+      "replacedBy": "system.color.brand.fg.positive.strong"
     },
     {
       "key": "system.color.text.primary.default",
@@ -10410,7 +11039,10 @@
       "cssVariable": "--cnvs-sys-color-text-primary-default",
       "aliases": [
         "sys.color.text.primary.default"
-      ]
+      ],
+      "deprecated": true,
+      "deprecationMessage": "Use sys.color.brand.fg.primary.default instead",
+      "replacedBy": "system.color.brand.fg.primary.default"
     },
     {
       "key": "system.color.text.primary.soft",
@@ -10422,7 +11054,10 @@
       "cssVariable": "--cnvs-sys-color-text-primary-soft",
       "aliases": [
         "sys.color.text.primary.soft"
-      ]
+      ],
+      "deprecated": true,
+      "deprecationMessage": "Use sys.color.fg.info.default instead",
+      "replacedBy": "system.color.fg.info.default"
     },
     {
       "key": "system.color.text.primary.softer",
@@ -10434,7 +11069,10 @@
       "cssVariable": "--cnvs-sys-color-text-primary-softer",
       "aliases": [
         "sys.color.text.primary.softer"
-      ]
+      ],
+      "deprecated": true,
+      "deprecationMessage": "Use sys.color.fg.info.default instead",
+      "replacedBy": "system.color.fg.info.default"
     },
     {
       "key": "system.color.text.primary.strong",
@@ -10446,7 +11084,10 @@
       "cssVariable": "--cnvs-sys-color-text-primary-strong",
       "aliases": [
         "sys.color.text.primary.strong"
-      ]
+      ],
+      "deprecated": true,
+      "deprecationMessage": "Use sys.color.brand.fg.primary.strong instead",
+      "replacedBy": "system.color.brand.fg.primary.strong"
     },
     {
       "key": "system.color.text.primary.stronger",
@@ -10458,7 +11099,10 @@
       "cssVariable": "--cnvs-sys-color-text-primary-stronger",
       "aliases": [
         "sys.color.text.primary.stronger"
-      ]
+      ],
+      "deprecated": true,
+      "deprecationMessage": "Use sys.color.brand.fg.primary.strong instead",
+      "replacedBy": "system.color.brand.fg.primary.strong"
     },
     {
       "key": "system.color.text.strong",
@@ -10470,7 +11114,10 @@
       "cssVariable": "--cnvs-sys-color-text-strong",
       "aliases": [
         "sys.color.text.strong"
-      ]
+      ],
+      "deprecated": true,
+      "deprecationMessage": "Use sys.color.fg.strong instead",
+      "replacedBy": "system.color.fg.strong"
     },
     {
       "key": "system.color.text.stronger",
@@ -10482,7 +11129,10 @@
       "cssVariable": "--cnvs-sys-color-text-stronger",
       "aliases": [
         "sys.color.text.stronger"
-      ]
+      ],
+      "deprecated": true,
+      "deprecationMessage": "Use sys.color.fg.strong instead",
+      "replacedBy": "system.color.fg.strong"
     },
     {
       "key": "system.depth.1",
@@ -10602,7 +11252,9 @@
       "cssVariable": "--cnvs-sys-font-size-body-large",
       "aliases": [
         "sys.font.size.body.large"
-      ]
+      ],
+      "deprecated": true,
+      "deprecationMessage": "Deprecated."
     },
     {
       "key": "system.font.size.body.lg",
@@ -10638,7 +11290,9 @@
       "cssVariable": "--cnvs-sys-font-size-body-medium",
       "aliases": [
         "sys.font.size.body.medium"
-      ]
+      ],
+      "deprecated": true,
+      "deprecationMessage": "Deprecated."
     },
     {
       "key": "system.font.size.body.sm",
@@ -10662,7 +11316,9 @@
       "cssVariable": "--cnvs-sys-font-size-body-small",
       "aliases": [
         "sys.font.size.body.small"
-      ]
+      ],
+      "deprecated": true,
+      "deprecationMessage": "Deprecated."
     },
     {
       "key": "system.font.size.heading.large",
@@ -10674,7 +11330,9 @@
       "cssVariable": "--cnvs-sys-font-size-heading-large",
       "aliases": [
         "sys.font.size.heading.large"
-      ]
+      ],
+      "deprecated": true,
+      "deprecationMessage": "Deprecated."
     },
     {
       "key": "system.font.size.heading.lg",
@@ -10710,7 +11368,9 @@
       "cssVariable": "--cnvs-sys-font-size-heading-medium",
       "aliases": [
         "sys.font.size.heading.medium"
-      ]
+      ],
+      "deprecated": true,
+      "deprecationMessage": "Deprecated."
     },
     {
       "key": "system.font.size.heading.sm",
@@ -10734,7 +11394,9 @@
       "cssVariable": "--cnvs-sys-font-size-heading-small",
       "aliases": [
         "sys.font.size.heading.small"
-      ]
+      ],
+      "deprecated": true,
+      "deprecationMessage": "Deprecated."
     },
     {
       "key": "system.font.size.subtext.large",
@@ -10746,7 +11408,9 @@
       "cssVariable": "--cnvs-sys-font-size-subtext-large",
       "aliases": [
         "sys.font.size.subtext.large"
-      ]
+      ],
+      "deprecated": true,
+      "deprecationMessage": "Deprecated."
     },
     {
       "key": "system.font.size.subtext.lg",
@@ -10782,7 +11446,9 @@
       "cssVariable": "--cnvs-sys-font-size-subtext-medium",
       "aliases": [
         "sys.font.size.subtext.medium"
-      ]
+      ],
+      "deprecated": true,
+      "deprecationMessage": "Deprecated."
     },
     {
       "key": "system.font.size.subtext.sm",
@@ -10806,7 +11472,9 @@
       "cssVariable": "--cnvs-sys-font-size-subtext-small",
       "aliases": [
         "sys.font.size.subtext.small"
-      ]
+      ],
+      "deprecated": true,
+      "deprecationMessage": "Deprecated."
     },
     {
       "key": "system.font.size.title.large",
@@ -10818,7 +11486,9 @@
       "cssVariable": "--cnvs-sys-font-size-title-large",
       "aliases": [
         "sys.font.size.title.large"
-      ]
+      ],
+      "deprecated": true,
+      "deprecationMessage": "Deprecated."
     },
     {
       "key": "system.font.size.title.lg",
@@ -10854,7 +11524,9 @@
       "cssVariable": "--cnvs-sys-font-size-title-medium",
       "aliases": [
         "sys.font.size.title.medium"
-      ]
+      ],
+      "deprecated": true,
+      "deprecationMessage": "Deprecated."
     },
     {
       "key": "system.font.size.title.sm",
@@ -10878,7 +11550,9 @@
       "cssVariable": "--cnvs-sys-font-size-title-small",
       "aliases": [
         "sys.font.size.title.small"
-      ]
+      ],
+      "deprecated": true,
+      "deprecationMessage": "Deprecated."
     },
     {
       "key": "system.font.weight.bold",
@@ -11070,7 +11744,9 @@
       "cssVariable": "--cnvs-sys-line-height-body-large",
       "aliases": [
         "sys.line.height.body.large"
-      ]
+      ],
+      "deprecated": true,
+      "deprecationMessage": "Deprecated."
     },
     {
       "key": "system.line.height.body.lg",
@@ -11106,7 +11782,9 @@
       "cssVariable": "--cnvs-sys-line-height-body-medium",
       "aliases": [
         "sys.line.height.body.medium"
-      ]
+      ],
+      "deprecated": true,
+      "deprecationMessage": "Deprecated."
     },
     {
       "key": "system.line.height.body.sm",
@@ -11130,7 +11808,9 @@
       "cssVariable": "--cnvs-sys-line-height-body-small",
       "aliases": [
         "sys.line.height.body.small"
-      ]
+      ],
+      "deprecated": true,
+      "deprecationMessage": "Deprecated."
     },
     {
       "key": "system.line.height.heading.large",
@@ -11142,7 +11822,9 @@
       "cssVariable": "--cnvs-sys-line-height-heading-large",
       "aliases": [
         "sys.line.height.heading.large"
-      ]
+      ],
+      "deprecated": true,
+      "deprecationMessage": "Deprecated."
     },
     {
       "key": "system.line.height.heading.lg",
@@ -11178,7 +11860,9 @@
       "cssVariable": "--cnvs-sys-line-height-heading-medium",
       "aliases": [
         "sys.line.height.heading.medium"
-      ]
+      ],
+      "deprecated": true,
+      "deprecationMessage": "Deprecated."
     },
     {
       "key": "system.line.height.heading.sm",
@@ -11202,7 +11886,9 @@
       "cssVariable": "--cnvs-sys-line-height-heading-small",
       "aliases": [
         "sys.line.height.heading.small"
-      ]
+      ],
+      "deprecated": true,
+      "deprecationMessage": "Deprecated."
     },
     {
       "key": "system.line.height.subtext.large",
@@ -11214,7 +11900,9 @@
       "cssVariable": "--cnvs-sys-line-height-subtext-large",
       "aliases": [
         "sys.line.height.subtext.large"
-      ]
+      ],
+      "deprecated": true,
+      "deprecationMessage": "Deprecated."
     },
     {
       "key": "system.line.height.subtext.lg",
@@ -11250,7 +11938,9 @@
       "cssVariable": "--cnvs-sys-line-height-subtext-medium",
       "aliases": [
         "sys.line.height.subtext.medium"
-      ]
+      ],
+      "deprecated": true,
+      "deprecationMessage": "Deprecated."
     },
     {
       "key": "system.line.height.subtext.sm",
@@ -11274,7 +11964,9 @@
       "cssVariable": "--cnvs-sys-line-height-subtext-small",
       "aliases": [
         "sys.line.height.subtext.small"
-      ]
+      ],
+      "deprecated": true,
+      "deprecationMessage": "Deprecated."
     },
     {
       "key": "system.line.height.title.large",
@@ -11286,7 +11978,9 @@
       "cssVariable": "--cnvs-sys-line-height-title-large",
       "aliases": [
         "sys.line.height.title.large"
-      ]
+      ],
+      "deprecated": true,
+      "deprecationMessage": "Deprecated."
     },
     {
       "key": "system.line.height.title.lg",
@@ -11322,7 +12016,9 @@
       "cssVariable": "--cnvs-sys-line-height-title-medium",
       "aliases": [
         "sys.line.height.title.medium"
-      ]
+      ],
+      "deprecated": true,
+      "deprecationMessage": "Deprecated."
     },
     {
       "key": "system.line.height.title.sm",
@@ -11346,7 +12042,9 @@
       "cssVariable": "--cnvs-sys-line-height-title-small",
       "aliases": [
         "sys.line.height.title.small"
-      ]
+      ],
+      "deprecated": true,
+      "deprecationMessage": "Deprecated."
     },
     {
       "key": "system.motion.easing.purposeful.acceleration",
@@ -11670,7 +12368,9 @@
       "cssVariable": "--cnvs-sys-shape-half",
       "aliases": [
         "sys.shape.half"
-      ]
+      ],
+      "deprecated": true,
+      "deprecationMessage": "Deprecated."
     },
     {
       "key": "system.shape.lg",
@@ -11718,7 +12418,9 @@
       "cssVariable": "--cnvs-sys-shape-round",
       "aliases": [
         "sys.shape.round"
-      ]
+      ],
+      "deprecated": true,
+      "deprecationMessage": "Deprecated."
     },
     {
       "key": "system.shape.sm",
@@ -11742,7 +12444,9 @@
       "cssVariable": "--cnvs-sys-shape-x1",
       "aliases": [
         "sys.shape.x1"
-      ]
+      ],
+      "deprecated": true,
+      "deprecationMessage": "Deprecated."
     },
     {
       "key": "system.shape.x1.half",
@@ -11754,7 +12458,9 @@
       "cssVariable": "--cnvs-sys-shape-x1-half",
       "aliases": [
         "sys.shape.x1.half"
-      ]
+      ],
+      "deprecated": true,
+      "deprecationMessage": "Deprecated."
     },
     {
       "key": "system.shape.x2",
@@ -11766,7 +12472,9 @@
       "cssVariable": "--cnvs-sys-shape-x2",
       "aliases": [
         "sys.shape.x2"
-      ]
+      ],
+      "deprecated": true,
+      "deprecationMessage": "Deprecated."
     },
     {
       "key": "system.shape.x4",
@@ -11778,7 +12486,9 @@
       "cssVariable": "--cnvs-sys-shape-x4",
       "aliases": [
         "sys.shape.x4"
-      ]
+      ],
+      "deprecated": true,
+      "deprecationMessage": "Deprecated."
     },
     {
       "key": "system.shape.x6",
@@ -11790,7 +12500,9 @@
       "cssVariable": "--cnvs-sys-shape-x6",
       "aliases": [
         "sys.shape.x6"
-      ]
+      ],
+      "deprecated": true,
+      "deprecationMessage": "Deprecated."
     },
     {
       "key": "system.shape.xl",
@@ -11838,7 +12550,10 @@
       "cssVariable": "--cnvs-sys-shape-zero",
       "aliases": [
         "sys.shape.zero"
-      ]
+      ],
+      "deprecated": true,
+      "deprecationMessage": "Use {sys.shape.none} instead",
+      "replacedBy": "system.shape.none"
     },
     {
       "key": "system.size.lg",
@@ -11946,7 +12661,9 @@
       "cssVariable": "--cnvs-sys-space-half",
       "aliases": [
         "sys.space.half"
-      ]
+      ],
+      "deprecated": true,
+      "deprecationMessage": "Use semantic padding and gap values instead"
     },
     {
       "key": "system.space.x1",
@@ -11958,7 +12675,9 @@
       "cssVariable": "--cnvs-sys-space-x1",
       "aliases": [
         "sys.space.x1"
-      ]
+      ],
+      "deprecated": true,
+      "deprecationMessage": "Use semantic padding and gap values instead"
     },
     {
       "key": "system.space.x10",
@@ -11970,7 +12689,9 @@
       "cssVariable": "--cnvs-sys-space-x10",
       "aliases": [
         "sys.space.x10"
-      ]
+      ],
+      "deprecated": true,
+      "deprecationMessage": "Use semantic padding and gap values instead"
     },
     {
       "key": "system.space.x14",
@@ -11982,7 +12703,9 @@
       "cssVariable": "--cnvs-sys-space-x14",
       "aliases": [
         "sys.space.x14"
-      ]
+      ],
+      "deprecated": true,
+      "deprecationMessage": "Use semantic padding and gap values instead"
     },
     {
       "key": "system.space.x16",
@@ -11994,7 +12717,9 @@
       "cssVariable": "--cnvs-sys-space-x16",
       "aliases": [
         "sys.space.x16"
-      ]
+      ],
+      "deprecated": true,
+      "deprecationMessage": "Use semantic padding and gap values instead"
     },
     {
       "key": "system.space.x2",
@@ -12006,7 +12731,9 @@
       "cssVariable": "--cnvs-sys-space-x2",
       "aliases": [
         "sys.space.x2"
-      ]
+      ],
+      "deprecated": true,
+      "deprecationMessage": "Use semantic padding and gap values instead"
     },
     {
       "key": "system.space.x20",
@@ -12018,7 +12745,9 @@
       "cssVariable": "--cnvs-sys-space-x20",
       "aliases": [
         "sys.space.x20"
-      ]
+      ],
+      "deprecated": true,
+      "deprecationMessage": "Use semantic padding and gap values instead"
     },
     {
       "key": "system.space.x3",
@@ -12030,7 +12759,9 @@
       "cssVariable": "--cnvs-sys-space-x3",
       "aliases": [
         "sys.space.x3"
-      ]
+      ],
+      "deprecated": true,
+      "deprecationMessage": "Use semantic padding and gap values instead"
     },
     {
       "key": "system.space.x4",
@@ -12042,7 +12773,9 @@
       "cssVariable": "--cnvs-sys-space-x4",
       "aliases": [
         "sys.space.x4"
-      ]
+      ],
+      "deprecated": true,
+      "deprecationMessage": "Use semantic padding and gap values instead"
     },
     {
       "key": "system.space.x5",
@@ -12054,7 +12787,9 @@
       "cssVariable": "--cnvs-sys-space-x5",
       "aliases": [
         "sys.space.x5"
-      ]
+      ],
+      "deprecated": true,
+      "deprecationMessage": "Use semantic padding and gap values instead"
     },
     {
       "key": "system.space.x6",
@@ -12066,7 +12801,9 @@
       "cssVariable": "--cnvs-sys-space-x6",
       "aliases": [
         "sys.space.x6"
-      ]
+      ],
+      "deprecated": true,
+      "deprecationMessage": "Use semantic padding and gap values instead"
     },
     {
       "key": "system.space.x8",
@@ -12078,7 +12815,9 @@
       "cssVariable": "--cnvs-sys-space-x8",
       "aliases": [
         "sys.space.x8"
-      ]
+      ],
+      "deprecated": true,
+      "deprecationMessage": "Use semantic padding and gap values instead"
     },
     {
       "key": "system.space.zero",
@@ -12090,12 +12829,14 @@
       "cssVariable": "--cnvs-sys-space-zero",
       "aliases": [
         "sys.space.zero"
-      ]
+      ],
+      "deprecated": true,
+      "deprecationMessage": "Use semantic padding and gap values instead"
     },
     {
       "key": "base.font.family.0",
       "namespace": "base",
-      "value": "-apple-system, BlinkMacSystemFont, \"Sana Serif\", Roboto, Inter, system-ui, sans-serif, Avenir, Helvetica, Arial, sans-serif, \"Apple Color Emoji\", \"Segoe UI Emoji\", \"Segoe UI Symbol\"",
+      "value": "Roboto, -apple-system, BlinkMacSystemFont, \"Sana Serif\", Inter, system-ui, sans-serif, Avenir, Helvetica, Arial, sans-serif, \"Apple Color Emoji\", \"Segoe UI Emoji\", \"Segoe UI Symbol\"",
       "type": "unknown",
       "channel": "vision",
       "theme": "sana",
@@ -12125,7 +12866,7 @@
     {
       "key": "base.font.family.50",
       "namespace": "base",
-      "value": "\"Sana Sans LCG 05 VF\"",
+      "value": "\"Sana Sans VF\"",
       "type": "unknown",
       "channel": "vision",
       "theme": "sana",
@@ -13923,7 +14664,7 @@
     {
       "key": "system.color.accent.overlay.mixin",
       "namespace": "system",
-      "value": "var(--cnvs-base-palette-neutral-0)",
+      "value": "var(--cnvs-sys-color-accent-overlay-hover)",
       "type": "color",
       "channel": "vision",
       "theme": "sana",
@@ -13966,7 +14707,9 @@
       "cssVariable": "--cnvs-sys-color-border-ai",
       "aliases": [
         "sys.color.border.ai"
-      ]
+      ],
+      "deprecated": true,
+      "deprecationMessage": "Use sys.color.accent.ai instead"
     },
     {
       "key": "system.color.border.default",
@@ -13978,6 +14721,18 @@
       "cssVariable": "--cnvs-sys-color-border-default",
       "aliases": [
         "sys.color.border.default"
+      ]
+    },
+    {
+      "key": "system.color.border.elevated",
+      "namespace": "system",
+      "value": "var(--cnvs-base-palette-neutral-0)",
+      "type": "color",
+      "channel": "vision",
+      "theme": "sana",
+      "cssVariable": "--cnvs-sys-color-border-elevated",
+      "aliases": [
+        "sys.color.border.elevated"
       ]
     },
     {
@@ -14086,30 +14841,6 @@
       "cssVariable": "--cnvs-sys-color-brand-border-primary",
       "aliases": [
         "sys.color.brand.border.primary"
-      ]
-    },
-    {
-      "key": "system.color.brand.fg.link.default",
-      "namespace": "system",
-      "value": "var(--cnvs-base-palette-blue-600)",
-      "type": "color",
-      "channel": "vision",
-      "theme": "sana",
-      "cssVariable": "--cnvs-sys-color-brand-fg-link-default",
-      "aliases": [
-        "sys.color.brand.fg.link.default"
-      ]
-    },
-    {
-      "key": "system.color.brand.fg.link.hover",
-      "namespace": "system",
-      "value": "var(--cnvs-base-palette-blue-700)",
-      "type": "color",
-      "channel": "vision",
-      "theme": "sana",
-      "cssVariable": "--cnvs-sys-color-brand-fg-link-hover",
-      "aliases": [
-        "sys.color.brand.fg.link.hover"
       ]
     },
     {
@@ -14761,6 +15492,30 @@
       ]
     },
     {
+      "key": "system.color.fg.link.default",
+      "namespace": "system",
+      "value": "var(--cnvs-base-palette-blue-600)",
+      "type": "color",
+      "channel": "vision",
+      "theme": "sana",
+      "cssVariable": "--cnvs-sys-color-fg-link-default",
+      "aliases": [
+        "sys.color.fg.link.default"
+      ]
+    },
+    {
+      "key": "system.color.fg.link.hover",
+      "namespace": "system",
+      "value": "var(--cnvs-base-palette-blue-700)",
+      "type": "color",
+      "channel": "vision",
+      "theme": "sana",
+      "cssVariable": "--cnvs-sys-color-fg-link-hover",
+      "aliases": [
+        "sys.color.fg.link.hover"
+      ]
+    },
+    {
       "key": "system.color.surface.alt.default",
       "namespace": "system",
       "value": "var(--cnvs-brand-neutral-a50)",
@@ -14782,6 +15537,18 @@
       "cssVariable": "--cnvs-sys-color-surface-alt-strong",
       "aliases": [
         "sys.color.surface.alt.strong"
+      ]
+    },
+    {
+      "key": "system.color.surface.elevated",
+      "namespace": "system",
+      "value": "linear-gradient(0deg, oklch(1 0 89.88 / 0.374) 0%, oklch(1 0 89.88 / 0.374) 100%), linear-gradient(0deg, oklch(0 0 0 / 0.0196) 0%, oklch(0 0 0 / 0.0196) 100%), oklch(1 0 0 / 1)",
+      "type": "color",
+      "channel": "vision",
+      "theme": "sana",
+      "cssVariable": "--cnvs-sys-color-surface-elevated",
+      "aliases": [
+        "sys.color.surface.elevated"
       ]
     },
     {
@@ -14835,7 +15602,7 @@
     {
       "key": "system.color.surface.overlay.mixin",
       "namespace": "system",
-      "value": "var(--cnvs-base-palette-neutral-1000)",
+      "value": "var(--cnvs-sys-color-surface-overlay-hover-default)",
       "type": "color",
       "channel": "vision",
       "theme": "sana",
@@ -14989,6 +15756,18 @@
       ]
     },
     {
+      "key": "system.font.family.default",
+      "namespace": "system",
+      "value": "var(--cnvs-base-font-family-50), var(--cnvs-sys-font-family-fallback)",
+      "type": "unknown",
+      "channel": "vision",
+      "theme": "sana",
+      "cssVariable": "--cnvs-sys-font-family-default",
+      "aliases": [
+        "sys.font.family.default"
+      ]
+    },
+    {
       "key": "system.font.family.fallback",
       "namespace": "system",
       "value": "var(--cnvs-base-font-family-0)",
@@ -14998,6 +15777,18 @@
       "cssVariable": "--cnvs-sys-font-family-fallback",
       "aliases": [
         "sys.font.family.fallback"
+      ]
+    },
+    {
+      "key": "system.font.family.mono",
+      "namespace": "system",
+      "value": "var(--cnvs-base-font-family-100), \"Roboto Mono\", monospace",
+      "type": "unknown",
+      "channel": "vision",
+      "theme": "sana",
+      "cssVariable": "--cnvs-sys-font-family-mono",
+      "aliases": [
+        "sys.font.family.mono"
       ]
     },
     {

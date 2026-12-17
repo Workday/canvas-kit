@@ -5,8 +5,20 @@ import type {ComponentCatalog, IconCatalog, TokenCatalog} from './catalog-types'
 import {verifyTokenInProject} from './catalog-verify';
 import type {ProjectContext} from './project-context';
 
-const CANVAS_IMPORT_PATTERN =
-  /(?:import|export)\s+(?:type\s+)?(?:\{[^}]+\}|\*\s+as\s+\w+|\w+)\s+from\s+['"](@workday\/canvas-[^'"]+)['"]/g;
+const STRING_LITERAL =
+  /"(?:\\[\s\S]|[^"\\\r\n])*"|'(?:\\[\s\S]|[^'\\\r\n])*'|`(?:\\[\s\S]|[^`\\])*`/;
+const COMMENT_OR_STRING_PATTERN = new RegExp(
+  /\/\/[^\r\n]*|\/\*[\s\S]*?\*\//.source + '|' + STRING_LITERAL.source,
+  'g'
+);
+const CANVAS_IMPORT_PATTERN = new RegExp(
+  [
+    /\b(?:import|export)\s+(?:type\s+)?(?:\{([^}]+)\}|\*\s+as\s+\w+|\w+)\s+from\s+['"](@workday\/canvas-[^'"\r\n]+)['"]/
+      .source,
+    STRING_LITERAL.source,
+  ].join('|'),
+  'g'
+);
 const RAW_HEX_PATTERN = /#[0-9a-fA-F]{3,8}\b/g;
 const TOKEN_PATTERN = /\b(?:system|brand|base)\.[a-z0-9]+(?:\.[a-z0-9-]+)+\b/g;
 
@@ -65,6 +77,19 @@ function resolveImportTarget(projectRoot: string, importPath: string): boolean {
   return candidates.some(candidate => fs.existsSync(candidate));
 }
 
+function parseNamedImports(specifiers: string): string[] {
+  return specifiers
+    .split(',')
+    .map(specifier =>
+      specifier
+        .trim()
+        .replace(/^type\s+/, '')
+        .split(/\s+as\s+/)[0]
+        .trim()
+    )
+    .filter(Boolean);
+}
+
 function readSource(input: {code?: string; filePath?: string}, projectRoot: string | null): string {
   if (input.code?.trim()) {
     return input.code;
@@ -118,33 +143,55 @@ export function validateCanvasCode(options: {
   const lines = source.split('\n');
   const projectRoot = projectContext.projectRoot;
 
+  // Blank comments without shifting offsets, leaving module specifiers intact.
+  const importSource = source.replace(COMMENT_OR_STRING_PATTERN, part =>
+    part.startsWith('/') ? part.replace(/[^\r\n]/g, ' ') : part
+  );
+  for (const match of importSource.matchAll(CANVAS_IMPORT_PATTERN)) {
+    const [, specifiers, importPath] = match;
+    if (!importPath) {
+      continue; // String literal, not a declaration.
+    }
+    const lineNumber = source.slice(0, match.index ?? 0).split('\n').length;
+
+    if (projectRoot && !resolveImportTarget(projectRoot, importPath)) {
+      issues.push({
+        type: 'unresolvable-import',
+        message: `Import "${importPath}" does not resolve in the consumer project's node_modules.`,
+        line: lineNumber,
+        value: importPath,
+      });
+    }
+
+    const component = componentCatalog.components.find(
+      entry => entry.canonicalImport === importPath
+    );
+    if (component?.deprecated) {
+      issues.push({
+        type: 'deprecated-export',
+        message: `Component import "${importPath}" is deprecated in the MCP catalog.`,
+        line: lineNumber,
+        value: importPath,
+      });
+    } else if (component && specifiers) {
+      for (const name of parseNamedImports(specifiers)) {
+        const deprecatedExport = component.deprecatedExports.find(entry => entry.name === name);
+        if (deprecatedExport) {
+          issues.push({
+            type: 'deprecated-export',
+            message: `"${name}" from "${importPath}" is deprecated.`,
+            line: lineNumber,
+            value: name,
+            suggestion: deprecatedExport.message || undefined,
+          });
+        }
+      }
+    }
+  }
+
   for (let lineIndex = 0; lineIndex < lines.length; lineIndex += 1) {
     const line = lines[lineIndex];
     const lineNumber = lineIndex + 1;
-
-    for (const match of line.matchAll(CANVAS_IMPORT_PATTERN)) {
-      const importPath = match[1];
-      if (projectRoot && !resolveImportTarget(projectRoot, importPath)) {
-        issues.push({
-          type: 'unresolvable-import',
-          message: `Import "${importPath}" does not resolve in the consumer project's node_modules.`,
-          line: lineNumber,
-          value: importPath,
-        });
-      }
-
-      const component = componentCatalog.components.find(
-        entry => entry.canonicalImport === importPath
-      );
-      if (component?.deprecated) {
-        issues.push({
-          type: 'deprecated-export',
-          message: `Component import "${importPath}" is deprecated in the MCP catalog.`,
-          line: lineNumber,
-          value: importPath,
-        });
-      }
-    }
 
     for (const match of line.matchAll(RAW_HEX_PATTERN)) {
       issues.push({
@@ -174,15 +221,18 @@ export function validateCanvasCode(options: {
       if (entry.deprecated) {
         issues.push({
           type: 'deprecated-token',
-          message: `Token "${token}" is deprecated.`,
+          message: entry.deprecationMessage
+            ? `Token "${token}" is deprecated: ${entry.deprecationMessage}`
+            : `Token "${token}" is deprecated.`,
           line: lineNumber,
           value: token,
           suggestion:
-            token === 'system.space.x4'
+            entry.replacedBy ??
+            (token === 'system.space.x4'
               ? 'system.gap.md'
               : token.startsWith('system.space.')
                 ? 'system.gap.*'
-                : undefined,
+                : undefined),
         });
       } else if (projectRoot && !verifyTokenInProject(entry, projectContext)) {
         issues.push({

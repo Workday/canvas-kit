@@ -53,6 +53,10 @@ export interface TokenCatalogEntry {
   theme: 'canvas' | 'sana';
   cssVariable?: string;
   deprecated?: boolean;
+  /** `@deprecated` text from the token package's type declarations. */
+  deprecationMessage?: string;
+  /** First `sys.*` replacement named in `deprecationMessage`, as a `system.*` key. */
+  replacedBy?: string;
   aliases: string[];
 }
 

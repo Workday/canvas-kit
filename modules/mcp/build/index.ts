@@ -59,12 +59,11 @@ accessibilityFiles.forEach(file => console.log(`  - ${file.source}`));
 
 allFiles.forEach(file => copyFile(llmSourceDir, file));
 accessibilityFiles.forEach(file => {
-  copyFile(accessibilitySourceDir, file.source);
+  // Accessibility entries may reuse an LLM doc (e.g. tokens/color-contrast.md) copied above.
+  if (!allFiles.includes(file.source)) {
+    copyFile(accessibilitySourceDir, file.source);
+  }
 });
-
-if ('skillFiles' in index && Array.isArray(index.skillFiles)) {
-  index.skillFiles.forEach((file: string) => copyFile(path.resolve(__dirname, '../lib'), file));
-}
 
 const catalogFiles = ['component-index.json', 'token-index.json', 'icon-index.json'];
 const catalogSourceDir = path.resolve(__dirname, '../lib');

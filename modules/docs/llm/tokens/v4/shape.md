@@ -20,7 +20,7 @@ Use t-shirt size names (`sm`, `md`, `lg`, …). The old scalar scale (`x1`, `x2`
 | `shape.xl` | 16px | same | Compact cards |
 | `shape.xxl` | 24px | 20px | Cards, list items |
 | `shape.xxxl` | 32px | 28px | Modals, dialogs, bottom sheets |
-| `shape.full` | 999px | same | Buttons, badges, avatars — fully rounded |
+| `shape.full` | 600px | same | Buttons, badges, avatars — fully rounded |
 
 Under `data-theme="sana-canvas"`, shape values change automatically. Write `system.shape.*` — do not use `system.sana.shape.*`.
 

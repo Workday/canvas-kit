@@ -39,7 +39,8 @@ claude mcp add --scope project --transport stdio canvas-kit -- npx -y @workday/c
 
 ### `get-canvas-kit-upgrade-guides`
 
-Returns Canvas Kit upgrade guide documentation (v9 through v14) as resource links.
+Returns Canvas Kit upgrade guide documentation (v9 through v16), plus the style props migration and
+theming guides, as resource links.
 
 ### `get-canvas-kit-tokens`
 
@@ -55,8 +56,9 @@ Parameters:
 
 - `component` (optional) -- Canvas Kit component/story slug, such as `checkbox`, `table`, or
   `modal`.
-- `scenario` (optional) -- Accessibility scenario slug, such as `forms`, `tables`,
-  `nested-rows`, `popups`, or `page-structure`. Requesting `tables` also returns the table
+- `scenario` (optional) -- Accessibility scenario slug, such as `forms` (form fields inside
+  tables), `tables`, `nested-rows`, `popups`, `color-contrast`, or `page-structure`. Requesting
+  `tables` also returns the table
   pattern pages (expandable/nested/selectable rows, filterable/sortable headers, and tables
   with form fields).
 
@@ -99,7 +101,7 @@ preview.
 
 ### `docs://upgrade-guides/*`
 
-Markdown upgrade guides for Canvas Kit major versions (v9-v14).
+Markdown upgrade guides for Canvas Kit major versions (v9-v16).
 
 ### `docs://tokens/*`
 
@@ -107,10 +109,10 @@ Design token migration guides, color palette, roles, contrast, and scale documen
 
 ### `docs://accessibility/*`
 
-Accessibility guidance documentation for Canvas Kit scenarios, including overview, forms, page
-structure, tables (including expandable rows, nested rows, selectable rows, and filterable/sortable
-column headers), popups, ARIA live regions, headers, side panels, Windows High Contrast themes, and
-color contrast.
+Accessibility guidance documentation for Canvas Kit scenarios, including overview, page structure,
+tables (including expandable rows, nested rows, selectable rows, filterable/sortable column headers,
+and form fields in tables), popups, ARIA live regions, headers, side panels, Windows High Contrast
+themes, and color contrast (WCAG ratios and token pairings).
 
 ### `docs://examples/{slug}`
 
@@ -162,6 +164,12 @@ The build runs in stages via `npm run build`:
   `ExampleCodeBlock`, `SymbolDoc`, etc.) used in MDX files
 
 ### To test locally
+
+#### Catalog and tool tests
+
+Run `yarn test:catalog` from `modules/mcp` to test the catalogs and tool logic. This is a separate
+Node test suite (`node:test`, with `tsx` for TypeScript): it checks the Node-side MCP code without
+the React setup in the root Vitest suite. The root `yarn test` does not run these specs.
 
 #### MCP Inspector
 

@@ -86,6 +86,12 @@ const TOKEN_CSS_FILES = [
   {path: 'css/sana/_variables.css', channel: 'vision' as const, theme: 'sana' as const},
 ];
 
+const TOKEN_TYPE_FILES = [
+  'dist/es6/base/index.d.ts',
+  'dist/es6/brand/index.d.ts',
+  'dist/es6/system/index.d.ts',
+];
+
 const ICON_METADATA_FILES = [
   'dist/metadata/system.metadata.json',
   'dist/metadata/system.deprecated.metadata.json',
@@ -256,10 +262,11 @@ function collectDeprecations(componentDirectory: string): {
   for (const filePath of listTypeScriptFiles(componentDirectory)) {
     const source = fs.readFileSync(filePath, 'utf8');
     const relativeSource = path.relative(REPO_ROOT, filePath);
+    // `(?:(?!\*\/)[\s\S])` keeps each match inside a single JSDoc block.
     const deprecatedExportPattern =
-      /\/\*\*([\s\S]*?@deprecated[\s\S]*?)\*\/\s*export\s+(?:default\s+)?(?:declare\s+)?(?:async\s+)?(?:function|class|const|let|var|type|interface|enum)\s+([A-Za-z0-9_]+)/g;
+      /\/\*\*((?:(?!\*\/)[\s\S])*?@deprecated(?:(?!\*\/)[\s\S])*?)\*\/\s*export\s+(?:default\s+)?(?:declare\s+)?(?:async\s+)?(?:function|class|const|let|var|type|interface|enum)\s+([A-Za-z0-9_]+)/g;
     const deprecatedPropPattern =
-      /\/\*\*([\s\S]*?@deprecated[\s\S]*?)\*\/\s*(?:readonly\s+)?([A-Za-z_$][A-Za-z0-9_$]*)\??\s*:/g;
+      /\/\*\*((?:(?!\*\/)[\s\S])*?@deprecated(?:(?!\*\/)[\s\S])*?)\*\/\s*(?:readonly\s+)?([A-Za-z_$][A-Za-z0-9_$]*)\??\s*:/g;
 
     for (const match of source.matchAll(deprecatedExportPattern)) {
       const message = cleanJSDoc(match[1]);
@@ -296,27 +303,52 @@ function titleCaseName(value: string): string {
     .join('');
 }
 
-function loadStorySlugMap(): Record<string, string> {
+type StorySlugMaps = Record<ComponentCatalogEntry['status'], Record<string, string>>;
+
+/**
+ * Story slugs keyed by normalized name, split by tier (from the `Preview/` or `Labs/` title
+ * prefix) so components that exist in several packages, like Tabs, resolve to their own story.
+ */
+function loadStorySlugMaps(): StorySlugMaps {
+  const maps: StorySlugMaps = {production: {}, preview: {}, labs: {}};
   const storiesConfigPath = path.resolve(MCP_ROOT, 'lib/stories-config.json');
 
   if (!fs.existsSync(storiesConfigPath)) {
-    return {};
+    return maps;
   }
 
   const storiesConfig = readJsonFile<{stories?: Record<string, {title?: string}>}>(
     storiesConfigPath
   );
 
-  const slugMap: Record<string, string> = {};
-
   for (const [slug, story] of Object.entries(storiesConfig.stories ?? {})) {
     const title = story.title ?? '';
+    const tier = title.startsWith('Preview/')
+      ? 'preview'
+      : title.startsWith('Labs/')
+        ? 'labs'
+        : 'production';
     const leaf = title.split('/').pop() ?? slug;
-    slugMap[normalizeKey(leaf)] = slug;
-    slugMap[normalizeKey(slug)] = slug;
+    maps[tier][normalizeKey(leaf)] = slug;
+    maps[tier][normalizeKey(slug)] = slug;
   }
 
-  return slugMap;
+  return maps;
+}
+
+function findStorySlug(
+  maps: StorySlugMaps,
+  status: ComponentCatalogEntry['status'],
+  keys: string[]
+): string | undefined {
+  for (const tier of [status, 'production', 'preview', 'labs'] as const) {
+    for (const key of keys) {
+      if (maps[tier][key]) {
+        return maps[tier][key];
+      }
+    }
+  }
+  return undefined;
 }
 
 function normalizeKey(value: string): string {
@@ -394,6 +426,43 @@ function inferTokenType(key: string, value: string): string {
   return 'unknown';
 }
 
+/**
+ * Reads `@deprecated` JSDoc from the token package's type declarations, keyed by CSS variable.
+ * The CSS files carry no deprecation information.
+ */
+function parseTokenDeprecations(
+  tokenPackageRoot: string
+): Map<string, {message: string; replacedBy?: string}> {
+  const deprecations = new Map<string, {message: string; replacedBy?: string}>();
+  const blockPattern = /\/\*\*((?:(?!\*\/)[\s\S])*)\*\//g;
+
+  for (const typeFile of TOKEN_TYPE_FILES) {
+    const filePath = path.join(tokenPackageRoot, typeFile);
+    if (!fs.existsSync(filePath)) {
+      console.warn(`Token type declarations not found, skipping deprecations: ${filePath}`);
+      continue;
+    }
+
+    for (const match of fs.readFileSync(filePath, 'utf8').matchAll(blockPattern)) {
+      const block = match[1];
+      const cssVariable = block.match(/\*\*CSS Var\*\*:\s*`(--cnvs-[a-z0-9-]+)`/i)?.[1];
+      const deprecatedLine = block.match(/@deprecated([^\n]*)/)?.[1];
+      if (!cssVariable || deprecatedLine === undefined) {
+        continue;
+      }
+
+      const message = deprecatedLine.trim() || 'Deprecated.';
+      const replacement = message.match(/\bsys\.([a-zA-Z0-9.]+[a-zA-Z0-9])/)?.[1];
+      deprecations.set(cssVariable, {
+        message,
+        replacedBy: replacement ? `system.${replacement}` : undefined,
+      });
+    }
+  }
+
+  return deprecations;
+}
+
 function parseCssTokenFile(
   filePath: string,
   channel: 'production' | 'vision',
@@ -425,7 +494,7 @@ function parseCssTokenFile(
 }
 
 function generateComponentCatalog(canvasKitVersion: string): ComponentCatalog {
-  const storySlugMap = loadStorySlugMap();
+  const storySlugMaps = loadStorySlugMaps();
   const components: ComponentCatalogEntry[] = [];
 
   for (const componentPackage of COMPONENT_PACKAGES) {
@@ -446,11 +515,14 @@ function generateComponentCatalog(canvasKitVersion: string): ComponentCatalog {
       const exports = parseNamedExports(indexPath);
       const deprecations = collectDeprecations(path.join(moduleRoot, entry.name));
       const componentName = titleCaseName(subpath);
+      // Case-sensitive so style functions (e.g. `layout`) don't mark a component (`Layout`) deprecated.
       const primaryExportDeprecated = deprecations.exports.some(
-        deprecatedExport => deprecatedExport.name.toLowerCase() === componentName.toLowerCase()
+        deprecatedExport => deprecatedExport.name === componentName
       );
-      const storySlug =
-        storySlugMap[normalizeKey(subpath)] ?? storySlugMap[normalizeKey(componentName)];
+      const storySlug = findStorySlug(storySlugMaps, componentPackage.status, [
+        normalizeKey(subpath),
+        normalizeKey(componentName),
+      ]);
 
       components.push({
         name: componentName,
@@ -530,9 +602,24 @@ function generateTokenCatalog(
     entries.push(...parseCssTokenFile(filePath, tokenFile.channel, tokenFile.theme));
   }
 
+  const deprecations = parseTokenDeprecations(tokenPackageRoot);
   const unique = new Map<string, TokenCatalogEntry>();
   for (const entry of entries) {
+    const deprecation = entry.cssVariable ? deprecations.get(entry.cssVariable) : undefined;
+    if (deprecation) {
+      entry.deprecated = true;
+      entry.deprecationMessage = deprecation.message;
+      if (deprecation.replacedBy) {
+        entry.replacedBy = deprecation.replacedBy;
+      }
+    }
     unique.set(`${entry.channel}:${entry.key}`, entry);
+  }
+
+  for (const entry of unique.values()) {
+    if (entry.replacedBy && !unique.has(`${entry.channel}:${entry.replacedBy}`)) {
+      delete entry.replacedBy;
+    }
   }
 
   const tokens = [...unique.values()].sort((left, right) => {

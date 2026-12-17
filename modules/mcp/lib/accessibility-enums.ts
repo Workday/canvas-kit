@@ -111,22 +111,17 @@ export const ACCESSIBILITY_COMPONENTS = [
 
 export type AccessibilityComponent = (typeof ACCESSIBILITY_COMPONENTS)[number];
 
-const FORM_COMPONENTS = new Set<string>([
-  'checkbox',
-  'color-input',
-  'color-picker',
-  'color-preview',
-  'form-field',
-  'multi-select',
-  'radio',
-  'radio-(deprecated)',
-  'segmented-control',
-  'select',
-  'switch-(new)',
-  'switch-(deprecated)',
-  'text-area',
-  'text-input',
-]);
+/** Accessibility component values whose story slug differs from the enum value. */
+const COMPONENT_STORY_SLUGS: Partial<Record<AccessibilityComponent, string>> = {
+  'multi-select': 'multiselect',
+  'switch-(new)': 'switch',
+  tabs: 'components-containers-tabs',
+  'text-area': 'textarea',
+};
+
+export function getStorySlugForAccessibilityComponent(component: string): string {
+  return COMPONENT_STORY_SLUGS[component as AccessibilityComponent] ?? component;
+}
 
 const POPUP_COMPONENTS = new Set<string>(['dialog', 'menu', 'modal', 'popper', 'popup', 'tooltip']);
 
@@ -170,10 +165,6 @@ const STATUS_COMPONENTS = new Set<string>([
 export function getAccessibilityScenarioSlugsForComponent(
   component: string
 ): AccessibilityScenario[] {
-  if (FORM_COMPONENTS.has(component)) {
-    return ['forms', 'overview'];
-  }
-
   if (POPUP_COMPONENTS.has(component)) {
     return ['popups', 'overview'];
   }
