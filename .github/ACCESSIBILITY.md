@@ -9,11 +9,11 @@ the products that use them meet accessibility standards.
   and AA success criteria.
 - **Native first:** We use native HTML elements and add only the ARIA that the matching
   [WAI-ARIA Authoring Practices](https://www.w3.org/WAI/ARIA/apg/) pattern requires.
-- **Keyboard and focus:** Every interaction is operable by keyboard. Popups manage focus and return
-  it when they close.
-- **Visual adaptation:** Components support 400% zoom reflow, forced-colors (Windows High Contrast)
-  mode and `prefers-reduced-motion`. Color roles are built from token pairings meant to meet WCAG
-  2.2 AA contrast.
+- **Keyboard and focus:** Components are designed so every interaction is operable by keyboard.
+  Popups are designed to manage focus and return it when they close.
+- **Visual adaptation:** Components are designed to support 400% zoom reflow, forced-colors (Windows
+  High Contrast) mode and `prefers-reduced-motion`. Color roles are built from token pairings meant
+  to meet WCAG 2.2 AA contrast.
 - **Automated testing:** Component examples are checked with axe in Cypress. Automated checks catch
   only part of the problem, so pull requests that change components also get an accessibility
   review.

@@ -321,7 +321,7 @@ No annotations required for Breadcrumbs.
 ### How Buttons Impact the Accessible Experience
 
 When buttons are disabled on the UI, color contrast guidelines do not apply to disabled components.
-Minimum contrast guidelines set in WCAG 2.2 explicitly state
+Minimum contrast guidelines set in WCAG 2.1 explicitly state
 disabled components are exempt
 from the guideline.
 
