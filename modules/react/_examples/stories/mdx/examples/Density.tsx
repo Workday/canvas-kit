@@ -247,7 +247,7 @@ export const Density = () => {
             Density
           </Text>
           <SegmentedControl initialValue={density} onSelect={handleDensity} size="small">
-            <SegmentedControl.List aria-label="Density" aria-labelledby={densityLabelId}>
+            <SegmentedControl.List aria-labelledby={densityLabelId}>
               <SegmentedControl.Item data-id="high">High</SegmentedControl.Item>
               <SegmentedControl.Item data-id="medium">Medium</SegmentedControl.Item>
               <SegmentedControl.Item data-id="low">Low</SegmentedControl.Item>
@@ -263,10 +263,7 @@ export const Density = () => {
             onSelect={handleLabelOrientation}
             size="small"
           >
-            <SegmentedControl.List
-              aria-label="Label Orientation"
-              aria-labelledby={labelOrientationLabelId}
-            >
+            <SegmentedControl.List aria-labelledby={labelOrientationLabelId}>
               <SegmentedControl.Item data-id="vertical">Vertical</SegmentedControl.Item>
               <SegmentedControl.Item data-id="horizontalStart">
                 Horizontal Start
@@ -284,10 +281,7 @@ export const Density = () => {
             onSelect={handleContainerAlignment}
             size="small"
           >
-            <SegmentedControl.List
-              aria-label="Container Alignment"
-              aria-labelledby={containerAlignmentLabelId}
-            >
+            <SegmentedControl.List aria-labelledby={containerAlignmentLabelId}>
               <SegmentedControl.Item data-id="left">Left</SegmentedControl.Item>
               <SegmentedControl.Item data-id="center">Center</SegmentedControl.Item>
             </SegmentedControl.List>

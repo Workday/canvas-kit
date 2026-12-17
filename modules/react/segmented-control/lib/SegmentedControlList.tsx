@@ -8,11 +8,23 @@ import {base, system} from '@workday/canvas-tokens-web';
 
 import {useSegmentedControlModel} from './hooks/useSegmentedControlModel';
 
+/**
+ * The group needs an accessible name: either `aria-label` or `aria-labelledby`.
+ * Use `aria-labelledby` when a visible element already labels the group.
+ */
+type SegmentedControlListAccessibleName =
+  | {'aria-label': string; 'aria-labelledby'?: string}
+  | {'aria-labelledby': string; 'aria-label'?: string};
+
 export interface SegmentedControlListProps<T = any>
   extends Omit<Partial<ExtractProps<typeof Grid, never>>, 'children'> {
   'aria-label': string;
+  'aria-labelledby'?: string;
   children: ((item: T) => React.ReactNode) | React.ReactNode;
 }
+
+type SegmentedControlListComponentProps<T = any> =
+  Omit<SegmentedControlListProps<T>, 'aria-label'> & SegmentedControlListAccessibleName;
 
 export const segmentedControlListStencil = createStencil({
   vars: {
@@ -53,7 +65,7 @@ export const segmentedControlListStencil = createStencil({
 export const SegmentedControlList = createSubcomponent('div')({
   displayName: 'SegmentedControl.List',
   modelHook: useSegmentedControlModel,
-})<SegmentedControlListProps>(({children, ...elemProps}, Element, model) => {
+})<SegmentedControlListComponentProps>(({children, ...elemProps}, Element, model) => {
   return (
     <Element
       role="group"
