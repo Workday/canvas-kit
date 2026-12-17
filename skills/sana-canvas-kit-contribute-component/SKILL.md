@@ -13,8 +13,8 @@ description: >-
 
 Maintainer-only. This covers building a component **inside the canvas-kit repo**, where
 [AGENTS.md](../../AGENTS.md), [CODING_STANDARDS.md](../../CODING_STANDARDS.md) and
-[STYLE.md](../../STYLE.md) apply (`system.legacy.*` in `lib/`, `cornerShapeStencil`, Chromatic class
-twins, public API impact). For components in a consumer app, use `/sana-canvas-kit-builder` instead.
+[STYLE.md](../../STYLE.md) apply (`system.*` tokens, `cornerShapeStencil`, Chromatic class twins, public API
+impact). For components in a consumer app, use `/sana-canvas-kit-builder` instead.
 
 Factory patterns → `/sana-canvas-kit-builder`. Token roles → `/sana-canvas-kit-tokens`. A11y
 patterns → `/sana-canvas-kit-accessibility`. This skill adds the repo-specific workflow on top.

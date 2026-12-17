@@ -15,7 +15,7 @@ description: >-
 
 **REQUIRED SUB-SKILL:** `/sana-canvas-kit-version`. Run it first. This skill's path tables and
 family names assume **current generation** (`@workday/canvas-kit-react` 16.x +
-`@workday/canvas-tokens-web` 5.0+, Sana Canvas). If the version skill reports an older install, do
+`@workday/canvas-tokens-web` 5.2+, Sana Canvas). If the version skill reports an older install, do
 **not** apply the tables below as current truth — use MCP `get-canvas-kit-tokens` plus the matching
 upgrade guide instead.
 
