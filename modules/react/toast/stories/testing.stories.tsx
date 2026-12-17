@@ -3,6 +3,8 @@ import {Toast} from '@workday/canvas-kit-react/toast';
 import {checkIcon, exclamationCircleIcon} from '@workday/canvas-system-icons-web';
 import {system} from '@workday/canvas-tokens-web';
 
+import {TestCellContainer} from '../../../../utils/storybook';
+
 export default {
   title: 'Testing/Popups/Toast',
   component: Toast,
@@ -168,17 +170,22 @@ export const ToastStates = {
               },
             },
           ]}
-          columnProps={[{label: 'Default', props: {}}]}
+          columnProps={[
+            {label: 'Light Mode', props: {}},
+            {label: 'Dark Mode', props: {darkMode: true}},
+          ]}
         >
-          {({mode, hasCloseIcon, hasAction, icon, iconColor, ...props}) => (
-            <Toast mode={mode} {...props}>
-              <Toast.Icon icon={icon} color={iconColor} />
-              <Toast.Body>
-                <Toast.Message>{props.message}</Toast.Message>
-                {hasAction && <Toast.Link href="#href">Custom Link</Toast.Link>}
-              </Toast.Body>
-              {hasCloseIcon && <Toast.CloseIcon aria-label="Close" />}
-            </Toast>
+          {({mode, hasCloseIcon, hasAction, icon, iconColor, darkMode, ...props}) => (
+            <TestCellContainer darkMode={darkMode}>
+              <Toast mode={mode} {...props}>
+                <Toast.Icon icon={icon} color={iconColor} />
+                <Toast.Body>
+                  <Toast.Message>{props.message}</Toast.Message>
+                  {hasAction && <Toast.Link href="#href">Custom Link</Toast.Link>}
+                </Toast.Body>
+                {hasCloseIcon && <Toast.CloseIcon aria-label="Close" />}
+              </Toast>
+            </TestCellContainer>
           )}
         </ComponentStatesTable>
       </StaticStates>

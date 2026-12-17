@@ -15,7 +15,11 @@ import {px2rem} from '@workday/canvas-kit-styling';
 import {searchIcon, xSmallIcon} from '@workday/canvas-system-icons-web';
 import {system} from '@workday/canvas-tokens-web';
 
-import {customColorTheme, toCanvasProviderTheme} from '../../../../utils/storybook';
+import {
+  TestCellContainer,
+  customColorTheme,
+  toCanvasProviderTheme,
+} from '../../../../utils/storybook';
 
 type VisualTestingTheme = PartialCanvasTheme | CanvasProviderTheme;
 
@@ -29,7 +33,7 @@ export default {
   },
 };
 
-export const TextInputStates = ({theme}: {theme?: VisualTestingTheme} = {}) => (
+const TextInputTest = ({darkMode, theme}: {darkMode?: boolean; theme?: VisualTestingTheme}) => (
   <StaticStates theme={toCanvasProviderTheme(theme)}>
     <ComponentStatesTable
       rowProps={permutateProps(
@@ -76,17 +80,25 @@ export const TextInputStates = ({theme}: {theme?: VisualTestingTheme} = {}) => (
       )}
     >
       {props => (
-        <TextInput
-          {...props}
-          cs={{minWidth: px2rem(60), width: px2rem(100)}}
-          onChange={() => {}} // eslint-disable-line no-empty-function
-        />
+        <TestCellContainer darkMode={darkMode}>
+          <TextInput
+            {...props}
+            cs={{minWidth: px2rem(60), width: px2rem(100)}}
+            onChange={() => {}} // eslint-disable-line no-empty-function
+          />
+        </TestCellContainer>
       )}
     </ComponentStatesTable>
   </StaticStates>
 );
 
+export const TextInputStates = ({theme}: {theme?: VisualTestingTheme} = {}) => (
+  <TextInputTest theme={theme} />
+);
+
 export const TextInputThemedStates = () => <TextInputStates theme={customColorTheme} />;
+
+export const TextInputStatesInDarkMode = () => <TextInputTest darkMode />;
 
 export const InputGroupStates = () => (
   <StaticStates>
@@ -206,18 +218,22 @@ export const InputGroupStates = () => (
       columnProps={[
         {label: 'LTR', props: {dir: 'ltr'}},
         {label: 'RTL', props: {dir: 'rtl'}},
+        {label: 'LTR Dark Mode', props: {dir: 'ltr', darkMode: true}},
+        {label: 'RTL Dark Mode', props: {dir: 'rtl', darkMode: true}},
       ]}
     >
-      {({value, placeholder, ...props}) => (
+      {({value, placeholder, darkMode, ...props}) => (
         <CanvasProvider dir={props.dir}>
-          <InputGroup cs={{width: px2rem(300), justifyContent: 'end'}}>
-            {props.start}
-            <InputGroup.Input
-              placeholder={placeholder}
-              value={value ?? 'Very Long Text. Very Long Text. Very Long Text.'}
-            />
-            {props.end}
-          </InputGroup>
+          <TestCellContainer darkMode={darkMode}>
+            <InputGroup cs={{width: px2rem(300), justifyContent: 'end'}}>
+              {props.start}
+              <InputGroup.Input
+                placeholder={placeholder}
+                value={value ?? 'Very Long Text. Very Long Text. Very Long Text.'}
+              />
+              {props.end}
+            </InputGroup>
+          </TestCellContainer>
         </CanvasProvider>
       )}
     </ComponentStatesTable>

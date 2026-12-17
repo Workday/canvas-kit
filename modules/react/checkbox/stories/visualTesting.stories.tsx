@@ -6,10 +6,8 @@ import {
   StaticStates,
   permutateProps,
 } from '@workday/canvas-kit-react/testing';
-import {cssVar} from '@workday/canvas-kit-styling';
-import {system} from '@workday/canvas-tokens-web';
 
-import {customColorTheme} from '../../../../utils/storybook';
+import {TestCellContainer, customColorTheme} from '../../../../utils/storybook';
 
 export default {
   title: 'Testing/Inputs/Checkbox',
@@ -21,7 +19,7 @@ export default {
   },
 };
 
-export const CheckboxStates = () => (
+const CheckboxTest = ({darkMode}: {darkMode?: boolean}) => (
   <StaticStates>
     <ComponentStatesTable
       rowProps={permutateProps(
@@ -71,17 +69,23 @@ export const CheckboxStates = () => (
       )}
     >
       {props => (
-        <Checkbox
-          {...props}
-          onChange={() => {}} // eslint-disable-line no-empty-function
-          label="Checkbox"
-        />
+        <TestCellContainer darkMode={darkMode}>
+          <Checkbox
+            {...props}
+            onChange={() => {}} // eslint-disable-line no-empty-function
+            label="Checkbox"
+          />
+        </TestCellContainer>
       )}
     </ComponentStatesTable>
   </StaticStates>
 );
 
-export const InverseCheckboxStates = () => (
+export const CheckboxStates = () => <CheckboxTest />;
+
+export const CheckboxStatesInDarkMode = () => <CheckboxTest darkMode />;
+
+const InverseCheckboxTest = ({darkMode}: {darkMode?: boolean}) => (
   <StaticStates>
     <ComponentStatesTable
       rowProps={permutateProps(
@@ -131,24 +135,22 @@ export const InverseCheckboxStates = () => (
       )}
     >
       {props => (
-        <div
-          style={{
-            backgroundColor: cssVar(system.color.surface.contrast.default),
-            padding: cssVar(system.padding.sm),
-            borderRadius: cssVar(system.shape.sm),
-          }}
-        >
+        <TestCellContainer variant="inverse" darkMode={darkMode}>
           <Checkbox
             {...props}
             onChange={() => {}} // eslint-disable-line no-empty-function
             variant="inverse"
             label="Checkbox"
           />
-        </div>
+        </TestCellContainer>
       )}
     </ComponentStatesTable>
   </StaticStates>
 );
+
+export const InverseCheckboxStates = () => <InverseCheckboxTest />;
+
+export const InverseCheckboxStatesInDarkMode = () => <InverseCheckboxTest darkMode />;
 
 export const CheckboxThemedStates = () => <CheckboxStates />;
 CheckboxThemedStates.parameters = {

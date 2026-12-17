@@ -6,6 +6,8 @@ import {Heading} from '@workday/canvas-kit-react/text';
 import {createStencil, px2rem} from '@workday/canvas-kit-styling';
 import {system} from '@workday/canvas-tokens-web';
 
+import {TestCellContainer} from '../../../../utils/storybook';
+
 export default {
   title: 'Testing/Containers/Table',
   component: Table,
@@ -117,21 +119,29 @@ const FixedColumn = () => (
   </>
 );
 
+const TableTest = () => (
+  <StaticStates>
+    <Flex cs={{gap: system.gap.xs, flexDirection: 'column'}}>
+      <div>
+        <h3>Standard</h3>
+        <Standard />
+      </div>
+      <div>
+        <h3>Fixed Column with Heading</h3>
+        <FixedColumn />
+      </div>
+    </Flex>
+  </StaticStates>
+);
+
 export const TableStates = {
-  render: () => {
-    return (
-      <StaticStates>
-        <Flex cs={{gap: system.gap.xs, flexDirection: 'column'}}>
-          <div>
-            <h3>Standard</h3>
-            <Standard />
-          </div>
-          <div>
-            <h3>Fixed Column with Heading</h3>
-            <FixedColumn />
-          </div>
-        </Flex>
-      </StaticStates>
-    );
-  },
+  render: () => <TableTest />,
+};
+
+export const TableStatesInDarkMode = {
+  render: () => (
+    <TestCellContainer darkMode>
+      <TableTest />
+    </TestCellContainer>
+  ),
 };

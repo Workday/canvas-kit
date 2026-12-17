@@ -35,7 +35,7 @@ export const SegmentedControl = createContainer()({
   modelHook: useSegmentedControlModel,
   subComponents: {
     /**
-     * `SegmentedControl.List` renders {@link Grid} under the hood. It is a container for
+     * `SegmentedControl.List` renders a `div` element. It is a container for
      * {@link SegmentedControlItem SegmentedControl.Item} subcomponents.
      *
      * ```tsx

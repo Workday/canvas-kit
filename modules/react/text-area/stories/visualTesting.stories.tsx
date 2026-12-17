@@ -6,7 +6,11 @@ import {
 } from '@workday/canvas-kit-react/testing';
 import {TextArea} from '@workday/canvas-kit-react/text-area';
 
-import {customNumericalTheme, toCanvasProviderTheme} from '../../../../utils/storybook';
+import {
+  TestCellContainer,
+  customNumericalTheme,
+  toCanvasProviderTheme,
+} from '../../../../utils/storybook';
 
 export default {
   title: 'Testing/Inputs/Text Area',
@@ -18,7 +22,7 @@ export default {
   },
 };
 
-export const TextAreaStates = ({theme}: {theme?: CanvasProviderTheme} = {}) => (
+const TextAreaTest = ({darkMode, theme}: {darkMode?: boolean; theme?: CanvasProviderTheme}) => (
   <StaticStates theme={toCanvasProviderTheme(theme)}>
     <ComponentStatesTable
       rowProps={permutateProps(
@@ -65,14 +69,22 @@ export const TextAreaStates = ({theme}: {theme?: CanvasProviderTheme} = {}) => (
       )}
     >
       {props => (
-        <TextArea
-          {...props}
-          style={{minWidth: 60, width: 100}}
-          onChange={() => {}} // eslint-disable-line no-empty-function
-        />
+        <TestCellContainer darkMode={darkMode}>
+          <TextArea
+            {...props}
+            style={{minWidth: 60, width: 100}}
+            onChange={() => {}} // eslint-disable-line no-empty-function
+          />
+        </TestCellContainer>
       )}
     </ComponentStatesTable>
   </StaticStates>
 );
 
+export const TextAreaStates = ({theme}: {theme?: CanvasProviderTheme} = {}) => (
+  <TextAreaTest theme={theme} />
+);
+
 export const TextAreaThemedStates = () => <TextAreaStates theme={customNumericalTheme} />;
+
+export const TextAreaStatesInDarkMode = () => <TextAreaTest darkMode />;

@@ -6,6 +6,7 @@ import {
   permutateProps,
 } from '@workday/canvas-kit-react/testing';
 
+import {TestCellContainer} from '../../../../utils/storybook';
 import {SidePanel} from '../index';
 
 export default {
@@ -24,6 +25,8 @@ export const SidePanelStates = () => (
       rowProps={[
         {label: 'Standard Variant', props: {variant: 'standard'}},
         {label: 'Alternate Variant', props: {variant: 'alternate'}},
+        {label: 'Standard Variant (Dark Mode)', props: {variant: 'standard', darkMode: true}},
+        {label: 'Alternate Variant (Dark Mode)', props: {variant: 'alternate', darkMode: true}},
       ]}
       columnProps={permutateProps(
         {
@@ -50,12 +53,14 @@ export const SidePanelStates = () => (
         }
       )}
     >
-      {props => (
-        <div style={{height: 480}}>
-          <SidePanel {...props} touched={false}>
-            <SidePanel.ToggleButton aria-label="toggle button" />
-          </SidePanel>
-        </div>
+      {({darkMode, ...props}) => (
+        <TestCellContainer darkMode={darkMode}>
+          <div style={{height: 480}}>
+            <SidePanel {...props} touched={false}>
+              <SidePanel.ToggleButton aria-label="toggle button" />
+            </SidePanel>
+          </div>
+        </TestCellContainer>
       )}
     </ComponentStatesTable>
   </StaticStates>

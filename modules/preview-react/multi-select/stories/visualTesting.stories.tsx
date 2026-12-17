@@ -7,7 +7,7 @@ import {
   permutateProps,
 } from '@workday/canvas-kit-react/testing';
 
-import {customColorTheme} from '../../../../utils/storybook';
+import {TestCellContainer, customColorTheme} from '../../../../utils/storybook';
 
 export default {
   title: 'Testing/Inputs/MultiSelect',
@@ -19,7 +19,7 @@ export default {
   },
 };
 
-export const MultiSelectStates = () => (
+const MultiSelectTest = ({darkMode}: {darkMode?: boolean}) => (
   <StaticStates>
     <ComponentStatesTable
       rowProps={permutateProps(
@@ -72,22 +72,31 @@ export const MultiSelectStates = () => (
       {({searchInput, ...props}) => {
         const InputComponent = searchInput ? MultiSelect.SearchInput : MultiSelect.Input;
         return (
-          <MultiSelect items={['With Value']} initialSelectedIds={props.value ? [props.value] : []}>
-            <InputComponent
-              {...props}
-              style={{minWidth: 60, width: 140}}
-              onChange={() => {}} // eslint-disable-line no-empty-function
-            />
-          </MultiSelect>
+          <TestCellContainer darkMode={darkMode}>
+            <MultiSelect
+              items={['With Value']}
+              initialSelectedIds={props.value ? [props.value] : []}
+            >
+              <InputComponent
+                {...props}
+                style={{minWidth: 60, width: 140}}
+                onChange={() => {}} // eslint-disable-line no-empty-function
+              />
+            </MultiSelect>
+          </TestCellContainer>
         );
       }}
     </ComponentStatesTable>
   </StaticStates>
 );
 
-export const MultiSelectThemedStates = () => <MultiSelectStates />;
+export const MultiSelectStates = () => <MultiSelectTest />;
+
+export const MultiSelectThemedStates = () => <MultiSelectTest />;
 MultiSelectThemedStates.parameters = {
   canvasProviderDecorator: {
     theme: customColorTheme,
   },
 };
+
+export const MultiSelectStatesInDarkMode = () => <MultiSelectTest darkMode />;

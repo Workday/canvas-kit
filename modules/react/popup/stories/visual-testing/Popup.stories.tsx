@@ -5,6 +5,8 @@ import {ComponentStatesTable, StaticStates} from '@workday/canvas-kit-react/test
 import {px2rem} from '@workday/canvas-kit-styling';
 import {base, system} from '@workday/canvas-tokens-web';
 
+import {TestCellContainer} from '../../../../../utils/storybook';
+
 export default {
   title: 'Testing/Popups/Popup',
   component: Popup,
@@ -126,31 +128,40 @@ export const PopupStates = {
             },
           },
         ]}
-        columnProps={[{label: 'Default', props: {}}]}
+        columnProps={[
+          {label: 'Light Mode', props: {}},
+          {label: 'Dark Mode', props: {darkMode: true}},
+        ]}
       >
-        {({heading, hasCloseIcon, closeIconSize, cs, ...props}) => (
-          <Popup.Card cs={[{animation: 'none'}, cs]} {...props}>
-            {hasCloseIcon ? <Popup.CloseIcon aria-label="" size={closeIconSize} /> : null}
-            {heading ? <Popup.Heading>{heading}</Popup.Heading> : null}
-            <Popup.Body>Your workbook was successfully processed.</Popup.Body>
-          </Popup.Card>
+        {({heading, hasCloseIcon, closeIconSize, cs, darkMode, ...props}) => (
+          <TestCellContainer darkMode={darkMode}>
+            <Popup.Card cs={[{animation: 'none'}, cs]} {...props}>
+              {hasCloseIcon ? <Popup.CloseIcon aria-label="" size={closeIconSize} /> : null}
+              {heading ? <Popup.Heading>{heading}</Popup.Heading> : null}
+              <Popup.Body>Your workbook was successfully processed.</Popup.Body>
+            </Popup.Card>
+          </TestCellContainer>
         )}
       </ComponentStatesTable>
     </StaticStates>
   ),
 };
 
-export const PopupRTL = {
-  render: () => {
-    const model = usePopupModel({
-      initialVisibility: 'visible',
-    });
-    return (
+const PopupRTLTest = ({darkMode}: {darkMode?: boolean}) => {
+  const model = usePopupModel({
+    initialVisibility: 'visible',
+  });
+  return (
+    <TestCellContainer darkMode={darkMode}>
       <CanvasProvider dir="rtl">
         <Popup model={model}>
           <Popup.Target cs={{display: 'none'}}></Popup.Target>
           <Popup.Popper>
-            <Popup.Card cs={{animation: 'none', width: px2rem(300)}}>
+            {/* The popper is portaled out of the cell, so the color mode is set on the content */}
+            <Popup.Card
+              cs={{animation: 'none', width: px2rem(300)}}
+              data-color-mode={darkMode ? 'dark' : undefined}
+            >
               <Popup.CloseIcon aria-label="" />
               <Popup.Heading>למחוק פריט</Popup.Heading>
               <Popup.Body>האם ברצונך למחוק פריט זה</Popup.Body>
@@ -158,21 +169,32 @@ export const PopupRTL = {
           </Popup.Popper>
         </Popup>
       </CanvasProvider>
-    );
-  },
+    </TestCellContainer>
+  );
 };
 
-export const PopupThemed = {
-  render: () => {
-    const model = usePopupModel({
-      initialVisibility: 'visible',
-    });
-    return (
+export const PopupRTL = {
+  render: () => <PopupRTLTest />,
+};
+
+export const PopupRTLInDarkMode = {
+  render: () => <PopupRTLTest darkMode />,
+};
+
+const PopupThemedTest = ({darkMode}: {darkMode?: boolean}) => {
+  const model = usePopupModel({
+    initialVisibility: 'visible',
+  });
+  return (
+    <TestCellContainer darkMode={darkMode}>
       <CanvasProvider theme={{canvas: {palette: {primary: {main: base.magenta600}}}}}>
         <Popup model={model}>
           <Popup.Target as={PrimaryButton}>Primary Button</Popup.Target>
           <Popup.Popper>
-            <Popup.Card cs={{animation: 'none', width: px2rem(300)}}>
+            <Popup.Card
+              cs={{animation: 'none', width: px2rem(300)}}
+              data-color-mode={darkMode ? 'dark' : undefined}
+            >
               <Popup.CloseIcon aria-label="" />
               <Popup.Heading>Title</Popup.Heading>
               <Popup.Body>Body</Popup.Body>
@@ -181,6 +203,14 @@ export const PopupThemed = {
           </Popup.Popper>
         </Popup>
       </CanvasProvider>
-    );
-  },
+    </TestCellContainer>
+  );
+};
+
+export const PopupThemed = {
+  render: () => <PopupThemedTest />,
+};
+
+export const PopupThemedInDarkMode = {
+  render: () => <PopupThemedTest darkMode />,
 };

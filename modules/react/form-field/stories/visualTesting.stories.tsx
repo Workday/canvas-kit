@@ -8,7 +8,7 @@ import {
 } from '@workday/canvas-kit-react/testing';
 import {TextInput} from '@workday/canvas-kit-react/text-input';
 
-import {customColorTheme} from '../../../../utils/storybook';
+import {TestCellContainer, customColorTheme} from '../../../../utils/storybook';
 
 export default {
   title: 'Testing/Inputs/Form Field',
@@ -20,7 +20,7 @@ export default {
   },
 };
 
-export const FormFieldStates = () => (
+const FormFieldTest = ({darkMode}: {darkMode?: boolean}) => (
   <StaticStates>
     <ComponentStatesTable
       rowProps={[
@@ -38,17 +38,23 @@ export const FormFieldStates = () => (
       })}
     >
       {props => (
-        <FormField {...props}>
-          <FormField.Label>Label</FormField.Label>
-          <FormField.Field>
-            <FormField.Input as={TextInput} />
-            <FormField.Hint>Helpful text goes here.</FormField.Hint>
-          </FormField.Field>
-        </FormField>
+        <TestCellContainer darkMode={darkMode}>
+          <FormField {...props}>
+            <FormField.Label>Label</FormField.Label>
+            <FormField.Field>
+              <FormField.Input as={TextInput} />
+              <FormField.Hint>Helpful text goes here.</FormField.Hint>
+            </FormField.Field>
+          </FormField>
+        </TestCellContainer>
       )}
     </ComponentStatesTable>
   </StaticStates>
 );
+
+export const FormFieldStates = () => <FormFieldTest />;
+
+export const FormFieldStatesInDarkMode = () => <FormFieldTest darkMode />;
 
 export const FormFieldThemedStates = () => <FormFieldStates />;
 FormFieldThemedStates.parameters = {

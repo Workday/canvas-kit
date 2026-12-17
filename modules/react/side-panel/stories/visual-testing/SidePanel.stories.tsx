@@ -2,8 +2,9 @@ import React from 'react';
 
 import {SidePanel} from '@workday/canvas-kit-react/side-panel';
 import {ComponentStatesTable, StaticStates} from '@workday/canvas-kit-react/testing';
-import {cssVar} from '@workday/canvas-kit-styling';
 import {system} from '@workday/canvas-tokens-web';
+
+import {TestCellContainer} from '../../../../../utils/storybook';
 
 export default {
   title: 'Testing/Containers/Side Panel',
@@ -59,7 +60,7 @@ export const SidePanelStates = {
               initialTransitionState: 'expanded',
               variant: 'standard',
               onToggleClick: () => console.log('click toggle button'),
-              padding: system.legacy.padding.xs,
+              padding: system.padding.xs,
             },
           },
           {
@@ -81,22 +82,27 @@ export const SidePanelStates = {
             },
           },
         ]}
-        columnProps={[{label: 'Default', props: {}}]}
+        columnProps={[
+          {label: 'Light Mode', props: {}},
+          {label: 'Dark Mode', props: {darkMode: true}},
+        ]}
       >
-        {props => (
-          <div style={{position: 'relative', height: 200}}>
-            <SidePanel
-              initialTransitionState={props.initialTransitionState}
-              origin={props.origin}
-              cs={{padding: props.padding ? props.padding : 'none'}}
-              expandedWidth={props.expandedWidth}
-              {...props}
-            >
-              {props.header && <SidePanel.Heading>{props.header}</SidePanel.Heading>}
-              {props.onToggleClick && <SidePanel.ToggleButton aria-label="Collapse View" />}
-              {props.initialTransitionState !== 'collapsed' && 'Panel Content'}
-            </SidePanel>
-          </div>
+        {({darkMode, ...props}) => (
+          <TestCellContainer darkMode={darkMode}>
+            <div style={{position: 'relative', height: 200}}>
+              <SidePanel
+                initialTransitionState={props.initialTransitionState}
+                origin={props.origin}
+                cs={{padding: props.padding ? props.padding : 'none'}}
+                expandedWidth={props.expandedWidth}
+                {...props}
+              >
+                {props.header && <SidePanel.Heading>{props.header}</SidePanel.Heading>}
+                {props.onToggleClick && <SidePanel.ToggleButton aria-label="Collapse View" />}
+                {props.initialTransitionState !== 'collapsed' && 'Panel Content'}
+              </SidePanel>
+            </div>
+          </TestCellContainer>
         )}
       </ComponentStatesTable>
     </StaticStates>

@@ -1,15 +1,16 @@
 import {Box} from '@workday/canvas-kit-react/layout';
 import {ComponentStatesTable, StaticStates} from '@workday/canvas-kit-react/testing';
-import {createStyles, px2rem} from '@workday/canvas-kit-styling';
+import {px2rem} from '@workday/canvas-kit-styling';
 import {base, system} from '@workday/canvas-tokens-web';
 
 import {BodyText, Heading, LabelText, Subtext, Text, Title} from '../';
+import {TestCellContainer} from '../../../../utils/storybook';
 
-type TypeStateProp = {size: 'small' | 'medium' | 'large'; variant?: 'error' | 'hint' | 'inverse'};
-
-const inverseBackground = createStyles({
-  backgroundColor: system.color.brand.accent.primary,
-});
+type TypeStateProp = {
+  size: 'small' | 'medium' | 'large';
+  variant?: 'error' | 'hint' | 'inverse';
+  darkMode?: boolean;
+};
 
 export default {
   title: 'Testing/Containers/Text',
@@ -44,7 +45,7 @@ export const TextStates = {
           },
           {
             label: 'With font-weight as a token value of normal',
-            props: {cs: {fontWeight: system.fontWeight.normal}, as: 'h3'},
+            props: {cs: {fontWeight: system.fontWeight.regular}, as: 'h3'},
           },
           {
             label: 'With monospace font-family value',
@@ -91,14 +92,19 @@ export const TextStates = {
             props: {cs: {wordBreak: 'break-all'}},
           },
         ]}
-        columnProps={[{label: 'Examples', props: {}}]}
+        columnProps={[
+          {label: 'Examples', props: {}},
+          {label: 'Dark Mode', props: {darkMode: true}},
+        ]}
       >
-        {props => (
-          <Box cs={{width: px2rem(350)}}>
-            <Text as="p" {...props}>
-              Lorem ipsum dolor sit amet, consectetur adipiscing elit.
-            </Text>
-          </Box>
+        {({darkMode, ...props}) => (
+          <TestCellContainer darkMode={darkMode}>
+            <Box cs={{width: px2rem(350)}}>
+              <Text as="p" {...props}>
+                Lorem ipsum dolor sit amet, consectetur adipiscing elit.
+              </Text>
+            </Box>
+          </TestCellContainer>
         )}
       </ComponentStatesTable>
     </StaticStates>
@@ -111,8 +117,11 @@ export const TitleStates = {
       <ComponentStatesTable
         rowProps={[
           {label: 'Small Size', props: {size: 'small'}},
+          {label: 'Small Size Dark Mode', props: {size: 'small', darkMode: true}},
           {label: 'Medium Size', props: {size: 'medium'}},
+          {label: 'Medium Size Dark Mode', props: {size: 'medium', darkMode: true}},
           {label: 'Large Size', props: {size: 'large'}},
+          {label: 'Large Size Dark Mode', props: {size: 'large', darkMode: true}},
         ]}
         columnProps={[
           {
@@ -133,10 +142,13 @@ export const TitleStates = {
           },
         ]}
       >
-        {(props: TypeStateProp) => (
-          <Box className={props.variant === 'inverse' ? inverseBackground : ''}>
+        {({darkMode, ...props}: TypeStateProp) => (
+          <TestCellContainer
+            darkMode={darkMode}
+            variant={props.variant === 'inverse' ? 'inverse' : undefined}
+          >
             <Title {...props}>Lorem ipsum title.</Title>
-          </Box>
+          </TestCellContainer>
         )}
       </ComponentStatesTable>
     </StaticStates>
@@ -149,8 +161,11 @@ export const HeadingStates = {
       <ComponentStatesTable
         rowProps={[
           {label: 'Small Size', props: {size: 'small'}},
+          {label: 'Small Size Dark Mode', props: {size: 'small', darkMode: true}},
           {label: 'Medium Size', props: {size: 'medium'}},
+          {label: 'Medium Size Dark Mode', props: {size: 'medium', darkMode: true}},
           {label: 'Large Size', props: {size: 'large'}},
+          {label: 'Large Size Dark Mode', props: {size: 'large', darkMode: true}},
         ]}
         columnProps={[
           {
@@ -171,10 +186,13 @@ export const HeadingStates = {
           },
         ]}
       >
-        {(props: TypeStateProp) => (
-          <Box className={props.variant === 'inverse' ? inverseBackground : ''}>
+        {({darkMode, ...props}: TypeStateProp) => (
+          <TestCellContainer
+            darkMode={darkMode}
+            variant={props.variant === 'inverse' ? 'inverse' : undefined}
+          >
             <Heading {...props}>Lorem ipsum title.</Heading>
-          </Box>
+          </TestCellContainer>
         )}
       </ComponentStatesTable>
     </StaticStates>
@@ -187,8 +205,11 @@ export const SubtextStates = {
       <ComponentStatesTable
         rowProps={[
           {label: 'Small Size', props: {size: 'small'}},
+          {label: 'Small Size Dark Mode', props: {size: 'small', darkMode: true}},
           {label: 'Medium Size', props: {size: 'medium'}},
+          {label: 'Medium Size Dark Mode', props: {size: 'medium', darkMode: true}},
           {label: 'Large Size', props: {size: 'large'}},
+          {label: 'Large Size Dark Mode', props: {size: 'large', darkMode: true}},
         ]}
         columnProps={[
           {
@@ -209,10 +230,13 @@ export const SubtextStates = {
           },
         ]}
       >
-        {(props: TypeStateProp) => (
-          <Box className={props.variant === 'inverse' ? inverseBackground : ''}>
+        {({darkMode, ...props}: TypeStateProp) => (
+          <TestCellContainer
+            darkMode={darkMode}
+            variant={props.variant === 'inverse' ? 'inverse' : undefined}
+          >
             <Subtext {...props}>Lorem ipsum title.</Subtext>
-          </Box>
+          </TestCellContainer>
         )}
       </ComponentStatesTable>
     </StaticStates>
@@ -225,8 +249,11 @@ export const BodyTextStates = {
       <ComponentStatesTable
         rowProps={[
           {label: 'Small Size', props: {size: 'small'}},
+          {label: 'Small Size Dark Mode', props: {size: 'small', darkMode: true}},
           {label: 'Medium Size', props: {size: 'medium'}},
+          {label: 'Medium Size Dark Mode', props: {size: 'medium', darkMode: true}},
           {label: 'Large Size', props: {size: 'large'}},
+          {label: 'Large Size Dark Mode', props: {size: 'large', darkMode: true}},
         ]}
         columnProps={[
           {
@@ -247,10 +274,13 @@ export const BodyTextStates = {
           },
         ]}
       >
-        {(props: TypeStateProp) => (
-          <Box className={props.variant === 'inverse' ? inverseBackground : ''}>
+        {({darkMode, ...props}: TypeStateProp) => (
+          <TestCellContainer
+            darkMode={darkMode}
+            variant={props.variant === 'inverse' ? 'inverse' : undefined}
+          >
             <BodyText {...props}>Lorem ipsum title.</BodyText>
-          </Box>
+          </TestCellContainer>
         )}
       </ComponentStatesTable>
     </StaticStates>
@@ -264,6 +294,8 @@ export const LabelStates = {
         rowProps={[
           {label: 'Default', props: {}},
           {label: 'Disabled', props: {disabled: true}},
+          {label: 'Dark Mode', props: {darkMode: true}},
+          {label: 'Disabled Dark Mode', props: {disabled: true, darkMode: true}},
         ]}
         columnProps={[
           {
@@ -284,10 +316,13 @@ export const LabelStates = {
           },
         ]}
       >
-        {(props: TypeStateProp) => (
-          <Box className={props.variant === 'inverse' ? inverseBackground : ''}>
+        {({darkMode, ...props}: TypeStateProp) => (
+          <TestCellContainer
+            darkMode={darkMode}
+            variant={props.variant === 'inverse' ? 'inverse' : undefined}
+          >
             <LabelText {...props}>Lorem ipsum title.</LabelText>
-          </Box>
+          </TestCellContainer>
         )}
       </ComponentStatesTable>
     </StaticStates>
