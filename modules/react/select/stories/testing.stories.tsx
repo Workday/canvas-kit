@@ -130,9 +130,11 @@ const customTheme = createStyles({
 const SelectOpenMenuCell = ({
   darkMode,
   className,
+  open,
   ...props
 }: {
   darkMode?: boolean;
+  open?: boolean;
   className?: React.HTMLAttributes<HTMLDivElement>['className'];
   error?: ErrorType;
 }) => {
@@ -141,7 +143,7 @@ const SelectOpenMenuCell = ({
   const model = useSelectModel({
     items: options,
     nonInteractiveIds: disabledItems,
-    initialVisibility: 'visible',
+    initialVisibility: open ? 'visible' : 'hidden',
   });
   return (
     <TestCellContainer darkMode={darkMode}>
@@ -190,7 +192,18 @@ export const SelectOpenMenuStates = (selectProps: {
           {label: 'Error', props: {error: ErrorType.Error}},
         ]}
       >
-        {props => <SelectOpenMenuCell {...props} className={selectProps.className} />}
+        {({darkMode, error}) => {
+          // Only the first light cell and the last dark cell are open
+          const open = (!darkMode && !error) || (darkMode && error === ErrorType.Error);
+          return (
+            <SelectOpenMenuCell
+              darkMode={darkMode}
+              error={error}
+              open={open}
+              className={selectProps.className}
+            />
+          );
+        }}
       </ComponentStatesTable>
     </StaticStates>
   </div>
