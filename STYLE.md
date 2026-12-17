@@ -1,8 +1,8 @@
 # STYLE.md — Canvas Kit Styling Reference
 
-Detailed styling and design-token rules for Canvas Kit. [AGENTS.md](./AGENTS.md) has the short
-version and links here; this file is the reference to check when writing or reviewing actual style
-code.
+Detailed styling and design-token rules for Canvas Kit. [CODING_STANDARDS.md](./CODING_STANDARDS.md)
+has the short version and links here; this file is the reference to check when writing or reviewing
+actual style code.
 
 Canvas Kit is moving away from Emotion's runtime `styled()`/style-prop API toward a static
 compilation model (`@workday/canvas-kit-styling`). New code should use that model. Existing

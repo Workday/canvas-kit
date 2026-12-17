@@ -14,7 +14,7 @@
 ### Design Philosophy
 
 We are guided by the
-Web Content Accessibility Guidelines (WCAG) 2.1 A/AA in how users
+Web Content Accessibility Guidelines (WCAG) 2.2 A/AA in how users
 access and consume our content. The principles of the WCAG are a technology-neutral approach to
 ensure that users can find, access, and manipulate information reliably across a range of devices.
 Workday strives to ensure those principles are included in every step of our design process.

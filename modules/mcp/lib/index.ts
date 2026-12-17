@@ -449,7 +449,7 @@ Design tokens naming system and usage guide. Includes:
           title: 'Canvas Kit Color Contrast',
           description: `# Canvas Kit Color Contrast
 Accessibility contrast guidelines for color pairings. Includes:
-- WCAG 2.1 compliance requirements (4.5:1 for text, 3:1 for non-text, 7:1 for AAA)
+- WCAG 2.2 compliance requirements (4.5:1 for text, 3:1 for non-text, 7:1 for AAA)
 - Step difference framework: 500+ for AA text, 400+ for AA non-text, 700+ for AAA
 - Practical contrast tables for background/foreground combinations
 - High contrast (7:1+) guidelines for low vision support`,

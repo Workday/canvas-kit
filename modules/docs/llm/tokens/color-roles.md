@@ -8,7 +8,7 @@ specific purpose and includes modifiers to control visual emphasis and hierarchy
 Canvas components use standardized color roles for visual consistency. Whether building standard or
 custom components, follow these role definitions for predictable results.
 
-Color roles guarantee accessible combinations—each pairing meets WCAG 2.1 AA standards. Roles are
+Color roles provide accessible combinations—each pairing is meant to meet WCAG 2.2 AA. Roles are
 implemented as system design tokens, creating a shared language between design and development teams
 that enables theming and customization.
 

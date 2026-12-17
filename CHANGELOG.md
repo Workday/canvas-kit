@@ -3,6 +3,43 @@
 All notable changes to this project will be documented in this file.
 See [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
 
+## [v16.2.31](https://github.com/Workday/canvas-kit/releases/tag/v16.2.31) (2026-12-17)
+
+### Components
+
+- docs(a11y): Add accessibility statement ([@](https://github.com/))
+- docs(a11y): Target WCAG 2.2 and link accessibility label in statement ([@](https://github.com/))
+- docs(a11y): Point agents to the accessibility statement ([@](https://github.com/))
+- docs(a11y): Prefer visible text in accessible name rule ([@](https://github.com/))
+- docs(a11y): Point ARIA rule to documented APG patterns ([@](https://github.com/))
+- docs(a11y): Require axe runs across component states ([@](https://github.com/))
+- docs(a11y): State the WCAG 2.2 target in coding standards ([@](https://github.com/))
+- docs(a11y): Make forced-colors, reflow and motion rules checkable ([@](https://github.com/))
+- docs(a11y): Add form, disabled and theme contrast rules ([@](https://github.com/))
+- docs(a11y): Require accessible Storybook examples ([@](https://github.com/))
+- docs(a11y): Resolve open items in accessibility statement ([@](https://github.com/))
+- docs(a11y): Hedge conformance wording and finish WCAG 2.2 alignment ([@](https://github.com/))
+
+### Documentation
+
+- docs: Align WCAG version references to 2.2 ([@](https://github.com/))
+
+
+## [v16.2.30](https://github.com/Workday/canvas-kit/releases/tag/v16.2.30) (2026-12-16)
+
+### Documentation
+
+- docs(tabs): Add accessibility section for AI codegen ([#4261](https://github.com/Workday/canvas-kit/pull/4261)) ([@purvas12](https://github.com/purvas12), [@cursoragent](https://github.com/cursoragent), [@claude](https://github.com/claude))
+  Storybook Tabs docs now include AI codegen accessibility guidance for MCP and agent consumers.
+
+
+## [v16.2.29](https://github.com/Workday/canvas-kit/releases/tag/v16.2.29) (2026-12-10)
+
+### Other
+
+- chore: Standardize AI tooling and contributor docs ([#4320](https://github.com/Workday/canvas-kit/pull/4320)) ([@mannycarrera4](https://github.com/mannycarrera4), [@claude](https://github.com/claude), manuel.carrera, [@cursoragent](https://github.com/cursoragent))
+
+
 ## [v16.2.28](https://github.com/Workday/canvas-kit/releases/tag/v16.2.28) (2026-12-07)
 
 ### Documentation
