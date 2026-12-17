@@ -144,7 +144,9 @@ a string.
 
 Canvas Kit does not contain DOM-based snapshot tests and uses [Visual Tests](#visual-tests) instead.
 DOM snapshots failures are often difficult to parse. Humans tend to be better at noticing and
-discerning visual changes than changes to a DOM structure.
+discerning visual changes than changes to a DOM structure. The one exception is the internal
+[Styled parity check](#styled-parity-check), which compares the output of whole components before
+and after code moves between packages.
 
 If your project uses snapshot tests and Canvas Kit, chances are you'll run into issues with changing
 ids and other ARIA attributes. Canvas Kit generates unique ids that are different every time the
@@ -197,6 +199,109 @@ expect.addSnapshotSerializer({
   },
 });
 ```
+
+## Styled parity check
+
+Canvas Kit is moving shared behavior and markup out of `@workday/canvas-kit-react` and
+`@workday/canvas-kit-preview-react` into `@workday/canvas-kit-headless-react`. Every move must leave
+the output of the styled packages unchanged. The parity check is how a pull request proves it. It
+stands in for [Chromatic](#visual-tests), which only runs on pull requests into
+`Workday/canvas-kit`. It is internal: it lives in `utils/styled-parity` and isn't published or
+exported from `@workday/canvas-kit-react/testing`.
+
+Unlike the rest of Canvas Kit's tests, it uses committed DOM snapshots on purpose. A move must
+change nothing, and a byte-for-byte diff is the most precise way to show that. It isn't a
+replacement for specs that assert behavior.
+
+### What it checks
+
+- **DOM and resolved CSS fingerprints** (`spec/dom.spec.tsx`). Each component renders in its main
+  states (for example primary, disabled and icon-only buttons, or a Menu closed and open). The
+  fingerprint has one line per element with its attributes sorted and `class` removed, then one line
+  per class with the CSS Emotion registered for it and the keyframes that CSS uses. Form controls
+  also record their live `checked`, `indeterminate` and `value` properties, which drive `:checked`
+  and `:indeterminate` without changing an attribute. Generated class names, CSS variable names,
+  keyframe names and React ids depend on module evaluation order, so they're numbered in order of
+  first appearance (`#0`, `#1`, ...) and the fingerprint changes only when the styled output does.
+  Every word equal to a generated name is numbered, wherever it appears. That relies on generated
+  names being hashes (`css-1x2y3z`, `animation-3z0b0r`) that never also appear as text, keywords or
+  quoted values.
+- **Extracted CSS** (`spec/css.spec.ts`). The build runs the styling transform over
+  `@workday/canvas-kit-react`, `@workday/canvas-kit-preview-react` and
+  `@workday/canvas-kit-labs-react` and writes the CSS into `modules/css`, `modules/preview-css` and
+  `modules/labs-css`. Those files are gitignored, so the spec runs the same transform in memory,
+  with the same `styling.config.ts`, and compares the result with a committed copy. Nothing is
+  written to disk. This takes about 15 seconds per package, so the check is the slowest spec in
+  `yarn test`. Labs is included because it imports code from `@workday/canvas-kit-react` that is
+  moving, so a move can change its CSS too.
+
+The snapshots are in `utils/styled-parity/snapshots`. Both specs run with `yarn test` and in CI like
+any other spec. Run just the parity check with `yarn test utils/styled-parity`.
+
+A missing snapshot fails. Vitest snapshots are written the first time a test runs, which would let a
+deleted or renamed snapshot pass. These aren't Vitest snapshots: they're only written when
+`UPDATE_STYLED_PARITY` is exactly `1`, and never in CI. A snapshot without a component, or a
+component without a snapshot, also fails.
+
+### Using it in a move pull request
+
+A pull request that moves code into the headless package must leave every snapshot unchanged. Don't
+edit `utils/styled-parity/snapshots` in a move. If `yarn test utils/styled-parity` fails, the move
+changed the styled output. Fix the move.
+
+Before assuming the move is at fault, check these:
+
+- A diff where one style is replaced by another may be the style name hash collision
+  ([#4327](https://github.com/Workday/canvas-kit/issues/4327)). The transform names a style from a
+  seed and the position of the call in its file, not the file name, so moving or editing code can
+  give two styles in different files the same name and drop one of them from the extracted CSS.
+- The failure message names the snapshot and the first differing line. To see the whole diff,
+  regenerate the snapshots locally with `UPDATE_STYLED_PARITY=1`, read `git diff` on
+  `utils/styled-parity/snapshots`, then discard the result with `git checkout`.
+
+The extracted CSS failure also says whether **only generated names changed** or **declarations
+changed**. Byte-for-byte is still the pass criterion, because generated names are part of the
+additive promise: they must not change. It compares both sides with the generated names numbered in
+order of first appearance, the same way the DOM fingerprint does.
+
+- **Declarations changed.** The move changed what the styles do. Fix the move.
+- **Only generated names changed.** A keyframe and its references got a new name. The transform
+  names them from the seed and the character offsets of the call in its file, so some file's offsets
+  shifted, usually because an import or a line above a stencil or keyframe was edited. The output
+  still behaves the same, but the PR must explain which file shifted and why, and a maintainer must
+  sign off because the generated names are part of the additive promise. If the shift can be avoided
+  by keeping the file's text above the call unchanged, do that instead. A move should rarely hit
+  this: files with stencils keep importing through the `@workday/canvas-kit-react` indexes, which
+  re-export the moved code, so their text above the stencils doesn't change.
+
+### Adding a component
+
+Add a component's fingerprints **before changing or moving any of its code**, so the snapshot
+records the styled output as it is today. If the component is already covered, there's nothing to
+add.
+
+1. Create `utils/styled-parity/cases/<component>.tsx`. Export `cases`: an object of
+   `label: () => void` entries, where each function renders one state into `document.body` and does
+   any interaction needed (see `cases/menu.tsx`). Import from public paths such as
+   `@workday/canvas-kit-react/menu`, as consumers do.
+2. Import `cases` in `spec/dom.spec.tsx` and add it to `components`.
+3. Run `UPDATE_STYLED_PARITY=1 yarn test utils/styled-parity/spec/dom.spec.tsx` to write
+   `snapshots/dom/<component>.txt`, and commit it.
+
+Cover the states a consumer can see: variants, sizes, disabled, error, checked and open. Components
+that render in a portal, like Menu and Popup, need the interaction that opens them.
+
+The extracted CSS needs nothing for a new component. It covers every component in the three styled
+packages.
+
+### Updating a fingerprint
+
+The only legitimate reason to update a snapshot is an intentional change to the styled output, such
+as a visual change that follows new tokens. Make that change in its own pull request, run
+`UPDATE_STYLED_PARITY=1 yarn test utils/styled-parity`, and explain every snapshot diff in the pull
+request description. Updating `@workday/canvas-tokens-web` can also change token values that the
+snapshots contain. Never update a snapshot in a pull request that moves code, and never to make a
+failing check pass without knowing why it fails.
 
 ## Functional tests
 

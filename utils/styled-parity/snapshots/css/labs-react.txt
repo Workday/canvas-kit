@@ -1,0 +1,732 @@
+/* modules/labs-css/accessory.css */
+.cnvs-labs-accessory {
+  box-sizing: border-box;
+  display: inline-flex;
+  position: relative;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  vertical-align: middle;
+}
+
+.cnvs-labs-accessory [data-part="accessory-icon"] {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: var(--cnvs-corner-shape-shape);
+  corner-shape: superellipse(1.1);
+  --cnvs-system-icon-color: var(--cnvs-labs-accessory-icon-color);
+}
+
+
+.cnvs-labs-accessory.size-extra-small {
+  width: var(--cnvs-sys-size-xxxs, var(--cnvs-sys-space-x4, 1rem));
+  height: var(--cnvs-sys-size-xxxs, var(--cnvs-sys-space-x4, 1rem));
+  --cnvs-corner-shape-shape: var(--cnvs-sys-shape-sm, var(--cnvs-sys-shape-x1, 0.25rem));
+}
+
+.cnvs-labs-accessory.size-extra-small [data-part="accessory-icon"] {
+  --cnvs-svg-size: var(--cnvs-base-size-200, 1rem);
+  background-color: var(--cnvs-labs-accessory-tile-background, transparent);
+  border-width: 0;
+}
+
+
+.cnvs-labs-accessory.size-small {
+  width: var(--cnvs-sys-size-xxs, var(--cnvs-sys-space-x5, 1.25rem));
+  height: var(--cnvs-sys-size-xxs, var(--cnvs-sys-space-x5, 1.25rem));
+  --cnvs-corner-shape-shape: var(--cnvs-sys-shape-sm, var(--cnvs-sys-shape-x1, 0.25rem));
+}
+
+.cnvs-labs-accessory.size-small [data-part="accessory-icon"] {
+  --cnvs-svg-size: var(--cnvs-base-size-225, 1.125rem);
+  background-color: var(--cnvs-labs-accessory-tile-background, transparent);
+  border-width: 0;
+}
+
+
+.cnvs-labs-accessory.size-medium {
+  width: var(--cnvs-sys-size-xs, var(--cnvs-sys-space-x6, 1.5rem));
+  height: var(--cnvs-sys-size-xs, var(--cnvs-sys-space-x6, 1.5rem));
+  --cnvs-corner-shape-shape: var(--cnvs-sys-shape-md, var(--cnvs-sys-shape-x2, 0.5rem));
+}
+
+.cnvs-labs-accessory.size-medium [data-part="accessory-icon"] {
+  --cnvs-svg-size: var(--cnvs-component-system-icon-size-xs, var(--cnvs-sys-space-x4, 1rem));
+}
+
+
+.cnvs-labs-accessory.size-large {
+  width: var(--cnvs-sys-size-sm, var(--cnvs-sys-space-x8, 2rem));
+  height: var(--cnvs-sys-size-sm, var(--cnvs-sys-space-x8, 2rem));
+  --cnvs-corner-shape-shape: var(--cnvs-base-size-125, 0.625rem);
+}
+
+.cnvs-labs-accessory.size-large [data-part="accessory-icon"] {
+  --cnvs-svg-size: var(--cnvs-component-system-icon-size-sm, 1.125rem);
+}
+
+
+.cnvs-labs-accessory.size-extra-large {
+  width: var(--cnvs-sys-size-md, var(--cnvs-sys-space-x10, 2.5rem));
+  height: var(--cnvs-sys-size-md, var(--cnvs-sys-space-x10, 2.5rem));
+  --cnvs-corner-shape-shape: var(--cnvs-sys-shape-lg, 0.75rem);
+}
+
+.cnvs-labs-accessory.size-extra-large [data-part="accessory-icon"] {
+  --cnvs-svg-size: var(--cnvs-component-system-icon-size-md, var(--cnvs-sys-space-x5, 1.25rem));
+}
+
+
+.cnvs-labs-accessory-calendar {
+  box-sizing: border-box;
+}
+
+.cnvs-labs-accessory-calendar [data-part="accessory-icon"] {
+  flex-direction: column;
+  gap: 0.075em;
+  overflow: hidden;
+  background-color: var(--cnvs-labs-accessory-tile-background, var(--cnvs-sys-color-surface-default, var(--cnvs-sys-color-bg-default, oklch(1 0 0 / 1))));
+  border-width: 0.0625rem;
+  border-style: solid;
+  border-color: var(--cnvs-sys-color-border-default, var(--cnvs-sys-color-border-divider, oklch(0.3057 0.079 256.22 / 0.13)));
+}
+
+.cnvs-labs-accessory-calendar [data-part="accessory-calendar-month"] {
+  color: var(--cnvs-labs-accessory-icon-color, var(--cnvs-sys-color-fg-danger-default, var(--cnvs-sys-color-fg-critical-default, oklch(0.5342 0.2172 29.53 / 1))));
+  font-size: 0.25em;
+  font-weight: var(--cnvs-sys-font-weight-medium);
+  line-height: 1;
+  white-space: nowrap;
+}
+
+.cnvs-labs-accessory-calendar [data-part="accessory-calendar-date"] {
+  color: var(--cnvs-sys-color-fg-default);
+  font-size: 0.4em;
+  font-weight: var(--cnvs-sys-font-weight-normal);
+  line-height: 1;
+  white-space: nowrap;
+}
+
+
+.cnvs-labs-accessory-calendar.size-extra-small [data-part="accessory-icon"] {
+  font-size: var(--cnvs-sys-font-size-body-sm, var(--cnvs-sys-font-size-body-small, 1rem));
+}
+
+
+.cnvs-labs-accessory-calendar.size-small [data-part="accessory-icon"] {
+  font-size: var(--cnvs-sys-font-size-body-lg, var(--cnvs-sys-font-size-body-large, 1.25rem));
+}
+
+
+.cnvs-labs-accessory-calendar.size-medium [data-part="accessory-icon"] {
+  font-size: var(--cnvs-sys-font-size-heading-sm, var(--cnvs-sys-font-size-heading-small, 1.5rem));
+}
+
+
+.cnvs-labs-accessory-calendar.size-large [data-part="accessory-icon"] {
+  font-size: var(--cnvs-sys-font-size-heading-lg, var(--cnvs-sys-font-size-heading-large, 2rem));
+}
+
+
+.cnvs-labs-accessory-calendar.size-extra-large [data-part="accessory-icon"] {
+  font-size: var(--cnvs-sys-font-size-title-sm, var(--cnvs-sys-font-size-title-small, 2.5rem));
+}
+
+
+.cnvs-labs-accessory-favicon {
+  box-sizing: border-box;
+}
+
+.cnvs-labs-accessory-favicon [data-part="accessory-icon"] {
+  overflow: hidden;
+  background-color: var(--cnvs-labs-accessory-tile-background, var(--cnvs-sys-color-surface-default, var(--cnvs-sys-color-bg-default, oklch(1 0 0 / 1))));
+  border-width: 0.0625rem;
+  border-style: solid;
+  border-color: var(--cnvs-sys-color-border-default, var(--cnvs-sys-color-border-divider, oklch(0.3057 0.079 256.22 / 0.13)));
+}
+
+.cnvs-labs-accessory-favicon [data-part="accessory-favicon-image"] {
+  width: calc(100% - var(--cnvs-sys-padding-sm, var(--cnvs-sys-space-x3, 0.75rem)));
+  height: calc(100% - var(--cnvs-sys-padding-sm, var(--cnvs-sys-space-x3, 0.75rem)));
+  object-fit: contain;
+  border-radius: var(--cnvs-sys-shape-md, var(--cnvs-sys-shape-x2, 0.5rem));
+  corner-shape: superellipse(1.1);
+}
+
+
+.cnvs-labs-accessory-favicon.size-extra-small [data-part="accessory-icon"] {
+  background-color: var(--cnvs-labs-accessory-tile-background, transparent);
+  border-width: 0;
+}
+
+.cnvs-labs-accessory-favicon.size-extra-small [data-part="accessory-favicon-image"] {
+  width: 100%;
+  height: 100%;
+  border-radius: 0;
+}
+
+
+.cnvs-labs-accessory-favicon.size-small [data-part="accessory-icon"] {
+  background-color: var(--cnvs-labs-accessory-tile-background, transparent);
+  border-width: 0;
+}
+
+.cnvs-labs-accessory-favicon.size-small [data-part="accessory-favicon-image"] {
+  width: 100%;
+  height: 100%;
+  border-radius: 0;
+}
+
+
+.cnvs-labs-accessory-favicon.size-medium [data-part="accessory-icon"] {
+  background-color: var(--cnvs-labs-accessory-tile-background, transparent);
+  border-width: 0;
+}
+
+.cnvs-labs-accessory-favicon.size-medium [data-part="accessory-favicon-image"] {
+  width: 100%;
+  height: 100%;
+  border-radius: 0;
+}
+
+
+
+
+.cnvs-labs-accessory-file {
+  box-sizing: border-box;
+}
+
+.cnvs-labs-accessory-file [data-part="accessory-icon"] {
+  background-color: var(--cnvs-labs-accessory-tile-background);
+  --cnvs-system-icon-color: var(--cnvs-labs-accessory-icon-color);
+}
+
+
+.cnvs-labs-accessory-file.type-pdf {
+  --cnvs-labs-accessory-icon-color: var(--cnvs-sys-color-fg-inverse);
+  --cnvs-labs-accessory-tile-background: var(--cnvs-sys-color-accent-danger, var(--cnvs-sys-color-bg-critical-default, oklch(0.5342 0.2172 29.53 / 1)));
+}
+
+
+.cnvs-labs-accessory-file.type-spreadsheet {
+  --cnvs-labs-accessory-icon-color: var(--cnvs-sys-color-fg-inverse);
+  --cnvs-labs-accessory-tile-background: var(--cnvs-sys-color-accent-success, var(--cnvs-sys-color-bg-positive-default, oklch(0.5069 0.1569 145.56 / 1)));
+}
+
+
+.cnvs-labs-accessory-file.type-document {
+  --cnvs-labs-accessory-icon-color: var(--cnvs-sys-color-fg-inverse);
+  --cnvs-labs-accessory-tile-background: var(--cnvs-sys-color-accent-info, var(--cnvs-sys-color-bg-info-default, oklch(0.5198 0.1782 256.11 / 1)));
+}
+
+
+.cnvs-labs-accessory-file.type-presentation {
+  --cnvs-labs-accessory-icon-color: var(--cnvs-sys-color-accent-contrast, oklch(0.0969 0 0 / 0.84));
+  --cnvs-labs-accessory-tile-background: var(--cnvs-sys-color-accent-warning, oklch(0.7909 0.1711 70.15 / 1));
+}
+
+
+.cnvs-labs-accessory-file.type-video {
+  --cnvs-labs-accessory-icon-color: var(--cnvs-sys-color-fg-default);
+  --cnvs-labs-accessory-tile-background: var(--cnvs-sys-color-surface-alt-default, var(--cnvs-sys-color-bg-alt-soft, oklch(0.3343 0.0951 253.3 / 0.05)));
+}
+
+
+.cnvs-labs-accessory-file.type-file {
+  --cnvs-labs-accessory-icon-color: var(--cnvs-sys-color-fg-default);
+  --cnvs-labs-accessory-tile-background: var(--cnvs-sys-color-surface-alt-default, var(--cnvs-sys-color-bg-alt-soft, oklch(0.3343 0.0951 253.3 / 0.05)));
+}
+
+
+.cnvs-labs-accessory-file.type-txt {
+  --cnvs-labs-accessory-icon-color: var(--cnvs-sys-color-fg-default);
+  --cnvs-labs-accessory-tile-background: var(--cnvs-sys-color-surface-alt-default, var(--cnvs-sys-color-bg-alt-soft, oklch(0.3343 0.0951 253.3 / 0.05)));
+}
+
+
+.cnvs-labs-accessory-file.outline [data-part="accessory-icon"] {
+  border-width: 0.0625rem;
+  border-style: solid;
+  border-color: var(--cnvs-sys-color-border-default, var(--cnvs-sys-color-border-divider, oklch(0.3057 0.079 256.22 / 0.13)));
+}
+
+
+.cnvs-labs-accessory-icon {
+  box-sizing: border-box;
+}
+
+
+.cnvs-labs-accessory-icon.variant-grey [data-part="accessory-icon"] {
+  background-color: var(--cnvs-labs-accessory-tile-background, var(--cnvs-sys-color-surface-alt-strong, var(--cnvs-sys-color-bg-alt-default, oklch(0.3337 0.0688 250.79 / 0.09))));
+  --cnvs-system-icon-color: var(--cnvs-labs-accessory-icon-color, var(--cnvs-base-palette-slate-800, oklch(0.3685 0.0218 256.4 / 1)));
+}
+
+
+.cnvs-labs-accessory-icon.variant-green [data-part="accessory-icon"] {
+  background-color: var(--cnvs-labs-accessory-tile-background, var(--cnvs-sys-color-surface-success-strong, oklch(0.8685 0.2814 143.77 / 0.15)));
+  --cnvs-system-icon-color: var(--cnvs-labs-accessory-icon-color, var(--cnvs-base-palette-green-800, oklch(0.3955 0.1156 147.66 / 1)));
+}
+
+
+.cnvs-labs-accessory-icon.variant-blue [data-part="accessory-icon"] {
+  background-color: var(--cnvs-labs-accessory-tile-background, var(--cnvs-sys-color-surface-info-strong, var(--cnvs-sys-color-bg-info-softer, oklch(0.6152 0.2108 256.1 / 0.11))));
+  --cnvs-system-icon-color: var(--cnvs-labs-accessory-icon-color, var(--cnvs-sys-color-fg-info-strong, var(--cnvs-sys-color-fg-primary-strong, oklch(0.4658 0.1562 255.5 / 1))));
+}
+
+
+.cnvs-labs-accessory-icon.variant-purple [data-part="accessory-icon"] {
+  background-color: var(--cnvs-labs-accessory-tile-background, var(--cnvs-base-palette-purple-a50, oklch(0.5645 0.2935 302.36 / 0.09)));
+  --cnvs-system-icon-color: var(--cnvs-labs-accessory-icon-color, var(--cnvs-base-palette-purple-700, oklch(0.476 0.156 313.2 / 1)));
+}
+
+
+.cnvs-labs-accessory-icon.variant-amber [data-part="accessory-icon"] {
+  background-color: var(--cnvs-labs-accessory-tile-background, var(--cnvs-sys-color-surface-warning-strong, var(--cnvs-sys-color-static-amber-stronger, oklch(0.8864 0.1845 100.28 / 0.22))));
+  --cnvs-system-icon-color: var(--cnvs-labs-accessory-icon-color, var(--cnvs-sys-color-fg-warning-strong, oklch(0.4824 0.1353 46.11 / 1)));
+}
+
+
+.cnvs-labs-accessory-icon.variant-magenta [data-part="accessory-icon"] {
+  background-color: var(--cnvs-labs-accessory-tile-background, var(--cnvs-base-palette-magenta-a50, oklch(0.7044 0.3188 328.33 / 0.08)));
+  --cnvs-system-icon-color: var(--cnvs-labs-accessory-icon-color, var(--cnvs-base-palette-magenta-800, oklch(0.4011 0.1269 344.4 / 1)));
+}
+
+
+.cnvs-labs-accessory-icon.variant-red [data-part="accessory-icon"] {
+  background-color: var(--cnvs-labs-accessory-tile-background, var(--cnvs-sys-color-surface-danger-strong, oklch(0.6434 0.2428 30.17 / 0.1)));
+  --cnvs-system-icon-color: var(--cnvs-labs-accessory-icon-color, var(--cnvs-sys-color-fg-danger-strong, var(--cnvs-sys-color-fg-critical-strong, oklch(0.4517 0.1847 28.2 / 1))));
+}
+
+
+.cnvs-labs-accessory-icon.variant-orange [data-part="accessory-icon"] {
+  background-color: var(--cnvs-labs-accessory-tile-background, var(--cnvs-base-palette-orange-a50, oklch(0.7555 0.1769 59.35 / 0.17)));
+  --cnvs-system-icon-color: var(--cnvs-labs-accessory-icon-color, var(--cnvs-base-palette-orange-700, oklch(0.4689 0.1456 40.5 / 1)));
+}
+
+
+.cnvs-labs-accessory-icon.variant-outline [data-part="accessory-icon"] {
+  background-color: var(--cnvs-labs-accessory-tile-background, var(--cnvs-sys-color-surface-transparent, var(--cnvs-sys-color-bg-transparent-default, oklch(0 0 0 / 0))));
+  --cnvs-system-icon-color: var(--cnvs-labs-accessory-icon-color, var(--cnvs-base-palette-slate-800, oklch(0.3685 0.0218 256.4 / 1)));
+  border-width: 0.0625rem;
+  border-style: solid;
+  border-color: var(--cnvs-sys-color-border-default, var(--cnvs-sys-color-border-divider, oklch(0.3057 0.079 256.22 / 0.13)));
+}
+
+
+
+
+
+
+
+.cnvs-labs-accessory-icon.size-extraSmall [data-part="accessory-icon"] {
+  background-color: var(--cnvs-labs-accessory-tile-background, transparent);
+  border-width: 0;
+}
+
+
+.cnvs-labs-accessory-icon.size-small [data-part="accessory-icon"] {
+  background-color: var(--cnvs-labs-accessory-tile-background, transparent);
+  border-width: 0;
+}
+
+
+.cnvs-labs-accessory-media {
+  box-sizing: border-box;
+  background-color: var(--cnvs-labs-accessory-media-background, var(--cnvs-sys-color-surface-alt-default, var(--cnvs-sys-color-bg-alt-soft, oklch(0.3343 0.0951 253.3 / 0.05))));
+}
+
+.cnvs-labs-accessory-media [data-part="accessory-media-image"] {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  overflow: hidden;
+  border-radius: var(--cnvs-corner-shape-shape);
+  corner-shape: superellipse(1.1);
+}
+
+.cnvs-labs-accessory-media [data-part="accessory-media-scrim"] {
+  position: absolute;
+  inset: 0;
+  background-color: var(--cnvs-sys-color-surface-overlay-scrim, oklch(0.0847 0 0 / 0.36));
+  border-radius: var(--cnvs-corner-shape-shape);
+  corner-shape: superellipse(1.1);
+  pointer-events: none;
+}
+
+
+.cnvs-labs-accessory-media.image-loaded-false [data-part="accessory-media-image"] {
+  display: none;
+}
+
+
+
+.cnvs-labs-accessory-media.object-fit-cover [data-part="accessory-media-image"] {
+  object-fit: cover;
+}
+
+
+.cnvs-labs-accessory-media.object-fit-contain [data-part="accessory-media-image"] {
+  object-fit: contain;
+}
+
+
+
+/* modules/labs-css/ai-ingress-button.css */
+.cnvs-labs-a-i-ingress-button {
+  box-sizing: border-box;
+  --cnvs-button-background: var(--cnvs-sys-color-accent-ai, var(--cnvs-sys-color-bg-ai-stronger, oklch(0.2452 0.0752 254.55 / 1)));
+  border-radius: var(--cnvs-sys-shape-full, var(--cnvs-sys-shape-round, 65rem));
+  height: calc(var(--cnvs-sys-size-md, var(--cnvs-sys-space-x10, 2.5rem)) + var(--cnvs-base-size-50, 0.25rem));
+  width: calc(var(--cnvs-sys-size-md, var(--cnvs-sys-space-x10, 2.5rem)) + var(--cnvs-base-size-50, 0.25rem));
+  transition: box-shadow 300ms ease-out,background 300ms ease-out;
+}
+
+.cnvs-labs-a-i-ingress-button .wd-icon-ai-ingress-button .wd-icon-fill {
+  transition: fill 300ms ease-out;
+}
+
+.cnvs-labs-a-i-ingress-button .wd-icon-ai-ingress-button >linearGradient>stop {
+  transition: 300ms ease-out;
+  stop-color: var(--cnvs-sys-color-fg-inverse);
+}
+
+.cnvs-labs-a-i-ingress-button:is(:hover, .hover):not(:disabled, .disabled) .wd-icon-ai-ingress-button linearGradient>stop:first-child {
+  stop-color: var(--cnvs-base-palette-red-200, oklch(0.8339 0.092 28.19 / 1));
+}
+
+.cnvs-labs-a-i-ingress-button:is(:hover, .hover):not(:disabled, .disabled) .wd-icon-ai-ingress-button linearGradient>stop:nth-child(2) {
+  stop-color: var(--cnvs-base-palette-orange-200, oklch(0.8606 0.1002 65.34 / 1));
+}
+
+.cnvs-labs-a-i-ingress-button:is(:hover, .hover):not(:disabled, .disabled) .wd-icon-ai-ingress-button linearGradient>stop:nth-child(3) {
+  stop-color: var(--cnvs-base-palette-orange-200, oklch(0.8606 0.1002 65.34 / 1));
+}
+
+.cnvs-labs-a-i-ingress-button:is(:hover, .hover):not(:disabled, .disabled) .wd-icon-ai-ingress-button linearGradient>stop:nth-child(4) {
+  stop-color: var(--cnvs-base-palette-amber-200, oklch(0.9191 0.1547 99.7 / 1));
+}
+
+.cnvs-labs-a-i-ingress-button:is(:hover, .hover):not(:disabled, .disabled) .wd-icon-ai-ingress-button linearGradient>stop:nth-child(5) {
+  stop-color: var(--cnvs-base-palette-amber-300, oklch(0.8432 0.1713 85.24 / 1));
+}
+
+.cnvs-labs-a-i-ingress-button:disabled, .cnvs-labs-a-i-ingress-button:disabled:active, .cnvs-labs-a-i-ingress-button.disabled {
+  opacity: var(--cnvs-sys-opacity-disabled);
+}
+
+.cnvs-labs-a-i-ingress-button:is(:focus-visible, .focus):not(:disabled, .disabled) {
+  box-shadow: 0 0 0 0px var(--cnvs-sys-color-border-inverse-default, var(--cnvs-base-palette-neutral-0)),0 0 0 2px var(--cnvs-brand-common-focus-outline, rgba(8,117,225,1));
+}
+
+
+.cnvs-labs-a-i-ingress-button.variant-inverse {
+  --cnvs-button-background: var(--cnvs-sys-color-bg-default);
+}
+
+.cnvs-labs-a-i-ingress-button.variant-inverse .wd-icon-ai-ingress-button .wd-icon-fill {
+  transition: fill 300ms ease-out;
+}
+
+.cnvs-labs-a-i-ingress-button.variant-inverse .wd-icon-ai-ingress-button >linearGradient>stop {
+  transition: 300ms ease-out;
+  stop-color: var(--cnvs-sys-color-fg-ai);
+}
+
+.cnvs-labs-a-i-ingress-button.variant-inverse:is(:hover, .hover):not(:disabled, .disabled) .wd-icon-ai-ingress-button linearGradient>stop:first-child {
+  stop-color: var(--cnvs-base-palette-red-200, oklch(0.8339 0.092 28.19 / 1));
+}
+
+.cnvs-labs-a-i-ingress-button.variant-inverse:is(:hover, .hover):not(:disabled, .disabled) .wd-icon-ai-ingress-button linearGradient>stop:nth-child(2) {
+  stop-color: var(--cnvs-base-palette-orange-200, oklch(0.8606 0.1002 65.34 / 1));
+}
+
+.cnvs-labs-a-i-ingress-button.variant-inverse:is(:hover, .hover):not(:disabled, .disabled) .wd-icon-ai-ingress-button linearGradient>stop:nth-child(3) {
+  stop-color: var(--cnvs-base-palette-orange-200, oklch(0.8606 0.1002 65.34 / 1));
+}
+
+.cnvs-labs-a-i-ingress-button.variant-inverse:is(:hover, .hover):not(:disabled, .disabled) .wd-icon-ai-ingress-button linearGradient>stop:nth-child(4) {
+  stop-color: var(--cnvs-base-palette-amber-200, oklch(0.9191 0.1547 99.7 / 1));
+}
+
+.cnvs-labs-a-i-ingress-button.variant-inverse:is(:hover, .hover):not(:disabled, .disabled) .wd-icon-ai-ingress-button linearGradient>stop:nth-child(5) {
+  stop-color: var(--cnvs-base-palette-amber-300, oklch(0.8432 0.1713 85.24 / 1));
+}
+
+.cnvs-labs-a-i-ingress-button.variant-inverse:is(:focus-visible, .focus):not(:disabled, .disabled) {
+  box-shadow: 0 0 0 0px var(--cnvs-sys-color-border-inverse-default, var(--cnvs-base-palette-neutral-0)),0 0 0 2px var(--cnvs-sys-color-fg-inverse);
+  border: 2px solid var(--cnvs-sys-color-accent-ai, var(--cnvs-sys-color-bg-ai-stronger, oklch(0.2452 0.0752 254.55 / 1)));
+}
+
+
+.cnvs-labs-a-i-ingress-button.toggled {
+  --cnvs-button-background: var(--cnvs-sys-color-bg-default);
+  transition: box-shadow 300ms ease-out,background 300ms ease-out;
+  box-shadow: 0px 0px 4.9px 0px var(--cnvs-base-palette-magenta-200, oklch(0.887 0.1029 327.44 / 1)),0px 0px 0.98px 0px var(--cnvs-base-palette-amber-100, oklch(0.9567 0.0948 100.22 / 1)),0px 0px 1.96px 0px var(--cnvs-base-palette-amber-300, oklch(0.8432 0.1713 85.24 / 1)),0px 0px 2.94px 0px var(--cnvs-base-palette-amber-300, oklch(0.8432 0.1713 85.24 / 1)),0px 0px 4.9px 0px var(--cnvs-base-palette-orange-400, oklch(0.7261 0.1852 52.58 / 1)),0px 0px 7.36px 0px var(--cnvs-base-palette-coral-500, oklch(0.6779 0.2096 40.36 / 1)),0px 0px 9.81px 0px var(--cnvs-base-palette-magenta-200, oklch(0.887 0.1029 327.44 / 1)),0px 0px 12.26px 0px rgba(255, 194, 253, 0.50);
+}
+
+.cnvs-labs-a-i-ingress-button.toggled .wd-icon-ai-ingress-button .wd-icon-fill {
+  transition: fill 300ms ease-out;
+}
+
+.cnvs-labs-a-i-ingress-button.toggled .wd-icon-ai-ingress-button >linearGradient>stop {
+  transition: 300ms ease-out;
+  stop-color: var(--cnvs-sys-color-fg-ai);
+}
+
+.cnvs-labs-a-i-ingress-button.toggled >linearGradient>stop {
+  transition: 300ms ease-out;
+  stop-color: var(--cnvs-sys-color-fg-ai);
+}
+
+.cnvs-labs-a-i-ingress-button.toggled:is(:focus-visible, .focus):not(:disabled, .disabled) {
+  box-shadow: 0 0 0 2px var(--cnvs-sys-color-border-inverse-default, var(--cnvs-base-palette-neutral-0)),0 0 0 4px var(--cnvs-brand-common-focus-outline, rgba(8,117,225,1));
+  border: 1px solid var(--cnvs-sys-color-border-strong, var(--cnvs-sys-color-border-container, oklch(0.2442 0.0693 257.66 / 0.21)));
+}
+
+
+.cnvs-labs-a-i-ingress-button.toggled-false {
+  transition: box-shadow 300ms ease-out,background 300ms ease-out;
+}
+
+
+.cnvs-labs-a-i-ingress-button.toggled.variant-inverse {
+  --cnvs-button-background: var(--cnvs-sys-color-accent-ai, var(--cnvs-sys-color-bg-ai-stronger, oklch(0.2452 0.0752 254.55 / 1)));
+}
+
+.cnvs-labs-a-i-ingress-button.toggled.variant-inverse .wd-icon-ai-ingress-button .wd-icon-fill {
+  transition: fill 300ms ease-out;
+}
+
+.cnvs-labs-a-i-ingress-button.toggled.variant-inverse .wd-icon-ai-ingress-button >linearGradient>stop {
+  transition: 300ms ease-out;
+  stop-color: var(--cnvs-sys-color-fg-inverse);
+}
+
+.cnvs-labs-a-i-ingress-button.toggled.variant-inverse:is(:focus-visible, .focus):not(:disabled, .disabled) {
+  box-shadow: 0 0 0 0px var(--cnvs-sys-color-border-inverse-default, var(--cnvs-base-palette-neutral-0)),0 0 0 2px var(--cnvs-sys-color-fg-inverse);
+  border: none;
+}
+
+
+
+/* modules/labs-css/kbd.css */
+.cnvs-labs-kbd-item {
+  box-sizing: border-box;
+  --cnvs-corner-shape-shape: var(--cnvs-sys-shape-sm, var(--cnvs-sys-shape-x1, 0.25rem));
+  text-align: center;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+
+.cnvs-labs-kbd-item.variant-plain {
+  background-color: var(--cnvs-sys-color-surface-transparent, var(--cnvs-sys-color-bg-transparent-default, oklch(0 0 0 / 0)));
+  border-radius: 0;
+  corner-shape: unset;
+}
+
+
+.cnvs-labs-kbd-item.variant-default {
+  background-color: var(--cnvs-sys-color-surface-alt-default, oklch(0 0 0 / 0.0392));
+}
+
+
+.cnvs-labs-kbd-item.size-large.variant-default {
+  min-width: var(--cnvs-sys-size-xs, var(--cnvs-sys-space-x6, 1.5rem));
+  padding: 0.125rem var(--cnvs-sys-padding-xxs, var(--cnvs-sys-space-x1, 0.25rem));
+}
+
+
+.cnvs-labs-kbd-item.size-medium.variant-default {
+  min-width: var(--cnvs-sys-size-xxs, var(--cnvs-sys-space-x5, 1.25rem));
+  padding: 0.125rem var(--cnvs-sys-padding-xxs, var(--cnvs-sys-space-x1, 0.25rem));
+}
+
+
+.cnvs-labs-kbd-item.size-small.variant-default {
+  min-width: var(--cnvs-sys-size-xxxs, var(--cnvs-sys-space-x4, 1rem));
+  padding-inline: 0.125rem;
+}
+
+
+.cnvs-labs-kbd {
+  box-sizing: border-box;
+  display: inline-flex;
+  align-items: center;
+  gap: var(--cnvs-sys-gap-xs, var(--cnvs-sys-space-x1, 0.25rem));
+}
+
+
+.cnvs-labs-kbd.variant-plain {
+  color: var(--cnvs-sys-color-fg-muted-default);
+}
+
+
+.cnvs-labs-kbd.variant-default {
+  color: var(--cnvs-sys-color-fg-muted-strong);
+}
+
+
+.cnvs-labs-kbd.size-large span {
+  font-family: var(--cnvs-sys-font-family-default);
+  font-weight: var(--cnvs-sys-font-weight-normal);
+  line-height: var(--cnvs-sys-line-height-subtext-lg);
+  font-size: var(--cnvs-sys-font-size-subtext-lg);
+  letter-spacing: var(--cnvs-sys-letter-spacing-subtext-lg);
+}
+
+
+.cnvs-labs-kbd.size-medium span {
+  font-family: var(--cnvs-sys-font-family-default);
+  font-weight: var(--cnvs-sys-font-weight-normal);
+  line-height: var(--cnvs-sys-line-height-subtext-md);
+  font-size: var(--cnvs-sys-font-size-subtext-md);
+  letter-spacing: var(--cnvs-sys-letter-spacing-subtext-md);
+}
+
+
+.cnvs-labs-kbd.size-small span {
+  font-family: var(--cnvs-sys-font-family-default);
+  font-weight: var(--cnvs-sys-font-weight-normal);
+  line-height: var(--cnvs-sys-line-height-subtext-sm);
+  font-size: var(--cnvs-sys-font-size-subtext-sm);
+  letter-spacing: var(--cnvs-sys-letter-spacing-subtext-sm);
+}
+
+
+
+/* modules/labs-css/selection-group.css */
+.cnvs-labs-selection-group-icon {
+  box-sizing: border-box;
+  flex-shrink: 0;
+}
+
+
+.cnvs-labs-selection-group-item {
+  box-sizing: border-box;
+  --cnvs-corner-shape-shape: var(--cnvs-sys-shape-lg, 0.75rem);
+  font-family: var(--cnvs-sys-font-family-default, "Roboto");
+  font-weight: var(--cnvs-sys-font-weight-normal, 400);
+  line-height: var(--cnvs-sys-line-height-subtext-lg, 1.25rem);
+  font-size: var(--cnvs-sys-font-size-subtext-lg, 0.875rem);
+  letter-spacing: var(--cnvs-sys-letter-spacing-subtext-lg, 0.015rem);
+  display: inline-flex;
+  align-items: center;
+  gap: var(--cnvs-base-size-75, 0.375rem);
+  border: 0.0625rem solid var(--cnvs-sys-color-border-default);
+  padding: var(--cnvs-sys-padding-xs, var(--cnvs-sys-space-x2, 0.5rem)) var(--cnvs-sys-padding-sm, var(--cnvs-sys-space-x3, 0.75rem));
+  background-color: var(--cnvs-sys-color-surface-default, var(--cnvs-sys-color-bg-default, oklch(1 0 0 / 1)));
+  color: var(--cnvs-sys-color-fg-strong);
+  cursor: pointer;
+  text-align: start;
+  transition: background-color 80ms ease,color 80ms ease,border-color 80ms ease;
+  --cnvs-system-icon-color: currentColor;
+  --cnvs-system-icon-accent-color: currentColor;
+}
+
+.cnvs-labs-selection-group-item [data-part="selection-group-item-label"] {
+  white-space: nowrap;
+}
+
+.cnvs-labs-selection-group-item:not([aria-checked="true"]):is(:hover, .hover) {
+  background-color: var(--cnvs-sys-color-surface-overlay-hover-default, oklch(0.3343 0.0951 253.3 / 0.05));
+}
+
+.cnvs-labs-selection-group-item:not([aria-checked="true"]):is(:active, .active) {
+  background-color: var(--cnvs-sys-color-surface-overlay-pressed-default, oklch(0.3337 0.0688 250.79 / 0.09));
+}
+
+.cnvs-labs-selection-group-item:is(:disabled, .disabled) {
+  cursor: default;
+  opacity: var(--cnvs-sys-opacity-disabled);
+}
+
+.cnvs-labs-selection-group-item:is(:disabled, .disabled):is(:hover, .hover) {
+  background-color: var(--cnvs-sys-color-surface-default, var(--cnvs-sys-color-bg-default, oklch(1 0 0 / 1)));
+}
+
+.cnvs-labs-selection-group-item[aria-checked="true"] {
+  background-color: var(--cnvs-sys-color-brand-surface-selected, oklch(0.6152 0.2108 256.1 / 0.11));
+  border: 0.0625rem solid transparent;
+  color: var(--cnvs-sys-color-brand-fg-selected, var(--cnvs-brand-primary-dark, oklch(0.4658 0.1562 255.5 / 1)));
+}
+
+.cnvs-labs-selection-group-item[aria-checked="true"]:is(:hover, .hover) {
+  background-color: var(--cnvs-sys-color-brand-surface-selected, oklch(0.6152 0.2108 256.1 / 0.11));
+}
+
+.cnvs-labs-selection-group-item[aria-checked="true"]:is(:active, .active) {
+  background-color: var(--cnvs-sys-color-brand-surface-selected, oklch(0.6152 0.2108 256.1 / 0.11));
+}
+
+.cnvs-labs-selection-group-item[aria-checked="true"]:is(:disabled, .disabled) {
+  background-color: var(--cnvs-sys-color-brand-surface-selected, oklch(0.6152 0.2108 256.1 / 0.11));
+  color: var(--cnvs-sys-color-brand-fg-selected, var(--cnvs-brand-primary-dark, oklch(0.4658 0.1562 255.5 / 1)));
+}
+
+.cnvs-labs-selection-group-item:is(:focus-visible, .focus):where(:not(:disabled, .disabled)) {
+  border-color: var(--cnvs-sys-color-brand-focus-primary, var(--cnvs-brand-common-focus-outline, oklch(0.6023 0.2032 255.68 / 1)));
+  box-shadow: inset 0 0 0 1px var(--cnvs-sys-color-brand-focus-primary, var(--cnvs-brand-common-focus-outline, oklch(0.6023 0.2032 255.68 / 1)));
+  outline: 0.125rem solid transparent;
+}
+
+
+.cnvs-labs-selection-group-item.width-content {
+  width: fit-content;
+}
+
+
+.cnvs-labs-selection-group-item.width-equal {
+  width: 100%;
+}
+
+
+.cnvs-labs-selection-group-item.width-column {
+  width: 100%;
+}
+
+
+.cnvs-labs-selection-group-list {
+  box-sizing: border-box;
+  --cnvs-corner-shape-shape: var(--cnvs-sys-shape-xl, var(--cnvs-sys-shape-x4, 1rem));
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--cnvs-sys-gap-xs, var(--cnvs-sys-space-x1, 0.25rem));
+  width: fit-content;
+  border: 0.125rem solid transparent;
+  padding: var(--cnvs-sys-padding-xxs, var(--cnvs-sys-space-x1, 0.25rem));
+  transition: 100ms border-color;
+}
+
+
+
+.cnvs-labs-selection-group-list.width-equal {
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: 1fr;
+}
+
+
+.cnvs-labs-selection-group-list.width-column {
+  flex-direction: column;
+  flex-wrap: nowrap;
+  width: 100%;
+}
+
+
+.cnvs-labs-selection-group-list.error-error {
+  border-color: var(--cnvs-sys-color-brand-border-critical, oklch(0.6495 0.2369 30.04 / 1));
+}
+
+
+.cnvs-labs-selection-group-list.error-caution {
+  border-color: var(--cnvs-sys-color-brand-border-caution, var(--cnvs-brand-alert-dark, oklch(0.6601 0.1537 60.7 / 1)));
+}
+
+
