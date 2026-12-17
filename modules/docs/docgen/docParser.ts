@@ -1,5 +1,6 @@
 import ts from 'typescript';
 
+import {defaultJSDoc} from './defaultJSDoc';
 import {
   ExportedSymbol,
   FunctionParameter,
@@ -14,6 +15,8 @@ import {
 } from './docTypes';
 import {getExternalSymbol} from './getExternalSymbol';
 import t, {find} from './traverse';
+
+export {defaultJSDoc};
 
 export class DocParser<T extends {kind: string} = any> {
   /** A shared reference to the Typescript type checker */
@@ -1122,12 +1125,6 @@ function _getValueFromNode(parser: DocParser, node: ts.Node): Value {
 function isNodeExported(checker: ts.TypeChecker, node: ts.Node): boolean {
   return (ts.getCombinedModifierFlags(node as ts.Declaration) & ts.ModifierFlags.Export) !== 0;
 }
-
-export const defaultJSDoc: JSDoc = {
-  description: '',
-  tags: {},
-  declarations: [],
-};
 
 export function getFullJsDocComment(checker: ts.TypeChecker, symbol: ts.Symbol) {
   if (symbol.getDocumentationComment === undefined) {
