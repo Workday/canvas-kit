@@ -110,6 +110,38 @@ export default [
     },
   },
   {
+    // Headless code emits no styles. Keep Emotion, the styling package, tokens and the styled
+    // packages out of it. `@workday/canvas-system-icons-web` has no Emotion, so it stays allowed.
+    files: ['modules/headless-react/**/*.{ts,tsx,js,jsx}'],
+    rules: {
+      'no-restricted-imports': [
+        'error',
+        {
+          patterns: [
+            {
+              group: ['@emotion/*'],
+              message: 'canvas-kit-headless-react must not depend on Emotion.',
+            },
+            {
+              group: ['@workday/canvas-kit-styling'],
+              message: 'canvas-kit-headless-react must not depend on canvas-kit-styling.',
+            },
+            {
+              group: ['@workday/canvas-tokens-web'],
+              message:
+                'canvas-kit-headless-react emits no styles, so it must not depend on canvas-tokens-web.',
+            },
+            {
+              group: ['@workday/canvas-kit-react*'],
+              message:
+                'canvas-kit-react is built on canvas-kit-headless-react, so headless must not import it.',
+            },
+          ],
+        },
+      ],
+    },
+  },
+  {
     files: ['**/*.stories.tsx'],
     rules: {
       'react-hooks/rules-of-hooks': 'off',

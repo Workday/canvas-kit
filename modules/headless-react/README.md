@@ -1,0 +1,32 @@
+# Canvas Kit Headless React
+
+Canvas Kit's behavior, accessibility and markup as React components, models and `elemProps` hooks,
+with no styles and no Emotion. Use it with Tailwind, CSS Modules or plain CSS.
+
+`@workday/canvas-kit-react` and `@workday/canvas-kit-preview-react` will build their styled
+components on this package.
+
+> This package is empty for now. Components, models and hooks move in from
+> `@workday/canvas-kit-react` in follow-up changes.
+
+## Installation
+
+```sh
+npm install @workday/canvas-kit-headless-react
+```
+
+`react` and `react-dom` (`>=17.0`) are peer dependencies.
+
+## Keep Canvas Kit packages on the same version
+
+Canvas Kit versions every package together. Styled components and headless components share model
+contexts, so only one copy of this package can be installed. Keep every `@workday/canvas-kit-*`
+package on the same version.
+
+## What this package doesn't include
+
+This package never imports `@emotion/*`, `@workday/canvas-kit-styling`, `@workday/canvas-tokens-web`
+or `@workday/canvas-kit-react`. An ESLint rule enforces this for everything under
+`modules/headless-react`. Headless components emit no styles. Style them with
+[`@workday/canvas-tokens-web`](https://www.npmjs.com/package/@workday/canvas-tokens-web) CSS
+variables or any other approach you like. `@workday/canvas-system-icons-web` is allowed.

@@ -3,7 +3,7 @@
 ## TL;DR
 
 You need to configure **1 workflow** (`publish.yml`) as an npm trusted publisher for **each of the
-14 Canvas Kit packages**.
+15 Canvas Kit packages**.
 
 ## Quick Steps
 
@@ -13,11 +13,11 @@ You need to configure **1 workflow** (`publish.yml`) as an npm trusted publisher
 .github/scripts/list-packages-for-oidc.sh
 ```
 
-This will list all 14 packages with direct links to their npm access pages.
+This will list all 15 packages with direct links to their npm access pages.
 
 ### 2. Configure npm trusted publishers (10-15 minutes)
 
-For **each of the 14 packages**, add **1 trusted publisher**:
+For **each of the 15 packages**, add **1 trusted publisher**:
 
 - Go to: https://www.npmjs.com/package/@workday/PACKAGE-NAME/access
 - Click "Add trusted publisher"
@@ -40,22 +40,23 @@ git push
 
 Watch the "Publish to npm" workflow run and verify packages publish successfully.
 
-## Packages to Configure (14 total)
+## Packages to Configure (15 total)
 
 1. @workday/canvas-kit-codemod
 2. @workday/canvas-kit-css
 3. @workday/canvas-kit-docs
-4. @workday/canvas-kit-labs-css
-5. @workday/canvas-kit-labs-react
-6. @workday/canvas-kit-mcp
-7. @workday/canvas-kit-popup-stack
-8. @workday/canvas-kit-preview-css
-9. @workday/canvas-kit-preview-react
-10. @workday/canvas-kit-react
-11. @workday/canvas-kit-react-fonts
-12. @workday/canvas-kit-styling
-13. @workday/canvas-kit-styling-transform
-14. @workday/canvas-tokens-web
+4. @workday/canvas-kit-headless-react
+5. @workday/canvas-kit-labs-css
+6. @workday/canvas-kit-labs-react
+7. @workday/canvas-kit-mcp
+8. @workday/canvas-kit-popup-stack
+9. @workday/canvas-kit-preview-css
+10. @workday/canvas-kit-preview-react
+11. @workday/canvas-kit-react
+12. @workday/canvas-kit-react-fonts
+13. @workday/canvas-kit-styling
+14. @workday/canvas-kit-styling-transform
+15. @workday/canvas-tokens-web
 
 ## What Changed?
 

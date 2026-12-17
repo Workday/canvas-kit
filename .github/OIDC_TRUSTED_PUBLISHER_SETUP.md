@@ -268,6 +268,7 @@ All packages in the `modules/` directory need this configuration:
 - @workday/canvas-kit-codemod
 - @workday/canvas-kit-css
 - @workday/canvas-kit-docs
+- @workday/canvas-kit-headless-react
 - @workday/canvas-kit-labs-css
 - @workday/canvas-kit-labs-react
 - @workday/canvas-kit-mcp

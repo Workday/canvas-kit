@@ -42,8 +42,33 @@ may not be subject to the same rigor in communcation and migration strategies re
 changes in [Preview](#preview) and [Main](#main).
 `import { opacity } from "@workday/canvas-tokens-web/dist/es6/system"`
 
+### Headless
+
+Our Headless package at `@workday/canvas-kit-headless-react` contains the behavior, accessibility
+and markup of Canvas Kit components (models, `elemProps` hooks and components) with no styles and no
+Emotion. Use it with Tailwind, CSS Modules or plain CSS. [Main](#main) and [Preview](#preview) will
+build their styled components on it.
+
+Headless is not a maturity tier like [Preview](#preview) or [Labs](#labs). It holds one version of
+each component, the one that advances, and its breaking changes only happen during major version
+updates. The package never depends on `@emotion/*`, `@workday/canvas-kit-styling`,
+`@workday/canvas-tokens-web` or `@workday/canvas-kit-react`. Style headless components with
+`@workday/canvas-tokens-web` CSS variables or any other approach you like.
+
+---
+
 ### Styling
 
 This package contains everything needed to create CSS styling. This styling package contains a
 runtime for development and a static parsing process for build time. For more information, visit
 https://workday.github.io/canvas-kit/?path=/docs/styling-guides-why-canvas-styling--docs
+
+---
+
+### Keep versions in sync
+
+Canvas Kit uses fixed versioning: every `@workday/canvas-kit-*` package gets the same version on
+every release. Install the same version of every Canvas Kit package your app uses, including
+`@workday/canvas-kit-headless-react`. Styled and headless components share model contexts, so your
+app needs a single installed copy of each package. Packages depend on each other with `^` ranges, so
+package managers can dedupe packages that are on the same version.
