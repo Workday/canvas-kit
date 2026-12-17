@@ -7,6 +7,9 @@ import {Svg, SvgProps, resolveSize, svgStencil} from './Svg';
 
 type ExpressiveSize = 'xs' | 'sm' | 'md' | 'lg' | 'xl';
 
+/**
+ * @deprecated ⚠️ `ExpressiveIconProps` has been deprecated as of v16.3.0 and will be removed in the next major version.
+ */
 export interface ExpressiveIconProps extends Omit<SvgProps, 'src' | 'type'> {
   /**
    * The accent color of the ExpressiveIcon.
@@ -33,6 +36,9 @@ export interface ExpressiveIconProps extends Omit<SvgProps, 'src' | 'type'> {
   size?: ExpressiveSize | string | number;
 }
 
+/**
+ * @deprecated ⚠️ `expressiveIconStencil` has been deprecated as of v16.3.0 and will be removed in the next major version.
+ */
 export const expressiveIconStencil = createStencil({
   extends: svgStencil,
   vars: {
@@ -70,6 +76,9 @@ export const expressiveIconStencil = createStencil({
   }),
 });
 
+/**
+ * @deprecated ⚠️ `ExpressiveIcon` has been deprecated as of v16.3.0 and will be removed in the next major version.
+ */
 export const ExpressiveIcon = createComponent('span')({
   displayName: 'ExpressiveIcon',
   Component: ({accent, color, icon, size, ...elemProps}: ExpressiveIconProps, ref, Element) => {
