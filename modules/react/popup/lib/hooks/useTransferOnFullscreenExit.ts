@@ -1,10 +1,9 @@
 import React from 'react';
 import screenfull from 'screenfull';
 
+import {usePopupModel} from '@workday/canvas-kit-headless-react/popup';
 import {PopupStack} from '@workday/canvas-kit-popup-stack';
 import {createElemPropsHook} from '@workday/canvas-kit-react/common';
-
-import {usePopupModel} from './usePopupModel';
 
 /**
  * Makes the popup transfer to fullscreen when fullscreen is exited. Without this hook, the popup

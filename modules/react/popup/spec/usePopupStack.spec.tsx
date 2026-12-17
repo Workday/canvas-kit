@@ -2,9 +2,8 @@ import {renderHook, waitFor} from '@testing-library/react';
 import React from 'react';
 
 import {CanvasProvider, sanaCanvasProviderTheme} from '@workday/canvas-kit-react/common';
+import {usePopupStack} from '@workday/canvas-kit-react/popup';
 import {base} from '@workday/canvas-tokens-web';
-
-import {usePopupStack} from '../lib/hooks/usePopupStack';
 
 describe('usePopupStack', () => {
   afterEach(() => {

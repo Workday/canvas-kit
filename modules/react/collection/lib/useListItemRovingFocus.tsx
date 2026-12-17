@@ -1,11 +1,14 @@
 import React from 'react';
 
+import {
+  getCursor,
+  isCursor,
+  keyboardEventToCursorEvents,
+  useListModel,
+} from '@workday/canvas-kit-headless-react/collection';
 import {createElemPropsHook, slugify} from '@workday/canvas-kit-react/common';
 
 import {focusOnCurrentCursor} from './focusOnCurrentCursor';
-import {keyboardEventToCursorEvents} from './keyUtils';
-import {getCursor, isCursor} from './useCursorListModel';
-import {useListModel} from './useListModel';
 
 /**
  * This elemProps hook is used for cursor navigation by using [Roving

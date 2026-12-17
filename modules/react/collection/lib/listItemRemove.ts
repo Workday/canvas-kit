@@ -1,5 +1,4 @@
-import {isCursor} from './useCursorListModel';
-import {useSelectionListModel} from './useSelectionListModel';
+import {isCursor, useSelectionListModel} from '@workday/canvas-kit-headless-react/collection';
 
 export const listItemRemove = (
   id: string,

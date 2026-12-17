@@ -146,6 +146,36 @@ function createMeta(canvasKitVersion: string, sources: CatalogMeta['sources']): 
   };
 }
 
+/**
+ * Resolves the target of an `export * from` to a path. Relative targets resolve from the exporting
+ * file. Targets in a Canvas Kit package, like `@workday/canvas-kit-headless-react/collection`,
+ * resolve to that package's source in this repo.
+ */
+function resolveExportTarget(filePath: string, target: string): string {
+  const packageName = Object.keys(CANVAS_KIT_PACKAGE_MAP).find(name =>
+    target.startsWith(`${name}/`)
+  );
+
+  return packageName
+    ? path.join(
+        REPO_ROOT,
+        CANVAS_KIT_PACKAGE_MAP[packageName],
+        target.slice(packageName.length + 1)
+      )
+    : path.resolve(path.dirname(filePath), target);
+}
+
+/** The headless package's source for `subpath`, when the styled package's index re-exports it. */
+function headlessSourceDirectories(indexPath: string, subpath: string): string[] {
+  const reexportsHeadless = fs
+    .readFileSync(indexPath, 'utf8')
+    .includes(`canvas-kit-headless-react/${subpath}'`);
+
+  return reexportsHeadless
+    ? [path.join(REPO_ROOT, CANVAS_KIT_PACKAGE_MAP['@workday/canvas-kit-headless-react'], subpath)]
+    : [];
+}
+
 function parseNamedExports(filePath: string, visited = new Set<string>()): string[] {
   if (!fs.existsSync(filePath) || visited.has(filePath)) {
     return [];
@@ -184,7 +214,7 @@ function parseNamedExports(filePath: string, visited = new Set<string>()): strin
 
   for (const match of content.matchAll(/export\s+\*\s+from\s+['"](.+?)['"]/g)) {
     const target = match[1];
-    const resolved = path.resolve(path.dirname(filePath), target);
+    const resolved = resolveExportTarget(filePath, target);
     const candidates = [
       resolved,
       `${resolved}.ts`,
@@ -246,14 +276,14 @@ function replacementPackageFromMessage(message: string): string | undefined {
   return undefined;
 }
 
-function collectDeprecations(componentDirectory: string): {
+function collectDeprecations(componentDirectories: string[]): {
   exports: ComponentCatalogEntry['deprecatedExports'];
   props: ComponentCatalogEntry['deprecatedProps'];
 } {
   const deprecatedExports = new Map<string, ComponentCatalogEntry['deprecatedExports'][number]>();
   const deprecatedProps = new Map<string, ComponentCatalogEntry['deprecatedProps'][number]>();
 
-  for (const filePath of listTypeScriptFiles(componentDirectory)) {
+  for (const filePath of componentDirectories.flatMap(listTypeScriptFiles)) {
     const source = fs.readFileSync(filePath, 'utf8');
     const relativeSource = path.relative(REPO_ROOT, filePath);
     const deprecatedExportPattern =
@@ -444,7 +474,10 @@ function generateComponentCatalog(canvasKitVersion: string): ComponentCatalog {
       const subpath = entry.name;
       const canonicalImport = `${componentPackage.packageName}/${subpath}`;
       const exports = parseNamedExports(indexPath);
-      const deprecations = collectDeprecations(path.join(moduleRoot, entry.name));
+      const deprecations = collectDeprecations([
+        path.join(moduleRoot, entry.name),
+        ...headlessSourceDirectories(indexPath, subpath),
+      ]);
       const componentName = titleCaseName(subpath);
       const primaryExportDeprecated = deprecations.exports.some(
         deprecatedExport => deprecatedExport.name.toLowerCase() === componentName.toLowerCase()

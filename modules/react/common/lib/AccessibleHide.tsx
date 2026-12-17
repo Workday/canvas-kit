@@ -1,6 +1,5 @@
+import {createComponent} from '@workday/canvas-kit-headless-react/common';
 import {CSProps, createStyles, handleCsProp} from '@workday/canvas-kit-styling';
-
-import {createComponent} from './utils/components';
 
 /**
  * A utility to visually hide content, while still making accessible to screen readers

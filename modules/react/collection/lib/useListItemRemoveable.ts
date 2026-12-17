@@ -1,9 +1,12 @@
 import React from 'react';
 
+import {
+  getCursor,
+  isCursor,
+  keyboardEventToCursorEvents,
+  useCursorListModel,
+} from '@workday/canvas-kit-headless-react/collection';
 import {createElemPropsHook, slugify} from '@workday/canvas-kit-react/common';
-
-import {keyboardEventToCursorEvents} from './keyUtils';
-import {getCursor, isCursor, useCursorListModel} from './useCursorListModel';
 
 // retry a function each frame so we don't rely on the timing mechanism of React's render cycle.
 const retryEachFrame = (cb: () => boolean, iterations: number) => {

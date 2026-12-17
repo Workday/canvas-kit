@@ -1,9 +1,10 @@
 import React from 'react';
 
+import {
+  keyboardEventToCursorEvents,
+  useCursorListModel,
+} from '@workday/canvas-kit-headless-react/collection';
 import {createElemPropsHook} from '@workday/canvas-kit-react/common';
-
-import {keyboardEventToCursorEvents} from './keyUtils';
-import {useCursorListModel} from './useCursorListModel';
 
 /**
  * This elemProps hook is used to attach keyboard events to handle keyboard navigation

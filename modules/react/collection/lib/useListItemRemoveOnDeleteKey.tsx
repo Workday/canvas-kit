@@ -1,10 +1,10 @@
 import React from 'react';
 
+import {useSelectionListModel} from '@workday/canvas-kit-headless-react/collection';
 import {createElemPropsHook} from '@workday/canvas-kit-react/common';
 
 import {focusOnCurrentCursor} from './focusOnCurrentCursor';
 import {listItemRemove} from './listItemRemove';
-import {useSelectionListModel} from './useSelectionListModel';
 
 /**
  * This elemProps hook is used when a menu item is expected to be removed. It will advance the cursor to

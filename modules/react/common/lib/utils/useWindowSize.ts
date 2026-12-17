@@ -1,6 +1,6 @@
 import React from 'react';
 
-import {useMount} from './useMount';
+import {useMount} from '@workday/canvas-kit-headless-react/common';
 
 const getFromWindow = <T extends any>(property: string, defaultValue: T): T => {
   if (typeof window !== undefined) {

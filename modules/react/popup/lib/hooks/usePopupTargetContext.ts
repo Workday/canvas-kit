@@ -1,6 +1,5 @@
+import {usePopupModel} from '@workday/canvas-kit-headless-react/popup';
 import {createElemPropsHook, useForkRef} from '@workday/canvas-kit-react/common';
-
-import {usePopupModel} from './usePopupModel';
 
 /**
  * Adds the necessary props to a `Target` component. Used by the Popup.Target subcomponent.

@@ -1,6 +1,5 @@
+import {isCursor, useCursorListModel} from '@workday/canvas-kit-headless-react/collection';
 import {createElemPropsHook} from '@workday/canvas-kit-react/common';
-
-import {isCursor, useCursorListModel} from './useCursorListModel';
 
 /**
  * This elemProps hook is used for cursor navigation by using [Active

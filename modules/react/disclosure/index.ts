@@ -1,1 +1,1 @@
-export * from './lib/useDisclosureModel';
+export * from '@workday/canvas-kit-headless-react/disclosure';

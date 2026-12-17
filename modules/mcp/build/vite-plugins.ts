@@ -6,6 +6,7 @@ export const CANVAS_KIT_PACKAGE_MAP: Record<string, string> = {
   '@workday/canvas-kit-react': 'modules/react',
   '@workday/canvas-kit-preview-react': 'modules/preview-react',
   '@workday/canvas-kit-labs-react': 'modules/labs-react',
+  '@workday/canvas-kit-headless-react': 'modules/headless-react',
   '@workday/canvas-kit-styling': 'modules/styling',
   '@workday/canvas-kit-styling-transform': 'modules/styling-transform',
   '@workday/canvas-kit-popup-stack': 'modules/popup-stack',

@@ -1,22 +1,24 @@
-export * from './useAlwaysCloseOnOutsideClick';
+export {
+  useAlwaysCloseOnOutsideClick,
+  useCloseOnEscape,
+  useFocusRedirect,
+  usePopupModel,
+  usePopupPopper,
+  usePopupStack,
+  usePopupTarget,
+  useReturnFocus,
+} from '@workday/canvas-kit-headless-react/popup';
 export * from './useAssistiveHideSiblings';
 export * from './useBringToTopOnClick';
-export * from './useCloseOnEscape';
 export * from './useCloseOnFullscreenExit';
 export * from './useCloseOnOutsideClick';
 export * from './useCloseOnTargetHidden';
 export * from './useDisableBodyScroll';
-export * from './useFocusRedirect';
 export * from './useFocusTrap';
 export * from './useInitialFocus';
 export * from './usePopupCard';
 export * from './usePopupCloseButton';
 export * from './usePopupHeading';
-export * from './usePopupModel';
-export * from './usePopupPopper';
-export * from './usePopupStack';
-export * from './usePopupTarget';
 export * from './usePopupTargetContext';
-export * from './useReturnFocus';
 export * from './useTransferOnFullscreenEnter';
 export * from './useTransferOnFullscreenExit';

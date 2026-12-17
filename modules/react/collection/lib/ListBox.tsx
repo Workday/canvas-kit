@@ -1,16 +1,17 @@
 import React from 'react';
 
 import {
+  useListItemRegister,
+  useListModel,
+  useListRenderItems,
+} from '@workday/canvas-kit-headless-react/collection';
+import {
   createContainer,
   createElemPropsHook,
   createSubcomponent,
 } from '@workday/canvas-kit-react/common';
 import {FlexProps, mergeStyles} from '@workday/canvas-kit-react/layout';
 import {createStencil, handleCsProp} from '@workday/canvas-kit-styling';
-
-import {useListItemRegister} from './useListItemRegister';
-import {useListModel} from './useListModel';
-import {useListRenderItems} from './useListRenderItem';
 
 export interface ListBoxProps<T = any> extends Omit<FlexProps, 'children'> {
   children?: React.ReactNode | ((item: T, index: number) => React.ReactNode);

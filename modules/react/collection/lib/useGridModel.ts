@@ -1,7 +1,5 @@
+import {navigationManager, useListModel} from '@workday/canvas-kit-headless-react/collection';
 import {createModelHook} from '@workday/canvas-kit-react/common';
-
-import {navigationManager} from './useCursorListModel';
-import {useListModel} from './useListModel';
 
 const {columnCount, orientation, ...defaultConfig} = useListModel.defaultConfig;
 

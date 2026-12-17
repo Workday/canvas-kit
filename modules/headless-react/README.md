@@ -6,8 +6,9 @@ with no styles and no Emotion. Use it with Tailwind, CSS Modules or plain CSS.
 `@workday/canvas-kit-react` and `@workday/canvas-kit-preview-react` will build their styled
 components on this package.
 
-> This package is empty for now. Components, models and hooks move in from
-> `@workday/canvas-kit-react` in follow-up changes.
+> This package is a work in progress. The shared behavior (component and model factories, the
+> collection and popup basics, `AccessibleHide`) has moved in from `@workday/canvas-kit-react`.
+> Components follow in later changes.
 
 ## Installation
 

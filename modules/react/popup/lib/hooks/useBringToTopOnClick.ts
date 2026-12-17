@@ -1,9 +1,8 @@
 import React from 'react';
 
+import {usePopupModel} from '@workday/canvas-kit-headless-react/popup';
 import {PopupStack} from '@workday/canvas-kit-popup-stack';
 import {createElemPropsHook} from '@workday/canvas-kit-react/common';
-
-import {usePopupModel} from './usePopupModel';
 
 /**
  * This hook will bring an element to the top of the stack when any element inside the provided

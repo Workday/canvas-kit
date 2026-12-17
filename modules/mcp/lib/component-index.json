@@ -1,31 +1,72 @@
 {
   "meta": {
-    "generatedAt": "2026-08-24T23:06:08.109Z",
-    "canvasKitVersion": "16.0.8",
+    "generatedAt": "2026-12-17T07:02:00.074Z",
+    "canvasKitVersion": "16.2.30",
     "releaseChannel": "prerelease/major",
     "storybookUrl": "https://5d854c26ba934e0020f5e98a-edwwbsoyhb.chromatic.com/",
     "sources": [
       {
         "package": "@workday/canvas-kit-react",
-        "version": "16.0.8",
+        "version": "16.2.30",
         "channel": "production",
         "path": "modules/react"
       },
       {
         "package": "@workday/canvas-kit-preview-react",
-        "version": "16.0.8",
+        "version": "16.2.30",
         "channel": "production",
         "path": "modules/preview-react"
       },
       {
         "package": "@workday/canvas-kit-labs-react",
-        "version": "16.0.8",
-        "channel": "vision",
+        "version": "16.2.30",
+        "channel": "production",
         "path": "modules/labs-react"
       }
     ]
   },
   "components": [
+    {
+      "name": "Accessory",
+      "slug": "accessory",
+      "packageName": "@workday/canvas-kit-labs-react",
+      "subpath": "accessory",
+      "canonicalImport": "@workday/canvas-kit-labs-react/accessory",
+      "status": "labs",
+      "exports": [
+        "Accessory",
+        "AccessoryCalendar",
+        "AccessoryCalendarProps",
+        "AccessoryFavicon",
+        "AccessoryFaviconProps",
+        "AccessoryFile",
+        "AccessoryFileProps",
+        "AccessoryFileType",
+        "AccessoryIcon",
+        "AccessoryIconProps",
+        "AccessoryIconVariant",
+        "AccessoryMedia",
+        "AccessoryMediaProps",
+        "AccessoryProps",
+        "AccessorySize",
+        "accessoryCalendarStencil",
+        "accessoryFaviconStencil",
+        "accessoryFileStencil",
+        "accessoryIconStencil",
+        "accessoryMediaStencil",
+        "accessoryStencil"
+      ],
+      "deprecated": false,
+      "recommended": true,
+      "deprecatedExports": [],
+      "deprecatedProps": [],
+      "aliases": [
+        "accessory",
+        "accessory",
+        "accessory"
+      ],
+      "storySlug": "accessory"
+    },
     {
       "name": "ActionBar",
       "slug": "action-bar",
@@ -113,7 +154,7 @@
       "status": "production",
       "exports": [
         "CountBadge",
-        "type CountBadgeProps"
+        "CountBadgeProps"
       ],
       "deprecated": false,
       "recommended": true,
@@ -283,7 +324,7 @@
       "status": "production",
       "exports": [
         "Checkbox",
-        "type CheckboxProps"
+        "CheckboxProps"
       ],
       "deprecated": false,
       "recommended": true,
@@ -305,12 +346,20 @@
       "exports": [
         "AsyncCollectionConfig",
         "CollectionLoader",
+        "Item",
         "ListBox",
+        "ListBoxProps",
         "ListItemProps",
         "ListProps",
         "ListRenderItemContext",
         "LoadParams",
         "LoadReturn",
+        "NavigationManager",
+        "NavigationRequestor",
+        "Orientation",
+        "SelectedIds",
+        "Selection",
+        "SelectionManager",
         "defaultGetId",
         "focusOnCurrentCursor",
         "getCursor",
@@ -321,19 +370,14 @@
         "isElementDisabled",
         "isSelected",
         "keyboardEventToCursorEvents",
+        "listBoxContainerPartSelector",
         "listBoxContainerStencil",
         "listItemRemove",
         "multiSelectionManager",
         "navigationManager",
+        "orientationKeyMap",
         "singleSelectionManager",
-        "type Item",
-        "type ListBoxProps",
-        "type NavigationManager",
-        "type NavigationRequestor",
-        "type Orientation",
-        "type SelectedIds",
-        "type Selection",
-        "type SelectionManager",
+        "useCursorListModel",
         "useGridModel",
         "useListActiveDescendant",
         "useListItemActiveDescendant",
@@ -351,6 +395,7 @@
         "useOverflowListMeasure",
         "useOverflowListModel",
         "useOverflowListTarget",
+        "useSelectionListModel",
         "wrappingNavigationManager"
       ],
       "deprecated": false,
@@ -360,12 +405,12 @@
         {
           "name": "containerWidth",
           "message": "Use `containerSize` instead",
-          "source": "modules/react/collection/lib/useOverflowListModel.tsx"
+          "source": "modules/headless-react/collection/lib/useOverflowListModel.tsx"
         },
         {
           "name": "itemWidthCache",
           "message": "Allows us to prioritize showing the selected item */ let selectedKey: undefined | string; /** Tally of combined item widths. We'll add items that fit until the container is full */ let itemSize = 0; /** Tally ids that won't fit inside the container. These will be used by components to hide elements that won't fit in the container */ const hiddenIds: string[] = []; /** Track if gap should be calculated since gap doesn't apply to the width of the first item, only consecutive items */ let shouldAddGap = false; if (selectedIds !== 'all' && selectedIds.length) { const candidate = selectedIds[0]; const fallbackId = items?.[0]?.id; // Only pin own cached sizes so unmeasured ids and inherited names cannot yield NaN. if (Object.prototype.hasOwnProperty.call(itemSizeCache, candidate)) { selectedKey = candidate; } else if ( fallbackId !== undefined && Object.prototype.hasOwnProperty.call(itemSizeCache, fallbackId) ) { selectedKey = fallbackId; } } if ( Object.keys(itemSizeCache).reduce( (sum, key, index) => sum + itemSizeCache[key] + (index > 0 ? containerGap : 0), 0 ) <= containerSize ) { // All items fit, return empty array return []; } else if (selectedKey) { if (itemSizeCache[selectedKey] + overflowTargetSize > containerSize) { // If the selected item doesn't fit, only show overflow (all items hidden) return Object.keys(itemSizeCache); } else { // at least the selected item and overflow target fit. Update our itemWidth with the sum itemSize += itemSizeCache[selectedKey] + overflowTargetSize; shouldAddGap = true; } } else { itemSize += overflowTargetSize; } for (const key in itemSizeCache) { if (key !== selectedKey) { itemSize += itemSizeCache[key] + (shouldAddGap ? containerGap : 0); shouldAddGap = true; if (itemSize > containerSize) { hiddenIds.push(key); } } } return hiddenIds; } export const useOverflowListModel = createModelHook({ defaultConfig: { ...useSelectionListModel.defaultConfig, initialHiddenIds: [] as string[], containerWidth: 0, /** Determines if overflow should actually occur. For example, touch devices are better at side-scrolling than mouse devices. In these cases, it makes sense to disable overflowing. @default true / shouldCalculateOverflow: true, }, requiredConfig: useSelectionListModel.requiredConfig, contextOverride: useSelectionListModel.Context, })(config => { const shouldCalculateOverflow = config.shouldCalculateOverflow === undefined ? true : config.shouldCalculateOverflow; const [hiddenIds, setHiddenIds] = React.useState(config.initialHiddenIds); const [itemSizeCache, setItemSizeCache] = React.useState<Record<string, number>>({}); const [containerSize, setContainerSize] = React.useState(0); const [containerGap, setContainerGap] = React.useState(0); const containerSizeRef = React.useRef(0); const itemSizeCacheRef = React.useRef(itemSizeCache); const [overflowTargetWidth, setOverflowTargetWidth] = React.useState(0); const overflowTargetSizeRef = React.useRef(0); const internalHiddenIds = shouldCalculateOverflow ? hiddenIds : []; // Cursors skip over disabled ids, but know nothing of hidden ids. We'll go ahead and disable // hidden ids as well const nonInteractiveIds = (config.nonInteractiveIds || []).concat(internalHiddenIds); const model = useSelectionListModel({ ...config, nonInteractiveIds, }); const state = { ...model.state, hiddenIds: internalHiddenIds, itemSizeCache, /** @deprecated Use `itemSizeCache` instead",
-          "source": "modules/react/collection/lib/useOverflowListModel.tsx"
+          "source": "modules/headless-react/collection/lib/useOverflowListModel.tsx"
         }
       ],
       "aliases": [
@@ -407,7 +452,7 @@
       "status": "preview",
       "exports": [
         "ColorPicker",
-        "type ColorPickerProps"
+        "ColorPickerProps"
       ],
       "deprecated": false,
       "recommended": false,
@@ -623,6 +668,7 @@
         "GraphicProps",
         "GraphicStyles",
         "Svg",
+        "SvgProps",
         "SystemIcon",
         "SystemIconCircle",
         "SystemIconCircleProps",
@@ -639,8 +685,7 @@
         "graphicStyles",
         "svgStencil",
         "systemIconCircleStencil",
-        "systemIconStencil",
-        "type SvgProps"
+        "systemIconStencil"
       ],
       "deprecated": false,
       "recommended": true,
@@ -818,12 +863,15 @@
       "canonicalImport": "@workday/canvas-kit-react/layout",
       "status": "production",
       "exports": [
+        "AllStyleProps",
         "BackgroundStyleProps",
         "BorderStyleProps",
         "Box",
         "BoxProps",
         "CanvasSystemPropValues",
         "ColorStyleProps",
+        "CommonStyleProps",
+        "DepthStyleProps",
         "Flex",
         "FlexItemStyleProps",
         "FlexProps",
@@ -836,6 +884,7 @@
         "LayoutStyleProps",
         "OtherStyleProps",
         "PositionStyleProps",
+        "SpaceStyleProps",
         "SystemPropNames",
         "SystemPropValues",
         "TextStyleProps",
@@ -874,12 +923,7 @@
         "spaceStyleFnConfigs",
         "text",
         "textStyleFnConfigs",
-        "textStyleFns",
-        "type AllStyleProps",
-        "type CommonStyleProps",
-        "type DepthStyleProps",
-        "type GridItemStyleProps",
-        "type SpaceStyleProps"
+        "textStyleFns"
       ],
       "deprecated": true,
       "recommended": false,
@@ -2200,6 +2244,7 @@
         "menuDividerStencil",
         "menuItemStencil",
         "menuListStencil",
+        "menuPopperOffset",
         "useMenuCard",
         "useMenuItem",
         "useMenuItemArrowReturn",
@@ -2550,22 +2595,26 @@
     },
     {
       "name": "SelectionGroup",
+      "slug": "selection-group",
       "packageName": "@workday/canvas-kit-labs-react",
       "subpath": "selection-group",
       "canonicalImport": "@workday/canvas-kit-labs-react/selection-group",
       "status": "labs",
       "exports": [
         "SelectionGroup",
+        "SelectionGroupError",
+        "SelectionGroupIcon",
+        "SelectionGroupIconProps",
         "SelectionGroupItem",
+        "SelectionGroupItemProps",
         "SelectionGroupList",
+        "SelectionGroupListProps",
+        "SelectionGroupMode",
+        "SelectionGroupProps",
+        "SelectionGroupWidth",
+        "selectionGroupIconStencil",
         "selectionGroupItemStencil",
         "selectionGroupListStencil",
-        "type SelectionGroupError",
-        "type SelectionGroupItemProps",
-        "type SelectionGroupListProps",
-        "type SelectionGroupMode",
-        "type SelectionGroupProps",
-        "type SelectionGroupWidth",
         "useSelectionGroupItem",
         "useSelectionGroupModel"
       ],
@@ -2575,8 +2624,10 @@
       "deprecatedProps": [],
       "aliases": [
         "selection-group",
+        "selection-group",
         "selection-group"
-      ]
+      ],
+      "storySlug": "selection-group"
     },
     {
       "name": "SidePanel",
@@ -3002,6 +3053,7 @@
       "exports": [
         "OverflowButtonProps",
         "StyledTabItem",
+        "TABS_OVERFLOW_BUTTON_ID",
         "TabListProps",
         "TabPanelProps",
         "Tabs",
@@ -3017,6 +3069,8 @@
         "useTabOverflowScroll",
         "useTabsItem",
         "useTabsList",
+        "useTabsListRenderItems",
+        "useTabsListResetCursorOnBlur",
         "useTabsMenuPopper",
         "useTabsModel",
         "useTabsOverflowButton",
@@ -3049,6 +3103,7 @@
       "exports": [
         "OverflowButtonProps",
         "StyledTabItem",
+        "TABS_OVERFLOW_BUTTON_ID",
         "TabListProps",
         "TabPanelProps",
         "Tabs",
@@ -3060,8 +3115,10 @@
         "TabsProps",
         "tabsListStencil",
         "useTabOverflowScroll",
+        "useTabsCollectionRenderItems",
         "useTabsItem",
         "useTabsList",
+        "useTabsListResetCursorOnBlur",
         "useTabsModel",
         "useTabsOverflowButton",
         "useTabsPanel"

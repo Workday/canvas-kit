@@ -1,6 +1,5 @@
+import {useCursorListModel} from '@workday/canvas-kit-headless-react/collection';
 import {slugify} from '@workday/canvas-kit-styling';
-
-import {useCursorListModel} from './useCursorListModel';
 
 // retry a function each frame so we don't rely on the timing mechanism of React's render cycle.
 const retryEachFrame = (cb: () => boolean, iterations: number, reject?: (reason?: any) => void) => {

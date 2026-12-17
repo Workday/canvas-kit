@@ -1,6 +1,5 @@
+import {usePopupModel} from '@workday/canvas-kit-headless-react/popup';
 import {createElemPropsHook} from '@workday/canvas-kit-react/common';
-
-import {usePopupModel} from './usePopupModel';
 
 /**
  * Adds the necessary props to a close button component. Used by the

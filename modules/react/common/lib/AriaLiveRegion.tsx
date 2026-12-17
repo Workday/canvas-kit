@@ -1,6 +1,5 @@
+import {createComponent} from '@workday/canvas-kit-headless-react/common';
 import {CSProps, handleCsProp} from '@workday/canvas-kit-styling';
-
-import {createComponent} from './utils/components';
 
 export interface AriaLiveRegionProps extends CSProps {
   /**

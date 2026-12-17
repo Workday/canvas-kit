@@ -1,10 +1,11 @@
 import React from 'react';
 
+import {
+  isCursor,
+  orientationKeyMap,
+  useListModel,
+} from '@workday/canvas-kit-headless-react/collection';
 import {createElemPropsHook, useMountLayout} from '@workday/canvas-kit-react/common';
-
-import {orientationKeyMap} from './keyUtils';
-import {isCursor} from './useCursorListModel';
-import {useListModel} from './useListModel';
 
 /**
  * This elemProps hook resets the cursor when the list looses focus. By default,

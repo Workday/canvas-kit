@@ -1,8 +1,7 @@
 import React from 'react';
 
+import {useListModel} from '@workday/canvas-kit-headless-react/collection';
 import {Model} from '@workday/canvas-kit-react/common';
-
-import {useListModel} from './useListModel';
 
 export interface LoadReturn<T> {
   items: T[];

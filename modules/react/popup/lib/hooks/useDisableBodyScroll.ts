@@ -1,9 +1,8 @@
 import React from 'react';
 
+import {usePopupModel} from '@workday/canvas-kit-headless-react/popup';
 import {createElemPropsHook} from '@workday/canvas-kit-react/common';
 import {createStyles} from '@workday/canvas-kit-styling';
-
-import {usePopupModel} from './usePopupModel';
 
 const disableBodyScrollStyles = createStyles({
   overflow: 'hidden !important',

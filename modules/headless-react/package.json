@@ -41,6 +41,12 @@
     "unstyled",
     "workday"
   ],
+  "dependencies": {
+    "@popperjs/core": "^2.5.4",
+    "@tanstack/react-virtual": "^3.13.9",
+    "@workday/canvas-kit-popup-stack": "^16.2.30",
+    "use-resize-observer": "^9.1.0"
+  },
   "peerDependencies": {
     "react": ">=17.0",
     "react-dom": ">=17.0"
