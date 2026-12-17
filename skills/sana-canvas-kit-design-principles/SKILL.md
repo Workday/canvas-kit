@@ -61,7 +61,7 @@ a section on the same page. Don't use a Button styled as a link for navigation.
 | 2–7 options, select exactly one     | `Radio` group                          |
 | 8+ options, select one              | `Select`                              |
 | 8+ options, select multiple         | `MultiSelect` (Preview)               |
-| Large/unknown option count          | `Combobox` with filtering, or `MultiSelect` + `MultiSelect.SearchInput` (Preview) for multi-select |
+| Large/unknown option count          | `Combobox` with filtering, or `MultiSelect` + `MultiSelect.SearchInput` (Preview) with a filtering loader or consumer-filtered items |
 
 The original design guidance recommends "Prompt" for large or unknown option lists. Prompt is a
 Workday product pattern, not a Canvas Kit component — in Canvas Kit, use `Combobox`
@@ -89,8 +89,9 @@ doesn't.
 states), use it instead of a custom implementation — accessibility behavior is already built in.
 
 **Icon-only variants need an accessible name.** Any icon-only `PrimaryButton`/`SecondaryButton`/
-`TertiaryButton` (`icon` prop, no children) must have an accessible name — prefer a Canvas
-`Tooltip`, which sets it automatically, over a bare `aria-label`.
+`TertiaryButton` (`icon` prop, no children) must have an accessible name. Use a Canvas `Tooltip`
+with its default `type="label"` to name it and show the label on focus or hover. If the tooltip
+instead provides a description, use `aria-labelledby` for the control's name.
 
 ## Quick decision guide
 

@@ -134,8 +134,13 @@ node <path-to-this-skill>/scripts/check-deprecated-usage.mjs <file-or-dir> [more
 If you can't run the script:
 
 ```bash
-rg -n "@workday/canvas-kit-react/tokens|from ['\"]@workday/canvas-kit-(react|preview-react|labs-react)['\"]|\b(AccentIcon|AppletIcon|LabelText|mergeStyles|boxStyleFn|useTheme)\b|system\.space\.|<(Box|Flex|Grid)\b[^>]*\b(padding|margin|gap|depth|backgroundColor)=" <paths>
+rg -n "@workday/canvas-kit-react/tokens|from ['\"]@workday/canvas-kit-(react|preview-react|labs-react)['\"]|\b(AccentIcon|AppletIcon|LabelText|mergeStyles|boxStyleFn|useTheme)\b|system\.space\." <paths>
+rg -n '<(Box|Flex|Grid|Stack|HStack|VStack)\b' <paths>
+rg -nU '<(Box|Flex|Grid|Text)\b[^<>]*?\s(padding|margin|gap|depth|backgroundColor)\s*=' <paths>
 ```
+
+Check layout primitives and style props separately: a `Flex` imported from the public `layout`
+subpath can still be a layout finding even with no style props.
 
 ## Red flags
 

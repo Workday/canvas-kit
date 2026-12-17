@@ -43,15 +43,16 @@ and which sub-skill covers the fix.
 
 ### Version context
 
-**With the Canvas Kit MCP:** call `get-canvas-project-context` (installed Canvas packages, MCP index
-version, and version drift). **Without it:** run `/sana-canvas-kit-version`.
+**With the Canvas Kit MCP:** call `get-canvas-project-context` with `projectPath` set to the
+consumer project root (the same `projectPath` used for file validation). It reports installed
+Canvas packages, MCP index version, and version drift. **Without it:** run `/sana-canvas-kit-version`.
 
 ### Determine scope
 
-Build `$FILES` — the changed source files against the merge base, plus uncommitted changes — with
+Build the `FILES` Bash array — changed source files against the merge base, plus uncommitted changes — with
 the [scope script](references.md#scope-script). Scope every grep below to this file list, not the
 whole repo — a repo-wide sweep surfaces pre-existing debt that isn't this change's responsibility
-(mention it separately if asked). If `$FILES` is empty, stop: `rg` with no path arguments searches
+(mention it separately if asked). If `FILES` is empty, stop: `rg` with no path arguments searches
 the whole working directory.
 
 ### MCP validation (when connected)
@@ -78,7 +79,7 @@ Send any token keys you're unsure about to `validate-canvas-tokens`. **Still run
 
 ### Grep checklist
 
-Run each against the changed-file list (`rg -n '<pattern>' -- $FILES`); all of them as one block:
+Run each against the changed-file list (`rg -n '<pattern>' -- "${FILES[@]}"`); all of them as one block:
 [grep checklist commands](references.md#grep-checklist-commands). All patterns work with `rg`'s
 default engine (no lookaround).
 

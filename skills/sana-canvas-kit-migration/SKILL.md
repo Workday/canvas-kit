@@ -106,12 +106,10 @@ Run each once when crossing the boundary it covers, **after** upgrading the depe
 
 | Transform        | When                                                         | Prerequisite                          |
 | ---------------- | ------------------------------------------------------------ | ------------------------------------- |
-| `v14-tokens`     | Migrating `@workday/canvas-kit-react/tokens` or tokens v2→v3 (supersedes `v13.2`, which it re-runs) | `@workday/canvas-kit-styling` + `@workday/canvas-tokens-web` v3+ installed |
+| `v14-tokens`     | Leaving `@workday/canvas-kit-react/tokens` or upgrading from tokens-web v2 | See [Migration Codemod](https://workday.github.io/canvas-kit/?path=/docs/guides-tokens-migration-migration-codemod--docs) for prerequisites and supported boundaries |
 | `v14.1`          | Migrating deprecated style props (`padding="s"`, etc.)       | Part of v14.1+ upgrade                |
 | `v15-icons`      | Accent, applet, expressive icon APIs                         | v15 icon package changes              |
 | `icon-migration` | Deprecated `@workday/canvas-system-icons-web` exports        | Bump icons to `^5.0.3` **before** running |
-
-There is no codemod for tokens v3 → v4.
 
 ```sh
 # Token migration (v13 → v14 token system)

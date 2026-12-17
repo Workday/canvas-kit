@@ -165,6 +165,12 @@ The build runs in stages via `npm run build`:
 
 ### To test locally
 
+#### Catalog and tool tests
+
+Run `yarn test:catalog` from `modules/mcp` to test the catalogs and tool logic. This is a separate
+Node test suite (`node:test`, with `tsx` for TypeScript): it checks the Node-side MCP code without
+the React setup in the root Vitest suite. The root `yarn test` does not run these specs.
+
 #### MCP Inspector
 
 The inspector requires Node >= 22 so you will need to temporarily switch:

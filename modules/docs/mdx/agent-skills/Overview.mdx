@@ -59,6 +59,8 @@ migration → review
 - **Canvas Kit MCP** — runtime docs, upgrade guides, and accessibility scenarios for agents.
   See [MCP Docs](../../../mcp/stories/mdx/MCPDocs.mdx) (under **AI For LLMs** in the sidebar).
   Consumer skills call its tools and `docs://` resources first when it's connected, and fall back
-  to manual checks when it isn't. Only consumer skills are planned for MCP distribution; the
-  maintainer-only skills stay in this repository.
+  to manual checks when it isn't. Pass the consumer project root when a tool needs to inspect
+  installed packages or source files. Catalog matches alone don't confirm what's installed.
+  Only consumer skills are planned for MCP distribution; the maintainer-only skills stay in this
+  repository.
 - **Maintainer agent guide** — [`AGENTS.md`](../../../../AGENTS.md) for contributing to this repo.

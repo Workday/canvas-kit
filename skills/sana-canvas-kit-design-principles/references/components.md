@@ -16,8 +16,8 @@
 > Prompt (including "Single-select" / "Multi-select" Prompts), use `Combobox`
 > (`@workday/canvas-kit-react/combobox`) for searchable single selection, or `MultiSelect` with
 > `MultiSelect.SearchInput` (`@workday/canvas-kit-preview-react/multi-select`) for multiple
-> selection. Components marked "(not in Canvas Kit)" are design-system patterns with no Canvas Kit
-> implementation.
+> selection. `SearchInput` collects the query; supply a filtering loader or filter items yourself.
+> Components marked "(not in Canvas Kit)" are design-system patterns with no Canvas Kit implementation.
 
 ## Action Bar
 
@@ -833,7 +833,9 @@ will close the modal when clicked on larger devices when the screen reaches the 
 ## MultiSelect
 
 > **Canvas Kit:** `MultiSelect` ships only in Preview (`@workday/canvas-kit-preview-react/multi-select`).
-> Use `MultiSelect.SearchInput` for the search behavior described below.
+> Use `MultiSelect.SearchInput` with `useComboboxLoader` (filter results in its `load` callback)
+> or filter the supplied `items` in response to `onFilterChange`. `SearchInput` alone does not
+> filter a static list.
 
 ### Usage Guidance
 
@@ -1973,5 +1975,7 @@ Tooltips must communicate the following to users:
 - [Included in component] `type="label"` (default) sets an `aria-label` string on the element.
 - [Included in component] `type="description"` instead sets an `aria-description` string on the
   element. (`type="describe"`, which sets `aria-describedby`, is deprecated -- use `description`.)
+  Keep a separate accessible name. For icon-only controls, use `aria-labelledby` pointing to
+  existing label text or visually hidden text; this version of Tooltip overwrites `aria-label`.
 - [Included in component] `type="muted"` is hidden from screen readers and other assistive
   technology.

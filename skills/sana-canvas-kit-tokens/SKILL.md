@@ -46,8 +46,10 @@ with `docs://tokens/v4/v4.4-token-reference`.
    eyeballing contrast; use the pairing rules below so contrast is guaranteed.
 5. **Never use internal namespaces** in application code — see [Off-limits](#off-limits).
 6. **Verify paths.** **With the Canvas Kit MCP:** pass `system.*` paths to `validate-canvas-tokens`.
-   It catches non-existent or group paths and reports `deprecated` plus `replacedBy` (taken from the
-   token package's `@deprecated` JSDoc). It indexes CSS-variable-style keys, so JS `base.*` names
+   It catches non-existent or group paths and reports `deprecated` plus `replacedBy` where known.
+   Treat replacements as hints: they come from package JSDoc or catalog mappings. Match the
+   replacement to the CSS property (e.g. `gap` vs. `padding` when replacing `system.space.x4`).
+   It indexes CSS-variable-style keys, so JS `base.*` names
    like `base.size150` report "invalid" — ignore that for `base.*`. **Without it:** check the
    installed package. The installed `@deprecated` JSDoc always wins over static tables, and over the
    MCP catalog if the installed tokens version differs from the one the catalog was built from. See
@@ -128,7 +130,9 @@ Within a family, intensity is short: `default`, `strong`, and `stronger` (on `fg
 `system.color.bg.*`, `text.*`, `icon.*`, `static.*`, `fg.{primary|critical|caution|positive}.*`, and
 several `border.*`/`shadow.*` paths are deprecated. **There is no family-wide rename** — e.g.
 `bg.primary.default` → `brand.accent.primary`, `bg.muted.default` → `accent.muted.default`,
-`bg.caution.softest` → `brand.surface.caution.default`, `text.disabled` → `system.opacity.disabled`.
+`bg.caution.softest` → `brand.surface.caution.default`. For `text.disabled`, use
+`system.color.fg.disabled` when the property needs a foreground color; use `system.opacity.disabled`
+only with `opacity` for the whole disabled element.
 Look up each path in the mapping tables in [references.md](references.md#deprecated-color-families-v44)
 and confirm against the path's `@deprecated` JSDoc (it names the replacement).
 
@@ -199,9 +203,9 @@ Intent: `system.gap.*` is exterior space; `system.padding.*` is interior.
 
 ## Shape — t-shirt sizes only
 
-Pick by component type, not by matching a pixel value. Shape values differ between themes and
-token versions (Sana and tokens-web 5.x use tighter radii and a different `full` value), so don't
-hard-code or reason from pixel values — the token path is the contract.
+Pick by component type, not by matching a pixel value. Sana overrides some radii in tokens-web 4.4,
+but both 4.4 themes use the same `shape.full`. Tokens-web 5.x changes `shape.full` at the package
+level. Use tokens instead of hard-coding their values.
 
 | Token        | Typical use                                                    |
 | ------------ | -------------------------------------------------------------- |
@@ -210,8 +214,8 @@ hard-code or reason from pixel values — the token path is the contract.
 | `shape.sm`   | Compact components with small type: pills, status indicators   |
 | `shape.md`   | Form inputs, toasts, tooltips                                  |
 | `shape.lg`   | Rich text editors                                              |
-| `shape.xl`   | Compact cards, list items                                      |
-| `shape.xxl`  | Cards, menus                                                   |
+| `shape.xl`   | Compact cards; list items where specified by the 5.x guidance   |
+| `shape.xxl`  | Cards, menus; list items in tokens-web 4.4                      |
 | `shape.xxxl` | Modals and other large elevated surfaces                       |
 | `shape.full` | Fully rounded interactive elements: buttons, badges, avatars   |
 
@@ -284,7 +288,7 @@ Do not compose `system.size` with `base.size` via `calc.add`.
 ### Verify deprecated paths
 
 **With the Canvas Kit MCP:** run `validate-canvas-code` with `filePath` on each changed file. It
-flags deprecated tokens (with the replacement from the token package's JSDoc), non-existent
+flags deprecated tokens (with a replacement hint when available), non-existent
 tokens, raw hex colors, and unresolvable or deprecated Canvas imports. It may report JS-style
 `base.*` names (`base.size150`) and `system.type.*` spreads as unknown — confirm those manually.
 

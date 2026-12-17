@@ -22,6 +22,14 @@ test('getCanvasUpgradePath skips v10, which has no codemod', () => {
   assert.deepEqual(result.codemods, ['npx @workday/canvas-kit-codemod@11 v11 <path>']);
 });
 
+test('getCanvasUpgradePath rejects targets newer than its upgrade guides', () => {
+  const result = getCanvasUpgradePath({fromVersion: '14.2.0', toVersion: '1000.0.0'});
+
+  assert.deepEqual(result.guides, []);
+  assert.deepEqual(result.codemods, []);
+  assert.match(result.notes.join('\n'), /Unsupported target Canvas Kit version/);
+});
+
 test('getCanvasUpgradePath returns no codemods when the installed version is unknown', () => {
   const result = getCanvasUpgradePath({fromVersion: null, toVersion: '16.0.0'});
 

@@ -34,8 +34,8 @@ applying this skill's rules wholesale.
 - Building a reusable component that accepts styles from consumers
 
 Per-component styling examples: **With the Canvas Kit MCP:** call `get-canvas-component`; if it
-returns a `storySlug`, read `docs://examples/{storySlug}`. **Without it:** the component's Storybook
-docs page.
+returns a `storySlug`, read `docs://examples/{storySlug}`. If the MCP is unavailable or returns no
+`storySlug`, use the component's Storybook docs page.
 
 ## Core rules
 
@@ -286,11 +286,12 @@ Building from Figma MCP (design-to-code) output? Run the fidelity pass in
 
 ## Verify
 
-**With the Canvas Kit MCP:** run `validate-canvas-code` with `filePath` on changed files — it flags
-raw hex colors, deprecated and non-existent tokens, and unresolvable or deprecated Canvas imports.
-It does **not** flag style props or `Box`/`Flex`/`Grid` usage, so still review against the
-anti-patterns below. **Without it:** review against the anti-patterns below and run the
-tokens skill's `rg` checks.
+**With the Canvas Kit MCP:** run `validate-canvas-code` with `filePath` on changed files. Pass the
+consumer project root as `projectPath` if the MCP client cannot detect it. The tool flags raw hex
+colors, deprecated and non-existent tokens, and unresolvable or deprecated Canvas imports. It can
+miss aliased token imports, so run the project's type-check or verify those paths manually. It does
+**not** flag style props or `Box`/`Flex`/`Grid` usage, so still review the anti-patterns below.
+**Without it:** review the anti-patterns and run the tokens skill's `rg` checks.
 
 ## Troubleshooting: styles not applying
 

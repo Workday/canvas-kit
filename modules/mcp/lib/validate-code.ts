@@ -5,8 +5,20 @@ import type {ComponentCatalog, IconCatalog, TokenCatalog} from './catalog-types'
 import {verifyTokenInProject} from './catalog-verify';
 import type {ProjectContext} from './project-context';
 
-const CANVAS_IMPORT_PATTERN =
-  /(?:import|export)\s+(?:type\s+)?(?:\{[^}]+\}|\*\s+as\s+\w+|\w+)\s+from\s+['"](@workday\/canvas-[^'"]+)['"]/g;
+const STRING_LITERAL =
+  /"(?:\\[\s\S]|[^"\\\r\n])*"|'(?:\\[\s\S]|[^'\\\r\n])*'|`(?:\\[\s\S]|[^`\\])*`/;
+const COMMENT_OR_STRING_PATTERN = new RegExp(
+  /\/\/[^\r\n]*|\/\*[\s\S]*?\*\//.source + '|' + STRING_LITERAL.source,
+  'g'
+);
+const CANVAS_IMPORT_PATTERN = new RegExp(
+  [
+    /\b(?:import|export)\s+(?:type\s+)?(?:\{([^}]+)\}|\*\s+as\s+\w+|\w+)\s+from\s+['"](@workday\/canvas-[^'"\r\n]+)['"]/
+      .source,
+    STRING_LITERAL.source,
+  ].join('|'),
+  'g'
+);
 const RAW_HEX_PATTERN = /#[0-9a-fA-F]{3,8}\b/g;
 const TOKEN_PATTERN = /\b(?:system|brand|base)\.[a-z0-9]+(?:\.[a-z0-9-]+)+\b/g;
 
@@ -65,12 +77,7 @@ function resolveImportTarget(projectRoot: string, importPath: string): boolean {
   return candidates.some(candidate => fs.existsSync(candidate));
 }
 
-function parseNamedImports(statement: string): string[] {
-  const specifiers = statement.match(/\{([^}]+)\}/)?.[1];
-  if (!specifiers) {
-    return [];
-  }
-
+function parseNamedImports(specifiers: string): string[] {
   return specifiers
     .split(',')
     .map(specifier =>
@@ -136,9 +143,15 @@ export function validateCanvasCode(options: {
   const lines = source.split('\n');
   const projectRoot = projectContext.projectRoot;
 
-  // Imports are matched against the whole source so multi-line `import {...}` statements count.
-  for (const match of source.matchAll(CANVAS_IMPORT_PATTERN)) {
-    const importPath = match[1];
+  // Blank comments without shifting offsets, leaving module specifiers intact.
+  const importSource = source.replace(COMMENT_OR_STRING_PATTERN, part =>
+    part.startsWith('/') ? part.replace(/[^\r\n]/g, ' ') : part
+  );
+  for (const match of importSource.matchAll(CANVAS_IMPORT_PATTERN)) {
+    const [, specifiers, importPath] = match;
+    if (!importPath) {
+      continue; // String literal, not a declaration.
+    }
     const lineNumber = source.slice(0, match.index ?? 0).split('\n').length;
 
     if (projectRoot && !resolveImportTarget(projectRoot, importPath)) {
@@ -160,8 +173,8 @@ export function validateCanvasCode(options: {
         line: lineNumber,
         value: importPath,
       });
-    } else if (component) {
-      for (const name of parseNamedImports(match[0])) {
+    } else if (component && specifiers) {
+      for (const name of parseNamedImports(specifiers)) {
         const deprecatedExport = component.deprecatedExports.find(entry => entry.name === name);
         if (deprecatedExport) {
           issues.push({

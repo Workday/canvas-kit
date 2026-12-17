@@ -61,7 +61,7 @@ Only `bg.default` and `bg.alt.default` survive; prefer `surface.default` / `surf
 | `text.hint`, `icon.soft`                                                     | `fg.muted.default`                                                |
 | `icon.strong`                                                                | `fg.muted.strong`                                                 |
 | `text.inverse`, `icon.inverse`                                               | `fg.inverse`                                                      |
-| `text.disabled`                                                              | `system.opacity.disabled` (no `fg` equivalent)                    |
+| `text.disabled`                                                              | `fg.disabled` for foreground color; `system.opacity.disabled` only for `opacity` on the disabled element |
 | `icon.disabled`                                                              | `fg.disabled`                                                     |
 | `text.ai`                                                                    | `fg.ai`                                                           |
 | `{text,icon,fg}.primary.default` / `.strong` / `.stronger`                    | `brand.fg.primary.default` / `.strong` / `.strong`                |

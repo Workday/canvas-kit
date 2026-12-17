@@ -12,8 +12,9 @@ node -p "require('@workday/canvas-kit-react/package.json').version"
 node -p "require('@workday/canvas-kit-preview-react/package.json').version"
 ```
 
-Validation script (prints versions at start) — run `scripts/check-deprecated-usage.mjs` from this
-skill's directory (or save it locally from the skill's resources):
+Run the validation script with the consuming project root as the working directory. It resolves
+installed packages and relative file paths from there. Use the script's path in this skill (or
+save it locally from the skill's resources):
 
 ```bash
 node <path-to-this-skill>/scripts/check-deprecated-usage.mjs src/

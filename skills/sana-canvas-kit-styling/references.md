@@ -16,14 +16,16 @@ Nested variables (one level) work well for per-state colors:
 
 ```tsx
 vars: {
-  default: {color: system.color.fg.default},
+  resting: {color: system.color.fg.default},
   hover: {color: system.color.brand.fg.primary.default},
 },
-base: ({default: d, hover: h}) => ({
-  color: d.color,
-  '&:hover': {color: h.color},
+base: ({resting, hover}) => ({
+  color: resting.color,
+  '&:hover': {color: hover.color},
 }),
 ```
+
+Destructure with the declared variable names so the static extractor can resolve each reference.
 
 ## Extending a Canvas Kit stencil
 

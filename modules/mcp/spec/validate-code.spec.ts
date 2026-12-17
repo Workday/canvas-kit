@@ -55,13 +55,20 @@ test('validateCanvasCode reports unresolvable preview imports', () => {
 
 const catalogMeta = {generatedAt: '', canvasKitVersion: '16.0.8', releaseChannel: '', sources: []};
 
-test('validateCanvasCode flags deprecated named exports in multi-line imports', () => {
+test('validateCanvasCode flags active deprecated imports and re-exports, ignoring comments', () => {
   const result = validateCanvasCode({
     code: [
+      "// export {AccentIcon} from '@workday/canvas-kit-react/icon';",
+      '/*',
+      'import {AccentIcon}',
+      "  from '@workday/canvas-kit-react/icon';",
+      '*/',
+      'const example = `import {AccentIcon} from "@workday/canvas-kit-react/icon"`;',
       'import {',
       '  SystemIcon,',
-      '  AccentIcon as Accent,',
+      '  type /* legacy icon, } */ AccentIcon as Accent,',
       "} from '@workday/canvas-kit-react/icon';",
+      "export {AccentIcon as LegacyIcon} from '@workday/canvas-kit-react/icon';",
     ].join('\n'),
     projectContext: buildProjectContext(null, 'none', '16.0.8'),
     ...emptyCatalogs,
@@ -87,7 +94,10 @@ test('validateCanvasCode flags deprecated named exports in multi-line imports', 
 
   assert.deepEqual(
     result.issues.map(issue => [issue.type, issue.value, issue.line, issue.suggestion]),
-    [['deprecated-export', 'AccentIcon', 1, 'Use ExpressiveIcon instead.']]
+    [
+      ['deprecated-export', 'AccentIcon', 7, 'Use ExpressiveIcon instead.'],
+      ['deprecated-export', 'AccentIcon', 11, 'Use ExpressiveIcon instead.'],
+    ]
   );
 });
 

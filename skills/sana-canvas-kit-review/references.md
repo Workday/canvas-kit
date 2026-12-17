@@ -4,8 +4,8 @@ Copy-paste blocks for [SKILL.md](SKILL.md). The rules for when and how to use th
 
 ## Scope script
 
-Builds `$FILES`: committed branch changes (if a merge base exists) plus uncommitted staged and
-unstaged changes.
+Builds the Bash `FILES` array: committed branch changes (if a merge base exists) plus staged and
+unstaged changes. Run the scope and grep blocks in the same Bash session.
 
 ```bash
 git branch --show-current
@@ -26,14 +26,25 @@ fi
 if [ -z "$MERGE_BASE" ]; then
   echo "Could not resolve merge base — using uncommitted changes only" >&2
 fi
-# --diff-filter=d drops deleted files, which rg can't open.
-FILES=$( {
-  if [ -n "$MERGE_BASE" ]; then
-    git diff --name-only --diff-filter=d "$MERGE_BASE"...HEAD -- '*.tsx' '*.ts' '*.jsx' '*.js'
+FILES=()
+while IFS= read -r -d '' file; do
+  # A file changed on this branch may since have been deleted in the working tree.
+  if [ -f "$file" ]; then
+    FILES+=("$file")
   fi
-  git diff --name-only --diff-filter=d HEAD -- '*.tsx' '*.ts' '*.jsx' '*.js'
-} | sort -u)
-echo "$FILES"
+done < <({
+  if [ -n "$MERGE_BASE" ]; then
+    git diff --name-only -z --diff-filter=d "$MERGE_BASE"...HEAD -- '*.tsx' '*.ts' '*.jsx' '*.js'
+  fi
+  if git rev-parse --verify --quiet HEAD >/dev/null; then
+    git diff --name-only -z --diff-filter=d HEAD -- '*.tsx' '*.ts' '*.jsx' '*.js'
+  else
+    git diff --cached --name-only -z --diff-filter=d -- '*.tsx' '*.ts' '*.jsx' '*.js'
+  fi
+} | sort -zu)
+if ((${#FILES[@]})); then
+  printf '%s\n' "${FILES[@]}"
+fi
 ```
 
 ## Grep checklist commands
@@ -41,29 +52,28 @@ echo "$FILES"
 The patterns from the checklist table in [SKILL.md](SKILL.md#grep-checklist), as one block:
 
 ```bash
-if [ -z "$FILES" ]; then
+if ((${#FILES[@]} == 0)); then
   echo "No changed source files — nothing to review"
 else
-  rg -n "canvas-kit-react/tokens|system\.space\.|mergeStyles\(" -- $FILES
-  rg -n "\b(system|base|brand|component)\.(legacy|sana)\." -- $FILES
-  rg -n "system\.color\.(text|icon)\." -- $FILES
-  rg -n "system\.color\.bg\." -- $FILES | rg -v "bg\.(default|alt\.default)\b"
-  rg -n "#[0-9a-fA-F]{3,8}\b" -- $FILES
-  rg -n "<(Flex|Box|Grid|Stack|HStack|VStack)\b" -- $FILES
-  rg -n '\b(padding|margin)\w*=["{]|\b(gap|rowGap|columnGap|depth|backgroundColor|background|border\w*|flexDirection|alignItems|justifyContent|display)=["{]' -- $FILES
-  rg -n "createStyles\(|createStencil\(" -- $FILES
-  rg -n "cs=\{\[" -- $FILES
-  rg -n "data-whatinput|hideMouseFocus|mouseFocusBehavior" -- $FILES
-  rg -n "placeholder=" -- $FILES
-  rg -n "\bisDisabled\b" -- $FILES
-  rg -n "<Menu\.Item\b[^>]*\bdisabled\b" -- $FILES
-  rg -n "@workday/canvas-kit-react/(switch|radio|status-indicator)['\"]|@workday/canvas-kit-preview-react/side-panel['\"]" -- $FILES
+  rg -n "canvas-kit-react/tokens|system\.space\.|mergeStyles\(" -- "${FILES[@]}"
+  rg -n "\b(system|base|brand|component)\.(legacy|sana)\." -- "${FILES[@]}"
+  rg -n "system\.color\.(text|icon)\." -- "${FILES[@]}"
+  rg -n "system\.color\.bg\." -- "${FILES[@]}" | rg -v "bg\.(default|alt\.default)\b"
+  rg -n "#[0-9a-fA-F]{3,8}\b" -- "${FILES[@]}"
+  rg -n "<(Flex|Box|Grid|Stack|HStack|VStack)\b" -- "${FILES[@]}"
+  rg -n '\b(padding|margin)\w*=["{]|\b(gap|rowGap|columnGap|depth|backgroundColor|background|border\w*|flexDirection|alignItems|justifyContent|display)=["{]' -- "${FILES[@]}"
+  rg -n "createStyles\(|createStencil\(" -- "${FILES[@]}"
+  rg -n "cs=\{\[" -- "${FILES[@]}"
+  rg -n "data-whatinput|hideMouseFocus|mouseFocusBehavior" -- "${FILES[@]}"
+  rg -n "placeholder=" -- "${FILES[@]}"
+  rg -n "\bisDisabled\b" -- "${FILES[@]}"
+  rg -n "<Menu\.Item\b[^>]*\bdisabled\b" -- "${FILES[@]}"
+  rg -n "@workday/canvas-kit-react/(switch|radio|status-indicator)['\"]|@workday/canvas-kit-preview-react/side-panel['\"]" -- "${FILES[@]}"
 fi
 ```
 
-`$FILES` is intentionally unquoted so each path becomes its own argument (assumes no spaces in
-paths). The `bg.*` filter drops a whole line, so a line holding both `bg.default` and a deprecated
-`bg.*` token is missed — read `bg.default` hits if in doubt.
+The `bg.*` filter drops a whole line, so a line holding both `bg.default` and a deprecated `bg.*`
+token is missed — read `bg.default` hits if in doubt.
 
 ## Example report
 

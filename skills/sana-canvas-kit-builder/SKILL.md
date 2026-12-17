@@ -267,7 +267,7 @@ Wire a11y in `createElemPropsHook` (e.g. `aria-expanded`, `aria-controls`, `id` 
 - [ ] Style with createStyles/createStencil + cs (/sana-canvas-kit-styling)
 - [ ] Use system tokens (/sana-canvas-kit-tokens)
 - [ ] Verify composed Canvas Kit imports are not @deprecated — with the Canvas Kit MCP:
-      get-canvas-component (check `deprecated` / `deprecatedProps`); without it:
+      get-canvas-component (check `deprecated`, `deprecatedExports`, and `deprecatedProps`); without it:
       /sana-canvas-kit-component-selection
 - [ ] JSDoc every prop; run a11y checklist (/sana-canvas-kit-accessibility)
 ```

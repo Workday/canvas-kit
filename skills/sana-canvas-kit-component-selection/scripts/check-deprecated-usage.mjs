@@ -28,6 +28,9 @@ console.log(`  @workday/canvas-kit-preview-react: ${readVersion('@workday/canvas
 console.log(`  @workday/canvas-tokens-web: ${readVersion('@workday/canvas-tokens-web')}`);
 console.log('');
 
+const STYLE_PROP_PATTERN =
+  /<(?:Box|Flex|Grid|Text)\b[^<>]*?\s(?:padding|margin|gap|depth|backgroundColor)\s*=\s*['"{]/g;
+
 const RULES = [
   {
     id: 'legacy-tokens-import',
@@ -43,11 +46,6 @@ const RULES = [
     id: 'layout-primitive',
     pattern: /<(?:Flex|Box|Grid|Stack|HStack|VStack)\b/,
     message: 'Layout primitive — prefer createStyles + plain elements',
-  },
-  {
-    id: 'style-prop',
-    pattern: /<(?:Box|Flex|Grid|Text)\b[^>]*\s(?:padding|margin|gap|depth|backgroundColor)=["{]/,
-    message: 'Deprecated style prop — use cs + createStyles/createStencil',
   },
   {
     id: 'merge-styles',
@@ -87,7 +85,15 @@ let findings = 0;
 for (const target of TARGETS) {
   for (const file of collectFiles(target)) {
     const rel = relative(ROOT, file).startsWith('..') ? file : relative(ROOT, file);
-    const lines = readFileSync(file, 'utf8').split('\n');
+    const source = readFileSync(file, 'utf8');
+    const lines = source.split('\n');
+    for (const match of source.matchAll(STYLE_PROP_PATTERN)) {
+      const line = source.slice(0, match.index + match[0].lastIndexOf('=')).split('\n').length;
+      findings += 1;
+      console.log(`${rel}:${line} [style-prop] Deprecated style prop — use cs + createStyles/createStencil`);
+      console.log(`  ${lines[line - 1].trim()}`);
+    }
+
     lines.forEach((line, index) => {
       for (const rule of RULES) {
         if (rule.pattern.test(line)) {

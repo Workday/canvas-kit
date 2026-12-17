@@ -18,6 +18,10 @@ export interface UpgradePathResult {
 const FIRST_CODEMOD_MAJOR = 5;
 
 const GUIDE_VERSION_PATTERN = /upgrade-guides\/(\d+)\.0-UPGRADE-GUIDE\.md$/;
+const guidesByVersion = fileNames.upgradeGuideFiles
+  .map(file => ({file, version: parseGuideVersion(file)}))
+  .filter((entry): entry is {file: string; version: number} => entry.version !== null);
+const latestGuideMajor = Math.max(...guidesByVersion.map(entry => entry.version));
 
 function parseGuideVersion(fileName: string): number | null {
   const match = fileName.match(GUIDE_VERSION_PATTERN);
@@ -43,11 +47,21 @@ export function getCanvasUpgradePath(options: {
   toVersion: string;
 }): UpgradePathResult {
   const fromMajor = parseMajor(options.fromVersion);
-  const toMajor = parseMajor(options.toVersion) ?? 16;
+  const toMajor = parseMajor(options.toVersion);
 
-  const guides = fileNames.upgradeGuideFiles
-    .map(file => ({file, version: parseGuideVersion(file)}))
-    .filter((entry): entry is {file: string; version: number} => entry.version !== null)
+  if (toMajor === null || toMajor < 1 || toMajor > latestGuideMajor) {
+    return {
+      fromVersion: options.fromVersion,
+      toVersion: options.toVersion,
+      guides: [],
+      codemods: [],
+      notes: [
+        `Unsupported target Canvas Kit version. This MCP supports targets through v${latestGuideMajor}.`,
+      ],
+    };
+  }
+
+  const guides = guidesByVersion
     .filter(entry => {
       if (fromMajor === null) {
         return entry.version <= toMajor;

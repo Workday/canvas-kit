@@ -540,8 +540,9 @@ accessibility gaps. The Tooltip component's `type` prop has three variants:
 
 - `label` (default): Applies the tooltip text to an `aria-label` string on the wrapped component.
 - `description`: Applies the tooltip text to an `aria-description` string on the wrapped component.
-  (`describe`, which sets `aria-describedby`, is deprecated -- use `description`.)
-- `muted`: No changes applied to the wrapped component. This variant will not be announced by screen
-  readers.
+  It does not name the control. For icon-only controls, use `aria-labelledby` to reference existing
+  label text or visually hidden text; this version of Tooltip overwrites `aria-label`. (`describe`,
+  which sets `aria-describedby`, is deprecated.)
+- `muted`: Does not announce the tooltip text to screen readers; keep the control's own name.
 
 Refer to the Tooltip section of [components.md](components.md#tooltip) for more detail.
