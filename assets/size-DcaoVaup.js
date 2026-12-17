@@ -1,0 +1,1 @@
+const s={xxxs:"--cnvs-sys-size-xxxs",xxs:"--cnvs-sys-size-xxs",xs:"--cnvs-sys-size-xs",sm:"--cnvs-sys-size-sm",md:"--cnvs-sys-size-md",lg:"--cnvs-sys-size-lg",xl:"--cnvs-sys-size-xl",xxl:"--cnvs-sys-size-xxl"};export{s};

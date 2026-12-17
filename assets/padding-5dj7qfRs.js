@@ -1,0 +1,1 @@
+const s={xxs:"--cnvs-sys-padding-xxs",xs:"--cnvs-sys-padding-xs",sm:"--cnvs-sys-padding-sm",md:"--cnvs-sys-padding-md",lg:"--cnvs-sys-padding-lg",xl:"--cnvs-sys-padding-xl",xxl:"--cnvs-sys-padding-xxl"};export{s as p};
