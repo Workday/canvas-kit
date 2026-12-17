@@ -39,6 +39,7 @@ export const segmentedControlListStencil = createStencil({
         padding: base.size25,
       },
       small: {
+        gap: base.size25,
         padding: base.size25,
       },
     },

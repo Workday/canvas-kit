@@ -9,9 +9,9 @@ interface ContrastColors {
   inner?: string;
 }
 
-const LEGACY_FOCUS = '--cnvs-brand-focus-outline';
-const LEGACY_ALERT_INNER = '--cnvs-brand-alert-inner';
-const LEGACY_ALERT_OUTER = '--cnvs-brand-alert-outer';
+const LEGACY_FOCUS = '--cnvs-brand-common-focus-outline';
+const LEGACY_ALERT_INNER = '--cnvs-brand-common-alert-inner';
+const LEGACY_ALERT_OUTER = '--cnvs-brand-common-alert-outer';
 
 const getPaletteColorsFromTheme = (
   palette: CanvasTheme,
@@ -25,8 +25,8 @@ const getPaletteColorsFromTheme = (
     };
   } else if (errorType === 'alert') {
     return {
-      outer: cssVar(brand.common.caution.outer, LEGACY_ALERT_OUTER),
-      inner: cssVar(brand.common.caution.inner, LEGACY_ALERT_INNER),
+      outer: cssVar(LEGACY_ALERT_OUTER, brand.common.caution.outer),
+      inner: cssVar(LEGACY_ALERT_INNER, brand.common.caution.inner),
     };
   }
 
@@ -39,13 +39,13 @@ const getPaletteColorsFromTheme = (
   }
 
   return {
-    outer: cssVar(brand.common.focus, LEGACY_FOCUS),
-    inner: cssVar(brand.common.focus, LEGACY_FOCUS),
+    outer: cssVar(LEGACY_FOCUS, brand.common.focus),
+    inner: cssVar(LEGACY_FOCUS, brand.common.focus),
   };
 };
 
 /**
- * @deprecated ⚠️ `getPaletteColorsForFocusRing` is deprecated and will be removed in a future major version. Please use the `brand.common.focusRing` CSS variable to theme focus rings. For more information, view our [CSS tokens](https://workday.github.io/canvas-tokens/?path=/docs/docs-brand-tokens--docs).
+ * @deprecated ⚠️ `getPaletteColorsForFocusRing` is deprecated and will be removed in a future major version. Please use the `brand.common.focus` CSS variable to theme focus rings. For more information, view our [CSS tokens](https://workday.github.io/canvas-tokens/?path=/docs/docs-brand-tokens--docs).
  */
 export function getPaletteColorsForFocusRing(
   type: paletteSelection,
@@ -106,7 +106,7 @@ export function getPaletteColorsForFocusRing(
  *  );
  * };
  *```
- * @deprecated `useThemedRing` is deprecated and will be removed in a future major version. Please use `brand.common.focusOutline` CSS variable instead. View our [CSS tokens](https://workday.github.io/canvas-tokens/?path=/docs/docs-brand-tokens--docs) for more information.
+ * @deprecated `useThemedRing` is deprecated and will be removed in a future major version. Please use `brand.common.focus` CSS variable instead. View our [CSS tokens](https://workday.github.io/canvas-tokens/?path=/docs/docs-brand-tokens--docs) for more information.
  */
 export const useThemedRing = (type: paletteSelection): CSSProperties => {
   const theme = useTheme();
@@ -131,7 +131,7 @@ export const useThemedRing = (type: paletteSelection): CSSProperties => {
       borderColor: paletteColors.outer,
       boxShadow: `${errorBoxShadow},
         0 0 0 2px ${cssVar(system.color.border.inverse.default)},
-        0 0 0 4px ${cssVar(brand.common.focus, LEGACY_FOCUS)}`,
+        0 0 0 4px ${cssVar(LEGACY_FOCUS, brand.common.focus)}`,
     },
   };
 };

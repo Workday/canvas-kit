@@ -78,7 +78,7 @@ export const accentIconStencil = createStencil({
   base: ({color, size}) => ({
     [size]: px2rem(56),
     '& .color-500': {
-      fill: cssVar(color, system.color.brand.surface.primary.strong),
+      fill: cssVar(color, base.blue600),
     },
     '& .french-vanilla-100': {
       fill: system.color.bg.default,

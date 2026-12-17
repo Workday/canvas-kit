@@ -116,11 +116,6 @@ function buildDeprecationTable(dts, namespace) {
 const systemDeprecations = buildDeprecationTable(systemDts, 'system');
 const brandDeprecations = buildDeprecationTable(brandDts, 'brand');
 
-const sanaOverrides = flat(system.sana).map(([k, v]) => ({
-  path: `system.${k}`,
-  cssVar: v.match(/--cnvs-[\w-]+/)?.[0] || v,
-}));
-
 const output = {
   version: pkgJson.version,
   liveColorCount: liveColor.length,
@@ -137,7 +132,6 @@ const output = {
   scaleData,
   systemDeprecationCount: systemDeprecations.length,
   brandDeprecationCount: brandDeprecations.length,
-  sanaOverrideCount: sanaOverrides.length,
 };
 
 const outPath = path.join(__dirname, 'token-reference-data.json');
@@ -145,7 +139,6 @@ fs.writeFileSync(outPath, JSON.stringify(output, null, 2));
 console.log(`Wrote ${outPath} (tokens-web@${pkgJson.version})`);
 console.log(`Live color tokens: ${liveColor.length}`);
 console.log(`System deprecations: ${systemDeprecations.length}`);
-console.log(`Sana overrides: ${sanaOverrides.length}`);
 
 // Also write markdown fragments
 function mdList(tokens) {
