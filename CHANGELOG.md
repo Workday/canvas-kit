@@ -3,6 +3,11 @@
 All notable changes to this project will be documented in this file.
 See [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
 
+## [v16.3.0](https://github.com/Workday/canvas-kit/releases/tag/v16.3.0) (2026-12-17)
+
+
+
+
 ## [v16.2.31](https://github.com/Workday/canvas-kit/releases/tag/v16.2.31) (2026-12-17)
 
 ### Components
