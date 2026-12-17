@@ -15,6 +15,8 @@ import {
 } from '@workday/canvas-kit-react/testing';
 import {checkIcon} from '@workday/canvas-system-icons-web';
 
+import {TestCellContainer} from '../../../../utils/storybook';
+
 export default {
   title: 'Testing/Labs/Accessory',
   parameters: {
@@ -46,6 +48,11 @@ const fileTypes: AccessoryFileType[] = [
   'txt',
 ];
 
+const modeColumn = [
+  {label: 'Light Mode', value: false},
+  {label: 'Dark Mode', value: true},
+];
+
 const photo =
   'data:image/svg+xml,' +
   encodeURIComponent(
@@ -57,7 +64,7 @@ const photo =
     </svg>`
   );
 
-export const AccessoryIconStates = () => (
+const AccessoryIconTest = ({darkMode}: {darkMode?: boolean}) => (
   <StaticStates>
     <ComponentStatesTable
       rowProps={permutateProps({
@@ -67,10 +74,18 @@ export const AccessoryIconStates = () => (
         size: sizes.map(size => ({value: size, label: size})),
       })}
     >
-      {props => <AccessoryIcon icon={checkIcon} size={props.size} variant={props.variant} />}
+      {props => (
+        <TestCellContainer darkMode={darkMode} centerize>
+          <AccessoryIcon icon={checkIcon} size={props.size} variant={props.variant} />
+        </TestCellContainer>
+      )}
     </ComponentStatesTable>
   </StaticStates>
 );
+
+export const AccessoryIconStates = () => <AccessoryIconTest />;
+
+export const AccessoryIconStatesInDarkMode = () => <AccessoryIconTest darkMode />;
 
 export const AccessoryMediaStates = () => (
   <StaticStates>
@@ -79,10 +94,15 @@ export const AccessoryMediaStates = () => (
         size: sizes.map(size => ({value: size, label: size})),
       })}
       columnProps={permutateProps({
+        darkMode: modeColumn,
         className: [{label: 'Default', value: ''}],
       })}
     >
-      {props => <AccessoryMedia size={props.size} src={photo} />}
+      {({darkMode, ...props}) => (
+        <TestCellContainer darkMode={darkMode} centerize>
+          <AccessoryMedia size={props.size} src={photo} />
+        </TestCellContainer>
+      )}
     </ComponentStatesTable>
   </StaticStates>
 );
@@ -94,15 +114,20 @@ export const AccessoryFaviconStates = () => (
         size: sizes.map(size => ({value: size, label: size})),
       })}
       columnProps={permutateProps({
+        darkMode: modeColumn,
         className: [{label: 'Workday', value: ''}],
       })}
     >
-      {props => <AccessoryFavicon size={props.size} url="workday.com" />}
+      {({darkMode, ...props}) => (
+        <TestCellContainer darkMode={darkMode} centerize>
+          <AccessoryFavicon size={props.size} url="workday.com" />
+        </TestCellContainer>
+      )}
     </ComponentStatesTable>
   </StaticStates>
 );
 
-export const AccessoryFileStates = () => (
+const AccessoryFileTest = ({darkMode}: {darkMode?: boolean}) => (
   <StaticStates>
     <ComponentStatesTable
       rowProps={permutateProps({
@@ -112,10 +137,18 @@ export const AccessoryFileStates = () => (
         size: sizes.map(size => ({value: size, label: size})),
       })}
     >
-      {props => <AccessoryFile size={props.size} type={props.type} />}
+      {props => (
+        <TestCellContainer darkMode={darkMode} centerize>
+          <AccessoryFile size={props.size} type={props.type} />
+        </TestCellContainer>
+      )}
     </ComponentStatesTable>
   </StaticStates>
 );
+
+export const AccessoryFileStates = () => <AccessoryFileTest />;
+
+export const AccessoryFileStatesInDarkMode = () => <AccessoryFileTest darkMode />;
 
 export const AccessoryCalendarStates = () => (
   <StaticStates>
@@ -124,10 +157,15 @@ export const AccessoryCalendarStates = () => (
         size: sizes.map(size => ({value: size, label: size})),
       })}
       columnProps={permutateProps({
+        darkMode: modeColumn,
         className: [{label: 'Apr 30', value: ''}],
       })}
     >
-      {props => <AccessoryCalendar date={30} month="Apr" size={props.size} />}
+      {({darkMode, ...props}) => (
+        <TestCellContainer darkMode={darkMode} centerize>
+          <AccessoryCalendar date={30} month="Apr" size={props.size} />
+        </TestCellContainer>
+      )}
     </ComponentStatesTable>
   </StaticStates>
 );

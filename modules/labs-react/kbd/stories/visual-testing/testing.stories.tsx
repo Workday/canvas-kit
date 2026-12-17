@@ -4,8 +4,8 @@ import {
   StaticStates,
   permutateProps,
 } from '@workday/canvas-kit-react/testing';
-import {createStencil, createStyles} from '@workday/canvas-kit-styling';
-import {system} from '@workday/canvas-tokens-web';
+
+import {TestCellContainer} from '../../../../../utils/storybook';
 
 export default {
   title: 'Testing/Labs/KBD',
@@ -17,7 +17,7 @@ export default {
   },
 };
 
-export const KBDStates = () => (
+const KBDTest = ({darkMode}: {darkMode?: boolean}) => (
   <StaticStates>
     <ComponentStatesTable
       rowProps={permutateProps({
@@ -35,13 +35,17 @@ export const KBDStates = () => (
       })}
     >
       {props => (
-        <div>
+        <TestCellContainer darkMode={darkMode}>
           <KBD {...props}>
             <KBD.Item>⌘</KBD.Item>
             <KBD.Item>C</KBD.Item>
           </KBD>
-        </div>
+        </TestCellContainer>
       )}
     </ComponentStatesTable>
   </StaticStates>
 );
+
+export const KBDStates = () => <KBDTest />;
+
+export const KBDStatesInDarkMode = () => <KBDTest darkMode />;

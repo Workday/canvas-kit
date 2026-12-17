@@ -6,7 +6,7 @@ import {
   permutateProps,
 } from '@workday/canvas-kit-react/testing';
 
-import {customColorTheme} from '../../../../utils/storybook';
+import {TestCellContainer, customColorTheme} from '../../../../utils/storybook';
 
 export default {
   title: 'Testing/Preview/Switch',
@@ -18,7 +18,7 @@ export default {
   },
 };
 
-export const SwitchStates = () => (
+const SwitchStatesTest = ({darkMode}: {darkMode?: boolean}) => (
   <StaticStates>
     <ComponentStatesTable
       rowProps={permutateProps(
@@ -58,21 +58,27 @@ export const SwitchStates = () => (
       )}
     >
       {props => (
-        <Switch
-          {...props}
-          onChange={() => {}} // eslint-disable-line no-empty-function
-        />
+        <TestCellContainer darkMode={darkMode}>
+          <Switch
+            {...props}
+            onChange={() => {}} // eslint-disable-line no-empty-function
+          />
+        </TestCellContainer>
       )}
     </ComponentStatesTable>
   </StaticStates>
 );
 
-export const SwitchThemedStates = () => <SwitchStates />;
+export const SwitchStates = () => <SwitchStatesTest />;
+
+export const SwitchThemedStates = () => <SwitchStatesTest />;
 SwitchThemedStates.parameters = {
   canvasProviderDecorator: {
     theme: customColorTheme,
   },
 };
+
+export const SwitchStatesInDarkMode = () => <SwitchStatesTest darkMode />;
 
 export const SwitchStatesRTL = () => (
   <StaticStates>
@@ -114,12 +120,14 @@ export const SwitchStatesRTL = () => (
       )}
     >
       {props => (
-        <CanvasProvider dir="rtl">
-          <Switch
-            {...props}
-            onChange={() => {}} // eslint-disable-line no-empty-function
-          />
-        </CanvasProvider>
+        <TestCellContainer>
+          <CanvasProvider dir="rtl">
+            <Switch
+              {...props}
+              onChange={() => {}} // eslint-disable-line no-empty-function
+            />
+          </CanvasProvider>
+        </TestCellContainer>
       )}
     </ComponentStatesTable>
   </StaticStates>

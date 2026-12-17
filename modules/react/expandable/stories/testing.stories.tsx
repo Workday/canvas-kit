@@ -1,19 +1,10 @@
-import {Meta} from '@storybook/react';
-
 import {CanvasProvider} from '@workday/canvas-kit-react/common';
 import {useDisclosureModel} from '@workday/canvas-kit-react/disclosure';
 import {Expandable} from '@workday/canvas-kit-react/expandable';
 import {ComponentStatesTable, StaticStates} from '@workday/canvas-kit-react/testing';
 import {system} from '@workday/canvas-tokens-web';
 
-import {withSnapshotsEnabled} from '../../../../utils/storybook';
-
-const meta: Meta = withSnapshotsEnabled({
-  title: 'Testing/Expandable',
-  component: Expandable,
-});
-
-// export default meta;
+import {TestCellContainer} from '../../../../utils/storybook';
 
 export default {
   title: 'Testing/Containers/Expandable',
@@ -36,6 +27,7 @@ export const StartIcon = () => {
           {label: 'Avatar', props: {avatar: true}},
           {label: 'Depth', props: {depth: system.depth[3]}},
           {label: 'RTL', props: {dir: 'rtl'}},
+          {label: 'Dark Mode', props: {darkMode: true}},
         ]}
         columnProps={[
           {
@@ -53,14 +45,16 @@ export const StartIcon = () => {
 
           return (
             <CanvasProvider dir={props?.dir}>
-              <Expandable model={{...model, state}} cs={{boxShadow: props.depth}}>
-                <Expandable.Target headingLevel="h2">
-                  <Expandable.Icon iconPosition="start" />
-                  {props.avatar && <Expandable.Avatar name="Logan McNeil" />}
-                  <Expandable.Title>Hello</Expandable.Title>
-                </Expandable.Target>
-                <Expandable.Content>Content</Expandable.Content>
-              </Expandable>
+              <TestCellContainer darkMode={props.darkMode}>
+                <Expandable model={{...model, state}} cs={{boxShadow: props.depth}}>
+                  <Expandable.Target headingLevel="h2">
+                    <Expandable.Icon iconPosition="start" />
+                    {props.avatar && <Expandable.Avatar name="Logan McNeil" />}
+                    <Expandable.Title>Hello</Expandable.Title>
+                  </Expandable.Target>
+                  <Expandable.Content>Content</Expandable.Content>
+                </Expandable>
+              </TestCellContainer>
             </CanvasProvider>
           );
         }}
@@ -80,6 +74,7 @@ export const EndIcon = () => {
           {label: 'Avatar', props: {avatar: true}},
           {label: 'Depth', props: {depth: system.depth[3]}},
           {label: 'RTL', props: {dir: 'rtl'}},
+          {label: 'Dark Mode', props: {darkMode: true}},
         ]}
         columnProps={[
           {
@@ -97,14 +92,16 @@ export const EndIcon = () => {
 
           return (
             <CanvasProvider dir={props?.dir}>
-              <Expandable model={{...model, state}} cs={{boxShadow: props.depth}}>
-                <Expandable.Target headingLevel="h3">
-                  {props?.avatar && <Expandable.Avatar name="Logan McNeil" />}
-                  <Expandable.Title>Hello</Expandable.Title>
-                  <Expandable.Icon iconPosition="end" />
-                </Expandable.Target>
-                <Expandable.Content>Content</Expandable.Content>
-              </Expandable>
+              <TestCellContainer darkMode={props.darkMode}>
+                <Expandable model={{...model, state}} cs={{boxShadow: props.depth}}>
+                  <Expandable.Target headingLevel="h3">
+                    {props?.avatar && <Expandable.Avatar name="Logan McNeil" />}
+                    <Expandable.Title>Hello</Expandable.Title>
+                    <Expandable.Icon iconPosition="end" />
+                  </Expandable.Target>
+                  <Expandable.Content>Content</Expandable.Content>
+                </Expandable>
+              </TestCellContainer>
             </CanvasProvider>
           );
         }}

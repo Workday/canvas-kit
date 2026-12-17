@@ -4,8 +4,8 @@ import {
   StaticStates,
   permutateProps,
 } from '@workday/canvas-kit-react/testing';
-import {createStyles} from '@workday/canvas-kit-styling';
-import {system} from '@workday/canvas-tokens-web';
+
+import {TestCellContainer} from '../../../../../utils/storybook';
 
 export default {
   title: 'Testing/Labs/AI Ingress Button',
@@ -17,18 +17,17 @@ export default {
   },
 };
 
-const darkBackground = createStyles({
-  background: system.color.surface.contrast.strong,
-  padding: system.padding.xxl,
-});
-
-export const AiIngressButtonStates = () => (
+const AIIngressButtonTest = ({darkMode}: {darkMode?: boolean}) => (
   <StaticStates>
     <ComponentStatesTable
       rowProps={permutateProps({
         variant: [
           {value: undefined, label: 'Default'},
           {value: 'inverse', label: 'Inverse'},
+        ],
+        toggled: [
+          {value: false, label: 'Not Toggled'},
+          {value: true, label: 'Toggled'},
         ],
       })}
       columnProps={permutateProps(
@@ -50,72 +49,14 @@ export const AiIngressButtonStates = () => (
       )}
     >
       {props => (
-        <div className={props.variant === 'inverse' ? darkBackground : ''}>
+        <TestCellContainer darkMode={darkMode} variant={props.variant} centerize>
           <AIIngressButton {...props} />
-        </div>
+        </TestCellContainer>
       )}
     </ComponentStatesTable>
   </StaticStates>
 );
 
-export const AIIngressButtonStatesToggledInverse = () => (
-  <StaticStates>
-    <ComponentStatesTable
-      rowProps={permutateProps({
-        toggled: [{value: true, label: 'Toggled'}],
-      })}
-      columnProps={permutateProps(
-        {
-          className: [
-            {label: 'Default', value: ''},
-            {label: 'Hover', value: 'hover'},
-            {label: 'Focus', value: 'focus'},
-            {label: 'Focus Hover', value: 'focus hover'},
-            {label: 'Active', value: 'active'},
-            {label: 'Active Hover', value: 'active hover'},
-          ],
-          disabled: [
-            {label: '', value: false},
-            {label: 'Disabled', value: true},
-          ],
-        },
-        props => !props.disabled || !props.className || props.className === 'hover'
-      )}
-    >
-      {props => (
-        <div className={darkBackground}>
-          <AIIngressButton variant="inverse" {...props} />
-        </div>
-      )}
-    </ComponentStatesTable>
-  </StaticStates>
-);
+export const AiIngressButtonStates = () => <AIIngressButtonTest />;
 
-export const AIIngressButtonStatesToggledDefault = () => (
-  <StaticStates>
-    <ComponentStatesTable
-      rowProps={permutateProps({
-        toggled: [{value: true, label: 'Toggled'}],
-      })}
-      columnProps={permutateProps(
-        {
-          className: [
-            {label: 'Default', value: ''},
-            {label: 'Hover', value: 'hover'},
-            {label: 'Focus', value: 'focus'},
-            {label: 'Focus Hover', value: 'focus hover'},
-            {label: 'Active', value: 'active'},
-            {label: 'Active Hover', value: 'active hover'},
-          ],
-          disabled: [
-            {label: '', value: false},
-            {label: 'Disabled', value: true},
-          ],
-        },
-        props => !props.disabled || !props.className || props.className === 'hover'
-      )}
-    >
-      {props => <AIIngressButton {...props} />}
-    </ComponentStatesTable>
-  </StaticStates>
-);
+export const AiIngressButtonStatesInDarkMode = () => <AIIngressButtonTest darkMode />;

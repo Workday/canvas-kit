@@ -5,8 +5,9 @@ import {CanvasProvider} from '@workday/canvas-kit-react/common';
 import {Box, Flex} from '@workday/canvas-kit-react/layout';
 import {Modal, useModalModel} from '@workday/canvas-kit-react/modal';
 import {createStyles, px2rem} from '@workday/canvas-kit-styling';
-import {brand, system} from '@workday/canvas-tokens-web';
+import {system} from '@workday/canvas-tokens-web';
 
+import {TestCellContainer} from '../../../../utils/storybook';
 import {IframeTest as IframeTestExample} from './examples/IframeTest';
 import {ModalWithPopup as ModalWithPopupExample} from './examples/ModalWithPopup';
 import {ModalWithPopupRTL as ModalWithPopupRTLExample} from './examples/ModalWithPopupRTL';
@@ -139,15 +140,16 @@ const TestContent = () => {
   return ReactDOM.createPortal(content, document.body);
 };
 
-const TestModal = () => {
+const TestModal = ({darkMode}: {darkMode?: boolean}) => {
   const model = useModalModel({
     initialVisibility: 'visible',
   });
   return (
-    <>
+    <TestCellContainer darkMode={darkMode}>
       <TestContent />
       <Modal model={model}>
-        <Modal.Overlay cs={{animation: 'none'}}>
+        {/* The modal is portaled out of the cell, so the color mode is set on the overlay */}
+        <Modal.Overlay cs={{animation: 'none'}} data-color-mode={darkMode ? 'dark' : undefined}>
           <Modal.Card cs={{animation: 'none'}}>
             <Modal.CloseIcon aria-label="Close" />
             <Modal.Heading>Small Width Modal</Modal.Heading>
@@ -164,7 +166,7 @@ const TestModal = () => {
           </Modal.Card>
         </Modal.Overlay>
       </Modal>
-    </>
+    </TestCellContainer>
   );
 };
 
@@ -178,21 +180,26 @@ export const ModalSmallWidth = {
   render: () => <TestModal />,
 };
 
-export const ModalRTL = {
+export const ModalSmallWidthInDarkMode = {
   parameters: {
     chromatic: {
       disable: false,
+      viewports: [320, 1200],
     },
   },
-  render: () => {
-    const model = useModalModel({
-      initialVisibility: 'visible',
-    });
-    return (
+  render: () => <TestModal darkMode />,
+};
+
+const ModalRTLTest = ({darkMode}: {darkMode?: boolean}) => {
+  const model = useModalModel({
+    initialVisibility: 'visible',
+  });
+  return (
+    <TestCellContainer darkMode={darkMode}>
       <CanvasProvider dir="rtl">
         <Modal model={model}>
           <Modal.Target cs={{display: 'none'}}></Modal.Target>
-          <Modal.Overlay cs={{animation: 'none'}}>
+          <Modal.Overlay cs={{animation: 'none'}} data-color-mode={darkMode ? 'dark' : undefined}>
             <Modal.Card cs={{animation: 'none', width: px2rem(300)}}>
               <Modal.CloseIcon aria-label="" />
               <Modal.Heading>למחוק פריט</Modal.Heading>
@@ -201,35 +208,52 @@ export const ModalRTL = {
           </Modal.Overlay>
         </Modal>
       </CanvasProvider>
-    );
-  },
+    </TestCellContainer>
+  );
 };
 
-const customTheme = createStyles({
-  [brand.primary.base]: 'purple',
-  [brand.primary.accent]: 'turquoise',
-  [brand.common.focusOutline]: 'turquoise',
-  [brand.common.alertInner]: 'coral',
-  [brand.common.errorInner]: 'crimson',
-  [brand.success.base]: 'aquamarine',
-  [brand.neutral.base]: 'gray',
-});
-
-export const CustomThemeModal = {
+export const ModalRTL = {
   parameters: {
     chromatic: {
       disable: false,
     },
   },
-  render: () => {
-    const model = useModalModel({
-      initialVisibility: 'visible',
-    });
-    return (
+  render: () => <ModalRTLTest />,
+};
+
+export const ModalRTLInDarkMode = {
+  parameters: {
+    chromatic: {
+      disable: false,
+    },
+  },
+  render: () => <ModalRTLTest darkMode />,
+};
+
+const customTheme = createStyles({
+  '--cnvs-brand-primary-base': 'purple',
+  '--cnvs-brand-primary-accent': 'turquoise',
+  '--cnvs-brand-focus': 'turquoise',
+  '--cnvs-brand-alert-inner': 'coral',
+  '--cnvs-brand-error-inner': 'crimson',
+  '--cnvs-brand-success-base': 'aquamarine',
+  '--cnvs-brand-neutral-base': 'gray',
+});
+
+const CustomThemeModalTest = ({darkMode}: {darkMode?: boolean}) => {
+  const model = useModalModel({
+    initialVisibility: 'visible',
+  });
+  return (
+    <TestCellContainer darkMode={darkMode}>
       <CanvasProvider>
         <Modal model={model}>
           {/* We are only adding the custom theme via class name for testing purposes. Custom themes should be set on the :root element in CSS using CSS variables */}
-          <Modal.Overlay cs={{animation: 'none'}} className={customTheme}>
+          <Modal.Overlay
+            cs={{animation: 'none'}}
+            className={customTheme}
+            data-color-mode={darkMode ? 'dark' : undefined}
+          >
             <Modal.Card cs={{animation: 'none'}}>
               <Modal.CloseIcon aria-label="Close" />
               <Modal.Heading>MIT License</Modal.Heading>
@@ -247,6 +271,24 @@ export const CustomThemeModal = {
           </Modal.Overlay>
         </Modal>
       </CanvasProvider>
-    );
+    </TestCellContainer>
+  );
+};
+
+export const CustomThemeModal = {
+  parameters: {
+    chromatic: {
+      disable: false,
+    },
   },
+  render: () => <CustomThemeModalTest />,
+};
+
+export const CustomThemeModalInDarkMode = {
+  parameters: {
+    chromatic: {
+      disable: false,
+    },
+  },
+  render: () => <CustomThemeModalTest darkMode />,
 };
