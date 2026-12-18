@@ -11,3 +11,5 @@ export * from './slugify';
 export * from './elements';
 export * from './useConstant';
 export * from './useResizeObserver';
+export * from './useModalityType';
+export * from './useWindowSize';

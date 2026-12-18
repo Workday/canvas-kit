@@ -1,9 +1,9 @@
 import React from 'react';
 
-import {usePopupModel} from '@workday/canvas-kit-headless-react/popup';
-import {createElemPropsHook} from '@workday/canvas-kit-react/common';
+import {createElemPropsHook} from '@workday/canvas-kit-headless-react/common';
 
 import {tabTrappingKey} from './focus-trap-js';
+import {usePopupModel} from './usePopupModel';
 
 /**
  * "Trap" or "loop" focus within a provided `stackRef` element. This is required for accessibility

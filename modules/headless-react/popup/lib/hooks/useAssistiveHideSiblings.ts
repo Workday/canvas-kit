@@ -1,7 +1,8 @@
 import React from 'react';
 
-import {usePopupModel} from '@workday/canvas-kit-headless-react/popup';
-import {createElemPropsHook} from '@workday/canvas-kit-react/common';
+import {createElemPropsHook} from '@workday/canvas-kit-headless-react/common';
+
+import {usePopupModel} from './usePopupModel';
 
 /**
  * This hook will hide all sibling elements from assistive technology. Very useful for modal
