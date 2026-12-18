@@ -172,9 +172,8 @@ Canvas Kit applies these automatically. **Do not duplicate them** in consuming c
 - **`Pill.Avatar`**: Passes `isDecorative` to
   [Avatar](https://workday.github.io/canvas-kit/?path=/docs/components-indicators-avatar--docs#accessibility), so the photo is hidden from assistive
   technology. **`name`** supplies the initials shown when there is no image or the image has not
-  loaded. On a default pill those initials are inside the button and are part of its accessible name
-  while they are visible. On a removable pill they sit outside **`Pill.IconButton`**, so they are
-  not part of that button’s name.
+  loaded. `isDecorative` also sets `aria-hidden` on those initials, so they are never part of the
+  pill’s accessible name, on a default or a removable pill.
 - **`variant="readOnly"`**: Renders a `<span>`, not a button, sets that span’s `id` to the model id,
   and wraps `children` in **`Pill.Label`**. The span is not in the tab order. Another **`Pill.Label`**
   inside duplicates `label-${id}`.
@@ -201,11 +200,9 @@ behavior. See [Focus after removal](#accessibility-requirements).
 - On a default pill, assistive technology announces the button name and role. With **`Pill.Icon`**
   `aria-label="Add user"` and **`Pill.Label`** “Regina Skeltor”, that is “Add user Regina Skeltor,
   button”. With visible text “Shoes” and **`Pill.Count`** “30”, that is “Shoes 30, button”.
-- A decorative **`Pill.Avatar`** photo is not announced. On a default pill, visible initials are
-  spoken with **`Pill.Label`**. With **`name="Regina Skeltor"`** and no loaded image, initials “RS”
-  and label “Regina Skeltor” are announced as “RS Regina Skeltor, button”. After the photo loads,
-  the initials are removed and the name is “Regina Skeltor, button”. On a removable pill, those
-  initials are not part of the button name.
+- A decorative **`Pill.Avatar`** is not announced, neither the photo nor the initials. With
+  **`name="Regina Skeltor"`** and **`Pill.Label`** “Regina Skeltor”, a default pill is announced as
+  “Regina Skeltor, button”, whether or not the photo has loaded.
 - On a removable pill, assistive technology announces the remove button, not the surrounding span.
   With **`aria-label="Remove"`** and **`Pill.Label`** “Pink Shirts”, that is “Remove Pink Shirts,
   button”.
@@ -237,7 +234,7 @@ at the `<span>`, which cannot take focus. The example moves focus in the remove 
 | Removable _(conditional)_     | `variant="removable"`, **`Pill.Label`** with the item name, and **`Pill.IconButton`** with an action **`aria-label`** such as `"Remove"` plus the remove `onClick`. The announced name is the action plus the label. |
 | Focus after removal _(conditional)_ | When the focused **`Pill.IconButton`** removes its pill, move focus to the next **`Pill.IconButton`**, the previous one when it was last, or an empty state with `tabIndex={-1}` when the list is empty. Attach `ref` to **`Pill.IconButton`**. |
 | Leading icon _(conditional)_  | **`Pill.Icon`** with a non-empty **`aria-label`** that describes the icon. That label is spoken with the pill text, so it should add meaning.                                                                        |
-| Avatar _(conditional)_        | Keep the person’s full name in **`Pill.Label`**. **`Pill.Avatar`** hides the photo. **`name`** supplies initials only, and those initials disappear once the image loads.                                             |
+| Avatar _(conditional)_        | Keep the person’s full name in **`Pill.Label`**. **`Pill.Avatar`** hides the photo and the initials from assistive technology. **`name`** supplies the visible initials only.                                             |
 | Count _(conditional)_         | **`Pill.Count`** with text that still makes sense when spoken after the label, as in [Count](#count).                                                                                                                |
 | Disabled _(conditional)_      | **`disabled`** on **`Pill`** when the action is unavailable. Canvas Kit sets the native `disabled` attribute on the default button, or on **`Pill.IconButton`** for `variant="removable"`.                            |
 | Inside a form _(conditional)_ | **`type="button"`** on the default **`Pill`**, or on **`Pill.IconButton`** when the pill is removable, when activating it must not submit the form.                                                                  |

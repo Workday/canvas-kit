@@ -95,7 +95,10 @@ identification of the person, or is hidden from it because the name is already a
 next to the Avatar. An Avatar with a photo exposes **`name`** as the image `alt`. An Avatar with
 only initials exposes just the initials. Use **`Avatar`** to represent a person with a photo or
 initials. **`Avatar`** is not interactive. To make an avatar clickable, render **`BaseAvatar`** as a
-`button` or link, as shown in [Advanced Custom Component](#advanced-custom-component).
+`button` or link, as shown in [Advanced Custom Component](#advanced-custom-component). For the
+accessibility requirements of the interactive element itself, see
+[Button](?path=/docs/components-buttons--docs#accessibility) and
+[Hyperlink](?path=/docs/components-hyperlink--docs#accessibility).
 
 ### Minimum Accessible Structure
 
@@ -190,6 +193,7 @@ to supply instead):
   `button` or link
 - Use **`BaseAvatar`** for a standard person avatar — use **`Avatar`**, which wires `alt`, initials,
   and **`isDecorative`**
+- Wrap an **`Avatar`** yourself inside a **`Pill`** — **`Pill.Avatar`** already sets `isDecorative`
 
 ## Component API
 
