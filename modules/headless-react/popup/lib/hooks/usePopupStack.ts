@@ -9,6 +9,19 @@ import {
 import {PopupStack} from '@workday/canvas-kit-popup-stack';
 
 /**
+ * Returns the `data-theme` of the closest themed ancestor of `element`, ignoring `<html>` and
+ * `<body>`: the popup container is appended to `<body>`, so it already inherits a theme set there.
+ */
+const getScopedThemeAttribute = (element: Element): string | undefined => {
+  const themed = element.closest('[data-theme]');
+  const doc = element.ownerDocument;
+  if (!themed || themed === doc.documentElement || themed === doc.body) {
+    return undefined;
+  }
+  return themed.getAttribute('data-theme') || undefined;
+};
+
+/**
  * **Note:** If you're using {@link Popper}, you do not need to use this hook directly.
  *
  * This hook will add the `stackRef` element to the {@link PopupStack} on mount and remove on unmount. If
@@ -98,23 +111,32 @@ export const usePopupStack = <E extends HTMLElement>(
 
   // Forward `data-theme` so the popup container matches the same attribute selector the token
   // stylesheet scopes its variables to (e.g. `[data-theme="sana-canvas"]`). Portals render under
-  // `document.body`, outside the CanvasProvider wrapper, so without this none of those variables
+  // `document.body`, outside the themed subtree, so without this none of those variables
   // resolve — and unlike the inline styles above, this covers the *whole* theme (palette, shape,
-  // depth, type), not just the brand vars the theme object enumerates. Runs before PopupStack.add
-  // to avoid a theme flash.
+  // depth, type), not just the brand vars the theme object enumerates. A CanvasProvider value
+  // wins; otherwise the attribute is read from the DOM around the target (or the focused element
+  // when there's no target), so a `data-theme` on any wrapper works without a provider. Runs
+  // before PopupStack.add to avoid a theme flash.
   React.useLayoutEffect(() => {
     const element = localRef.current;
     if (!element) {
       return undefined;
     }
-    if (themeAttribute) {
-      element.setAttribute('data-theme', themeAttribute);
+    let value = themeAttribute;
+    if (!value) {
+      const targetEl = target ? ('current' in target ? target.current : target) : undefined;
+      const active = typeof document !== 'undefined' ? document.activeElement : null;
+      const start = targetEl ?? (active && !element.contains(active) ? active : undefined);
+      value = start ? getScopedThemeAttribute(start) : undefined;
+    }
+    if (value) {
+      element.setAttribute('data-theme', value);
     } else {
       element.removeAttribute('data-theme');
     }
     // No unmount cleanup: leave theme on container so reopening doesn't flash
     return undefined;
-  }, [localRef, themeAttribute]);
+  }, [localRef, target, themeAttribute]);
 
   // We useLayoutEffect to ensure proper timing of registration of the element to the popup stack.
   // Without this, the timing is unpredictable when mixed with other frameworks. Other frameworks
