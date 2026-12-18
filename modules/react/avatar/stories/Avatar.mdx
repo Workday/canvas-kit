@@ -128,8 +128,9 @@ Canvas Kit applies these automatically on **`Avatar`**. **Do not duplicate them*
 - **`isDecorative`**: Removes `alt` from the image and sets `aria-hidden` on both the image and the
   initials.
 - **Focus styling**: The Avatar stencil removes its own outline when the Avatar is inside a `button`
-  or link, so the interactive parent owns the focus boundary. It does not add a visible focus
-  indicator when the Avatar itself is rendered as a `button` or link.
+  or link, so the interactive parent owns the focus boundary. When rendered as a stand-alone
+  `button` or link, it only sets a transparent focus outline, so supply your own visible focus
+  style.
 
 **Keyboard**:
 
@@ -162,6 +163,29 @@ requires them.
 | Custom initials _(conditional)_    | **`preferredInitials`** changes only the displayed initials. Keep **`name`** as the person's full name because it is still used for the image `alt`. See [Basic Example](#basic-example).                                                                                                                                                                                                                                                                          |
 | Interactive Avatar _(conditional)_ | **`BaseAvatar`** with `as="button"` or a link, and an accessible name that describes the action. Initials alone are not a meaningful name. One way to supply it is to wrap the `button` in a **`Tooltip`** whose `title` describes the action. Add a visible `:focus-visible` style, as in the example. Only render it as a `button` or link when the spec requires the avatar to be activated. See [Advanced Custom Component](#advanced-custom-component).       |
 
+A minimal interactive Avatar, matching [Advanced Custom Component](#advanced-custom-component). The
+**`Tooltip`** `title` provides the accessible name that describes the action. The `:focus-visible`
+style supplies the visible focus indicator:
+
+```tsx
+import {BaseAvatar} from '@workday/canvas-kit-react/avatar';
+import {focusRing} from '@workday/canvas-kit-react/common';
+import {Tooltip} from '@workday/canvas-kit-react/tooltip';
+import {createStyles} from '@workday/canvas-kit-styling';
+
+const interactiveStyles = createStyles({
+  '&:focus-visible, &.focus': {
+    ...focusRing({separation: 2}),
+  },
+});
+
+<Tooltip title="View profile John Doe">
+  <BaseAvatar as="button" cs={interactiveStyles} onClick={() => console.log('clicked')}>
+    <BaseAvatar.Name name="John Doe" />
+  </BaseAvatar>
+</Tooltip>;
+```
+
 **Summary for code generation:**
 
 - **REQUIRED:** non-empty **`name`**
@@ -177,6 +201,9 @@ to supply instead):
 
 - Pass `alt` to **`Avatar`** — the root is a `div`, so it has no effect. Canvas Kit sets the image
   `alt` from **`name`**
+- Pass `aria-label` to **`Avatar`** — the root is a `div` with no role, so the label is not reliably
+  announced. Pass **`name`** instead, and do not duplicate what **Built-in Behaviors** already
+  provide
 - Pass `aria-hidden` to **`Avatar`** to hide it — use **`isDecorative`**, which also removes the
   image `alt` and hides the initials
 - Omit **`isDecorative`** when the person's name is rendered as text next to the Avatar — the name
