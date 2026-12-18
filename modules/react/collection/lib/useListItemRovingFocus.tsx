@@ -49,7 +49,11 @@ export const useListItemRovingFocus = createElemPropsHook(useListModel)((
   // We need to change this - maybe add an option to select first one with a keyboard action
   // Roving focus must always have a focus stop to function correctly
   React.useEffect(() => {
-    if (!model.state.cursorId && model.state.items.length) {
+    if (!model.state.items.length) {
+      return;
+    }
+    // Restore a tab stop when the cursor is empty or its item was removed
+    if (!model.state.items.some(item => isCursor(stateRef.current, item.id))) {
       model.events.goTo({id: model.state.items[0].id});
     }
   }, [model.state.cursorId, model.state.items, model.events]);
