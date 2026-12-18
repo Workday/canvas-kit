@@ -3,17 +3,17 @@ name: sana-canvas-kit-review
 description: >-
   Review a consumer app's changed files for Canvas Kit design-system consistency: deprecated style
   props, Box/Flex/Grid in new code, legacy token paths, missing accessible names, color-only status,
-  and component misuse. Use when the user asks to review a diff/PR/branch for Canvas Kit
-  compliance, "does this follow our design system", or before opening a PR that touches Canvas Kit
-  components. Report-only unless the user explicitly asks to fix.
+  and component misuse. Use when the user asks to review a diff/PR/branch for Canvas Kit compliance,
+  "does this follow our design system", or before opening a PR that touches Canvas Kit components.
+  Report-only unless the user explicitly asks to fix.
 ---
 
 # Canvas Kit Consumer Review
 
 Report-only design-system review for **consumer apps** that depend on `@workday/canvas-kit-react`.
 This is not a checklist for reviewing the Canvas Kit repo's own source (that's a maintainer-only
-process, not part of this consumer skill pack) — this skill reviews app code that *uses* Canvas
-Kit, not the library's own source.
+process, not part of this consumer skill pack) — this skill reviews app code that _uses_ Canvas Kit,
+not the library's own source.
 
 **Do not fix anything unless the user explicitly asks.** Report findings with file:line references
 and which sub-skill covers the fix.
@@ -75,23 +75,21 @@ asked).
 
 Run each against the changed-file list (`rg -n '<pattern>' -- <files>`):
 
-| Pattern | Flags | What it means | Sub-skill |
-| ------- | ----- | -------------- | --------- |
-| `<(Flex\|Box\|Grid\|Stack\|HStack\|VStack)\b` | JSX usage | Layout primitive discouraged in new code | `/sana-canvas-kit-styling` |
-| `\b(padding\|margin\|gap\|depth\|backgroundColor)=["{]` | on Canvas components | Deprecated style props | `/sana-canvas-kit-styling` |
-| `canvas-kit-react/tokens` | import | Legacy token package | `/sana-canvas-kit-tokens` |
-| `system\.space\.` | usage | Deprecated spacing namespace | `/sana-canvas-kit-tokens` |
-| `system\.color\.(text\|icon)\.` | usage | Deprecated color families | `/sana-canvas-kit-tokens` |
-| `system\.color\.bg\.(?!default\|alt\.default)` | usage | Deprecated `bg.*` paths (`bg.default` and `bg.alt.default` are OK) | `/sana-canvas-kit-tokens` |
-| `system\.legacy\.` | usage | Internal namespace, not for app code | `/sana-canvas-kit-tokens` |
-| `system\.sana\.` | usage | Internal Sana theme namespace | `/sana-canvas-kit-tokens` |
-| `createStyles\(` or `createStencil\(` | inside a function body (not module scope) | Style/stencil defined at render time | `/sana-canvas-kit-styling` |
-| `cs=\{\[` | JSX prop | `cs` array — ambiguous merge order | `/sana-canvas-kit-styling` |
-| `mergeStyles\(` | usage | Deprecated merge helper | `/sana-canvas-kit-styling` |
-| `data-whatinput` or `hideMouseFocus` or `mouseFocusBehavior` | usage | Removed focus-suppression pattern | `/sana-canvas-kit-accessibility` |
-| `placeholder=["{].*(?!aria-label)` on an input with no adjacent label | manual read | Placeholder as sole label | `/sana-canvas-kit-accessibility` |
-| `disabled\b` | on `MenuItem`/similar | Should be `aria-disabled` | `/sana-canvas-kit-component-selection` |
-| `@workday/canvas-kit-(preview\|labs)-react` | import | Confirm the export is actually `@deprecated` in Main first | `/sana-canvas-kit-component-selection` |
+| Pattern                                                               | Flags                                     | What it means                                                      | Sub-skill                              |
+| --------------------------------------------------------------------- | ----------------------------------------- | ------------------------------------------------------------------ | -------------------------------------- |
+| `<(Flex\|Box\|Grid\|Stack\|HStack\|VStack)\b`                         | JSX usage                                 | Layout primitive discouraged in new code                           | `/sana-canvas-kit-styling`             |
+| `\b(padding\|margin\|gap\|depth\|backgroundColor)=["{]`               | on Canvas components                      | Deprecated style props                                             | `/sana-canvas-kit-styling`             |
+| `canvas-kit-react/tokens`                                             | import                                    | Legacy token package                                               | `/sana-canvas-kit-tokens`              |
+| `system\.space\.`                                                     | usage                                     | Deprecated spacing namespace                                       | `/sana-canvas-kit-tokens`              |
+| `system\.color\.(text\|icon)\.`                                       | usage                                     | Deprecated color families                                          | `/sana-canvas-kit-tokens`              |
+| `system\.color\.bg\.(?!default\|alt\.default)`                        | usage                                     | Deprecated `bg.*` paths (`bg.default` and `bg.alt.default` are OK) | `/sana-canvas-kit-tokens`              |
+| `createStyles\(` or `createStencil\(`                                 | inside a function body (not module scope) | Style/stencil defined at render time                               | `/sana-canvas-kit-styling`             |
+| `cs=\{\[`                                                             | JSX prop                                  | `cs` array — ambiguous merge order                                 | `/sana-canvas-kit-styling`             |
+| `mergeStyles\(`                                                       | usage                                     | Deprecated merge helper                                            | `/sana-canvas-kit-styling`             |
+| `data-whatinput` or `hideMouseFocus` or `mouseFocusBehavior`          | usage                                     | Removed focus-suppression pattern                                  | `/sana-canvas-kit-accessibility`       |
+| `placeholder=["{].*(?!aria-label)` on an input with no adjacent label | manual read                               | Placeholder as sole label                                          | `/sana-canvas-kit-accessibility`       |
+| `disabled\b`                                                          | on `MenuItem`/similar                     | Should be `aria-disabled`                                          | `/sana-canvas-kit-component-selection` |
+| `@workday/canvas-kit-(preview\|labs)-react`                           | import                                    | Confirm the export is actually `@deprecated` in Main first         | `/sana-canvas-kit-component-selection` |
 
 ```bash
 if [ -n "$MERGE_BASE" ]; then
@@ -120,14 +118,14 @@ similar controls that should use `aria-disabled`.
 
 Read the actual JSX/TSX for changed files, not just grep matches:
 
-- **Color-only signals** — does an error/required/status indicator rely on color alone, with no
-  icon or text? (`/sana-canvas-kit-accessibility`, `/sana-canvas-kit-tokens`)
+- **Color-only signals** — does an error/required/status indicator rely on color alone, with no icon
+  or text? (`/sana-canvas-kit-accessibility`, `/sana-canvas-kit-tokens`)
 - **Icon-only controls** — does every icon-only button/control have an accessible name (Tooltip,
   `aria-label`, or `aria-labelledby`)? (`/sana-canvas-kit-accessibility`)
-- **Keyboard support** — can every new interactive element be reached and operated without a
-  mouse? (`/sana-canvas-kit-accessibility`)
-- **Component fit** — is the chosen component right for the cardinality/use case (e.g. `Select`
-  for a 3-option yes/no choice, `Modal` for a dense table)? (`/sana-canvas-kit-design-principles`)
+- **Keyboard support** — can every new interactive element be reached and operated without a mouse?
+  (`/sana-canvas-kit-accessibility`)
+- **Component fit** — is the chosen component right for the cardinality/use case (e.g. `Select` for
+  a 3-option yes/no choice, `Modal` for a dense table)? (`/sana-canvas-kit-design-principles`)
 - **One primary action** — more than one `PrimaryButton` in the same view?
   (`/sana-canvas-kit-design-principles`)
 - **Redundant stencil `boxSizing`** — is `boxSizing: 'border-box'` set inside a `createStencil`
@@ -136,8 +134,8 @@ Read the actual JSX/TSX for changed files, not just grep matches:
 ## Report format
 
 Group findings by sub-skill, not by file. For each finding: `file:line`, the pattern/issue, and one
-line on the fix (don't apply it). End with a version-context line from `/sana-canvas-kit-version` so the
-reader knows which generation's rules were applied.
+line on the fix (don't apply it). End with a version-context line from `/sana-canvas-kit-version` so
+the reader knows which generation's rules were applied.
 
 ```
 ## Canvas Kit Review — <branch/PR>

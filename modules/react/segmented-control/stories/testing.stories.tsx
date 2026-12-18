@@ -8,6 +8,8 @@ import {
 } from '@workday/canvas-kit-react/testing';
 import {gridIcon, listDetailIcon, listViewIcon} from '@workday/canvas-system-icons-web';
 
+import {TestCellContainer} from '../../../../utils/storybook';
+
 export default {
   title: 'Testing/Buttons/Segmented Control',
   component: SegmentedControl,
@@ -28,25 +30,25 @@ const stateTableColumnProps = [
   {label: 'Active/Pressed', props: {itemProps: {className: 'active'}}},
 ];
 
-export const IconOnlyHorizontalStates = {
-  render: () => (
-    <StaticStates>
-      <ComponentStatesTable
-        rowProps={permutateProps({
-          size: [
-            {value: 'small', label: 'Small'},
-            {value: 'medium', label: 'Medium'},
-            {value: 'large', label: 'Large'},
-          ],
-          initialValue: [
-            {value: 'table', label: ' with first item selected'},
-            {value: 'list', label: ' with second item selected'},
-            {value: 'detail', label: ' with third item selected'},
-          ],
-        })}
-        columnProps={stateTableColumnProps}
-      >
-        {({itemProps, ...props}) => (
+const IconOnlyHorizontalStatesTest = ({darkMode}: {darkMode?: boolean}) => (
+  <StaticStates>
+    <ComponentStatesTable
+      rowProps={permutateProps({
+        size: [
+          {value: 'small', label: 'Small'},
+          {value: 'medium', label: 'Medium'},
+          {value: 'large', label: 'Large'},
+        ],
+        initialValue: [
+          {value: 'table', label: ' with first item selected'},
+          {value: 'list', label: ' with second item selected'},
+          {value: 'detail', label: ' with third item selected'},
+        ],
+      })}
+      columnProps={stateTableColumnProps}
+    >
+      {({itemProps, ...props}) => (
+        <TestCellContainer darkMode={darkMode}>
           <SegmentedControl shouldSelect={() => false} {...props}>
             <SegmentedControl.List aria-label="View type">
               <SegmentedControl.Item
@@ -67,31 +69,39 @@ export const IconOnlyHorizontalStates = {
               />
             </SegmentedControl.List>
           </SegmentedControl>
-        )}
-      </ComponentStatesTable>
-    </StaticStates>
-  ),
+        </TestCellContainer>
+      )}
+    </ComponentStatesTable>
+  </StaticStates>
+);
+
+export const IconOnlyHorizontalStates = {
+  render: () => <IconOnlyHorizontalStatesTest />,
 };
 
-export const IconOnlyVerticalStates = {
-  render: () => (
-    <StaticStates>
-      <ComponentStatesTable
-        rowProps={permutateProps({
-          size: [
-            {value: 'small', label: 'Small'},
-            {value: 'medium', label: 'Medium'},
-            {value: 'large', label: 'Large'},
-          ],
-          initialValue: [
-            {value: 'table', label: ' with first item selected'},
-            {value: 'list', label: ' with second item selected'},
-            {value: 'detail', label: ' with third item selected'},
-          ],
-        })}
-        columnProps={stateTableColumnProps}
-      >
-        {({itemProps, ...props}) => (
+export const IconOnlyHorizontalStatesInDarkMode = {
+  render: () => <IconOnlyHorizontalStatesTest darkMode />,
+};
+
+const IconOnlyVerticalStatesTest = ({darkMode}: {darkMode?: boolean}) => (
+  <StaticStates>
+    <ComponentStatesTable
+      rowProps={permutateProps({
+        size: [
+          {value: 'small', label: 'Small'},
+          {value: 'medium', label: 'Medium'},
+          {value: 'large', label: 'Large'},
+        ],
+        initialValue: [
+          {value: 'table', label: ' with first item selected'},
+          {value: 'list', label: ' with second item selected'},
+          {value: 'detail', label: ' with third item selected'},
+        ],
+      })}
+      columnProps={stateTableColumnProps}
+    >
+      {({itemProps, ...props}) => (
+        <TestCellContainer darkMode={darkMode}>
           <SegmentedControl shouldSelect={() => false} orientation="vertical" {...props}>
             <SegmentedControl.List aria-label="View type">
               <SegmentedControl.Item
@@ -112,31 +122,39 @@ export const IconOnlyVerticalStates = {
               />
             </SegmentedControl.List>
           </SegmentedControl>
-        )}
-      </ComponentStatesTable>
-    </StaticStates>
-  ),
+        </TestCellContainer>
+      )}
+    </ComponentStatesTable>
+  </StaticStates>
+);
+
+export const IconOnlyVerticalStates = {
+  render: () => <IconOnlyVerticalStatesTest />,
 };
 
-export const TextAndIconStates = {
-  render: () => (
-    <StaticStates>
-      <ComponentStatesTable
-        rowProps={permutateProps({
-          size: [
-            {value: 'small', label: 'Small'},
-            {value: 'medium', label: 'Medium'},
-            {value: 'large', label: 'Large'},
-          ],
-          initialValue: [
-            {value: 'table', label: ' with first item selected'},
-            {value: 'list', label: ' with second item selected'},
-            {value: 'detail', label: ' with third item selected'},
-          ],
-        })}
-        columnProps={stateTableColumnProps}
-      >
-        {({itemProps, ...props}) => (
+export const IconOnlyVerticalStatesInDarkMode = {
+  render: () => <IconOnlyVerticalStatesTest darkMode />,
+};
+
+const TextAndIconStatesTest = ({darkMode}: {darkMode?: boolean}) => (
+  <StaticStates>
+    <ComponentStatesTable
+      rowProps={permutateProps({
+        size: [
+          {value: 'small', label: 'Small'},
+          {value: 'medium', label: 'Medium'},
+          {value: 'large', label: 'Large'},
+        ],
+        initialValue: [
+          {value: 'table', label: ' with first item selected'},
+          {value: 'list', label: ' with second item selected'},
+          {value: 'detail', label: ' with third item selected'},
+        ],
+      })}
+      columnProps={stateTableColumnProps}
+    >
+      {({itemProps, ...props}) => (
+        <TestCellContainer darkMode={darkMode}>
           <SegmentedControl shouldSelect={() => false} {...props}>
             <SegmentedControl.List aria-label="View type">
               <SegmentedControl.Item data-id="table" icon={gridIcon}>
@@ -150,31 +168,39 @@ export const TextAndIconStates = {
               </SegmentedControl.Item>
             </SegmentedControl.List>
           </SegmentedControl>
-        )}
-      </ComponentStatesTable>
-    </StaticStates>
-  ),
+        </TestCellContainer>
+      )}
+    </ComponentStatesTable>
+  </StaticStates>
+);
+
+export const TextAndIconStates = {
+  render: () => <TextAndIconStatesTest />,
 };
 
-export const TextOnlyStates = {
-  render: () => (
-    <StaticStates>
-      <ComponentStatesTable
-        rowProps={permutateProps({
-          size: [
-            {value: 'small', label: 'Small'},
-            {value: 'medium', label: 'Medium'},
-            {value: 'large', label: 'Large'},
-          ],
-          initialValue: [
-            {value: 'table', label: ' with first item selected'},
-            {value: 'list', label: ' with second item selected'},
-            {value: 'detail', label: ' with third item selected'},
-          ],
-        })}
-        columnProps={stateTableColumnProps}
-      >
-        {({itemProps, ...props}) => (
+export const TextAndIconStatesInDarkMode = {
+  render: () => <TextAndIconStatesTest darkMode />,
+};
+
+const TextOnlyStatesTest = ({darkMode}: {darkMode?: boolean}) => (
+  <StaticStates>
+    <ComponentStatesTable
+      rowProps={permutateProps({
+        size: [
+          {value: 'small', label: 'Small'},
+          {value: 'medium', label: 'Medium'},
+          {value: 'large', label: 'Large'},
+        ],
+        initialValue: [
+          {value: 'table', label: ' with first item selected'},
+          {value: 'list', label: ' with second item selected'},
+          {value: 'detail', label: ' with third item selected'},
+        ],
+      })}
+      columnProps={stateTableColumnProps}
+    >
+      {({itemProps, ...props}) => (
+        <TestCellContainer darkMode={darkMode}>
           <SegmentedControl shouldSelect={() => false} {...props}>
             <SegmentedControl.List aria-label="View type">
               <SegmentedControl.Item data-id="table">Table</SegmentedControl.Item>
@@ -184,8 +210,16 @@ export const TextOnlyStates = {
               <SegmentedControl.Item data-id="detail">Detail</SegmentedControl.Item>
             </SegmentedControl.List>
           </SegmentedControl>
-        )}
-      </ComponentStatesTable>
-    </StaticStates>
-  ),
+        </TestCellContainer>
+      )}
+    </ComponentStatesTable>
+  </StaticStates>
+);
+
+export const TextOnlyStates = {
+  render: () => <TextOnlyStatesTest />,
+};
+
+export const TextOnlyStatesInDarkMode = {
+  render: () => <TextOnlyStatesTest darkMode />,
 };

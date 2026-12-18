@@ -7,6 +7,8 @@ import {px2rem} from '@workday/canvas-kit-styling';
 import {saveAsIcon} from '@workday/canvas-system-icons-web';
 import {base, system} from '@workday/canvas-tokens-web';
 
+import {TestCellContainer} from '../../../../utils/storybook';
+
 const fontDelay = 150; // best guess for the font delay to prevent incorrect Chromatic regressions
 
 /**
@@ -78,10 +80,10 @@ const AllStatesMenuItem = () => (
   </Menu>
 );
 
-export const MenuItemStates = {
-  render: () => {
-    return (
-      <StaticStates>
+const MenuItemStatesTest = ({darkMode}: {darkMode?: boolean}) => {
+  return (
+    <StaticStates>
+      <TestCellContainer darkMode={darkMode}>
         <Flex cs={{gap: system.gap.md}}>
           <div>
             <h3>Normal</h3>
@@ -100,15 +102,23 @@ export const MenuItemStates = {
             </CanvasProvider>
           </div>
         </Flex>
-      </StaticStates>
-    );
-  },
+      </TestCellContainer>
+    </StaticStates>
+  );
 };
 
-export const MenuItemStatesCustomTheme = {
-  render: () => {
-    return (
-      <StaticStates>
+export const MenuItemStates = {
+  render: () => <MenuItemStatesTest />,
+};
+
+export const MenuItemStatesInDarkMode = {
+  render: () => <MenuItemStatesTest darkMode />,
+};
+
+const MenuItemStatesCustomThemeTest = ({darkMode}: {darkMode?: boolean}) => {
+  return (
+    <StaticStates>
+      <TestCellContainer darkMode={darkMode}>
         <Flex cs={{gap: system.gap.md}}>
           <div>
             <h3>Custom Themed</h3>
@@ -125,9 +135,17 @@ export const MenuItemStatesCustomTheme = {
             </CanvasProvider>
           </div>
         </Flex>
-      </StaticStates>
-    );
-  },
+      </TestCellContainer>
+    </StaticStates>
+  );
+};
+
+export const MenuItemStatesCustomTheme = {
+  render: () => <MenuItemStatesCustomThemeTest />,
+};
+
+export const MenuItemStatesCustomThemeInDarkMode = {
+  render: () => <MenuItemStatesCustomThemeTest darkMode />,
 };
 
 const AllStatesMenuOption = () => (
@@ -219,10 +237,10 @@ const MenuWithGroups = () => {
   );
 };
 
-export const MenuOptionStates = {
-  render: () => {
-    return (
-      <StaticStates>
+const MenuOptionStatesTest = ({darkMode}: {darkMode?: boolean}) => {
+  return (
+    <StaticStates>
+      <TestCellContainer darkMode={darkMode}>
         <Flex cs={{gap: system.gap.md}}>
           <div>
             <h3>Normal</h3>
@@ -241,15 +259,23 @@ export const MenuOptionStates = {
             </CanvasProvider>
           </div>
         </Flex>
-      </StaticStates>
-    );
-  },
+      </TestCellContainer>
+    </StaticStates>
+  );
 };
 
-export const MenuGroups = {
-  render: () => {
-    return (
-      <StaticStates>
+export const MenuOptionStates = {
+  render: () => <MenuOptionStatesTest />,
+};
+
+export const MenuOptionStatesInDarkMode = {
+  render: () => <MenuOptionStatesTest darkMode />,
+};
+
+const MenuGroupsTest = ({darkMode}: {darkMode?: boolean}) => {
+  return (
+    <StaticStates>
+      <TestCellContainer darkMode={darkMode}>
         <Flex cs={{gap: system.gap.lg}}>
           <div>
             <h3>LTR</h3>
@@ -262,7 +288,15 @@ export const MenuGroups = {
             </CanvasProvider>
           </div>
         </Flex>
-      </StaticStates>
-    );
-  },
+      </TestCellContainer>
+    </StaticStates>
+  );
+};
+
+export const MenuGroups = {
+  render: () => <MenuGroupsTest />,
+};
+
+export const MenuGroupsInDarkMode = {
+  render: () => <MenuGroupsTest darkMode />,
 };

@@ -1,25 +1,4 @@
-import {createStyles} from '@workday/canvas-kit-styling';
 import * as systemIcons from '@workday/canvas-system-icons-web';
-import {system} from '@workday/canvas-tokens-web';
-
-const buttonLayout = createStyles({
-  display: 'flex',
-  alignItems: 'center',
-  justifyContent: 'center',
-});
-
-const blueBackground = createStyles({
-  display: 'flex',
-  alignItems: 'center',
-  justifyContent: 'center',
-  backgroundColor: system.color.surface.contrast.default,
-  padding: '12px',
-  borderRadius: '4px',
-});
-
-export const Container = (props: any) => (
-  <div className={props.blue ? blueBackground : buttonLayout}>{props.children}</div>
-);
 
 export const stateTableColumnProps = [
   {label: 'Default ', props: {className: '', disabled: false}},

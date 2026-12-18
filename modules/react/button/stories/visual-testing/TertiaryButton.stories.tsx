@@ -7,8 +7,8 @@ import {
 } from '@workday/canvas-kit-react/testing';
 import {playCircleIcon, relatedActionsVerticalIcon} from '@workday/canvas-system-icons-web';
 
-import {customColorTheme} from '../../../../../utils/storybook';
-import {Container, stateTableColumnProps} from './utils';
+import {TestCellContainer, customColorTheme} from '../../../../../utils/storybook';
+import {stateTableColumnProps} from './utils';
 
 export default {
   title: 'Testing/Buttons/Button/Tertiary Button',
@@ -20,8 +20,14 @@ export default {
   },
 };
 
-const TertiaryButtonTest = (props: {theme?: PartialEmotionCanvasTheme}) => (
-  <StaticStates theme={props.theme}>
+const TertiaryButtonTest = ({
+  darkMode,
+  theme,
+}: {
+  theme?: PartialEmotionCanvasTheme;
+  darkMode?: boolean;
+}) => (
+  <StaticStates theme={theme}>
     <ComponentStatesTable
       rowProps={permutateProps(
         {
@@ -52,16 +58,22 @@ const TertiaryButtonTest = (props: {theme?: PartialEmotionCanvasTheme}) => (
       columnProps={stateTableColumnProps}
     >
       {props => (
-        <Container blue={props.variant === 'inverse'}>
+        <TestCellContainer darkMode={darkMode} variant={props.variant} centerize>
           <TertiaryButton {...props}>Tertiary</TertiaryButton>
-        </Container>
+        </TestCellContainer>
       )}
     </ComponentStatesTable>
   </StaticStates>
 );
 
-const TertiaryIconButtonTest = (props: {theme?: PartialEmotionCanvasTheme}) => (
-  <StaticStates theme={props.theme}>
+const TertiaryIconButtonTest = ({
+  darkMode,
+  theme,
+}: {
+  theme?: PartialEmotionCanvasTheme;
+  darkMode?: boolean;
+}) => (
+  <StaticStates theme={theme}>
     <ComponentStatesTable
       rowProps={permutateProps({
         variant: [
@@ -79,9 +91,9 @@ const TertiaryIconButtonTest = (props: {theme?: PartialEmotionCanvasTheme}) => (
       columnProps={stateTableColumnProps}
     >
       {props => (
-        <Container blue={props.variant === 'inverse'}>
+        <TestCellContainer darkMode={darkMode} variant={props.variant} centerize>
           <TertiaryButton {...props} />
-        </Container>
+        </TestCellContainer>
       )}
     </ComponentStatesTable>
   </StaticStates>
@@ -100,4 +112,12 @@ export const TertiaryButtonThemedStates = {
 
 export const TertiaryIconButtonThemedStates = {
   render: () => <TertiaryIconButtonTest theme={{canvas: customColorTheme}} />,
+};
+
+export const TertiaryButtonStatesInDarkMode = {
+  render: () => <TertiaryButtonTest darkMode />,
+};
+
+export const TertiaryIconButtonStatesInDarkMode = {
+  render: () => <TertiaryIconButtonTest darkMode />,
 };

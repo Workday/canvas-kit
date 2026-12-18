@@ -5,8 +5,8 @@ import {PartialEmotionCanvasTheme} from '@workday/canvas-kit-react/common';
 import {ComponentStatesTable, StaticStates} from '@workday/canvas-kit-react/testing';
 import {playCircleIcon} from '@workday/canvas-system-icons-web';
 
-import {customColorTheme} from '../../../../../utils/storybook';
-import {Container, stateTableColumnProps} from './utils';
+import {TestCellContainer, customColorTheme} from '../../../../../utils/storybook';
+import {stateTableColumnProps} from './utils';
 
 export default {
   title: 'Testing/Buttons/Button/Toolbar Icon Button',
@@ -23,8 +23,14 @@ const columnProps = [
   {label: 'Mirrored Icon ', props: {shouldMirrorIcon: true, disabled: false}},
 ];
 
-const ToolbarIconButtonTest = (props: {theme?: PartialEmotionCanvasTheme}) => (
-  <StaticStates theme={props.theme}>
+const ToolbarIconButtonTest = ({
+  darkMode,
+  theme,
+}: {
+  theme?: PartialEmotionCanvasTheme;
+  darkMode?: boolean;
+}) => (
+  <StaticStates theme={theme}>
     <ComponentStatesTable
       rowProps={[
         {label: 'Toggled Off', props: {toggled: false}},
@@ -33,14 +39,14 @@ const ToolbarIconButtonTest = (props: {theme?: PartialEmotionCanvasTheme}) => (
       columnProps={columnProps}
     >
       {(props: any) => (
-        <Container>
+        <TestCellContainer darkMode={darkMode} centerize>
           <ToolbarIconButton
             icon={playCircleIcon}
             aria-label="Play"
             {...props}
             onChange={() => {}} // eslint-disable-line no-empty-function
           />
-        </Container>
+        </TestCellContainer>
       )}
     </ComponentStatesTable>
   </StaticStates>
@@ -50,4 +56,8 @@ export const ToolbarIconButtonStates = {render: () => <ToolbarIconButtonTest />}
 
 export const ToolbarIconButtonThemedStates = {
   render: () => <ToolbarIconButtonTest theme={{canvas: customColorTheme}} />,
+};
+
+export const ToolbarIconButtonStatesInDarkMode = {
+  render: () => <ToolbarIconButtonTest darkMode />,
 };
