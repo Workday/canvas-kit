@@ -1,6 +1,6 @@
 {
   "name": "@workday/canvas-kit-styling",
-  "version": "16.1.7",
+  "version": "16.3.0",
   "description": "The custom CSS in JS solution that takes JS styles and turns them into static CSS",
   "author": "Workday, Inc. (https://www.workday.com)",
   "license": "Apache-2.0",
@@ -32,7 +32,8 @@
     "typecheck:src": "tsc -p . --noEmit --incremental false"
   },
   "publishConfig": {
-    "access": "public"
+    "access": "public",
+    "timeout": 300000
   },
   "keywords": [
     "canvas",
@@ -54,7 +55,7 @@
     "@emotion/serialize": "^1.0.2",
     "@emotion/styled": "^11.6.0",
     "@workday/canvas-system-icons-web": "^5.0.3",
-    "@workday/canvas-tokens-web": "^4.4.0",
+    "@workday/canvas-tokens-web": "^5.2.1",
     "typescript": "5.0"
   }
 }

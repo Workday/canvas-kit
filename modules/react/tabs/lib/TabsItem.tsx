@@ -2,6 +2,7 @@ import * as React from 'react';
 
 import {buttonStencil} from '@workday/canvas-kit-react/button';
 import {
+  ListRenderItemContext,
   isSelected,
   useListItemRegister,
   useListItemRovingFocus,
@@ -83,36 +84,33 @@ export interface TabsItemProps
 
 const tabItemStencil = createStencil({
   base: {
-    fontFamily: system.fontFamily.default,
-    fontSize: system.legacy.fontSize.subtext.lg,
-    lineHeight: system.legacy.lineHeight.subtext.lg,
-    letterSpacing: system.legacy.letterSpacing.subtext.lg,
+    ...system.type.subtext.lg,
     fontWeight: system.fontWeight.medium,
     border: 'none',
-    backgroundColor: system.legacy.color.surface.transparent,
+    backgroundColor: system.color.surface.transparent,
     flex: '0 0 auto',
     minWidth: 0,
     alignItems: 'center',
-    padding: `0 ${system.legacy.padding.md}`,
-    height: system.legacy.size.lg,
+    padding: `0 ${system.padding.md}`,
+    height: system.size.lg,
     cursor: 'pointer',
     color: system.color.fg.muted.default,
     position: 'relative',
-    borderRadius: `${system.legacy.shape.md} ${system.legacy.shape.md} ${system.legacy.shape.none} ${system.legacy.shape.none}`,
+    borderRadius: `${system.shape.md} ${system.shape.md} ${system.shape.none} ${system.shape.none}`,
     transition: 'background 150ms ease, color 150ms ease',
     whiteSpace: 'nowrap',
     textOverflow: 'ellipsis',
     overflow: 'hidden',
     [systemIconStencil.vars.color]: 'currentColor',
-    [systemIconStencil.vars.size]: component.legacy.systemIcon.size.md,
+    [systemIconStencil.vars.size]: component.systemIcon.size.md,
 
     '&:has(span)': {
       display: 'flex',
-      gap: system.legacy.gap.sm,
+      gap: system.gap.sm,
     },
 
     '&:hover, &.hover, &:focus-visible, &.focus': {
-      backgroundColor: system.legacy.color.surface.overlay.hover.default,
+      backgroundColor: system.color.surface.overlay.hover.default,
       color: system.color.fg.muted.strong,
       [systemIconStencil.vars.color]: system.color.fg.muted.strong,
     },
@@ -121,8 +119,8 @@ const tabItemStencil = createStencil({
       // focus outline for Windows high contrast theme
       outline: `${px2rem(2)} solid transparent`,
       ...focusRing({inset: 'outer', width: 0, separation: 2}),
-      [buttonStencil.vars.boxShadowInner]: system.legacy.color.focus.inverse,
-      [buttonStencil.vars.boxShadowOuter]: system.legacy.color.brand.focus.primary,
+      [buttonStencil.vars.boxShadowInner]: system.color.focus.inverse,
+      [buttonStencil.vars.boxShadowOuter]: system.color.brand.focus.primary,
       color: system.color.fg.strong,
       [systemIconStencil.vars.color]: system.color.fg.strong,
     },
@@ -133,30 +131,30 @@ const tabItemStencil = createStencil({
       opacity: system.opacity.disabled,
       '&:hover': {
         cursor: 'auto',
-        backgroundColor: system.legacy.color.surface.transparent,
+        backgroundColor: system.color.surface.transparent,
         [systemIconStencil.vars.color]: system.color.fg.muted.default,
       },
     },
 
     '&[aria-selected=true]': {
-      color: system.legacy.color.brand.fg.primary.default,
+      color: system.color.brand.fg.primary.default,
       cursor: 'default',
-      [systemIconStencil.vars.color]: system.legacy.color.brand.fg.primary.default,
+      [systemIconStencil.vars.color]: system.color.brand.fg.primary.default,
       '&:after': {
         position: 'absolute',
         // selected state for Windows high contrast theme
-        borderBlockEnd: `${base.legacy.size50} solid transparent`,
-        borderRadius: `${system.legacy.shape.md} ${system.legacy.shape.md} ${system.legacy.shape.none} ${system.legacy.shape.none}`,
-        backgroundColor: system.legacy.color.brand.fg.primary.default,
+        borderBlockEnd: `${base.size50} solid transparent`,
+        borderRadius: `${system.shape.md} ${system.shape.md} ${system.shape.none} ${system.shape.none}`,
+        backgroundColor: system.color.brand.fg.primary.default,
         bottom: 0,
         content: `''`,
         left: 0,
-        marginBlockStart: `${calc.negate(calc.divide(system.legacy.padding.xs, system.legacy.padding.xxs))}`,
+        marginBlockStart: `${calc.negate(calc.divide(system.padding.xs, system.padding.xxs))}`,
         width: '100%',
       },
       '&:hover, &.hover, &:focus-visible, &.focus': {
-        backgroundColor: system.legacy.color.surface.transparent,
-        color: system.legacy.color.brand.fg.primary.default,
+        backgroundColor: system.color.surface.transparent,
+        color: system.color.brand.fg.primary.default,
       },
     },
   },
@@ -171,6 +169,43 @@ export const StyledTabItem = createComponent('button')<TabsItemProps>({
       </Element>
     );
   },
+});
+
+/**
+ * When the selected tab receives ArrowDown, move focus to its tab panel.
+ * Returning `null` is the mergeCallback sentinel that stops later-merged
+ * `onKeyDown` handlers (including roving focus) from also handling this key.
+ * This hook must be composed before `useListItemRovingFocus` so it runs after
+ * that hook and its return value can skip the roving handler.
+ * Tabs.OverflowButton does not use this hook.
+ *
+ * ArrowDown is only intercepted in horizontal orientation. In a vertical tablist,
+ * ArrowDown is the roving-navigation key and must reach `useListItemRovingFocus`.
+ */
+const useTabsItemFocusPanelOnArrowDown = createElemPropsHook(useTabsModel)((
+  {state},
+  _,
+  elemProps: {'data-id'?: string} = {}
+) => {
+  const {item} = React.useContext(ListRenderItemContext);
+  const name = elemProps['data-id'] || item?.id || '';
+  const selected = !!name && isSelected(name, state);
+
+  return {
+    onKeyDown(event: React.KeyboardEvent<HTMLElement>) {
+      if (!selected || state.orientation !== 'horizontal' || event.key !== 'ArrowDown') {
+        return;
+      }
+      event.preventDefault();
+      const panelId = slugify(`tabpanel-${state.id}-${name}`);
+      const panel = document.getElementById(panelId);
+      if (panel) {
+        (panel as HTMLElement).focus();
+      }
+      // mergeCallback: `null` prevents the roving-focus onKeyDown from running.
+      return null;
+    },
+  };
 });
 
 export const useTabsItem = composeHooks(
@@ -188,6 +223,7 @@ export const useTabsItem = composeHooks(
   }),
   useListItemSelect,
   useOverflowListItemMeasure,
+  useTabsItemFocusPanelOnArrowDown,
   useListItemRovingFocus,
   useListItemRegister
 );

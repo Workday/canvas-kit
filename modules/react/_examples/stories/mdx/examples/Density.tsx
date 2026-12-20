@@ -73,10 +73,7 @@ const zipCodeContainerStyles = createStyles({
 });
 
 const formFieldStencil = createStencil({
-  base: {
-    // FormField's built-in margin would double-space with the stack gap below.
-    margin: 0,
-  },
+  base: {},
   modifiers: {
     density: {
       high: {
@@ -144,20 +141,20 @@ const inputStencil = createStencil({
       high: {
         height: system.size.sm,
         padding: `${system.padding.xxs} ${system.padding.xs}`,
-        fontSize: system.legacy.fontSize.subtext.md,
-        lineHeight: system.legacy.lineHeight.subtext.md,
+        fontSize: system.fontSize.subtext.md,
+        lineHeight: system.lineHeight.subtext.md,
       },
       medium: {
         height: system.size.md,
         padding: `${system.padding.xs}`,
-        fontSize: system.legacy.fontSize.subtext.lg,
-        lineHeight: system.legacy.lineHeight.subtext.lg,
+        fontSize: system.fontSize.subtext.lg,
+        lineHeight: system.lineHeight.subtext.lg,
       },
       low: {
         height: calc.add(system.size.md, base.size100),
         padding: `${system.padding.sm} ${system.padding.xs}`,
-        fontSize: system.legacy.fontSize.body.sm,
-        lineHeight: system.legacy.lineHeight.body.sm,
+        fontSize: system.fontSize.body.sm,
+        lineHeight: system.lineHeight.body.sm,
       },
     },
   },

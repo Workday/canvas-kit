@@ -3,6 +3,8 @@ import React from 'react';
 import {Avatar} from '@workday/canvas-kit-react/avatar';
 import {ComponentStatesTable, StaticStates} from '@workday/canvas-kit-react/testing';
 
+import {TestCellContainer} from '../../../../utils/storybook';
+
 export default {
   title: 'Testing/Indicators/Avatar',
   component: Avatar,
@@ -17,7 +19,10 @@ export const AvatarStates = () => {
   return (
     <StaticStates>
       <ComponentStatesTable
-        rowProps={[{label: 'Default', props: {}}]}
+        rowProps={[
+          {label: 'Light Mode', props: {}},
+          {label: 'Dark Mode', props: {darkMode: true}},
+        ]}
         columnProps={[
           {
             label: 'Default',
@@ -45,8 +50,12 @@ export const AvatarStates = () => {
           },
         ]}
       >
-        {({variant, ...props}) => {
-          return <Avatar variant={variant} name="John Doe" />;
+        {({variant, darkMode}) => {
+          return (
+            <TestCellContainer darkMode={darkMode} centerize>
+              <Avatar variant={variant} name="John Doe" />
+            </TestCellContainer>
+          );
         }}
       </ComponentStatesTable>
     </StaticStates>
