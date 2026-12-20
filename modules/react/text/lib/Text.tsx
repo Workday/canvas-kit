@@ -4,7 +4,7 @@ import {createStencil} from '@workday/canvas-kit-styling';
 import {system} from '@workday/canvas-tokens-web';
 
 type TypeSize = 'large' | 'medium' | 'small';
-type TokenName = `${keyof typeof system.legacy.type}.${TypeSize}`;
+type TokenName = `${keyof typeof system.type}.${TypeSize}`;
 
 export interface TextProps extends BoxProps {
   /**
@@ -32,100 +32,60 @@ export const textStencil = createStencil({
     typeLevel: {
       // Title level styles
       'title.large': {
-        fontFamily: system.fontFamily.default,
-        fontWeight: system.fontWeight.bold,
-        fontSize: system.legacy.fontSize.title.lg,
-        lineHeight: system.legacy.lineHeight.title.lg,
+        ...system.type.title.lg,
         color: system.color.fg.strong,
       },
       'title.medium': {
-        fontFamily: system.fontFamily.default,
-        fontWeight: system.fontWeight.bold,
-        fontSize: system.legacy.fontSize.title.md,
-        lineHeight: system.legacy.lineHeight.title.md,
+        ...system.type.title.md,
         color: system.color.fg.strong,
       },
       'title.small': {
-        fontFamily: system.fontFamily.default,
-        fontWeight: system.fontWeight.bold,
-        lineHeight: system.legacy.lineHeight.title.sm,
-        fontSize: system.legacy.fontSize.title.sm,
+        ...system.type.title.sm,
         color: system.color.fg.strong,
       },
       // Heading level styles
       'heading.large': {
-        fontFamily: system.fontFamily.default,
-        fontWeight: system.fontWeight.bold,
-        fontSize: system.legacy.fontSize.heading.lg,
-        lineHeight: system.legacy.lineHeight.heading.lg,
+        ...system.type.heading.lg,
         color: system.color.fg.strong,
       },
       'heading.medium': {
-        fontFamily: system.fontFamily.default,
-        fontWeight: system.fontWeight.bold,
-        fontSize: system.legacy.fontSize.heading.md,
-        lineHeight: system.legacy.lineHeight.heading.md,
+        ...system.type.heading.md,
         color: system.color.fg.strong,
       },
       'heading.small': {
-        fontFamily: system.fontFamily.default,
-        fontWeight: system.fontWeight.bold,
-        fontSize: system.legacy.fontSize.heading.sm,
-        lineHeight: system.legacy.lineHeight.heading.sm,
+        ...system.type.heading.sm,
         color: system.color.fg.strong,
       },
       // Body level styles
       'body.large': {
-        fontFamily: system.fontFamily.default,
-        fontWeight: system.fontWeight.normal,
-        fontSize: system.legacy.fontSize.body.lg,
-        lineHeight: system.legacy.lineHeight.body.lg,
+        ...system.type.body.lg,
         color: system.color.fg.default,
       },
       'body.medium': {
-        fontFamily: system.fontFamily.default,
-        fontWeight: system.fontWeight.normal,
-        fontSize: system.legacy.fontSize.body.md,
-        lineHeight: system.legacy.lineHeight.body.md,
+        ...system.type.body.md,
         color: system.color.fg.default,
       },
       'body.small': {
-        fontFamily: system.fontFamily.default,
-        fontWeight: system.fontWeight.normal,
-        fontSize: system.legacy.fontSize.body.sm,
-        lineHeight: system.legacy.lineHeight.body.sm,
-        letterSpacing: system.legacy.letterSpacing.body.sm,
+        ...system.type.body.sm,
         color: system.color.fg.default,
       },
       // Subtext level styles
       'subtext.large': {
-        fontFamily: system.fontFamily.default,
-        fontWeight: system.fontWeight.normal,
-        fontSize: system.legacy.fontSize.subtext.lg,
-        lineHeight: system.legacy.lineHeight.subtext.lg,
-        letterSpacing: system.legacy.letterSpacing.subtext.lg,
+        ...system.type.subtext.lg,
         color: system.color.fg.default,
       },
       'subtext.medium': {
-        fontFamily: system.fontFamily.default,
-        fontWeight: system.fontWeight.normal,
-        fontSize: system.legacy.fontSize.subtext.md,
-        lineHeight: system.legacy.lineHeight.subtext.md,
-        letterSpacing: system.legacy.letterSpacing.subtext.md,
+        ...system.type.subtext.md,
         color: system.color.fg.default,
       },
       'subtext.small': {
-        fontFamily: system.fontFamily.default,
-        fontWeight: system.fontWeight.normal,
-        fontSize: system.legacy.fontSize.subtext.sm,
-        lineHeight: system.legacy.lineHeight.subtext.sm,
-        letterSpacing: system.legacy.letterSpacing.subtext.sm,
+        ...system.type.subtext.sm,
         color: system.color.fg.default,
       },
     },
     variant: {
       error: {
-        color: system.legacy.color.brand.fg.critical.default,
+        color: system.color.brand.fg.critical.default,
       },
       hint: {color: system.color.fg.muted.default},
       inverse: {color: system.color.fg.inverse},

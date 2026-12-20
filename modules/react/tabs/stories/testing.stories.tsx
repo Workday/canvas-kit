@@ -7,7 +7,7 @@ import {px2rem} from '@workday/canvas-kit-styling';
 import {configureIcon} from '@workday/canvas-system-icons-web';
 import {system} from '@workday/canvas-tokens-web';
 
-import {customColorTheme} from '../../../../utils/storybook';
+import {TestCellContainer, customColorTheme} from '../../../../utils/storybook';
 import {Basic} from './examples/Basic';
 import {RightToLeft} from './examples/RightToLeft';
 
@@ -33,33 +33,40 @@ type MyTabItem = {
 const TabsExample = (props: React.ComponentProps<typeof StaticStates> = {}) => {
   return (
     <StaticStates {...props}>
-      <Tabs>
-        <ComponentStatesTable
-          rowProps={[
-            {label: 'Default', props: {hasIcon: false}},
-            {label: 'Icon', props: {hasIcon: true}},
-          ]}
-          columnProps={[
-            {label: 'Default', props: {'aria-selected': false}},
-            {label: 'Selected', props: {'aria-selected': true}},
-            {label: 'Focus', props: {className: 'focus'}},
-            {label: 'Hover', props: {className: 'hover'}},
+      <ComponentStatesTable
+        rowProps={[
+          {label: 'Default', props: {hasIcon: false}},
+          {label: 'Icon', props: {hasIcon: true}},
+          {label: 'Default (Dark Mode)', props: {hasIcon: false, darkMode: true}},
+          {label: 'Icon (Dark Mode)', props: {hasIcon: true, darkMode: true}},
+        ]}
+        columnProps={[
+          {label: 'Default', props: {'aria-selected': false}},
+          {label: 'Selected', props: {'aria-selected': true}},
+          {label: 'Focus', props: {className: 'focus'}},
+          {label: 'Hover', props: {className: 'hover'}},
 
-            {label: 'Disabled', props: {'aria-disabled': true}},
-          ]}
-        >
-          {({hasIcon, ...props}) =>
-            hasIcon ? (
-              <Tabs.Item {...props}>
-                <Tabs.Item.Icon icon={configureIcon} />
-                <Tabs.Item.Text>Icon</Tabs.Item.Text>
-              </Tabs.Item>
-            ) : (
-              <Tabs.Item {...props}>Tab</Tabs.Item>
-            )
-          }
-        </ComponentStatesTable>
-      </Tabs>
+          {label: 'Disabled', props: {'aria-disabled': true}},
+        ]}
+      >
+        {({hasIcon, darkMode, ...props}) => (
+          <TestCellContainer darkMode={darkMode}>
+            <Tabs>
+              <Tabs.List>
+                {hasIcon ? (
+                  <Tabs.Item {...props}>
+                    <Tabs.Item.Icon icon={configureIcon} />
+                    <Tabs.Item.Text>Icon</Tabs.Item.Text>
+                  </Tabs.Item>
+                ) : (
+                  <Tabs.Item {...props}>Tab</Tabs.Item>
+                )}
+                <Tabs.Item>Tab 2</Tabs.Item>
+              </Tabs.List>
+            </Tabs>
+          </TestCellContainer>
+        )}
+      </ComponentStatesTable>
     </StaticStates>
   );
 };
@@ -156,9 +163,11 @@ export const ContainerWidth = {
           columnProps={[{label: 'Overflow Tabs', props: {}}]}
         >
           {({width}) => (
-            <Box cs={{width}}>
-              <OverflowTabs />
-            </Box>
+            <TestCellContainer>
+              <Box cs={{width}}>
+                <OverflowTabs />
+              </Box>
+            </TestCellContainer>
           )}
         </ComponentStatesTable>
       </StaticStates>

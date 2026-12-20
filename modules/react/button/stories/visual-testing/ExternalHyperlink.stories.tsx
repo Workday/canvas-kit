@@ -11,7 +11,7 @@ import {
 import {BodyText, Subtext} from '@workday/canvas-kit-react/text';
 import {system} from '@workday/canvas-tokens-web';
 
-import {Container} from './utils';
+import {TestCellContainer} from '../../../../../utils/storybook';
 
 export default {
   title: 'Testing/Buttons/Button/ExternalHyperlink',
@@ -23,8 +23,8 @@ export default {
   },
 };
 
-export const ExternalHyperlinkStates = {
-  render: () => (
+const ExternalHyperlinkTest = ({darkMode}: {darkMode?: boolean}) => {
+  return (
     <React.Fragment>
       <StaticStates>
         <ComponentStatesTable
@@ -47,8 +47,8 @@ export const ExternalHyperlinkStates = {
             ],
           })}
         >
-          {(props: any) => (
-            <Container blue={props.variant === 'inverse'}>
+          {props => (
+            <TestCellContainer darkMode={darkMode} variant={props.variant}>
               <Subtext as="span" size="large" variant={props.variant}>
                 Here's a{' '}
                 <ExternalHyperlink {...props} iconLabel="Opens link in new window">
@@ -56,7 +56,7 @@ export const ExternalHyperlinkStates = {
                 </ExternalHyperlink>{' '}
                 to something
               </Subtext>
-            </Container>
+            </TestCellContainer>
           )}
         </ComponentStatesTable>
       </StaticStates>
@@ -108,5 +108,13 @@ export const ExternalHyperlinkStates = {
         </Flex>
       </CanvasProvider>
     </React.Fragment>
-  ),
+  );
+};
+
+export const ExternalHyperlinkStates = {
+  render: () => <ExternalHyperlinkTest />,
+};
+
+export const ExternalHyperlinkStatesInDarkMode = {
+  render: () => <ExternalHyperlinkTest darkMode />,
 };

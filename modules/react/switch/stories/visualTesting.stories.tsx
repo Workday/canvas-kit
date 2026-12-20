@@ -7,7 +7,7 @@ import {
   permutateProps,
 } from '@workday/canvas-kit-react/testing';
 
-import {customColorTheme} from '../../../../utils/storybook';
+import {TestCellContainer, customColorTheme} from '../../../../utils/storybook';
 
 export default {
   title: 'Testing/Inputs/Switch',
@@ -19,7 +19,7 @@ export default {
   },
 };
 
-export const SwitchStates = () => (
+const SwitchTest = ({darkMode}: {darkMode?: boolean}) => (
   <StaticStates>
     <ComponentStatesTable
       rowProps={permutateProps(
@@ -65,14 +65,20 @@ export const SwitchStates = () => (
       )}
     >
       {props => (
-        <Switch
-          {...props}
-          onChange={() => {}} // eslint-disable-line no-empty-function
-        />
+        <TestCellContainer darkMode={darkMode}>
+          <Switch
+            {...props}
+            onChange={() => {}} // eslint-disable-line no-empty-function
+          />
+        </TestCellContainer>
       )}
     </ComponentStatesTable>
   </StaticStates>
 );
+
+export const SwitchStates = () => <SwitchTest />;
+
+export const SwitchStatesInDarkMode = () => <SwitchTest darkMode />;
 
 export const SwitchThemedStates = () => <SwitchStates />;
 SwitchThemedStates.parameters = {

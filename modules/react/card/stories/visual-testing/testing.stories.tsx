@@ -2,8 +2,10 @@ import React from 'react';
 
 import {Card} from '@workday/canvas-kit-react/card';
 import {ComponentStatesTable, StaticStates} from '@workday/canvas-kit-react/testing';
-import {cssVar, px2rem} from '@workday/canvas-kit-styling';
+import {px2rem} from '@workday/canvas-kit-styling';
 import {system} from '@workday/canvas-tokens-web';
+
+import {TestCellContainer} from '../../../../../utils/storybook';
 
 export default {
   title: 'Testing/Containers/Card',
@@ -50,23 +52,18 @@ export const CardStates = {
             props: {cs: {height: px2rem(400)}},
           },
         ]}
-        columnProps={[{label: 'Components', props: {}}]}
+        columnProps={[
+          {label: 'Light Mode', props: {}},
+          {label: 'Dark Mode', props: {darkMode: true}},
+        ]}
       >
-        {({heading = true, ...props}) => (
-          <div
-            style={{
-              background:
-                props.variant !== 'alt'
-                  ? cssVar(system.color.surface.raised)
-                  : cssVar(system.color.bg.alt.default),
-              padding: cssVar(system.padding.md),
-            }}
-          >
+        {({heading = true, darkMode, ...props}) => (
+          <TestCellContainer darkMode={darkMode} variant={props.variant}>
             <Card {...props}>
               {heading && <Card.Heading>Delete Item</Card.Heading>}
               <Card.Body>Card Content</Card.Body>
             </Card>
-          </div>
+          </TestCellContainer>
         )}
       </ComponentStatesTable>
     </StaticStates>

@@ -9,6 +9,8 @@ import {createStyles} from '@workday/canvas-kit-styling';
 import {resetIcon} from '@workday/canvas-system-icons-web';
 import {system} from '@workday/canvas-tokens-web';
 
+import {TestCellContainer} from '../../../../utils/storybook';
+
 export default {
   title: 'Testing/Popups/Tooltip',
   component: Tooltip,
@@ -53,30 +55,25 @@ export const Overflow = {
   },
 };
 
-export const Placements = {
-  parameters: {
-    chromatic: {
-      disable: false,
-    },
-  },
-  render: () => {
-    const ref = React.useRef<HTMLDivElement>(null);
+const PlacementsTest = ({darkMode}: {darkMode?: boolean}) => {
+  const ref = React.useRef<HTMLDivElement>(null);
 
-    const placements: Placement[] = [
-      'top-start',
-      'top',
-      'top-end',
-      'right-start',
-      'right',
-      'right-end',
-      'bottom-end',
-      'bottom',
-      'bottom-start',
-      'left-end',
-      'left',
-      'left-start',
-    ];
-    return (
+  const placements: Placement[] = [
+    'top-start',
+    'top',
+    'top-end',
+    'right-start',
+    'right',
+    'right-end',
+    'bottom-end',
+    'bottom',
+    'bottom-start',
+    'left-end',
+    'left',
+    'left-start',
+  ];
+  return (
+    <TestCellContainer darkMode={darkMode}>
       <div
         style={{
           display: 'inline-block',
@@ -113,44 +110,61 @@ export const Placements = {
             open={true}
             anchorElement={ref}
           >
-            <TooltipContainer style={{fontFamily: 'sans-serif'}} transformOrigin={null}>
+            <TooltipContainer
+              style={{fontFamily: 'sans-serif'}}
+              transformOrigin={null}
+              data-color-mode={darkMode ? 'dark' : undefined}
+            >
               {placement}
             </TooltipContainer>
           </Popper>
         ))}
       </div>
-    );
-  },
+    </TestCellContainer>
+  );
 };
 
-export const PlacementsFocus = {
+export const Placements = {
   parameters: {
     chromatic: {
       disable: false,
     },
   },
-  render: () => {
-    const ref = React.useRef<HTMLButtonElement>(null);
+  render: () => <PlacementsTest />,
+};
 
-    React.useEffect(() => {
-      document.body.setAttribute('data-whatinput', 'keyboard');
-    }, []);
+export const PlacementsInDarkMode = {
+  parameters: {
+    chromatic: {
+      disable: false,
+    },
+  },
+  render: () => <PlacementsTest darkMode />,
+};
 
-    const placements: Placement[] = [
-      'top-start',
-      'top',
-      'top-end',
-      'right-start',
-      'right',
-      'right-end',
-      'bottom-end',
-      'bottom',
-      'bottom-start',
-      'left-end',
-      'left',
-      'left-start',
-    ];
-    return (
+const PlacementsFocusTest = ({darkMode}: {darkMode?: boolean}) => {
+  const ref = React.useRef<HTMLButtonElement>(null);
+
+  React.useEffect(() => {
+    document.body.setAttribute('data-whatinput', 'keyboard');
+  }, []);
+
+  const placements: Placement[] = [
+    'top-start',
+    'top',
+    'top-end',
+    'right-start',
+    'right',
+    'right-end',
+    'bottom-end',
+    'bottom',
+    'bottom-start',
+    'left-end',
+    'left',
+    'left-start',
+  ];
+  return (
+    <TestCellContainer darkMode={darkMode}>
       <StaticStates>
         <div
           style={{
@@ -191,13 +205,26 @@ export const PlacementsFocus = {
               open={true}
               anchorElement={ref}
             >
-              <TooltipContainer style={{fontFamily: 'sans-serif'}} transformOrigin={null}>
+              <TooltipContainer
+                style={{fontFamily: 'sans-serif'}}
+                transformOrigin={null}
+                data-color-mode={darkMode ? 'dark' : undefined}
+              >
                 {placement}
               </TooltipContainer>
             </Popper>
           ))}
         </div>
       </StaticStates>
-    );
+    </TestCellContainer>
+  );
+};
+
+export const PlacementsFocus = {
+  parameters: {
+    chromatic: {
+      disable: false,
+    },
   },
+  render: () => <PlacementsFocusTest />,
 };

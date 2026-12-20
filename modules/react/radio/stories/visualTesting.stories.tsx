@@ -7,8 +7,10 @@ import {
   StaticStates,
   permutateProps,
 } from '@workday/canvas-kit-react/testing';
+import {cssVar} from '@workday/canvas-kit-styling';
+import {system} from '@workday/canvas-tokens-web';
 
-import {customColorTheme} from '../../../../utils/storybook';
+import {TestCellContainer, customColorTheme} from '../../../../utils/storybook';
 
 export default {
   title: 'Testing/Inputs/Radio',
@@ -33,7 +35,7 @@ const testGroup = (
   </FormField.Input>
 );
 
-export const RadioStates = () => (
+const RadioTest = ({darkMode}: {darkMode?: boolean}) => (
   <div>
     <h3>Radio</h3>
     <StaticStates>
@@ -68,11 +70,13 @@ export const RadioStates = () => (
         )}
       >
         {props => (
-          <Radio
-            {...props}
-            onChange={() => {}} // eslint-disable-line no-empty-function
-            label="Radio"
-          />
+          <TestCellContainer darkMode={darkMode}>
+            <Radio
+              {...props}
+              onChange={() => {}} // eslint-disable-line no-empty-function
+              label="Radio"
+            />
+          </TestCellContainer>
         )}
       </ComponentStatesTable>
     </StaticStates>
@@ -99,22 +103,24 @@ export const RadioStates = () => (
         ]}
       >
         {props => (
-          <FormField as="fieldset" {...props}>
-            <FormField.Label>{props.label}</FormField.Label>
-            {props.orientation === 'horizontalStart' ? (
-              <FormField.Field>
-                {testGroup}
-                {props.error && <FormField.Hint>hintText</FormField.Hint>}
-              </FormField.Field>
-            ) : (
-              <>
+          <TestCellContainer darkMode={darkMode}>
+            <FormField as="fieldset" {...props}>
+              <FormField.Label>{props.label}</FormField.Label>
+              {props.orientation === 'horizontalStart' ? (
                 <FormField.Field>
                   {testGroup}
                   {props.error && <FormField.Hint>hintText</FormField.Hint>}
                 </FormField.Field>
-              </>
-            )}
-          </FormField>
+              ) : (
+                <>
+                  <FormField.Field>
+                    {testGroup}
+                    {props.error && <FormField.Hint>hintText</FormField.Hint>}
+                  </FormField.Field>
+                </>
+              )}
+            </FormField>
+          </TestCellContainer>
         )}
       </ComponentStatesTable>
     </StaticStates>
@@ -136,45 +142,60 @@ export const RadioStates = () => (
         ]}
       >
         {props => (
-          <FormField as="fieldset" {...props} cs={{width: props.grow ? '100%' : undefined}}>
-            <FormField.Label>{props.label}</FormField.Label>
-            {testGroup}
-            {props.orientation === 'horizontal' && (
-              <FormField.Field>
-                {testGroup} {props.error && <FormField.Hint>hintText</FormField.Hint>}
-              </FormField.Field>
-            )}
-            {props.error && <FormField.Hint>hintText</FormField.Hint>}
-          </FormField>
+          <TestCellContainer darkMode={darkMode}>
+            <FormField as="fieldset" {...props} cs={{width: props.grow ? '100%' : undefined}}>
+              <FormField.Label>{props.label}</FormField.Label>
+              {testGroup}
+              {props.orientation === 'horizontal' && (
+                <FormField.Field>
+                  {testGroup} {props.error && <FormField.Hint>hintText</FormField.Hint>}
+                </FormField.Field>
+              )}
+              {props.error && <FormField.Hint>hintText</FormField.Hint>}
+            </FormField>
+          </TestCellContainer>
         )}
       </ComponentStatesTable>
     </StaticStates>
 
     <h3>RadioGroup (wrapping)</h3>
-    <div style={{maxWidth: 480}}>
-      <FormField orientation="horizontalStart" as="fieldset">
-        <FormField.Label as="legend">
-          Really long label. Really long label. Really long label. Really long label. Really long
-          label. Really long label.
-        </FormField.Label>
-        {testGroup}
-      </FormField>
-      <FormField as="fieldset">
-        <FormField.Label as="legend">
-          Really long label. Really long label. Really long label. Really long label. Really long
-          label. Really long label. Really long label. Really long label. Really long label. Really
-          long label. Really long label. Really long label. Really long label. Really long label.
-          Really long label. Really long label. Really long label. Really long label. Really long
-          label. Really long label. Really long label. Really long label. Really long label. Really
-          long label. Really long label. Really long label.
-        </FormField.Label>
-        {testGroup}
-      </FormField>
-    </div>
+    <TestCellContainer darkMode={darkMode}>
+      <div
+        style={{
+          maxWidth: 480,
+          display: 'flex',
+          flexDirection: 'column',
+          gap: cssVar(system.gap.lg),
+        }}
+      >
+        <FormField orientation="horizontalStart" as="fieldset">
+          <FormField.Label as="legend">
+            Really long label. Really long label. Really long label. Really long label. Really long
+            label. Really long label.
+          </FormField.Label>
+          {testGroup}
+        </FormField>
+        <FormField as="fieldset">
+          <FormField.Label as="legend">
+            Really long label. Really long label. Really long label. Really long label. Really long
+            label. Really long label. Really long label. Really long label. Really long label.
+            Really long label. Really long label. Really long label. Really long label. Really long
+            label. Really long label. Really long label. Really long label. Really long label.
+            Really long label. Really long label. Really long label. Really long label. Really long
+            label. Really long label. Really long label. Really long label.
+          </FormField.Label>
+          {testGroup}
+        </FormField>
+      </div>
+    </TestCellContainer>
   </div>
 );
 
-export const InverseRadioStates = () => (
+export const RadioStates = () => <RadioTest />;
+
+export const RadioStatesInDarkMode = () => <RadioTest darkMode />;
+
+const InverseRadioTest = ({darkMode}: {darkMode?: boolean}) => (
   <div>
     <StaticStates>
       <ComponentStatesTable
@@ -208,19 +229,23 @@ export const InverseRadioStates = () => (
         )}
       >
         {props => (
-          <div style={{backgroundColor: '#0875e1', padding: '12px', borderRadius: '4px'}}>
+          <TestCellContainer variant="inverse" darkMode={darkMode}>
             <Radio
               {...props}
               variant="inverse"
               onChange={() => {}} // eslint-disable-line no-empty-function
               label="Radio"
             />
-          </div>
+          </TestCellContainer>
         )}
       </ComponentStatesTable>
     </StaticStates>
   </div>
 );
+
+export const InverseRadioStates = () => <InverseRadioTest />;
+
+export const InverseRadioStatesInDarkMode = () => <InverseRadioTest darkMode />;
 
 export const RadioThemedStates = () => <RadioStates />;
 RadioThemedStates.parameters = {

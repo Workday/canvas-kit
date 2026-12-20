@@ -20,8 +20,8 @@ gh pr view --json number,url,title,baseRefName,headRefOid,files,isDraft
 
 ## 2. Code review (report only)
 
-1. Read [AGENTS.md](AGENTS.md) and [STYLE.md](STYLE.md) (this repo has no `CLAUDE.md`). Also note any AGENTS/STYLE guidance that applies to directories the PR touched.
-2. Review the changed files for bugs, behavioral regressions, security issues, missing tests, and AGENTS.md / STYLE.md adherence.
+1. Read [AGENTS.md](AGENTS.md), [CODING_STANDARDS.md](CODING_STANDARDS.md) and [STYLE.md](STYLE.md) (`CLAUDE.md` only imports AGENTS.md). Also note any guidance that applies to directories the PR touched.
+2. Review the changed files for bugs, behavioral regressions, security issues, missing tests, and AGENTS.md / CODING_STANDARDS.md / STYLE.md adherence.
 3. **Do not edit** for these findings — report only unless the user later asks to fix them.
 4. Cite each issue with a permalink that uses the **full** head SHA (from `headRefOid`, or `git rev-parse HEAD` for a branch-only review). Do not embed shell substitution in the URL.
 
@@ -66,7 +66,7 @@ Prioritize findings by severity (blockers first). That ordering must lead the fi
 ## 3. Accessibility review (report only)
 
 1. Read and follow [`skills/sana-canvas-a11y-pr-review/SKILL.md`](skills/sana-canvas-a11y-pr-review/SKILL.md) end to end.
-2. Also apply the Accessibility section of AGENTS.md (`:focus-visible` plus `&.focus` for Chromatic, semantic HTML before ARIA, accessible names, keyboard support, `cy.checkA11y()` on new Cypress examples).
+2. Also apply the Accessibility section of CODING_STANDARDS.md (`:focus-visible` plus `&.focus` for Chromatic, semantic HTML before ARIA, accessible names, keyboard support, `cy.checkA11y()` on new Cypress examples).
 3. Return the skill’s response template (WHCM, 320px reflow, docs/Storybook, keyboard/ARIA/compound mechanics, Vitest/Cypress).
 4. **Do not edit** for these findings — report only unless the user later asks to fix them.
 
@@ -78,9 +78,9 @@ Only when a PR was resolved in step 1.
    - Inline: `gh api --paginate repos/{owner}/{repo}/pulls/{n}/comments` — keep rows where `user.login` is `coderabbitai[bot]` (or similar CodeRabbit bot login). Prefer top-level comments (`in_reply_to_id` null) that still need a human/agent response.
    - Summary review: `gh api --paginate repos/{owner}/{repo}/pulls/{n}/reviews` — keep CodeRabbit reviews for context.
 2. If **no** CodeRabbit inline comments and **no** CodeRabbit review exist:
-   - Read [`.coderabbit.yaml`](.coderabbit.yaml) `reviews.auto_review.base_branches` (currently `support`, `prerelease/minor`, `prerelease/major`; drafts are off).
-   - If `baseRefName` is in that list and the PR is not a draft, post a PR comment requesting a review (`gh pr comment {n} --body "@coderabbitai review"`), then **stop** and tell the user to re-run `/pr-review` after the bot finishes.
-   - If the base is not eligible (e.g. `master`), say so and do **not** request a review unless the user asks.
+   - The default branch (`master`) is always eligible. Other eligible bases are listed in [`.coderabbit.yaml`](.coderabbit.yaml) `reviews.auto_review.base_branches`. Drafts, and titles matching `reviews.auto_review.ignore_title_keywords` (forward-merge and release PRs), are skipped.
+   - If `baseRefName` is eligible and the PR is not a draft, post a PR comment requesting a review (`gh pr comment {n} --body "@coderabbitai review"`), then **stop** and tell the user to re-run `/pr-review` after the bot finishes.
+   - If the base is not eligible, say so and do **not** request a review unless the user asks.
 3. If CodeRabbit comments exist, triage each unresolved top-level inline comment. **Verify before classifying:** read the code the comment points at and confirm its claim is true (cited lines, described behavior, suggested fix compiles and fits repo conventions). Do not accept or dismiss a finding based on the comment text alone.
    - **Verified bug, a11y defect, or AGENTS.md / STYLE.md miss** — plan a minimal fix and a short reply (what changes and why).
    - **Verified incorrect or out of scope** — plan no code change and a short reply with the reason, citing the code that contradicts the comment.

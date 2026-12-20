@@ -1,6 +1,6 @@
 ---
 name: 🚀 Feature Proposal
-labels: 'feature'
+labels: 'enhancement'
 about: Submit a proposal for a new feature
 ---
 

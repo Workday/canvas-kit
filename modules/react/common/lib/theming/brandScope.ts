@@ -80,6 +80,70 @@ const EXTENDED_BRAND_TOKEN_MAP: Record<string, string> = {
   positiveA300: '--cnvs-brand-positive-a300',
 };
 
+/**
+ * CSS variables for the old semantic `brand.*` token names (`brand.primary.base`,
+ * `brand.common.focusOutline`, ...). `@workday/canvas-tokens-web` v5 replaced these with numerical
+ * ramps and no longer exports the nested objects, but `CanvasProvider` still writes them so themes
+ * built on the old branding structure keep working.
+ *
+ * These must stay string literals. `createStyles` is statically analyzed at build time by
+ * `@workday/canvas-kit-styling-transform`, which can resolve a literal-typed constant but not a
+ * value returned from a helper function.
+ */
+export const LEGACY_BRAND_TOKENS = {
+  common: {
+    alertInner: '--cnvs-brand-common-alert-inner',
+    alertOuter: '--cnvs-brand-common-alert-outer',
+    errorInner: '--cnvs-brand-common-error-inner',
+    focusOutline: '--cnvs-brand-common-focus-outline',
+  },
+  primary: {
+    accent: '--cnvs-brand-primary-accent',
+    darkest: '--cnvs-brand-primary-darkest',
+    dark: '--cnvs-brand-primary-dark',
+    base: '--cnvs-brand-primary-base',
+    light: '--cnvs-brand-primary-light',
+    lighter: '--cnvs-brand-primary-lighter',
+    lightest: '--cnvs-brand-primary-lightest',
+  },
+  error: {
+    accent: '--cnvs-brand-error-accent',
+    darkest: '--cnvs-brand-error-darkest',
+    dark: '--cnvs-brand-error-dark',
+    base: '--cnvs-brand-error-base',
+    light: '--cnvs-brand-error-light',
+    lighter: '--cnvs-brand-error-lighter',
+    lightest: '--cnvs-brand-error-lightest',
+  },
+  alert: {
+    accent: '--cnvs-brand-alert-accent',
+    darkest: '--cnvs-brand-alert-darkest',
+    dark: '--cnvs-brand-alert-dark',
+    base: '--cnvs-brand-alert-base',
+    light: '--cnvs-brand-alert-light',
+    lighter: '--cnvs-brand-alert-lighter',
+    lightest: '--cnvs-brand-alert-lightest',
+  },
+  success: {
+    accent: '--cnvs-brand-success-accent',
+    darkest: '--cnvs-brand-success-darkest',
+    dark: '--cnvs-brand-success-dark',
+    base: '--cnvs-brand-success-base',
+    light: '--cnvs-brand-success-light',
+    lighter: '--cnvs-brand-success-lighter',
+    lightest: '--cnvs-brand-success-lightest',
+  },
+  neutral: {
+    accent: '--cnvs-brand-neutral-accent',
+    darkest: '--cnvs-brand-neutral-darkest',
+    dark: '--cnvs-brand-neutral-dark',
+    base: '--cnvs-brand-neutral-base',
+    light: '--cnvs-brand-neutral-light',
+    lighter: '--cnvs-brand-neutral-lighter',
+    lightest: '--cnvs-brand-neutral-lightest',
+  },
+} as const;
+
 const setStyleVar = (style: React.CSSProperties, token: string, value: string) => {
   // @ts-ignore - CSS custom property key
   style[token] = maybeWrapCSSVariables(value);
@@ -121,8 +185,7 @@ export function writeNumericalBrandRamp(
 /** Called when consumer sets only `primary.main` or `brand.primary['600']`. */
 export function applyPrimaryBrandBundle(primaryColor: string, style: React.CSSProperties) {
   const value = maybeWrapCSSVariables(primaryColor);
-
-  setStyleVar(style, brand.primary.base, value);
+  setStyleVar(style, LEGACY_BRAND_TOKENS.primary.base, value);
   setStyleVar(style, brand.primary600, value);
   setStyleVar(style, brand.action.base, value);
 
@@ -146,7 +209,7 @@ export function applyPrimaryBrandBundle(primaryColor: string, style: React.CSSPr
   });
 
   setStyleVar(style, brand.primary700, selectedFg);
-  setStyleVar(style, brand.primary.dark, selectedFg);
+  setStyleVar(style, LEGACY_BRAND_TOKENS.primary.dark, selectedFg);
   setStyleVar(style, brand.primaryA50, selectedSurface);
 
   if (BRAND_SCOPE_PRIMARY_BUNDLE.selected.fg) {
@@ -174,7 +237,7 @@ export function applyPrimaryBrandBundle(primaryColor: string, style: React.CSSPr
 export function applyCriticalBrandBundle(criticalColor: string, style: React.CSSProperties) {
   const value = maybeWrapCSSVariables(criticalColor);
 
-  setStyleVar(style, brand.error.base, value);
+  setStyleVar(style, LEGACY_BRAND_TOKENS.error.base, value);
   setStyleVar(style, brand.critical600, value);
   setStyleVar(style, brand.critical500, value);
 
@@ -196,7 +259,7 @@ export function applyCriticalBrandBundle(criticalColor: string, style: React.CSS
 export function applyCautionBrandBundle(cautionColor: string, style: React.CSSProperties) {
   const value = maybeWrapCSSVariables(cautionColor);
 
-  setStyleVar(style, brand.alert.base, value);
+  setStyleVar(style, LEGACY_BRAND_TOKENS.alert.base, value);
   setStyleVar(style, brand.caution400, value);
   setStyleVar(style, brand.caution500, value);
 
@@ -221,7 +284,7 @@ export function applyCautionBrandBundle(cautionColor: string, style: React.CSSPr
 export function applyPositiveBrandBundle(positiveColor: string, style: React.CSSProperties) {
   const value = maybeWrapCSSVariables(positiveColor);
 
-  setStyleVar(style, brand.success.base, value);
+  setStyleVar(style, LEGACY_BRAND_TOKENS.success.base, value);
   setStyleVar(style, brand.positive600, value);
 
   if (system.color.brand.accent.positive) {
@@ -236,7 +299,7 @@ export function applyPositiveBrandBundle(positiveColor: string, style: React.CSS
 export function applyNeutralBrandBundle(neutralColor: string, style: React.CSSProperties) {
   const value = maybeWrapCSSVariables(neutralColor);
 
-  setStyleVar(style, brand.neutral.base, value);
+  setStyleVar(style, LEGACY_BRAND_TOKENS.neutral.base, value);
   setStyleVar(style, brand.neutral600, value);
 }
 
@@ -268,7 +331,7 @@ export function writeFocusShortcuts(
 
 /** Writes focus/border system tokens without touching brand.primary500. */
 function writeFocusBorderBundle(value: string, style: React.CSSProperties) {
-  setStyleVar(style, brand.common.focusOutline, value);
+  setStyleVar(style, LEGACY_BRAND_TOKENS.common.focusOutline, value);
   if (BRAND_SCOPE_INDEPENDENT.focus.primary) {
     setStyleVar(style, BRAND_SCOPE_INDEPENDENT.focus.primary, value);
   }
@@ -399,8 +462,7 @@ export function writeSemanticTheme(
         if (writeAll || palette.common[key] !== defaultCanvasTheme.palette.common[key]) {
           const value = maybeWrapCSSVariables(palette.common[key]);
           // @ts-ignore
-          setStyleVar(style, brand.common[key], value);
-          // @ts-ignore
+          setStyleVar(style, LEGACY_BRAND_TOKENS.common[key], value);
           setStyleVar(style, commonTokenMapping[key], value);
 
           if (key === 'focusOutline') {
@@ -425,12 +487,9 @@ export function writeSemanticTheme(
     } else {
       (['lightest', 'lighter', 'light', 'main', 'dark', 'darkest', 'contrast'] as const).forEach(
         key => {
-          // @ts-ignore
           if (writeAll || palette[color][key] !== defaultCanvasTheme.palette[color][key]) {
-            // @ts-ignore
             const value = maybeWrapCSSVariables(palette[color][key]);
-            // @ts-ignore
-            setStyleVar(style, brand[color][mappedKeys[key]], value);
+            setStyleVar(style, LEGACY_BRAND_TOKENS[color][mappedKeys[key]], value);
 
             if (key !== 'contrast' && key in numericalTokenMapping) {
               const newBrandColor = brandColorMapping[color];
