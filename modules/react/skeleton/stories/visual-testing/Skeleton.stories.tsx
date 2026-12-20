@@ -2,6 +2,8 @@ import {Skeleton} from '@workday/canvas-kit-react/skeleton';
 import {createStyles, px2rem} from '@workday/canvas-kit-styling';
 import {system} from '@workday/canvas-tokens-web';
 
+import {TestCellContainer} from '../../../../../utils/storybook';
+
 export default {
   title: 'Testing/Indicators/Skeleton',
   component: Skeleton,
@@ -22,8 +24,8 @@ const flexContainerStyles = createStyles({
   display: 'flex',
 });
 
-export const SkeletonStates = {
-  render: () => (
+const SkeletonTest = ({darkMode}: {darkMode?: boolean}) => (
+  <TestCellContainer darkMode={darkMode}>
     <div className="story">
       <h1>Custom Elements Skeleton</h1>
       <div>
@@ -76,5 +78,13 @@ export const SkeletonStates = {
         <Skeleton.Text lineCount={20} />
       </Skeleton>
     </div>
-  ),
+  </TestCellContainer>
+);
+
+export const SkeletonStates = {
+  render: () => <SkeletonTest />,
+};
+
+export const SkeletonStatesInDarkMode = {
+  render: () => <SkeletonTest darkMode />,
 };

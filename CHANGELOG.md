@@ -3,11 +3,441 @@
 All notable changes to this project will be documented in this file.
 See [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
 
+## [v16.3.0](https://github.com/Workday/canvas-kit/releases/tag/v16.3.0) (2026-12-17)
+
+
+
+
+## [v16.2.31](https://github.com/Workday/canvas-kit/releases/tag/v16.2.31) (2026-12-17)
+
+### Components
+
+- docs(a11y): Add accessibility statement ([@](https://github.com/))
+- docs(a11y): Target WCAG 2.2 and link accessibility label in statement ([@](https://github.com/))
+- docs(a11y): Point agents to the accessibility statement ([@](https://github.com/))
+- docs(a11y): Prefer visible text in accessible name rule ([@](https://github.com/))
+- docs(a11y): Point ARIA rule to documented APG patterns ([@](https://github.com/))
+- docs(a11y): Require axe runs across component states ([@](https://github.com/))
+- docs(a11y): State the WCAG 2.2 target in coding standards ([@](https://github.com/))
+- docs(a11y): Make forced-colors, reflow and motion rules checkable ([@](https://github.com/))
+- docs(a11y): Add form, disabled and theme contrast rules ([@](https://github.com/))
+- docs(a11y): Require accessible Storybook examples ([@](https://github.com/))
+- docs(a11y): Resolve open items in accessibility statement ([@](https://github.com/))
+- docs(a11y): Hedge conformance wording and finish WCAG 2.2 alignment ([@](https://github.com/))
+
+### Documentation
+
+- docs: Align WCAG version references to 2.2 ([@](https://github.com/))
+
+
+## [v16.2.30](https://github.com/Workday/canvas-kit/releases/tag/v16.2.30) (2026-12-16)
+
+### Documentation
+
+- docs(tabs): Add accessibility section for AI codegen ([#4261](https://github.com/Workday/canvas-kit/pull/4261)) ([@purvas12](https://github.com/purvas12), [@cursoragent](https://github.com/cursoragent), [@claude](https://github.com/claude))
+  Storybook Tabs docs now include AI codegen accessibility guidance for MCP and agent consumers.
+
+
+## [v16.2.29](https://github.com/Workday/canvas-kit/releases/tag/v16.2.29) (2026-12-10)
+
+### Other
+
+- chore: Standardize AI tooling and contributor docs ([#4320](https://github.com/Workday/canvas-kit/pull/4320)) ([@mannycarrera4](https://github.com/mannycarrera4), [@claude](https://github.com/claude), manuel.carrera, [@cursoragent](https://github.com/cursoragent))
+
+
+## [v16.2.28](https://github.com/Workday/canvas-kit/releases/tag/v16.2.28) (2026-12-07)
+
+### Documentation
+
+- docs: Add tabular numerals note to upgrade guide ([#4316](https://github.com/Workday/canvas-kit/pull/4316)) ([@sheelah](https://github.com/sheelah))
+
+
+## [v16.2.27](https://github.com/Workday/canvas-kit/releases/tag/v16.2.27) (2026-12-07)
+
+### Components
+
+- fix: Set Sana Sans to use tabular numerals by default ([#4268](https://github.com/Workday/canvas-kit/pull/4268)) ([@sheelah](https://github.com/sheelah))
+  Sana Sans now renders tabular (fixed-width) numerals by default. Text containing digits in the Sana Canvas theme may change width slightly, so expect visual regression updates. To turn it off for an element, set `font-feature-settings: "tnum" 0`. `font-variant-numeric: normal` and `font-variant-numeric: proportional-nums` do **not** turn it off. If your app provides its own Sana Sans `@font-face` rules instead of using the `fonts` module, add `font-feature-settings: "tnum" 1;` to get the same behavior.
+
+
+## [v16.2.26](https://github.com/Workday/canvas-kit/releases/tag/v16.2.26) (2026-12-04)
+
+### Infrastructure
+
+- chore: Remove no-op gates from the PR pipeline ([#4264](https://github.com/Workday/canvas-kit/pull/4264)) ([@mannycarrera4](https://github.com/mannycarrera4), manuel.carrera, [@claude](https://github.com/claude))
+
+
+## [v15.1.24](https://github.com/Workday/canvas-kit/releases/tag/v15.1.24) (2026-12-04)
+
+### Infrastructure
+
+- chore: Remove no-op gates from the PR pipeline ([#4264](https://github.com/Workday/canvas-kit/pull/4264)) ([@mannycarrera4](https://github.com/mannycarrera4), manuel.carrera, [@claude](https://github.com/claude))
+## [v16.2.25](https://github.com/Workday/canvas-kit/releases/tag/v16.2.25) (2026-12-02)
+
+### Components
+
+- fix(form-field): Remove bottom margin from FormField and FormFieldGroup ([#4260](https://github.com/Workday/canvas-kit/pull/4260)) ([@alanbsmith](https://github.com/alanbsmith), [@cursoragent](https://github.com/cursoragent))
+  `FormField` and `FormFieldGroup` no longer add a bottom margin. This is a **visual change**. Fields that previously stacked using the built-in 24px margin (`system.gap.lg`) will now touch. Add `gap` to the parent container, for example `display: flex; flex-direction: column; gap: system.gap.lg`, to restore the previous spacing. Canvas Kit does not provide a `Form` component. Existing `margin: 0` overrides on `FormField` are harmless and can be removed. See the 16.0 upgrade guide, Form Field > Bottom Margin Removed. Expect Chromatic and visual regression diffs wherever `FormField`s are stacked or followed by other content.
+
+
+## [v16.2.24](https://github.com/Workday/canvas-kit/releases/tag/v16.2.24) (2026-12-02)
+
+### Components
+
+- fix(tabs): Prevent infinite render loop with empty items and an initial tab ([#4262](https://github.com/Workday/canvas-kit/pull/4262)) ([@vishalhabib99](https://github.com/vishalhabib99))
+
+
+## [v15.1.23](https://github.com/Workday/canvas-kit/releases/tag/v15.1.23) (2026-12-02)
+
+### Components
+
+- fix(tabs): Prevent infinite render loop with empty items and an initial tab ([#4262](https://github.com/Workday/canvas-kit/pull/4262)) ([@vishalhabib99](https://github.com/vishalhabib99))
+## [v16.2.23](https://github.com/Workday/canvas-kit/releases/tag/v16.2.23) (2026-12-02)
+
+### Documentation
+
+- docs(common): Move the common README into Storybook ([#4209](https://github.com/Workday/canvas-kit/pull/4209)) ([@hipuku](https://github.com/hipuku))
+
+
+## [v16.2.22](https://github.com/Workday/canvas-kit/releases/tag/v16.2.22) (2026-11-30)
+
+### Components
+
+- docs(combobox): Add accessibility guidance for code generation ([@](https://github.com/), Cursor)
+- docs(combobox): Keep accessibility guidance focused on accessible outcomes ([@](https://github.com/), Cursor)
+- docs(combobox): Correct accessibility examples and conditional requirements ([@](https://github.com/), Cursor)
+- docs(multiselect): Add accessibility guidance for code generation ([@](https://github.com/), Cursor)
+- docs(multiselect): Render the basic example from its story file ([@](https://github.com/), Cursor)
+- docs(multiselect): Omit selected-pill semantics pending a bug fix ([@](https://github.com/), Cursor)
+- docs(pill): Add accessibility guidance for code generation ([@](https://github.com/), Cursor)
+- docs(pill): Render a list of pills as a semantic list ([@](https://github.com/), Cursor)
+- docs(multiselect): Point remove-button names at Pill ([@](https://github.com/), Cursor)
+- docs(multiselect): Align accessibility guidance with keyboard behavior ([@](https://github.com/), Cursor)
+- docs(pill): Limit accessibility guidance to the name and control ([@](https://github.com/), Cursor)
+- docs(pill): Clarify removal focus, disabled, and avatar names ([@](https://github.com/), Cursor)
+- docs(pill): Move focus when a list pill is removed ([@](https://github.com/), Cursor)
+- docs(multi-select): Document Space toggling the active option ([@](https://github.com/), Cursor)
+- fix(pill): Move focus to an empty state when the last pill is removed ([@](https://github.com/), Cursor)
+- docs(combobox): Reformat Combobox.mdx prose and tables ([@](https://github.com/), Cursor)
+- fix(combobox): Label the Autocomplete listbox with its input ([@](https://github.com/), Cursor)
+- docs(combobox): Align listbox id with FormField input in minimum structure ([@](https://github.com/), Cursor)
+- docs(combobox): Scope the minimum accessible structure snippet ([@](https://github.com/), Cursor)
+
+### Documentation
+
+- docs: Point cross-page links at Canvas Kit Storybook ([@](https://github.com/), Cursor)
+
+
+## [v16.2.21](https://github.com/Workday/canvas-kit/releases/tag/v16.2.21) (2026-11-10)
+
+### Components
+
+- fix(fonts): Emit the variable font weight as a range string ([#4251](https://github.com/Workday/canvas-kit/pull/4251)) ([@mannycarrera4](https://github.com/mannycarrera4), manuel.carrera, [@cursoragent](https://github.com/cursoragent))
+
+
+## [v16.2.20](https://github.com/Workday/canvas-kit/releases/tag/v16.2.20) (2026-11-05)
+
+### Infrastructure
+
+- chore: Add resolve-forward-merge skill ([#4239](https://github.com/Workday/canvas-kit/pull/4239)) ([@alanbsmith](https://github.com/alanbsmith), [@cursoragent](https://github.com/cursoragent))
+
+
+## [v15.1.22](https://github.com/Workday/canvas-kit/releases/tag/v15.1.22) (2026-11-05)
+
+### Infrastructure
+
+- chore: Add resolve-forward-merge skill ([#4239](https://github.com/Workday/canvas-kit/pull/4239)) ([@alanbsmith](https://github.com/alanbsmith), [@cursoragent](https://github.com/cursoragent))
+
+
+## [v16.2.19](https://github.com/Workday/canvas-kit/releases/tag/v16.2.19) (2026-11-05)
+
+### Components
+
+- fix(information-highlight): Remove trailing margin when Body is the last element ([#4229](https://github.com/Workday/canvas-kit/pull/4229)) ([@alanbsmith](https://github.com/alanbsmith), [@cursoragent](https://github.com/cursoragent))
+  Removes the extra space below `InformationHighlight.Body` when it is the last element. Spacing is unchanged when a `Link` follows. Chromatic will show a visual diff on the "Only Body" states.
+
+
+## [v16.2.18](https://github.com/Workday/canvas-kit/releases/tag/v16.2.18) (2026-11-05)
+
+### Components
+
+- fix(information-highlight): Remove trailing margin when Body or Heading is the last element ([#4230](https://github.com/Workday/canvas-kit/pull/4230)) ([@alanbsmith](https://github.com/alanbsmith), [@cursoragent](https://github.com/cursoragent))
+  Removes the extra space below `InformationHighlight.Body` and `InformationHighlight.Heading` when they are the last element. Spacing is unchanged when other content follows. Chromatic will show a visual diff on the "Only Heading" and "Only Body" states.
+
+
+## [v15.1.21](https://github.com/Workday/canvas-kit/releases/tag/v15.1.21) (2026-11-04)
+## [v15.1.21](https://github.com/Workday/canvas-kit/releases/tag/v15.1.21) (2026-11-04)
+
+### Components
+
+- fix(information-highlight): Remove trailing margin when Body is the last element ([#4229](https://github.com/Workday/canvas-kit/pull/4229)) ([@alanbsmith](https://github.com/alanbsmith), [@cursoragent](https://github.com/cursoragent))
+  Removes the extra space below `InformationHighlight.Body` when it is the last element. Spacing is unchanged when a `Link` follows. Chromatic will show a visual diff on the "Only Body" states.
+## [v16.2.17](https://github.com/Workday/canvas-kit/releases/tag/v16.2.17) (2026-11-04)
+
+### Components
+
+- fix(text-input): Avoid resizing growing inputs ([#4191](https://github.com/Workday/canvas-kit/pull/4191)) ([@minwookshin](https://github.com/minwookshin))
+
+
+## [v16.2.16](https://github.com/Workday/canvas-kit/releases/tag/v16.2.16) (2026-11-04)
+
+### Components
+
+- fix(multi-select): Correct selected pill accessibility ([#4192](https://github.com/Workday/canvas-kit/pull/4192)) ([@minwookshin](https://github.com/minwookshin))
+
+
+## [v15.1.20](https://github.com/Workday/canvas-kit/releases/tag/v15.1.20) (2026-11-04)
+
+### Components
+
+- fix(multi-select): Correct selected pill accessibility ([#4192](https://github.com/Workday/canvas-kit/pull/4192)) ([@minwookshin](https://github.com/minwookshin))
+## [v16.2.15](https://github.com/Workday/canvas-kit/releases/tag/v16.2.15) (2026-11-03)
+
+### Components
+
+- fix(tooltip): Dismiss tooltip when an interactive target is activated with the keyboard ([#4231](https://github.com/Workday/canvas-kit/pull/4231)) ([@jay23606](https://github.com/jay23606), [@claude](https://github.com/claude))
+
+
+## [v15.1.19](https://github.com/Workday/canvas-kit/releases/tag/v15.1.19) (2026-11-03)
+
+### Components
+
+- fix(tooltip): Dismiss tooltip when an interactive target is activated with the keyboard ([#4231](https://github.com/Workday/canvas-kit/pull/4231)) ([@jay23606](https://github.com/jay23606), [@claude](https://github.com/claude))
+## [v16.2.14](https://github.com/Workday/canvas-kit/releases/tag/v16.2.14) (2026-11-02)
+
+### Components
+
+- fix(ActionBar): Allow icon-only items without children ([#4203](https://github.com/Workday/canvas-kit/pull/4203)) ([@akshita317](https://github.com/akshita317))
+
+### Infrastructure
+
+- fix: Restore package.json manifests before release recovery publish ([#4232](https://github.com/Workday/canvas-kit/pull/4232)) ([@mannycarrera4](https://github.com/mannycarrera4), manuel.carrera, [@claude](https://github.com/claude))
+  Fixes the release safety-net step so a partial or failed npm publish is recovered correctly. No change to published packages.
+- fix: Give Sigstore a real timeout when lerna publishes with provenance ([#4234](https://github.com/Workday/canvas-kit/pull/4234)) ([@mannycarrera4](https://github.com/mannycarrera4), manuel.carrera, [@claude](https://github.com/claude))
+  Fixes intermittent npm publish failures (`TLOG_CREATE_ENTRY_ERROR 409`) by giving Sigstore's provenance upload a 5 minute timeout. Each published `package.json` now has `publishConfig.timeout`, which only affects publishing.
+
+
+## [v15.1.18](https://github.com/Workday/canvas-kit/releases/tag/v15.1.18) (2026-11-02)
+
+### Infrastructure
+
+- fix: Give Sigstore a real timeout when lerna publishes with provenance ([#4234](https://github.com/Workday/canvas-kit/pull/4234)) ([@mannycarrera4](https://github.com/mannycarrera4), manuel.carrera, [@claude](https://github.com/claude))
+  Fixes intermittent npm publish failures (`TLOG_CREATE_ENTRY_ERROR 409`) by giving Sigstore's provenance upload a 5 minute timeout. Each published `package.json` now has `publishConfig.timeout`, which only affects publishing.
+
+
+## [v15.1.17](https://github.com/Workday/canvas-kit/releases/tag/v15.1.17) (2026-10-30)
+
+### Infrastructure
+
+- fix: Restore package.json manifests before release recovery publish ([#4232](https://github.com/Workday/canvas-kit/pull/4232)) ([@mannycarrera4](https://github.com/mannycarrera4), manuel.carrera, [@claude](https://github.com/claude))
+  Fixes the release safety-net step so a partial or failed npm publish is recovered correctly. No change to published packages.
+
+
+## [v16.2.13](https://github.com/Workday/canvas-kit/releases/tag/v16.2.13) (2026-10-30)
+
+### Documentation
+
+- docs(a11y): Update accessibility documentation for Accessory and Selection Group ([#4233](https://github.com/Workday/canvas-kit/pull/4233)) ([@jamesfan](https://github.com/jamesfan))
+
+
+## [v16.2.12](https://github.com/Workday/canvas-kit/releases/tag/v16.2.12) (2026-10-29)
+
+### Infrastructure
+
+- chore: Snyk Security upgrade @modelcontextprotocol/sdk from 1.29.0 to 1.32.0 ([#4219](https://github.com/Workday/canvas-kit/pull/4219)) ([@mannycarrera4](https://github.com/mannycarrera4), [@snyk-bot](https://github.com/snyk-bot), manuel.carrera)
+
+
+## [v15.1.16](https://github.com/Workday/canvas-kit/releases/tag/v15.1.16) (2026-10-27)
+
+### Components
+
+- fix(ActionBar): Allow icon-only items without children ([#4203](https://github.com/Workday/canvas-kit/pull/4203)) ([@akshita317](https://github.com/akshita317))
+## [v16.2.11](https://github.com/Workday/canvas-kit/releases/tag/v16.2.11) (2026-10-27)
+
+### Components
+
+- fix(avatar): Hide decorative fallback initials from assistive technology ([#4188](https://github.com/Workday/canvas-kit/pull/4188)) ([@minwookshin](https://github.com/minwookshin))
+
+
+## [v16.2.10](https://github.com/Workday/canvas-kit/releases/tag/v16.2.10) (2026-10-27)
+
+### Infrastructure
+
+- chore(Infrastructure): Add maintainer /pr-review command ([#4208](https://github.com/Workday/canvas-kit/pull/4208)) ([@mannycarrera4](https://github.com/mannycarrera4), manuel.carrera, [@cursoragent](https://github.com/cursoragent))
+
+
+## [v16.2.9](https://github.com/Workday/canvas-kit/releases/tag/v16.2.9) (2026-10-27)
+
+### Components
+
+- fix(select): Apply disabled styles without FormField ([#4182](https://github.com/Workday/canvas-kit/pull/4182)) ([@mig-builds](https://github.com/mig-builds))
+
+
+## [v16.2.8](https://github.com/Workday/canvas-kit/releases/tag/v16.2.8) (2026-10-26)
+
+### Infrastructure
+
+- fix: Remove generated package.json files after packing ([#4224](https://github.com/Workday/canvas-kit/pull/4224)) ([@alanbsmith](https://github.com/alanbsmith), [@cursoragent](https://github.com/cursoragent))
+
+
+## [v15.1.15](https://github.com/Workday/canvas-kit/releases/tag/v15.1.15) (2026-10-26)
+
+### Infrastructure
+
+- fix: Remove generated package.json files after packing ([#4224](https://github.com/Workday/canvas-kit/pull/4224)) ([@alanbsmith](https://github.com/alanbsmith), [@cursoragent](https://github.com/cursoragent))
+## [v16.2.7](https://github.com/Workday/canvas-kit/releases/tag/v16.2.7) (2026-10-26)
+
+### Documentation
+
+- docs(table): Add an accessible draggable rows pattern ([#4184](https://github.com/Workday/canvas-kit/pull/4184)) ([@AverageZ](https://github.com/AverageZ), alex.zajac, William Stanton, [@cursoragent](https://github.com/cursoragent))
+  Documentation only. `Table` does not gain reorder behavior. The pattern is a research example at Guides > Accessibility > Table Patterns > Draggable Rows.
+
+
+## [v16.2.6](https://github.com/Workday/canvas-kit/releases/tag/v16.2.6) (2026-10-26)
+
+### Infrastructure
+
+- test: Add automated accessibility tests for popup components ([#4181](https://github.com/Workday/canvas-kit/pull/4181)) ([@williamjstanton](https://github.com/williamjstanton), William Stanton, [@claude](https://github.com/claude), [@cursoragent](https://github.com/cursoragent))
+  Added automated accessibility tests for popup components (Dialog, Modal, Popup) to verify accessible names. These tests catch accessibility gaps early by validating that dialog containers have proper labeling.
+
+
+## [v16.2.5](https://github.com/Workday/canvas-kit/releases/tag/v16.2.5) (2026-10-23)
+
+### Components
+
+- fix: Position Menu submenu against parent's visible edge ([#4214](https://github.com/Workday/canvas-kit/pull/4214)) ([@sheelah](https://github.com/sheelah))
+
+### Infrastructure
+
+- chore: Fix npm publish failures in support ([#4218](https://github.com/Workday/canvas-kit/pull/4218)) ([@alanbsmith](https://github.com/alanbsmith), [@cursoragent](https://github.com/cursoragent))
+  Release and canary CI on `support` now recover from partial npm publishes caused by Sigstore transparency-log 409s during trusted publishing. A new **complete-unpublished** workflow dispatch option can finish missing packages without bumping versions.
+
+
+## [v15.1.14](https://github.com/Workday/canvas-kit/releases/tag/v15.1.14) (2026-10-22)
+
+### Infrastructure
+
+- chore: Fix npm publish failures in support ([#4218](https://github.com/Workday/canvas-kit/pull/4218)) ([@alanbsmith](https://github.com/alanbsmith), [@cursoragent](https://github.com/cursoragent))
+  Release and canary CI on `support` now recover from partial npm publishes caused by Sigstore transparency-log 409s during trusted publishing. A new **complete-unpublished** workflow dispatch option can finish missing packages without bumping versions.
+
+
+## [v15.1.13](https://github.com/Workday/canvas-kit/releases/tag/v15.1.13) (2026-10-22)
+
+### Components
+
+- fix: Position Menu submenu against parent's visible edge ([#4214](https://github.com/Workday/canvas-kit/pull/4214)) ([@sheelah](https://github.com/sheelah))
+
+
+## [v16.2.4](https://github.com/Workday/canvas-kit/releases/tag/v16.2.4) (2026-10-21)
+
+### Components
+
+- fix: Update focus styles for SelectionGroup ([#4210](https://github.com/Workday/canvas-kit/pull/4210)) ([@mannycarrera4](https://github.com/mannycarrera4), manuel.carrera)
+
+
+## [v16.2.3](https://github.com/Workday/canvas-kit/releases/tag/v16.2.3) (2026-10-16)
+
+### Components
+
+- docs(radio): Address accessibility review feedback ([@moaan-workday](https://github.com/moaan-workday), Cursor)
+- docs(radio): Format accessibility guidance for consistency ([@](https://github.com/), Cursor)
+
+### Documentation
+
+- docs(radio): Add accessibility guidance for AI codegen ([@moaan-workday](https://github.com/moaan-workday), Cursor)
+- docs(radio): Clarify accessibility requirements wording ([@moaan-workday](https://github.com/moaan-workday), Cursor)
+- docs(radio): Clarify option value and trim anti-patterns ([@moaan-workday](https://github.com/moaan-workday), Cursor)
+
+
+## [v16.2.2](https://github.com/Workday/canvas-kit/releases/tag/v16.2.2) (2026-10-15)
+
+### Components
+
+- docs(switch): Expand accessibility section for AI codegen ([@](https://github.com/), Cursor)
+- Simplified Switch component documentation ([@gautamjn6388](https://github.com/gautamjn6388))
+- docs(switch): Simplify accessibility keyboard and focus guidance ([@](https://github.com/), Cursor)
+- docs(switch): Leave required off the basic example ([@](https://github.com/), Cursor)
+
+
+## [v16.2.1](https://github.com/Workday/canvas-kit/releases/tag/v16.2.1) (2026-10-15)
+
+### Components
+
+- docs(action-bar): Updating some sections to match button docs ([#4200](https://github.com/Workday/canvas-kit/pull/4200)) ([@purvas12](https://github.com/purvas12), [@cursoragent](https://github.com/cursoragent), [@claude](https://github.com/claude), William Stanton)
+
+
+## [v16.2.0](https://github.com/Workday/canvas-kit/releases/tag/v16.2.0) (2026-10-14)
+
+
+
+
+## [v16.1.12](https://github.com/Workday/canvas-kit/releases/tag/v16.1.12) (2026-10-14)
+
+### Components
+
+- fix(checkbox): Restore disabled opacity on the container ([#4206](https://github.com/Workday/canvas-kit/pull/4206)) ([@mannycarrera4](https://github.com/mannycarrera4), manuel.carrera, [@cursoragent](https://github.com/cursoragent))
+
+
+## [v16.1.11](https://github.com/Workday/canvas-kit/releases/tag/v16.1.11) (2026-10-13)
+
+### Components
+
+- docs(button): Expand accessibility section for AI codegen ([#4183](https://github.com/Workday/canvas-kit/pull/4183)) ([@purvas12](https://github.com/purvas12), [@cursoragent](https://github.com/cursoragent))
+
+
+## [v16.1.10](https://github.com/Workday/canvas-kit/releases/tag/v16.1.10) (2026-10-12)
+
+### Components
+
+- fix: Fix default Tabs variant to be outlined ([#4173](https://github.com/Workday/canvas-kit/pull/4173)) ([@RayRedGoose](https://github.com/RayRedGoose), [@Copilot](https://github.com/Copilot))
+  Make preview Tabs default variant to be outlined instead filled, based on design spec. Use `variant='filled'` to make Tabs filled.
+
+
+## [v16.1.9](https://github.com/Workday/canvas-kit/releases/tag/v16.1.9) (2026-10-09)
+
+### Components
+
+- fix: Avoid relative import for orientationKeyMap export  ([#4201](https://github.com/Workday/canvas-kit/pull/4201)) ([@mannycarrera4](https://github.com/mannycarrera4), manuel.carrera)
+
+
+## [v16.1.8](https://github.com/Workday/canvas-kit/releases/tag/v16.1.8) (2026-10-08)
+
+### Components
+
+- fix: Overflow Tabs (3558) included in collection system ([#3790](https://github.com/Workday/canvas-kit/pull/3790)) ([@williamjstanton](https://github.com/williamjstanton), William Stanton, [@cursoragent](https://github.com/cursoragent))
+  Optional release note message. Changelog and release summaries will contain a pull request title. This section will add additional notes under that title. This section is not a summary, but something extra to point out in release notes. An example might be calling out breaking changes in a labs component or minor visual changes that need visual regression updates. Remove this section if no additional release notes are required.
+  
+  The Tabs "More" overflow button is now part of the tablist for accessibility: it has `role="tab"`, is included in the roving tabindex, and is reached with Left/Right arrow keys instead of Tab. Automation or tests that relied on the overflow control being a `button` or focused only via Tab may need to be updated.
+
+
+## [v16.1.7](https://github.com/Workday/canvas-kit/releases/tag/v16.1.7) (2026-10-05)
+
+### Documentation
+
+- chore(skills): Add contribute-component maintainer skill ([#4195](https://github.com/Workday/canvas-kit/pull/4195)) ([@olaonikosi](https://github.com/olaonikosi), Ola Onikosi, [@cursoragent](https://github.com/cursoragent), manuel.carrera)
+
+
+## [v16.1.6](https://github.com/Workday/canvas-kit/releases/tag/v16.1.6) (2026-10-05)
+
+### Documentation
+
+- docs(action-bar): Expand accessibility section for AI codegen ([#4189](https://github.com/Workday/canvas-kit/pull/4189)) ([@purvas12](https://github.com/purvas12), [@cursoragent](https://github.com/cursoragent), [@claude](https://github.com/claude))
+
+
 ## [v16.1.5](https://github.com/Workday/canvas-kit/releases/tag/v16.1.5) (2026-10-02)
 
 ### Documentation
 
 - docs(ToolbarIconButton): Add a text formatting toolbar example ([#4185](https://github.com/Workday/canvas-kit/pull/4185)) ([@williamjstanton](https://github.com/williamjstanton), William Stanton, [@cursoragent](https://github.com/cursoragent))
+
+
+## [v15.1.12](https://github.com/Workday/canvas-kit/releases/tag/v15.1.12) (2026-10-01)
+## [v15.1.12](https://github.com/Workday/canvas-kit/releases/tag/v15.1.12) (2026-10-01)
+
+### Components
+
+- fix: Overflow Tabs (3558) included in collection system ([#3790](https://github.com/Workday/canvas-kit/pull/3790)) ([@williamjstanton](https://github.com/williamjstanton), William Stanton, [@cursoragent](https://github.com/cursoragent))
+  The Tabs "More" overflow button is now part of the tablist for accessibility: it has `role="tab"`, is included in the roving tabindex, and is reached with Left/Right arrow keys instead of Tab. Automation or tests that relied on the overflow control being a `button` or focused only via Tab may need to be updated. The id `__tabs-overflow__` is reserved for that control. A tab item whose id resolves to `__tabs-overflow__` causes `getId` in `useTabsModel` to throw.
 
 
 ## [v16.1.4](https://github.com/Workday/canvas-kit/releases/tag/v16.1.4) (2026-10-01)

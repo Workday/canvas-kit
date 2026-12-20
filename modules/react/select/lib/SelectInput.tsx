@@ -59,7 +59,7 @@ export const selectInputStencil = createStencil({
     },
     [visualInputPart]: {
       caretColor: 'transparent',
-      backgroundColor: system.legacy.color.surface.default,
+      backgroundColor: system.color.surface.default,
       color: system.color.fg.default,
       cursor: 'default',
       '&::placeholder': {
@@ -67,6 +67,12 @@ export const selectInputStencil = createStencil({
       },
       '&::selection': {
         backgroundColor: 'transparent',
+      },
+      '&:is(:disabled, .disabled)': {
+        opacity: system.opacity.disabled,
+        '&::placeholder': {
+          opacity: system.opacity.disabled,
+        },
       },
     },
     [caretPart]: {
@@ -82,12 +88,12 @@ export const selectInputStencil = createStencil({
     error: {
       error: ({visualInputPart}) => ({
         [visualInputPart]: {
-          backgroundColor: system.legacy.color.brand.surface.critical.default,
+          backgroundColor: system.color.brand.surface.critical.default,
         },
       }),
       caution: ({visualInputPart}) => ({
         [visualInputPart]: {
-          backgroundColor: system.legacy.color.brand.surface.caution.default,
+          backgroundColor: system.color.brand.surface.caution.default,
         },
       }),
     },

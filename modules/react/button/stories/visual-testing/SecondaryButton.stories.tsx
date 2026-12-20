@@ -9,8 +9,8 @@ import {
 } from '@workday/canvas-kit-react/testing';
 import {playCircleIcon, relatedActionsVerticalIcon} from '@workday/canvas-system-icons-web';
 
-import {customColorTheme} from '../../../../../utils/storybook';
-import {Container, stateTableColumnProps} from './utils';
+import {TestCellContainer, customColorTheme} from '../../../../../utils/storybook';
+import {stateTableColumnProps} from './utils';
 
 export default {
   title: 'Testing/Buttons/Button/Secondary Button',
@@ -22,8 +22,14 @@ export default {
   },
 };
 
-const SecondaryButtonTest = (props: {theme?: PartialEmotionCanvasTheme}) => (
-  <StaticStates theme={props.theme}>
+const SecondaryButtonTest = ({
+  darkMode,
+  theme,
+}: {
+  theme?: PartialEmotionCanvasTheme;
+  darkMode?: boolean;
+}) => (
+  <StaticStates theme={theme}>
     <ComponentStatesTable
       rowProps={permutateProps(
         {
@@ -54,16 +60,22 @@ const SecondaryButtonTest = (props: {theme?: PartialEmotionCanvasTheme}) => (
       columnProps={stateTableColumnProps}
     >
       {props => (
-        <Container blue={props.variant === 'inverse'}>
+        <TestCellContainer darkMode={darkMode} variant={props.variant} centerize>
           <SecondaryButton {...props}>Test</SecondaryButton>
-        </Container>
+        </TestCellContainer>
       )}
     </ComponentStatesTable>
   </StaticStates>
 );
 
-const SecondaryIconButtonTest = (props: {theme?: PartialEmotionCanvasTheme}) => (
-  <StaticStates theme={props.theme}>
+const SecondaryIconButtonTest = ({
+  darkMode,
+  theme,
+}: {
+  theme?: PartialEmotionCanvasTheme;
+  darkMode?: boolean;
+}) => (
+  <StaticStates theme={theme}>
     <ComponentStatesTable
       rowProps={permutateProps({
         variant: [
@@ -81,9 +93,9 @@ const SecondaryIconButtonTest = (props: {theme?: PartialEmotionCanvasTheme}) => 
       columnProps={stateTableColumnProps}
     >
       {props => (
-        <Container blue={props.variant === 'inverse'}>
+        <TestCellContainer darkMode={darkMode} variant={props.variant} centerize>
           <SecondaryButton {...props}></SecondaryButton>
-        </Container>
+        </TestCellContainer>
       )}
     </ComponentStatesTable>
   </StaticStates>
@@ -103,4 +115,12 @@ export const SecondaryButtonThemedStates = {
 
 export const SecondaryIconButtonThemedStates = {
   render: () => <SecondaryIconButtonTest theme={{canvas: customColorTheme}} />,
+};
+
+export const SecondaryButtonStatesInDarkMode = {
+  render: () => <SecondaryButtonTest darkMode />,
+};
+
+export const SecondaryIconButtonStatesInDarkMode = {
+  render: () => <SecondaryIconButtonTest darkMode />,
 };

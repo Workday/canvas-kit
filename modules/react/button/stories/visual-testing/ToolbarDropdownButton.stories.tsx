@@ -5,8 +5,8 @@ import {PartialEmotionCanvasTheme} from '@workday/canvas-kit-react/common';
 import {ComponentStatesTable, StaticStates} from '@workday/canvas-kit-react/testing';
 import {playCircleIcon} from '@workday/canvas-system-icons-web';
 
-import {customColorTheme} from '../../../../../utils/storybook';
-import {Container, stateTableColumnProps} from './utils';
+import {TestCellContainer, customColorTheme} from '../../../../../utils/storybook';
+import {stateTableColumnProps} from './utils';
 
 export default {
   title: 'Testing/Buttons/Button/Toolbar Dropdown Button',
@@ -23,21 +23,27 @@ const columnProps = [
   {label: 'Mirrored Icon ', props: {shouldMirrorIcon: true, disabled: false}},
 ];
 
-const ToolbarDropdownButtonTest = (props: {theme?: PartialEmotionCanvasTheme}) => (
+const ToolbarDropdownButtonTest = ({
+  darkMode,
+  theme,
+}: {
+  theme?: PartialEmotionCanvasTheme;
+  darkMode?: boolean;
+}) => (
   <React.Fragment>
     <div>
       <h3>Default</h3>
-      <StaticStates theme={props.theme}>
+      <StaticStates theme={theme}>
         <ComponentStatesTable rowProps={[{label: 'Default', props: {}}]} columnProps={columnProps}>
           {props => (
-            <Container>
+            <TestCellContainer darkMode={darkMode} centerize>
               <ToolbarDropdownButton
                 icon={playCircleIcon}
                 aria-label="Play"
                 {...props}
                 onChange={() => {}} // eslint-disable-line no-empty-function
               />
-            </Container>
+            </TestCellContainer>
           )}
         </ComponentStatesTable>
       </StaticStates>
@@ -49,4 +55,8 @@ export const ToolbarDropdownButtonStates = {render: () => <ToolbarDropdownButton
 
 export const ToolbarDropdownButtonThemedStates = {
   render: () => <ToolbarDropdownButtonTest theme={{canvas: customColorTheme}} />,
+};
+
+export const ToolbarDropdownButtonStatesInDarkMode = {
+  render: () => <ToolbarDropdownButtonTest darkMode />,
 };

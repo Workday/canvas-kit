@@ -1,4 +1,5 @@
 <!-- Thank you for your pull request, please provide a brief summary of what this introduces (mandatory). Please point out any code that may be non-obvious to reviewers by using in-code comments. -->
+<!-- Pick the base branch by change type: fixes target `support`, features `prerelease/minor`, breaking changes `prerelease/major`. See modules/docs/mdx/CONTRIBUTING.mdx#which-branch-to-target. The `verify-pull-request` check requires the Summary and Release Category sections. -->
 
 ## Summary
 
@@ -21,7 +22,9 @@ Optional breaking changes message. If your PR includes breaking changes. It is e
 ## Checklist
 
 - [ ] MDX documentation adheres to Canvas Kit's [Documentation Guidelines](https://workday.github.io/canvas-kit/?path=/docs/guides-documentation-guidelines--docs)
-- [ ] Label `ready for review` has been added to PR
+- [ ] New deprecations and breaking changes have an entry in the current upgrade guide (`modules/docs/mdx/*-UPGRADE-GUIDE.mdx`), or this PR has none
+- [ ] Label `ai author` has been added if an agent wrote most of this PR
+- [ ] (Optional) Label `ready for review` has been added to PR
 
 ## For the Reviewer
 
