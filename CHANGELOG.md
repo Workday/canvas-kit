@@ -3,6 +3,13 @@
 All notable changes to this project will be documented in this file.
 See [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
 
+## [v16.3.1](https://github.com/Workday/canvas-kit/releases/tag/v16.3.1) (2026-12-21)
+
+### Documentation
+
+- docs(Avatar): Add accessibility section for AI codegen ([#4323](https://github.com/Workday/canvas-kit/pull/4323)) ([@williamjstanton](https://github.com/williamjstanton), William Stanton, [@claude](https://github.com/claude))
+
+
 ## [v16.3.0](https://github.com/Workday/canvas-kit/releases/tag/v16.3.0) (2026-12-17)
 
 
