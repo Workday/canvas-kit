@@ -1,5 +1,6 @@
 import React from 'react';
 
+import {StatusIndicator as HeadlessStatusIndicator} from '@workday/canvas-kit-headless-react/status-indicator';
 import {ExtractProps, cornerShapeStencil, createComponent} from '@workday/canvas-kit-react/common';
 import {systemIconStencil} from '@workday/canvas-kit-react/icon';
 import {Flex, mergeStyles} from '@workday/canvas-kit-react/layout';
@@ -215,7 +216,8 @@ export const StatusIndicator = createComponent('div')({
   },
   Component: ({variant, emphasis, children, ...elemProps}: StatusIndicatorProps, ref, Element) => {
     return (
-      <Element
+      <HeadlessStatusIndicator
+        as={Element}
         ref={ref}
         {...mergeStyles(
           elemProps,
@@ -230,7 +232,7 @@ export const StatusIndicator = createComponent('div')({
         )}
       >
         {children}
-      </Element>
+      </HeadlessStatusIndicator>
     );
   },
 });

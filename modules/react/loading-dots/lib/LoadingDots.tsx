@@ -1,3 +1,4 @@
+import {LoadingDots as HeadlessLoadingDots} from '@workday/canvas-kit-headless-react/loading-dots';
 import {createComponent} from '@workday/canvas-kit-react/common';
 import {
   CSProps,
@@ -103,17 +104,14 @@ export const LoadingDots = createComponent('div')({
     Element
   ) => {
     return (
-      <Element
+      <HeadlessLoadingDots
+        as={Element}
         ref={ref}
         {...handleCsProp(
           elemProps,
           loadingDotsStencil({loadingDotColor, animationDurationMs, variant})
         )}
-      >
-        <div data-part="loading-animation-dot" />
-        <div data-part="loading-animation-dot" />
-        <div data-part="loading-animation-dot" />
-      </Element>
+      />
     );
   },
 });
