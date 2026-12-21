@@ -1,9 +1,10 @@
+import {BannerIcon as HeadlessBannerIcon} from '@workday/canvas-kit-headless-react/banner';
 import {ExtractProps, createSubcomponent} from '@workday/canvas-kit-react/common';
 import {SystemIcon} from '@workday/canvas-kit-react/icon';
 import {createStencil, handleCsProp} from '@workday/canvas-kit-styling';
 import {CanvasSystemIcon} from '@workday/canvas-system-icons-web';
 
-import {useBannerIcon, useBannerModel} from './hooks';
+import {useBannerModel} from './hooks';
 
 export interface BannerIconProps extends Omit<ExtractProps<typeof SystemIcon, never>, 'icon'> {
   /**
@@ -21,16 +22,13 @@ export const bannerIconStencil = createStencil({
 export const BannerIcon = createSubcomponent('span')({
   displayName: 'Banner.Icon',
   modelHook: useBannerModel,
-  elemPropsHook: useBannerIcon,
 })<BannerIconProps>((elemProps, Element, model) => {
-  const {icon, ...iconButtonProps} = elemProps;
-
   return (
-    <SystemIcon
-      as={Element}
-      data-part={model.state.hasError ? 'exclamation-circle-icon' : 'exclamation-triangle-icon'}
-      icon={icon!}
-      {...handleCsProp(iconButtonProps, bannerIconStencil())}
+    <HeadlessBannerIcon
+      as={SystemIcon.as(Element)}
+      model={model}
+      size={20}
+      {...handleCsProp(elemProps, bannerIconStencil())}
     />
   );
 });

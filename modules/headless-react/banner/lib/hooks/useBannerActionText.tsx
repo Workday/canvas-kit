@@ -1,4 +1,4 @@
-import {createElemPropsHook} from '@workday/canvas-kit-react/common';
+import {createElemPropsHook} from '@workday/canvas-kit-headless-react/common';
 
 import {useBannerModel} from './useBannerModel';
 
