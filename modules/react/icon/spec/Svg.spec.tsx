@@ -18,4 +18,11 @@ describe('Icon component', () => {
     // container is not a semantic element
     expect(container.firstChild).toContainHTML('<svg');
   });
+
+  test('SVG is set in innerHTML of the element passed to `as`', () => {
+    const {container} = render(<Svg as="i" src={searchIcon} type={CanvasIconTypes.System} />);
+
+    expect(container.firstChild?.nodeName).toBe('I');
+    expect(container.firstChild).toContainHTML('<svg');
+  });
 });
