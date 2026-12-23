@@ -12,7 +12,8 @@ export interface SystemIconSource extends SvgIcon {
 
 export interface SystemIconProps extends Omit<SvgProps, 'src' | 'type'> {
   /**
-   * The icon to display from `@workday/canvas-system-icons-web`.
+   * The icon to display from `@workday/canvas-system-icons-web`. Its `svg` string is inserted as
+   * HTML and isn't sanitized, so never pass user content.
    */
   icon: SystemIconSource;
 }
@@ -24,6 +25,6 @@ export interface SystemIconProps extends Omit<SvgProps, 'src' | 'type'> {
 export const SystemIcon = createComponent('span')({
   displayName: 'SystemIcon',
   Component: ({icon, ...elemProps}: SystemIconProps, ref, Element) => {
-    return <Svg as={Element} src={icon} type={CanvasIconTypes.System} ref={ref} {...elemProps} />;
+    return <Svg {...elemProps} as={Element} src={icon} type={CanvasIconTypes.System} ref={ref} />;
   },
 });

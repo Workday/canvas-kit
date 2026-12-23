@@ -14,7 +14,8 @@ export interface SvgIcon {
 
 export interface SvgProps extends React.HTMLAttributes<HTMLSpanElement> {
   /**
-   * The icon to render. Its `svg` string is injected into the element.
+   * The icon to render. Its `svg` string is inserted as HTML and isn't sanitized. Only pass icons
+   * from a trusted source, such as `@workday/canvas-system-icons-web`. Never pass user content.
    */
   src: SvgIcon;
   /**
@@ -33,7 +34,7 @@ export const Svg = createComponent('span')({
   displayName: 'Svg',
   Component: ({src, type, ...elemProps}: SvgProps, ref, Element) => {
     if (src?.type !== type) {
-      console.error(`Icon type "${src.type}" does not match expected type "${type}"`);
+      console.error(`Icon type "${src?.type}" does not match expected type "${type}"`);
       return null;
     }
 

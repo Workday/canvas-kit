@@ -26,6 +26,14 @@ describe('SystemIcon', () => {
     expect(container).toBeEmptyDOMElement();
   });
 
+  it('should not let other props override the icon or its type', () => {
+    const overrides = {src: {...searchIcon, type: 'expressive', svg: '<b />'}, type: 'expressive'};
+
+    const {container} = render(<SystemIcon icon={searchIcon} {...(overrides as any)} />);
+
+    expect(container.querySelector('svg')).toHaveClass('wd-icon-search');
+  });
+
   it('should forward a className and render no styles', () => {
     const {container} = render(<SystemIcon icon={searchIcon} className="my-icon" />);
 

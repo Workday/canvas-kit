@@ -38,6 +38,17 @@ describe('Svg', () => {
     expect(container).toBeEmptyDOMElement();
   });
 
+  it('should log an error and render nothing when the icon is undefined', () => {
+    const consoleError = vi.spyOn(console, 'error').mockImplementation(() => {});
+
+    const {container} = render(<Svg src={undefined as any} type={CanvasIconTypes.System} />);
+
+    expect(consoleError).toHaveBeenCalledWith(
+      'Icon type "undefined" does not match expected type "system"'
+    );
+    expect(container).toBeEmptyDOMElement();
+  });
+
   it('should forward a className and render no styles', () => {
     const {container} = render(
       <Svg src={searchIcon} type={CanvasIconTypes.System} className="my-icon" />
