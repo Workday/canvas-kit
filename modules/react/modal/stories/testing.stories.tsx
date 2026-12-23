@@ -8,10 +8,13 @@ import {createStyles, px2rem} from '@workday/canvas-kit-styling';
 import {system} from '@workday/canvas-tokens-web';
 
 import {TestCellContainer} from '../../../../utils/storybook';
+
+import {DynamicTrigger as DynamicTriggerExample} from './examples/DynamicTrigger';
 import {IframeTest as IframeTestExample} from './examples/IframeTest';
 import {ModalWithPopup as ModalWithPopupExample} from './examples/ModalWithPopup';
 import {ModalWithPopupRTL as ModalWithPopupRTLExample} from './examples/ModalWithPopupRTL';
 import {NoTargetRTL as NoTargetRTLExample} from './examples/NoTargetRTL';
+import {PreviousFocus as PreviousFocusExample} from './examples/PreviousFocus';
 import {StackedModals as StackedModalsExample} from './examples/StackedModals';
 import {WithRadioButtons as WithRadioButtonsExample} from './examples/WithRadioButtons';
 import {WithTooltips as WithTooltipsExample} from './examples/WithTooltips';
@@ -292,3 +295,6 @@ export const CustomThemeModalInDarkMode = {
   },
   render: () => <CustomThemeModalTest darkMode />,
 };
+
+export const PreviousFocus = {render: PreviousFocusExample};
+export const DynamicTrigger = {render: DynamicTriggerExample};
