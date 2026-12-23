@@ -1,6 +1,7 @@
 import {HTMLAttributes} from 'react';
 
 import {CanvasExpressiveIcon} from '@workday/canvas-expressive-icons-web';
+import {Svg as HeadlessSvg} from '@workday/canvas-kit-headless-react/icon';
 import {createComponent} from '@workday/canvas-kit-react/common';
 import {CSProps, createStencil, cssVar, handleCsProp, px2rem} from '@workday/canvas-kit-styling';
 import {CanvasIconTypes, CanvasSystemIcon} from '@workday/canvas-system-icons-web';
@@ -88,20 +89,11 @@ export const resolveSize = <T extends string>(
 
 export const Svg = createComponent('span')({
   displayName: 'Svg',
-  Component: (
-    {shouldMirror, shouldMirrorInRTL, src, type, ...elemProps}: SvgProps,
-    ref,
-    Element
-  ) => {
-    if (src?.type !== type) {
-      console.error(`Icon type "${src.type}" does not match expected type "${type}"`);
-      return null;
-    }
-
+  Component: ({shouldMirror, shouldMirrorInRTL, ...elemProps}: SvgProps, ref, Element) => {
     return (
-      <Element
+      <HeadlessSvg
+        as={Element}
         ref={ref}
-        dangerouslySetInnerHTML={{__html: src.svg}}
         {...handleCsProp(elemProps, svgStencil({shouldMirror, shouldMirrorInRTL}))}
       />
     );
