@@ -276,7 +276,7 @@ export const Pill = createContainer('button')({
 
   return (
     <HeadlessPill
-      // `Box` renders the `span` of a read only or removable pill
+      // Read only and removable pills render through `Box`, which adds `data-uxi` attributes
       as={isSpan ? Box.as(Element !== 'button' ? Element : 'span') : Element}
       model={model}
       variant={variant}
