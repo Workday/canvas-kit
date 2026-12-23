@@ -155,6 +155,10 @@ describe('parseSvg', () => {
     ['a style url', '<svg style="fill:url(https://a.test/x); background:red; position:fixed"/>'],
     ['an escaped style url', '<svg><path style="fill:u\\72l(//a.test)"/></svg>'],
     ['an image-set', '<svg><path style="mask:image-set(\'//a.test\' 1x)"/></svg>'],
+    ['a vendor image function', '<svg><path style="mask:-moz-image-rect(x(),0,0,0,0)"/></svg>'],
+    ['an attr() reference', '<svg><path fill="attr(data-x()"/></svg>'],
+    ['an unknown CSS function', '<svg style="filter:paint(x())"/>'],
+    ['a url() padded with a non-CSS space', '<svg><path fill="url(&nbsp;#x())"/></svg>'],
     ['a presentation url', '<svg><path fill="url(//a.test/#a)" filter="url( x.svg#f )"/></svg>'],
     ['animation', '<svg><a><animate attributeName="href" values="javascript:x()"/></a></svg>'],
     ['set', '<svg><set attributeName="onmouseover" to="x()"/></svg>'],
@@ -202,6 +206,58 @@ describe('parseSvg', () => {
     expect(consoleWarn).toHaveBeenCalledWith(`Svg repaired malformed markup: ${problem}`);
     consoleWarn.mockRestore();
   });
+
+  it('should keep the CSS functions an icon may need', () => {
+    const style =
+      'fill: rgb(0 0 0); stroke: var(--a, hsl(0 0% 0%)); transform: translate(1px, 2px) rotate(9deg); width: calc(1px + (2px)); filter: drop-shadow(0 0 1px red) url(#f); clip-path: inset(1px)';
+
+    expect(parseSvg(`<svg style="${style}"/>`).removed).toEqual([]);
+  });
+
+  // Without the limits these take from several seconds to more than a minute
+  it.each([
+    ['an unfinished closing tag', '<svg></' + 'a'.repeat(400000)],
+    ['unmatched closing tags', '<svg>' + '<g>'.repeat(50000) + '</x>'.repeat(50000)],
+    ['deeply nested tags', '<svg>' + '<g>'.repeat(50000) + '<g></g>'.repeat(50000)],
+    ['a long CSS identifier', `<svg fill="${'a'.repeat(400000)}"/>`],
+  ])(
+    'should quickly read %s',
+    (_, svg) => {
+      const start = performance.now();
+      parseSvg(svg);
+
+      expect(performance.now() - start).toBeLessThan(2000);
+    },
+    120000
+  );
+
+  it('should not overflow the stack on many sibling elements', () => {
+    const {nodes} = parseSvg('<svg>' + '<g/>'.repeat(200000) + '</svg>');
+
+    expect(nodes).toHaveLength(1);
+  });
+
+  it('should stop at elements nested too deeply and keep what came before', () => {
+    const {nodes, removed, repaired} = parseSvg(
+      '<svg><path/>' + '<g>'.repeat(300) + '</g>'.repeat(300) + '<circle/></svg>'
+    );
+    const {container} = render(<span>{nodes}</span>);
+
+    expect(container.querySelector('svg > path')).toBeInTheDocument();
+    expect(container.querySelector('circle')).toBeNull();
+    expect(container.querySelectorAll('g').length).toBeLessThanOrEqual(256);
+    expect(removed).toEqual(['elements nested more than 256 deep']);
+    expect(repaired).toEqual([]);
+  });
+
+  it.each(['&#0;', '&#xD800;', '&#xDFFF;', '&#x110000;'])(
+    'should replace the invalid character reference %s like innerHTML',
+    reference => {
+      const svg = `<svg><title>a${reference}b</title></svg>`;
+
+      expect(fromElements(svg)).toEqual(fromHtml(svg));
+    }
+  );
 
   it('should keep what follows a void element', () => {
     const {container} = render(<span>{parseSvg('<svg><img src="x"><path/></svg>').nodes}</span>);
@@ -252,6 +308,28 @@ describe('parseSvg', () => {
     expect(container.querySelector('path')).toBe(path);
     consoleError.mockRestore();
   });
+
+  it('should hydrate every published icon without a mismatch', () => {
+    const consoleError = vi.spyOn(console, 'error');
+    const element = (
+      <>
+        {allIcons.map(({svg}, index) => (
+          <span key={index}>{parseSvg(svg).nodes}</span>
+        ))}
+      </>
+    );
+    const container = document.createElement('div');
+    container.innerHTML = renderToString(element);
+    const onRecoverableError = vi.fn();
+
+    act(() => {
+      hydrateRoot(container, element, {onRecoverableError});
+    });
+
+    expect(onRecoverableError).not.toHaveBeenCalled();
+    expect(consoleError).not.toHaveBeenCalled();
+    consoleError.mockRestore();
+  }, 30000);
 
   it('should warn once about markup that was left out', () => {
     const consoleWarn = vi.spyOn(console, 'warn').mockImplementation(() => {});

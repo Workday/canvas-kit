@@ -4,6 +4,9 @@ import React from 'react';
  * Turns an SVG string into React elements. Only the elements, attributes and CSS properties listed
  * here are created. Everything else is left out, so no part of the string is ever parsed as HTML.
  * Basic mistakes, such as a tag that is never closed, are repaired the way a browser would.
+ *
+ * This is a security boundary that may be handed a hostile string. Anything new must be allowed by
+ * name, and reading a string must take time in proportion to its length.
  */
 
 const ELEMENTS = byLowerCase(
@@ -48,6 +51,19 @@ const STYLE_PROPERTIES = new Set(
   )
 );
 
+// The CSS functions a value may call. An empty name is a plain group, such as inside `calc()`.
+// `url()` isn't listed: only a reference to an ID in the page is allowed, which is checked apart.
+const CSS_FUNCTIONS = new Set([
+  '',
+  ...words(
+    `rgb rgba hsl hsla hwb lab lch oklab oklch color color-mix light-dark var calc min max clamp
+    matrix matrix3d translate translatex translatey translatez translate3d scale scalex scaley
+    scalez scale3d rotate rotatex rotatey rotatez rotate3d skew skewx skewy perspective blur
+    brightness contrast drop-shadow grayscale hue-rotate invert opacity saturate sepia inset circle
+    ellipse polygon path rect xywh`
+  ),
+]);
+
 // Attribute names React expects under another prop name. Other hyphenated names become camelCase,
 // except the ones React doesn't know and passes through as written.
 const PROP_NAMES = new Map([
@@ -66,7 +82,14 @@ const VOID_ELEMENTS = new Set(
   words('area base br col embed hr img input link meta source track wbr')
 );
 
+// Finding the tag a closing tag belongs to means searching the open tags, so their number is capped
 const MAX_DEPTH = 256;
+
+// Comments, CDATA, declarations, closing tags, then the start of an opening tag. What may follow a
+// closing tag's name can't also be part of the name, or an unfinished tag takes quadratic time.
+const MARKUP =
+  /<!--(?:>|->|[\s\S]*?--!?>)|<!\[CDATA\[([\s\S]*?)\]\]>|<!(?!--|\[CDATA\[)[^>]*>|<\?[^>]*>|<\/([a-z][^\s/>]*)(?:[\s/][^>]*)?>|<\/(?![a-z])[^>]*>|<([a-z][^\s/>]*)/iy;
+const ATTRIBUTE = /[\s/]*(?:(>)|([^\s/>][^\s/>=]*)(?:\s*=\s*(?:"([^"]*)"|'([^']*)'|([^\s>]*)))?)/y;
 
 interface Frame {
   tag: string;
@@ -90,12 +113,6 @@ export function parseSvg(source: string): ParsedSvg {
   const repaired = new Set<string>();
   const root: Frame = {tag: '', name: '', props: {}, children: []};
   const stack = [root];
-  // Comments, CDATA, declarations, closing tags, then the start of an opening tag
-  const markup =
-    /<!--(?:>|->|[\s\S]*?--!?>)|<!\[CDATA\[([\s\S]*?)\]\]>|<!(?!--|\[CDATA\[)[^>]*>|<\?[^>]*>|<\/([a-z][^\s/>]*)[^>]*>|<\/(?![a-z])[^>]*>|<([a-z][^\s/>]*)/iy;
-  const attribute =
-    /[\s/]*(?:(>)|([^\s/>][^\s/>=]*)(?:\s*=\s*(?:"([^"]*)"|'([^']*)'|([^\s>]*)))?)/y;
-
   const addText = (text: string) => {
     const parent = stack[stack.length - 1];
     if (!text || parent.name === null) {
@@ -119,7 +136,14 @@ export function parseSvg(source: string): ParsedSvg {
       name === 'title' || name === 'desc'
         ? [children.filter(child => typeof child === 'string').join('')].filter(Boolean)
         : children;
-    siblings.push(React.createElement(name, {...props, key: siblings.length}, ...content));
+    // Passed as a prop because spreading a very long list into arguments overflows the stack
+    siblings.push(
+      React.createElement(name, {
+        ...props,
+        key: siblings.length,
+        children: content.length > 1 ? content : content[0],
+      })
+    );
   };
 
   const closeUnclosed = () => {
@@ -136,8 +160,8 @@ export function parseSvg(source: string): ParsedSvg {
     }
     addText(decodeEntities(svg.slice(index, start)));
 
-    markup.lastIndex = start;
-    const match = markup.exec(svg);
+    MARKUP.lastIndex = start;
+    const match = MARKUP.exec(svg);
     if (!match) {
       // A browser drops an unfinished tag or comment along with everything after it
       if (/^<[a-z!?/]/i.test(svg.slice(start, start + 2))) {
@@ -148,7 +172,7 @@ export function parseSvg(source: string): ParsedSvg {
       index = start + 1;
       continue;
     }
-    index = markup.lastIndex;
+    index = MARKUP.lastIndex;
     const [, cdata, closingTag, openingTag] = match;
 
     if (cdata !== undefined) {
@@ -165,34 +189,26 @@ export function parseSvg(source: string): ParsedSvg {
         repaired.add(`unexpected </${tag}>`);
       }
     } else if (openingTag) {
-      const attributes = new Map<string, string>();
-      let end: RegExpExecArray | null = null;
-      attribute.lastIndex = index;
-      for (let part = attribute.exec(svg); part; part = attribute.exec(svg)) {
-        const [, tagEnd, rawName, doubleQuoted, singleQuoted, unquoted] = part;
-        if (tagEnd) {
-          end = part;
-          break;
-        }
-        if (/^["']/.test(unquoted ?? '')) {
-          break;
-        }
-        const key = rawName.toLowerCase();
-        if (!attributes.has(key)) {
-          attributes.set(key, decodeEntities(doubleQuoted ?? singleQuoted ?? unquoted ?? ''));
-        }
-      }
-      if (!end) {
-        repaired.add(`unfinished <${openingTag.toLowerCase()}> tag`);
+      const tag = openingTag.toLowerCase();
+      const startTag = readStartTag(svg, index);
+      if (!startTag) {
+        repaired.add(`unfinished <${tag}> tag`);
         break;
       }
-      index = attribute.lastIndex;
+      index = startTag.end;
 
-      const tag = openingTag.toLowerCase();
+      if (stack.length > MAX_DEPTH) {
+        removed.add(`elements nested more than ${MAX_DEPTH} deep`);
+        while (stack.length > 1) {
+          close();
+        }
+        break;
+      }
+
       const parent = stack[stack.length - 1];
       let name = ELEMENTS.get(tag) ?? null;
       // Only `svg` may start a tree
-      if (parent.name === null || (parent === root && name !== 'svg') || stack.length > MAX_DEPTH) {
+      if (parent.name === null || (parent === root && name !== 'svg')) {
         name = null;
       }
       if (name === null && parent.name !== null) {
@@ -201,10 +217,10 @@ export function parseSvg(source: string): ParsedSvg {
       stack.push({
         tag,
         name,
-        props: name === null ? {} : toProps(attributes, removed),
+        props: name === null ? {} : toProps(startTag.attributes, removed),
         children: [],
       });
-      if (end[0].endsWith('/>') || VOID_ELEMENTS.has(tag)) {
+      if (startTag.selfClosing || VOID_ELEMENTS.has(tag)) {
         close();
       }
     }
@@ -214,6 +230,31 @@ export function parseSvg(source: string): ParsedSvg {
   }
 
   return {nodes: root.children, removed: Array.from(removed), repaired: Array.from(repaired)};
+}
+
+/**
+ * Reads the attributes and end of an opening tag, starting after its name. Returns `null` when the
+ * tag is never finished.
+ */
+function readStartTag(svg: string, index: number) {
+  const attributes = new Map<string, string>();
+
+  ATTRIBUTE.lastIndex = index;
+  for (let match = ATTRIBUTE.exec(svg); match; match = ATTRIBUTE.exec(svg)) {
+    const [text, tagEnd, rawName, doubleQuoted, singleQuoted, unquoted] = match;
+    if (tagEnd) {
+      return {attributes, end: ATTRIBUTE.lastIndex, selfClosing: text.endsWith('/>')};
+    }
+    // A quote that is never closed
+    if (/^["']/.test(unquoted ?? '')) {
+      break;
+    }
+    const key = rawName.toLowerCase();
+    if (!attributes.has(key)) {
+      attributes.set(key, decodeEntities(doubleQuoted ?? singleQuoted ?? unquoted ?? ''));
+    }
+  }
+  return null;
 }
 
 function toProps(attributes: Map<string, string>, removed: Set<string>) {
@@ -264,13 +305,20 @@ function toStyle(css: string, removed: Set<string>) {
   return style;
 }
 
-/** Rejects CSS that can load something. Only `url(#local-id)` references are allowed. */
+/** Allows only known CSS functions, so a value can't load anything from outside the page */
 function isSafeCss(value: string) {
   // Escapes and comments can disguise a function name
-  if (/\\|\/\*|(image|image-set|cross-fade|element|src|expression)\s*\(/i.test(value)) {
+  if (/\\|\/\*/.test(value)) {
     return false;
   }
-  return !/url\s*\(/i.test(value.replace(/url\(\s*(["']?)#[^"'()\s]*\1\s*\)/gi, ''));
+  // Only CSS whitespace may pad the ID, since anything else becomes part of a relative URL
+  const rest = value.replace(/url\([\t\n\f\r ]*(["']?)#[^"'()\s]*\1[\t\n\f\r ]*\)/gi, ' ');
+  // The second alternative steps over other words whole, which keeps this linear
+  const tokens = rest.match(/[a-z0-9_-]*\(|[a-z0-9_-]+/gi) ?? [];
+
+  return tokens.every(
+    token => !token.endsWith('(') || CSS_FUNCTIONS.has(token.slice(0, -1).toLowerCase())
+  );
 }
 
 function decodeEntities(text: string) {
@@ -283,12 +331,14 @@ function decodeEntities(text: string) {
     nbsp: '\u00a0',
   };
 
-  return text.replace(/&(#x[0-9a-f]+|#\d+|amp|lt|gt|quot|apos|nbsp);/gi, (entity, body: string) => {
+  return text.replace(/&(#x[0-9a-f]+|#\d+|amp|lt|gt|quot|apos|nbsp);/gi, (_, body: string) => {
     if (body[0] !== '#') {
       return named[body.toLowerCase()];
     }
     const code = Number(body[1].toLowerCase() === 'x' ? `0${body.slice(1)}` : body.slice(1));
-    return code <= 0x10ffff ? String.fromCodePoint(code) : entity;
+    // A browser replaces a code that isn't a character, and the server and client must agree
+    const isCharacter = code > 0 && code <= 0x10ffff && (code < 0xd800 || code > 0xdfff);
+    return isCharacter ? String.fromCodePoint(code) : '\ufffd';
   });
 }
 
