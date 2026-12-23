@@ -67,9 +67,11 @@ messages on their first day back.
 
 ### Notification Badge
 
-Notifications are a major use case for `CountBadge`. When the `CountBadge` value updates in
-real-time, wrap it in an `AriaLiveRegion` so screen readers announce the change, and associate the
-badge with the trigger button via `aria-describedby` when `count > 0`. See
+Notifications are a major use case for `CountBadge`. This example shows one approach: the badge is
+wrapped in an `AriaLiveRegion` so screen readers announce count changes, and the trigger button
+references the badge with `aria-describedby` while the badge is rendered. The live region is named
+with a conditional `aria-label`. Screen reader support for that label varies (see the testing notes
+in the example source), so verify announcements with your target screen readers. See
 [Accessibility](#accessibility) for when to use `AriaLiveRegion`.
 
 <ExampleCodeBlock code={NotificationBadge} />
@@ -90,15 +92,16 @@ from Preview instead.
 ### Minimum Accessible Structure
 
 **`CountBadge`** is a presentational `<span>` with no interactive role. Always pair it with visible
-text or an associated control so users know what the number represents.
+text or an associated control so users know what the number represents. The label can be any visible
+text, or the accessible name of a control the badge is attached to. `Text` and custom spacing are
+not required.
 
 ```tsx
 import {CountBadge} from '@workday/canvas-kit-react/badge';
-import {Text} from '@workday/canvas-kit-react/text';
 
-<Text as="p">
-  Unread messages <CountBadge count={427} />
-</Text>;
+<>
+  <span>Unread messages</span> <CountBadge count={427} />
+</>;
 ```
 
 ### Built-in Behaviors
@@ -117,51 +120,47 @@ code.
 - **Zero count**: **`CountBadge`** renders `0` when `count` is `0`. It does not hide itself;
   consuming code must conditionally render it if a zero count should not be shown.
 
-**Motion** (_applied by CountBadge_):
-
-- **Entry animation**: **`CountBadge`** scales from 85% to 100% over 0.2s when it mounts. It does
-  not currently respond to `prefers-reduced-motion`.
-
 ### Accessibility Requirements
 
 Required in application code for an accessible CountBadge. Rows marked _(conditional)_ apply only
 when the situation matches—otherwise omit.
 
-**If no design spec is provided:** render **`CountBadge`** with **`count`** (and **`limit`** if
-needed) alongside visible context explaining what the count represents. Omit **`AriaLiveRegion`**,
-**`id`** and **`aria-describedby`** unless the spec calls for a control association or real-time
-updates. Choose **`variant="inverse"`** from the background the badge sits on, not from the spec.
+**If no design spec is provided:** render **`CountBadge`** with **`count`** alongside visible
+context explaining what the count represents. Omit **`AriaLiveRegion`**, **`id`** and
+**`aria-describedby`** unless the spec calls for a control association or real-time updates. Choose
+**`variant="inverse"`** from the background the badge sits on, not from the spec.
 
-| Requirement                                | How to satisfy                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                   |
-| ------------------------------------------ | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Contextual meaning                         | Pair **`CountBadge`** with visible text or associate it with a labeled control so users understand what the number represents.                                                                                                                                                                                                                                                                                                                                                                                                                                   |
-| Associating with a control _(conditional)_ | When **`CountBadge`** decorates an interactive control (such as an icon button): give the control an accessible name (for an icon-only button, wrap it in **`Tooltip`** with a `title`, which applies `aria-label`). Generate a unique `id` with `useUniqueId`, pass it to **`CountBadge`**, and conditionally render **`CountBadge`** only when `count > 0`. Set `aria-describedby` on the control only while **`CountBadge`** is rendered. See [Notification Badge](#notification-badge).                                                                      |
-| Real-time updates _(conditional)_          | When **`CountBadge`** updates dynamically in place (such as live notifications): wrap it in **`AriaLiveRegion`**, which defaults to `role="status"`, `aria-live="polite"` and `aria-atomic="true"`. The [Notification Badge](#notification-badge) example names the update with a conditional `aria-label` on the region; screen reader support for this varies (see the testing notes in that example), so verify announcements with your target screen readers. Omit **`AriaLiveRegion`** when the count only updates as part of a full screen or view update. |
-| Contrast on dark surfaces _(conditional)_  | Apply `variant="inverse"` only on dark or accent backgrounds with a token of `600` or greater so text contrast remains legible. See [Inverse](#inverse).                                                                                                                                                                                                                                                                                                                                                                                                         |
+| Requirement                                | How to satisfy                                                                                                                                                                                                                                                                                                                                                        |
+| ------------------------------------------ | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Contextual meaning                         | Pair **`CountBadge`** with visible text or associate it with a labeled control so users understand what the number represents.                                                                                                                                                                                                                                        |
+| Associating with a control _(conditional)_ | When **`CountBadge`** is attached to an interactive control, the control's accessible name or description must convey what the count represents. For example, put the count in the name, or point `aria-describedby` at the badge's `id`. Any ID reference must point to an element that is rendered. See [Notification Badge](#notification-badge) for one approach. |
+| Real-time updates _(conditional)_          | When the count changes without a page or view update, the change must be announced to assistive technology with enough context to understand it. Wrap the badge in **`AriaLiveRegion`**. Omit it when the count only changes as part of a page or view update. See [Notification Badge](#notification-badge).                                                         |
+| Contrast on dark surfaces _(conditional)_  | Badge text must stay legible against its background. Use `variant="inverse"` on dark or accent backgrounds. See [Inverse](#inverse).                                                                                                                                                                                                                                  |
 
 **Summary for code generation:**
 
 - **REQUIRED:** **`CountBadge`** with **`count`** paired with visible context (or control
   association) explaining what the number represents
-- **CONDITIONAL:** an accessible name on the associated control, plus `useUniqueId` + `id` +
-  conditional `aria-describedby` while **`CountBadge`** is rendered (`count > 0`);
-  **`AriaLiveRegion`** only for real-time in-place updates; `variant="inverse"` on dark/accent
-  backgrounds (token `600` or greater)
+- **CONDITIONAL:** the associated control's name or description conveys the count;
+  **`AriaLiveRegion`** only for in-place updates; `variant="inverse"` on dark or accent backgrounds
 
 ### Anti-Patterns
 
 Do **not** generate code that does the following (see **Accessibility Requirements** above for what
 to supply instead):
 
-- Render **`CountBadge`** without surrounding text or control association explaining what the count
+- Render **`CountBadge`** without visible text or control association explaining what the count
   represents
 - Wrap **`CountBadge`** in **`AriaLiveRegion`** when the count only changes during a full screen or
-  view update — this causes redundant announcements
-- Leave `aria-describedby` on a control pointing to a **`CountBadge`** `id` when **`CountBadge`** is
-  not rendered (for example, when `count` is `0`) — this creates a broken `aria-describedby`
-  reference
-- Decorate an icon-only control with **`CountBadge`** without giving the control its own accessible
-  name — the count alone does not say what the control does
+  view update — this is unnecessary, and can add noise to the view update
+- Conditionally render **`AriaLiveRegion`** together with **`CountBadge`** — the region must already
+  be on the page when the count changes, or the change is not announced
+- Point `aria-describedby` at a **`CountBadge`** `id` that isn't on the page — the reference is
+  invalid and the control loses its description
+- Rely on the badge's count as an icon-only control's only accessible name — "4" does not say what
+  the control does
+- Use `emphasis` alone to signal meaning (for example, `high` for urgent and `low` for routine)
+  without text that says so — emphasis is conveyed only visually
 - Use `variant="inverse"` on light backgrounds, or the default **`CountBadge`** on dark backgrounds
   without verifying contrast
 - Use **`CountBadge`** for non-numeric status labels — use
