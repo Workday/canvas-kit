@@ -56,7 +56,8 @@ describe('parseSvg', () => {
       container.innerHTML = renderToString(<span>{parseSvg(svg).nodes}</span>);
       if (
         JSON.stringify(describeNode(container.firstChild!)) !== JSON.stringify(fromHtml(svg)) ||
-        parseSvg(svg).removed.length
+        parseSvg(svg).removed.length ||
+        parseSvg(svg).error
       ) {
         different.push(name);
       }
@@ -101,7 +102,7 @@ describe('parseSvg', () => {
     ['mixed case names', '<SVG VIEWBOX="0 0 1 1"><LinearGradient ID="a"></lineargradient></svg>'],
     ['whitespace and comments', '<svg>\n  <path d="M0 0" />\r\n  <g></g>\n</svg>\n'],
     ['an XML declaration', '<?xml version="1.0"?><!DOCTYPE svg><svg><path d="M0 0"/></svg>'],
-    ['unquoted and repeated attributes', '<svg width=1 width=2><path d=M0,0/></svg>'],
+    ['unquoted and repeated attributes', '<svg width=1 width=2><path d=M0,0 /></svg>'],
   ])('should match innerHTML for %s', (_, svg) => {
     const expected = JSON.stringify(fromHtml(svg.replace(/<[?!][^>]*>/g, '')));
 
@@ -159,10 +160,9 @@ describe('parseSvg', () => {
     ['set', '<svg><set attributeName="onmouseover" to="x()"/></svg>'],
     ['namespaced names', '<svg xml:base="x" ev:event="load"><x:script>x()</x:script></svg>'],
     ['HTML at the root', '<img src=x onerror=x()><iframe srcdoc="x"></iframe>'],
-    ['mis-nested tags', '<svg><g></svg></g><script>x()</script>'],
+    ['a script after the icon', '<svg><g></g></svg><script>x()</script>'],
     ['CDATA in a script', '<svg><script><![CDATA[x()]]></script></svg>'],
     ['prototype names', '<svg constructor="x" __proto__="y"><constructor/></svg>'],
-    ['an unfinished tag', '<svg><path onload="x()'],
   ])('should leave out %s', (_, svg) => {
     const {container} = render(<span>{parseSvg(svg).nodes}</span>);
     const elements = Array.from(container.querySelectorAll('*'));
@@ -177,10 +177,27 @@ describe('parseSvg', () => {
     );
   });
 
-  it('should keep what follows a void element', () => {
-    const {container} = render(<span>{parseSvg('<svg><img src="x"><path/></svg>').nodes}</span>);
+  it.each([
+    ['an element that is never closed', '<svg><path d="M0 0"></svg>'],
+    ['a missing </svg>', '<svg><g></g>'],
+    ['a closing tag in the wrong order', '<svg><g></svg></g>'],
+    ['a closing tag with no opening tag', '<svg></svg></g>'],
+    ['a closing tag with no name', '<svg></ svg></svg>'],
+    ['an unfinished tag', '<svg><path onload="x()'],
+    ['an unfinished closing tag', '<svg></svg'],
+    ['an unfinished comment', '<svg><!-- </svg>'],
+    ['a missing quote', '<svg><path d="M0 0/></svg>'],
+  ])('should render nothing and log an error for %s', (_, svg) => {
+    const consoleError = vi.spyOn(console, 'error').mockImplementation(() => {});
+    const icon = {type: 'system' as const, svg};
+    const {container} = render(<Svg src={icon} type={CanvasIconTypes.System} />);
 
-    expect(container.querySelector('svg > path')).toBeInTheDocument();
+    expect(parseSvg(svg).nodes).toEqual([]);
+    expect(container).toBeEmptyDOMElement();
+    expect(consoleError).toHaveBeenCalledWith(
+      expect.stringContaining("Svg couldn't render malformed markup: ")
+    );
+    consoleError.mockRestore();
   });
 
   it('should treat comments and CDATA as text, not markup', () => {

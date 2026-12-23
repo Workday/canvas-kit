@@ -3,7 +3,7 @@ import React from 'react';
 import {createComponent} from '@workday/canvas-kit-headless-react/common';
 import type {CanvasIconTypes} from '@workday/canvas-system-icons-web';
 
-import {parseSvg} from './parseSvg';
+import {ParsedSvg, parseSvg} from './parseSvg';
 
 /**
  * The parts of a Canvas icon object that `Svg` renders. Icons from
@@ -18,7 +18,8 @@ export interface SvgProps extends React.HTMLAttributes<HTMLSpanElement> {
   /**
    * The icon to render, such as one from `@workday/canvas-system-icons-web`. Its `svg` string is
    * turned into React elements. Scripts, event handlers, `<style>` elements, animations, links and
-   * references outside the SVG are left out, with a warning in development.
+   * references outside the SVG are left out, with a warning in development. If the markup is
+   * malformed, such as a tag that is never closed, `Svg` logs an error and renders nothing.
    */
   src: SvgIcon;
   /**
@@ -28,14 +29,14 @@ export interface SvgProps extends React.HTMLAttributes<HTMLSpanElement> {
   type: `${CanvasIconTypes}`;
 }
 
-const cache = new WeakMap<SvgIcon, {svg: string; nodes: React.ReactNode[]}>();
+const cache = new WeakMap<SvgIcon, ParsedSvg & {svg: string}>();
 const warnings = new Set<string>();
 
-function getNodes(src: SvgIcon) {
+function getParsedSvg(src: SvgIcon) {
   let entry = cache.get(src);
   if (!entry || entry.svg !== src.svg) {
-    const {nodes, removed} = parseSvg(src.svg ?? '');
-    entry = {svg: src.svg, nodes};
+    entry = {svg: src.svg, ...parseSvg(src.svg ?? '')};
+    const {removed} = entry;
     cache.set(src, entry);
 
     if (removed.length && process.env.NODE_ENV !== 'production') {
@@ -46,7 +47,7 @@ function getNodes(src: SvgIcon) {
       }
     }
   }
-  return entry.nodes;
+  return entry;
 }
 
 /**
@@ -62,9 +63,15 @@ export const Svg = createComponent('span')({
       return null;
     }
 
+    const {nodes, error} = getParsedSvg(src);
+    if (error) {
+      console.error(`Svg couldn't render malformed markup: ${error}`);
+      return null;
+    }
+
     return (
       // `children` comes last so it can't replace the icon
-      <Element ref={ref} {...elemProps} children={getNodes(src)} />
+      <Element ref={ref} {...elemProps} children={nodes} />
     );
   },
 });
