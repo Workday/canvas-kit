@@ -1,5 +1,6 @@
 import * as React from 'react';
 
+import {useSkeleton} from '@workday/canvas-kit-headless-react/skeleton';
 import {accessibleHide, createComponent} from '@workday/canvas-kit-react/common';
 import {createStencil, handleCsProp, keyframes} from '@workday/canvas-kit-styling';
 
@@ -55,15 +56,20 @@ export const skeletonStencil = createStencil({
 export const Skeleton = createComponent('div')({
   displayName: 'Skeleton',
   Component: (
-    {children, 'aria-label': loadingAriaLabel = 'Loading', ...elemProps}: SkeletonProps,
+    {children, 'aria-label': loadingAriaLabel, ...elemProps}: SkeletonProps,
     ref,
     Element
-  ) => (
-    <Element ref={ref} {...handleCsProp(elemProps, skeletonStencil())}>
-      <div data-part="skeleton-accessible-hide">{loadingAriaLabel}</div>
-      <div aria-hidden={true}>{children}</div>
-    </Element>
-  ),
+  ) => {
+    const {labelProps, contentProps} = useSkeleton({'aria-label': loadingAriaLabel});
+
+    return (
+      <Element ref={ref} {...handleCsProp(elemProps, skeletonStencil())}>
+        {/* The stencil hides the label, so it needs no `style` attribute */}
+        <div {...labelProps} />
+        <div {...contentProps}>{children}</div>
+      </Element>
+    );
+  },
   subComponents: {
     /**
      * `Skeleton.Header` renders a placeholder for header content such as headings.

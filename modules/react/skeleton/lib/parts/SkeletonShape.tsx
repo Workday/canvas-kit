@@ -1,3 +1,4 @@
+import {SkeletonShape as HeadlessSkeletonShape} from '@workday/canvas-kit-headless-react/skeleton';
 import {createComponent} from '@workday/canvas-kit-react/common';
 import {CSProps, createStencil, cssVar, handleCsProp, px2rem} from '@workday/canvas-kit-styling';
 import {system} from '@workday/canvas-tokens-web';
@@ -66,7 +67,8 @@ export const SkeletonShape = createComponent('div')({
     Element
   ) => {
     return (
-      <Element
+      <HeadlessSkeletonShape
+        as={Element}
         ref={ref}
         {...handleCsProp(
           elemProps,
