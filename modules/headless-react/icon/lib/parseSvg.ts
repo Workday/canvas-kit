@@ -22,11 +22,12 @@ const PRESENTATION_ATTRIBUTES = `alignment-baseline baseline-shift clip clip-pat
   marker-mid marker-start mask opacity overflow paint-order pointer-events shape-rendering
   stop-color stop-opacity stroke stroke-dasharray stroke-dashoffset stroke-linecap stroke-linejoin
   stroke-miterlimit stroke-opacity stroke-width text-anchor text-decoration text-rendering
-  transform-origin vector-effect visibility word-spacing writing-mode`;
+  transform-origin vector-effect visibility word-spacing writing-mode direction unicode-bidi
+  mask-type font-size-adjust kerning glyph-orientation-vertical`;
 
 const ATTRIBUTES = byLowerCase(
   `${PRESENTATION_ATTRIBUTES} id class role focusable tabindex lang xmlns xmlns:xlink xml:lang
-  xml:space style version href xlink:href
+  xml:space style version baseProfile href xlink:href
   x y x1 y1 x2 y2 cx cy r rx ry d points width height viewBox preserveAspectRatio transform
   gradientUnits gradientTransform spreadMethod offset fx fy fr patternUnits patternContentUnits
   patternTransform clipPathUnits maskUnits maskContentUnits markerUnits markerWidth markerHeight
@@ -55,6 +56,7 @@ const PROP_NAMES = new Map([
   ['xml:lang', 'xmlLang'],
   ['xml:space', 'xmlSpace'],
   ['xmlns:xlink', 'xmlnsXlink'],
+  ['mask-type', 'mask-type'],
   ['transform-origin', 'transform-origin'],
 ]);
 
@@ -256,9 +258,16 @@ function isSafeCss(value: string) {
 }
 
 function decodeEntities(text: string) {
-  const named: Record<string, string> = {amp: '&', lt: '<', gt: '>', quot: '"', apos: "'"};
+  const named: Record<string, string> = {
+    amp: '&',
+    lt: '<',
+    gt: '>',
+    quot: '"',
+    apos: "'",
+    nbsp: '\u00a0',
+  };
 
-  return text.replace(/&(#x[0-9a-f]+|#\d+|amp|lt|gt|quot|apos);/gi, (entity, body: string) => {
+  return text.replace(/&(#x[0-9a-f]+|#\d+|amp|lt|gt|quot|apos|nbsp);/gi, (entity, body: string) => {
     if (body[0] !== '#') {
       return named[body.toLowerCase()];
     }
