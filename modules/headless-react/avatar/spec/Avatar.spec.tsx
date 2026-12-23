@@ -57,6 +57,17 @@ describe('Avatar', () => {
     expect(screen.queryByText('JD')).not.toBeInTheDocument();
   });
 
+  it('should have `data-loaded` only while the image at `url` has loaded', () => {
+    const {container, rerender} = render(<Avatar name="John Doe" url="/first.png" />);
+    expect(container.firstChild).not.toHaveAttribute('data-loaded');
+
+    fireEvent.load(screen.getByRole('img'));
+    expect(container.firstChild).toHaveAttribute('data-loaded', '');
+
+    rerender(<Avatar name="John Doe" url="/second.png" />);
+    expect(container.firstChild).not.toHaveAttribute('data-loaded');
+  });
+
   it('should keep the initials when the image fails to load', () => {
     render(<Avatar name="John Doe" url="/avatar.png" />);
 
