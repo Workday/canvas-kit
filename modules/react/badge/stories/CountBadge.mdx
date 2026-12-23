@@ -1,11 +1,12 @@
-import { Meta } from '@storybook/blocks';
-import { ExampleCodeBlock, SymbolDoc } from '@workday/canvas-kit-docs';
+import {Meta} from '@storybook/blocks';
 
-import { Basic } from './examples/Basic';
-import { Emphasis } from './examples/Emphasis';
-import { Inverse } from './examples/Inverse';
-import { CustomLimit } from './examples/CustomLimit';
-import { NotificationBadge } from './examples/NotificationBadge';
+import {ExampleCodeBlock, SymbolDoc} from '@workday/canvas-kit-docs';
+
+import {Basic} from './examples/Basic';
+import {CustomLimit} from './examples/CustomLimit';
+import {Emphasis} from './examples/Emphasis';
+import {Inverse} from './examples/Inverse';
+import {NotificationBadge} from './examples/NotificationBadge';
 
 import CountBadgeStoriesMeta from './CountBadge.stories';
 
@@ -46,12 +47,12 @@ you want the badge to be visible but not distracting.
 
 Apply the `inverse` variant when displaying the badge on dark or accent backgrounds to maintain
 proper contrast and readability. This ensures the badge remains legible in visually dense or colored
-areas. The same rules apply for `low` and `high` emphasis. Only use this combination on backgrounds with
+areas. The same rules apply for `low` and `high` emphasis. Only use this combination on backgrounds
+with
 [a token of 600 or greater](https://workday.github.io/canvas-tokens/?path=/docs/docs-base-tokens--docs)
 to ensure sufficient contrast and accessibility.
 
 <ExampleCodeBlock code={Inverse} />
-
 
 ### Custom Limit
 
@@ -64,22 +65,14 @@ messages on their first day back.
 
 <ExampleCodeBlock code={CustomLimit} />
 
-### Accessibility
+### Notification Badge
 
-#### Notification Badge
-
-Notifications are a major use case for `CountBadge`. When the `CountBadge` value is updated in
-real-time, screen readers must be supported with an `AriaLiveRegion` that will automatically
-describe the change in the number of notifications. If the web app only updates `CountBadge` as part
-of another screen update, then this use of `AriaLiveRegion` is unnecessary and not recommended.
-
-- `Tooltip` is set on the `SecondaryButton` automatically applying the `aria-label` to the button.
-- `aria-describedby` property is conditionally set on the `SecondaryButton` when greater than zero
-  referencing a unique `id` for the `CountBadge` value .
-- `AriaLiveRegion` is used around the `CountBadge`, enabling screen readers to monitor changes in
-  value.
-- `aria-label` string is conditionally set on `AriaLiveRegion` when greater than zero, describing
-  "New notification"
+Notifications are a major use case for `CountBadge`. This example shows one approach: the badge is
+wrapped in an `AriaLiveRegion` so screen readers announce count changes, and the trigger button
+references the badge with `aria-describedby` while the badge is rendered. The live region is named
+with a conditional `aria-label`. Screen reader support for that label varies (see the testing notes
+in the example source), so verify announcements with your target screen readers. See
+[Accessibility](#accessibility) for when to use `AriaLiveRegion`.
 
 <ExampleCodeBlock code={NotificationBadge} />
 
@@ -87,6 +80,92 @@ of another screen update, then this use of `AriaLiveRegion` is unnecessary and n
 
 Count Badge supports custom styling via the `cs` prop. For more information, check our
 ["How To Customize Styles"](https://workday.github.io/canvas-kit/?path=/docs/styling-guides-customizing-styles--docs).
+
+## Accessibility
+
+The primary accessibility goal is ensuring the numeric count has clear context for all users and is
+announced appropriately when it updates in real time. Use **`CountBadge`** for dynamic numeric
+counts. For non-numeric status labels, use
+[**StatusIndicator**](https://workday.github.io/canvas-kit/?path=/docs/preview-status-indicator--docs)
+from Preview instead.
+
+### Minimum Accessible Structure
+
+**`CountBadge`** is a presentational `<span>` with no interactive role. Always pair it with visible
+text or an associated control so users know what the number represents. The label can be any visible
+text, or the accessible name of a control the badge is attached to. `Text` and custom spacing are
+not required.
+
+```tsx
+import {CountBadge} from '@workday/canvas-kit-react/badge';
+
+<>
+  <span>Unread messages</span> <CountBadge count={427} />
+</>;
+```
+
+### Built-in Behaviors
+
+Canvas Kit applies these automatically on **`CountBadge`**. **Do not duplicate them** in consuming
+code.
+
+**ARIA and DOM** (_applied by CountBadge_):
+
+- **`CountBadge`**: Renders a `<span>` containing the formatted count (`count` when below `limit`,
+  or `${limit - 1}+` once `count` reaches `limit`).
+- **`ref`**: Forwards to the underlying `<span>` element.
+- **Props pass-through**: Spreads standard HTML and ARIA attributes (such as `id`) onto the
+  `<span>`. **`CountBadge`** does not add any ARIA attributes, live-region roles, or interactive
+  behavior on its own.
+- **Zero count**: **`CountBadge`** renders `0` when `count` is `0`. It does not hide itself;
+  consuming code must conditionally render it if a zero count should not be shown.
+
+### Accessibility Requirements
+
+Required in application code for an accessible CountBadge. Rows marked _(conditional)_ apply only
+when the situation matches—otherwise omit.
+
+**If no design spec is provided:** render **`CountBadge`** with **`count`** alongside visible
+context explaining what the count represents. Omit **`AriaLiveRegion`**, **`id`** and
+**`aria-describedby`** unless the spec calls for a control association or real-time updates. Choose
+**`variant="inverse"`** from the background the badge sits on, not from the spec.
+
+| Requirement                                | How to satisfy                                                                                                                                                                                                                                                                                                                                                        |
+| ------------------------------------------ | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Contextual meaning                         | Pair **`CountBadge`** with visible text or associate it with a labeled control so users understand what the number represents.                                                                                                                                                                                                                                        |
+| Associating with a control _(conditional)_ | When **`CountBadge`** is attached to an interactive control, the control's accessible name or description must convey what the count represents. For example, put the count in the name, or point `aria-describedby` at the badge's `id`. Any ID reference must point to an element that is rendered. See [Notification Badge](#notification-badge) for one approach. |
+| Real-time updates _(conditional)_          | When the count changes without a page or view update, the change must be announced to assistive technology with enough context to understand it. Wrap the badge in **`AriaLiveRegion`**. Omit it when the count only changes as part of a page or view update. See [Notification Badge](#notification-badge).                                                         |
+| Contrast on dark surfaces _(conditional)_  | Badge text must stay legible against its background. Use `variant="inverse"` on dark or accent backgrounds. See [Inverse](#inverse).                                                                                                                                                                                                                                  |
+
+**Summary for code generation:**
+
+- **REQUIRED:** **`CountBadge`** with **`count`** paired with visible context (or control
+  association) explaining what the number represents
+- **CONDITIONAL:** the associated control's name or description conveys the count;
+  **`AriaLiveRegion`** only for in-place updates; `variant="inverse"` on dark or accent backgrounds
+
+### Anti-Patterns
+
+Do **not** generate code that does the following (see **Accessibility Requirements** above for what
+to supply instead):
+
+- Render **`CountBadge`** without visible text or control association explaining what the count
+  represents
+- Wrap **`CountBadge`** in **`AriaLiveRegion`** when the count only changes during a full screen or
+  view update — this is unnecessary, and can add noise to the view update
+- Conditionally render **`AriaLiveRegion`** together with **`CountBadge`** — the region must already
+  be on the page when the count changes, or the change is not announced
+- Point `aria-describedby` at a **`CountBadge`** `id` that isn't on the page — the reference is
+  invalid and the control loses its description
+- Rely on the badge's count as an icon-only control's only accessible name — "4" does not say what
+  the control does
+- Use `emphasis` alone to signal meaning (for example, `high` for urgent and `low` for routine)
+  without text that says so — emphasis is conveyed only visually
+- Use `variant="inverse"` on light backgrounds, or the default **`CountBadge`** on dark backgrounds
+  without verifying contrast
+- Use **`CountBadge`** for non-numeric status labels — use
+  [**StatusIndicator**](https://workday.github.io/canvas-kit/?path=/docs/preview-status-indicator--docs)
+  from Preview instead
 
 ## Component API
 
