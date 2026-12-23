@@ -72,6 +72,23 @@ describe('Pill', () => {
     }
   );
 
+  it.each(['readOnly', 'removable'] as const)(
+    'should mark a disabled %s pill with `data-disabled`',
+    variant => {
+      const {container, rerender} = render(
+        <Pill variant={variant} disabled>
+          Shoes
+        </Pill>
+      );
+
+      expect(container.firstChild).toHaveAttribute('data-disabled', '');
+
+      rerender(<Pill variant={variant}>Shoes</Pill>);
+
+      expect(container.firstChild).not.toHaveAttribute('data-disabled');
+    }
+  );
+
   it('should name the remove button from its label and the pill label', () => {
     render(
       <Pill variant="removable" id="pill">

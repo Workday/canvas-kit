@@ -280,6 +280,8 @@ export const Pill = createContainer('button')({
       as={isSpan ? Box.as(Element !== 'button' ? Element : 'span') : Element}
       model={model}
       variant={variant}
+      // The styled pill marks its disabled state with a class, so it leaves the attribute off
+      data-disabled={undefined}
       {...mergeStyles(elemProps, [
         model.state.disabled ? 'disabled' : undefined,
         pillStencil({maxWidth: maxWidthCSSValue, variant: isSpan ? variant : undefined}),

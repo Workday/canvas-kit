@@ -21,7 +21,8 @@ export interface PillProps {
 /**
  * A pill with no styles. By default it's a `button`, which the model's `disabled` disables. A
  * `readOnly` pill is a `span` with the model's `id`. A `removable` pill is a `span` that holds a
- * `Pill.IconButton`, which is the focus target.
+ * `Pill.IconButton`, which is the focus target. Disabled `readOnly` and `removable` pills have
+ * `data-disabled`.
  */
 export const Pill = createContainer('button')({
   displayName: 'Pill',
@@ -53,7 +54,14 @@ export const Pill = createContainer('button')({
   if (variant === 'readOnly' || variant === 'removable') {
     const Container: React.ElementType = Element === 'button' ? 'span' : Element;
 
-    return <Container id={variant === 'readOnly' ? model.state.id : undefined} {...elemProps} />;
+    return (
+      <Container
+        id={variant === 'readOnly' ? model.state.id : undefined}
+        // A `span` has no `disabled` attribute to style
+        data-disabled={model.state.disabled ? '' : undefined}
+        {...elemProps}
+      />
+    );
   }
 
   return <Element disabled={model.state.disabled} {...elemProps} />;
