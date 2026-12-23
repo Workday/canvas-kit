@@ -1,12 +1,7 @@
-import {
-  Placement,
-  Popper,
-  PopperOptions,
-  PopperProps,
-  usePopupModel,
-  usePopupPopper,
-} from '@workday/canvas-kit-headless-react/popup';
-import {createSubcomponent} from '@workday/canvas-kit-react/common';
+import {createSubcomponent} from '@workday/canvas-kit-headless-react/common';
+
+import {Placement, Popper, PopperOptions, PopperProps} from './Popper';
+import {usePopupModel, usePopupPopper} from './hooks';
 
 export interface PopupPopperProps extends PopperProps {
   /**
