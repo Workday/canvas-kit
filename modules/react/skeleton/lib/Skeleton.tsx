@@ -2,13 +2,13 @@ import * as React from 'react';
 
 import {useSkeleton} from '@workday/canvas-kit-headless-react/skeleton';
 import {accessibleHide, createComponent} from '@workday/canvas-kit-react/common';
-import {createStencil, handleCsProp, keyframes} from '@workday/canvas-kit-styling';
+import {CSProps, createStencil, handleCsProp, keyframes} from '@workday/canvas-kit-styling';
 
 import {SkeletonHeader} from './parts/SkeletonHeader';
 import {SkeletonShape} from './parts/SkeletonShape';
 import {SkeletonText} from './parts/SkeletonText';
 
-export interface SkeletonProps {
+export interface SkeletonProps extends CSProps {
   /**
    * For accessibility reasons, `aria-label` is transformed into a text representation
    * (visually hidden, but announced by screen readers) of the loader.
