@@ -1,6 +1,6 @@
 ---
 summary: Questions that are undecided or deliberately deferred, why, and what would reopen each.
-updated: 2026-12-13
+updated: 2026-12-23
 ---
 
 # Open questions
@@ -32,11 +32,6 @@ One entry per question. When one is settled, write a decision in [decisions/](de
 - **Why it's open:** [0003](decisions/0003-forward-merge-in-one-direction-only.md) has the reason for automating forward merges (#1654) but none for the one-way direction. The chain also lives in the CI action `get-next-branch@v2` (not inspected) and a local helper; nothing found records how they are kept in sync.
 - **Reopen when:** a maintainer can state the reason, or backward or cross merges are proposed.
 
-## What counts as an exception to "breaking changes only on prerelease/major"?
-
-- **Why it's open:** the [PR template](../.github/PULL_REQUEST_TEMPLATE.md) calls exceptions "extremely rare", while [CODING_STANDARDS.md](../CODING_STANDARDS.md) ("Canvas Kit rules") says breaking changes belong on `prerelease/major` "only" and to flag one on another base rather than deciding it is minor. [AGENTS.md](../AGENTS.md) ("Pick the target branch first") says to ask when a change looks breaking. No source says what qualifies as an exception or who approves one. See [0004](decisions/0004-breaking-api-changes-only-on-prerelease-major.md).
-- **Reopen when:** a breaking change is proposed for `support`, `master` or `prerelease/minor`, or a maintainer can state the rule.
-
 ## What is the precedent for visual-only changes on master?
 
 - **Why it's open:** [AGENTS.md](../AGENTS.md) ("Pick the target branch first") cites the v16 Sana visual update as an example, but the few v16 Sana PRs checked targeted `prerelease/major`, so the example is unconfirmed. See [0005](decisions/0005-visual-only-changes-may-land-on-master.md).
@@ -57,11 +52,6 @@ One entry per question. When one is settled, write a decision in [decisions/](de
 - **Why it's open:** [0012](decisions/0012-design-tokens-are-the-styling-contract.md) records the reasons for adopting `@workday/canvas-tokens-web` (CSS variables, theming, cross-platform consistency, future-proofing). Those are known. No source gives a separate reason for the "never hardcode" rule. It appears to follow from them, but that link isn't written down.
 - **Reopen when:** a maintainer can state the reason, or someone proposes an exception to the rule or a lint check for it.
 
-## Who decided the proposed decisions, and when?
-
-- **Why it's open:** every decision except [0001](decisions/0001-keep-a-cortex.md) is `status: proposed`. Decisions 0002–0006, 0020–0025 and 0030–0034 have `decided-by: unknown` and 0010–0016 have `decided-by: not recorded`, because no source names who chose them. The `date:` on each is the earliest trace or recording date found, not a decision date.
-- **Reopen when:** the owner accepts or rejects the proposed decisions and confirms or replaces `decided-by:` in review of the pull request that added them.
-
 ## Should the cortex be shared across branches, or should each branch keep its own `now.md`?
 
 - **Why it's open:** [#4284](https://github.com/Workday/canvas-kit/issues/4284) raised it. The repo runs four long-lived branches ([0002](decisions/0002-maintain-three-majors-across-four-long-lived-branches.md)) that forward-merge one way ([0003](decisions/0003-forward-merge-in-one-direction-only.md)), and the cortex files are tracked on each. `now.md` describes the current focus and is rewritten in place, so a copy on another branch can differ. No decision says which branch is the source of truth for the cortex or whether `now.md` may differ per branch.
@@ -77,15 +67,10 @@ One entry per question. When one is settled, write a decision in [decisions/](de
 - **Why it's open:** [#4284](https://github.com/Workday/canvas-kit/issues/4284) lists a team discussion on SymbolDoc, Storybook and Chromatic, separate from the style-props discussion above. Whether to keep, replace or remove each of them is undecided. Nothing in the cortex records what is being weighed or any outcome, and this entry doesn't guess at either.
 - **Reopen when:** that discussion produces an accepted decision.
 
-## When will `@workday/canvas-kit-react-fonts` and `ExpressiveIcon` be removed?
+## When will `@workday/canvas-kit-react-fonts` be removed?
 
-- **Why it's open:** [#4284](https://github.com/Workday/canvas-kit/issues/4284) lists their removal timing. In the code checked for this entry, neither is marked `@deprecated`. Their deprecation is planned in [#4002](https://github.com/Workday/canvas-kit/issues/4002) and [#4168](https://github.com/Workday/canvas-kit/issues/4168). The [v16 upgrade guide](../modules/docs/mdx/16.0-UPGRADE-GUIDE.mdx) ("Fonts") recommends the `@workday/canvas-kit-react/fonts` module (Sana Sans) when the Sana Canvas theme is enabled, and keeps `@workday/canvas-kit-react-fonts` for the default Classic Canvas theme. No source read gives a removal version or date, and this entry doesn't assert a schedule.
-- **Reopen when:** a release marks either as deprecated, or a major release plans to remove either.
-
-## Which token package versions must `system.legacy.*` keep supporting?
-
-- **Why it's open:** [0013](decisions/0013-library-code-prefers-system-legacy-tokens.md) says library code uses legacy tokens so components work with older `@workday/canvas-tokens-web` versions. The v16 upgrade guide lists Canvas Tokens v4.4.0 as required, and no source states the oldest supported token version or when the legacy namespace can go.
-- **Reopen when:** the supported token range is written down, or a Canvas Kit major raises the minimum `@workday/canvas-tokens-web` version.
+- **Why it's open:** [#4284](https://github.com/Workday/canvas-kit/issues/4284) lists its removal timing. It isn't marked `@deprecated`, and its deprecation is planned in [#4002](https://github.com/Workday/canvas-kit/issues/4002) and [#4168](https://github.com/Workday/canvas-kit/issues/4168). The [v16 upgrade guide](../modules/docs/mdx/16.0-UPGRADE-GUIDE.mdx) keeps it for the Classic Canvas theme and gives no removal version. (`ExpressiveIcon` is settled: deprecated in v16.3.0, removal in v17.)
+- **Reopen when:** a release marks it as deprecated, or a major release plans to remove it.
 
 ## Why did stencils replace `createModifiers`?
 
@@ -119,8 +104,8 @@ One entry per question. When one is settled, write a decision in [decisions/](de
 
 ## Does the `.claude/` exclusion in the repo intelligence epic still stand?
 
-- **Why it's open:** [#4320](https://github.com/Workday/canvas-kit/pull/4320) merged at `32090c883` with a `.gitignore` and [AGENTS.md](../AGENTS.md) ("Keep agent artifacts out of commits") that allow shared Claude commands and skills repo-wide, alongside the Cursor ones. The epic [#4269](https://github.com/Workday/canvas-kit/issues/4269) still excludes `.claude/` for this milestone ("never `.claude/`"). [0033](decisions/0033-never-commit-agent-session-artifacts.md) describes the earlier state, naming only the Cursor commands folder as its exception. It isn't edited or accepted here. In this tree only the Claude skills folder exists, and its `create-issue` entry is a symlink to the Cursor skill of the same name.
-- **Reopen when:** someone proposes changing the milestone's scope to include `.claude/`, or proposes a superseding record for 0033. Accepting 0033 as written doesn't reopen it, because that would accept an outdated description.
+- **Why it's open:** [#4320](https://github.com/Workday/canvas-kit/pull/4320) merged at `32090c883` with a `.gitignore` and [AGENTS.md](../AGENTS.md) ("Keep agent artifacts out of commits") that allow shared Claude commands and skills repo-wide, alongside the Cursor ones. The epic [#4269](https://github.com/Workday/canvas-kit/issues/4269) still excludes `.claude/` for this milestone ("never `.claude/`"). [0033](decisions/0033-never-commit-agent-session-artifacts.md) was accepted naming only the Cursor commands folder as its exception. In this tree, `.claude/` holds only symlinks into `.cursor/`: the `create-issue` skill and the `run-milestone` command, which is linked so that Claude Code can find it.
+- **Reopen when:** someone proposes changing the milestone's scope to include `.claude/`, or proposes a superseding record for 0033.
 
 ## Why are the MCP catalogs committed rather than only built at release?
 

@@ -1,6 +1,6 @@
 ---
 summary: Bloat, remove. Why deprecated surfaces leave in v17 and what finishes the milestone.
-updated: 2026-12-13
+updated: 2026-12-22
 links:
   [
     'https://github.com/Workday/canvas-kit/issues/4271',
@@ -19,7 +19,7 @@ First drafted from the epic text on 2026-12-11. Issue lists and statuses stay in
 
 Removing the deprecated surfaces simplifies the library, its docs and its catalogs. The removals are
 breaking, so they land only on `prerelease/major` (see
-[0004](../decisions/0004-breaking-api-changes-only-on-prerelease-major.md)).
+[0004](../decisions/0004-breaking-changes-target-prerelease-major.md)).
 
 ## Why now
 
@@ -27,7 +27,7 @@ breaking, so they land only on `prerelease/major` (see
   deprecated them and given consumers time to migrate. Deprecate before remove is documented.
 - **Not recorded:** why removal is scheduled when it is, or an owner-confirmed order against the
   other milestones; see [now.md](../now.md).
-- **Deferred, not scheduled here:** the timing of font and `ExpressiveIcon` removal. Style props
+- **Deferred, not scheduled here:** the timing of font removal. The v16 upgrade guide sets `ExpressiveIcon` removal for v17. Style props
   ([0011](../decisions/0011-deprecate-style-props-and-discourage-box.md)) and layout components are
   separate decisions, not part of this milestone.
 

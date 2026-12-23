@@ -10,7 +10,8 @@ For planning or "why" questions, start at `cortex/README.md` and open only the f
 don't grep the repo first. At the end of a session, update `cortex/now.md` if the focus moved, add a
 line to the milestone's log in `cortex/milestones/` if there is one, and record any decision you
 made in `cortex/decisions/` as `status: proposed` (`npx repo-cortex@0.2 decision "<title>"`). Run
-`npx repo-cortex@0.2 check` after editing the cortex.
+`yarn cortex:check` after editing the cortex (in a fork,
+fetch the remote that points at `Workday/canvas-kit` and add `--main-ref <remote>/master`).
 
 In Canvas Kit the cortex records why the branches, styling and component architecture are built the
 way they are; see [cortex/README.md](./cortex/README.md).

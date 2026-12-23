@@ -3,7 +3,7 @@ summary: Keep Canvas Kit's rationale in plain Markdown alongside the code, separ
 status: accepted
 decided-by: owner
 date: 2026-12-04
-updated: 2026-12-09
+updated: 2026-12-18
 links: ["../README.md", "https://github.com/Workday/canvas-kit/issues/4269"]
 ---
 

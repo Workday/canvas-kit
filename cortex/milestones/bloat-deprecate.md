@@ -21,7 +21,7 @@ Deprecated surfaces cost maintenance and confuse consumers who can't tell what t
 milestone marks them deprecated in v16, with upgrade-guide entries, and ships v17 codemods, so
 consumers have time to migrate before anything is removed. API and behavior are preserved: nothing
 breaks here, which is why it fits on `prerelease/minor` (see
-[0004](../decisions/0004-breaking-api-changes-only-on-prerelease-major.md) and
+[0004](../decisions/0004-breaking-changes-target-prerelease-major.md) and
 [Deprecations](../../modules/docs/mdx/MAINTAINING.mdx)).
 
 ## Why now

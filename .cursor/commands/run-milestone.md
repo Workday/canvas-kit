@@ -88,13 +88,16 @@ gh api repos/Workday/canvas-kit/issues/<epic>/comments --jq '.[] | .user.login +
 
 The milestone branch is `milestone/<slug>`. Keep it checked out in exactly one worktree (the root checkout, or `.cache/milestone-worktrees/milestone-<slug>`).
 
+`<base-remote>` is the remote that points at `Workday/canvas-kit`: `upstream` in a fork, often `origin` in a direct clone. Find it with `git remote -v`; if none does, ask the user.
+
 ```bash
-git fetch upstream <base>
+git fetch <base-remote> <base>
 git branch --list "milestone/<slug>"
 ```
 
-- **Doesn't exist:** `git branch milestone/<slug> upstream/<base>`, then check it out in a worktree.
-- **Exists:** bring it up to date with `git merge upstream/<base>` in its worktree. Do not rebase; issue commits are already on it. If the merge conflicts, abort (`git merge --abort`) and stop at gate 1.
+- **Exists only on a remote** (an earlier run published it, on `upstream` or a fork): `git fetch <remote> milestone/<slug>`, then `git branch milestone/<slug> <remote>/milestone/<slug>`, check it out in a worktree and continue as for **Exists**. Check this before creating a new branch; if more than one remote has it, ask the user which.
+- **Doesn't exist:** `git branch milestone/<slug> <base-remote>/<base>`, then check it out in a worktree.
+- **Exists:** bring it up to date with `git merge <base-remote>/<base>` in its worktree. Do not rebase; issue commits are already on it. If the merge conflicts, abort (`git merge --abort`) and stop at gate 1.
 
 Then, **if the initial cortex scaffold exists on the branch** (`cortex/` and the `cortex:check` script in `package.json`), run the cortex check on the clean branch so later failures can be told apart from pre-existing ones:
 
@@ -125,7 +128,7 @@ gh issue view <n> --repo Workday/canvas-kit --json number,title,state,labels,bod
 
    An issue that fails these checks is skipped for this wave and reported; it is not a gate.
 
-   In local mode, "done" means an **integrated commit** for that issue exists on the milestone branch (reachable from `milestone/<slug>`) that carries a structured marker at the start of a line, matching the whole issue number. Accept `Resolves` or `Refs`, with or without the colon (this command writes `Resolves: #<n>`; earlier commits such as the scaffold use `Refs #4274` and `Refs: #4275`):
+   In both modes (shared mode syncs the branch after each merge), "done" means an **integrated commit** for that issue exists on the milestone branch (reachable from `milestone/<slug>`) that carries a structured marker at the start of a line, matching the whole issue number. Accept `Resolves` or `Refs`, with or without the colon (this command writes `Resolves: #<n>`; earlier commits such as the scaffold use `Refs #4274` and `Refs: #4275`):
 
 ```bash
 git log milestone/<slug> --extended-regexp --format='%h %s' --grep='^(Resolves|Refs):? #<dep>([^0-9]|$)'
@@ -206,7 +209,7 @@ Run in the issue worktree, with the PATH from step 1:
 | Lint | `yarn lint` passes (when the issue touches code, config or lockfiles) |
 | Issue-specific | Every command listed in the issue's acceptance criteria |
 
-If a check can't run (for example, missing tooling), report that. Don't mark it passed.
+If a check can't run (for example, missing tooling), report that. Don't mark it passed, and don't squash-merge the issue until the check has run and passed.
 
 The forbidden-files check uses Git pathspecs, with no pipe, so a Git failure can't look like a clean result. It prints `OK` (nothing forbidden), `FORBIDDEN:` followed by the paths, or `GIT FAILED` (the check did not run; report it, don't mark it passed):
 
@@ -218,7 +221,9 @@ else
 fi
 ```
 
-Then squash-merge into the milestone branch, in the milestone branch's worktree. First confirm that worktree is clean (`git status --short` prints nothing), so the squash can't mix with unrelated work:
+In shared mode, don't squash locally: the PR's squash-merge on GitHub is the only squash commit. First confirm the milestone branch's worktree is clean (`git status --short` prints nothing), so the Log commit can't pick up unrelated edits. Then merge the PR and sync the branch as described in [Shared mode](#shared-mode-github-prs-and-labels-explicit-request-only), then add the Log entry below.
+
+In local mode, squash-merge into the milestone branch, in the milestone branch's worktree. First confirm that worktree is clean (`git status --short` prints nothing), so the squash can't mix with unrelated work:
 
 ```bash
 git merge --squash issue-<n>-<slug>
@@ -263,16 +268,25 @@ gh pr create --repo Workday/canvas-kit --base <base> --head <head> --title "<typ
 
 ## Shared mode (GitHub PRs and labels; explicit request only)
 
-Use this only when the user asks for it. The parent runs these commands (never a child), after the user has authorized the writes once; don't re-ask per command. Differences from local mode:
+Use this only when the user asks for it. The parent runs these commands (never a child), after the user has authorized the writes once; don't re-ask per command.
+
+`<remote>` is the remote the user names for the milestone branch, and `<pr-repo>` is the repository it points at (`Workday/canvas-kit`, or a fork). Issue PRs are opened in `<pr-repo>`, so publish the milestone branch there before the first one, and include that push in the authorization:
+
+```bash
+git push <remote> milestone/<slug>
+```
+
+Issues and the epic stay in `Workday/canvas-kit`. Differences from local mode:
 
 | Step | Command |
 |---|---|
 | Mark started | `gh issue edit <n> --repo Workday/canvas-kit --add-label "in progress"` |
-| Parent opens PR (the child only commits locally) | `git push <remote> issue-<n>-<slug>`, then `gh pr create --repo Workday/canvas-kit --base milestone/<slug> --head <head> --title "<issue title>" --body-file <file>` (body from the PR template, with `Resolves: #<n>`) |
-| Review | `gh pr view <pr> --repo Workday/canvas-kit --json number,url,title,baseRefName,headRefOid,files,isDraft`; `gh pr diff <pr> --repo Workday/canvas-kit`; `gh pr checks <pr> --repo Workday/canvas-kit`. Swap the label: `gh issue edit <n> --repo Workday/canvas-kit --remove-label "in progress" --add-label "review in progress"` |
+| Parent opens PR (the child only commits locally) | `git push <remote> issue-<n>-<slug>`, then `gh pr create --repo <pr-repo> --base milestone/<slug> --head <head> --title "<issue title>" --body-file <file>` (body from the PR template, with `Resolves: #<n>`) |
+| Review | `gh pr view <pr> --repo <pr-repo> --json number,url,title,baseRefName,headRefOid,files,isDraft`; `gh pr diff <pr> --repo <pr-repo>`; `gh pr checks <pr> --repo <pr-repo>`. Swap the label: `gh issue edit <n> --repo Workday/canvas-kit --remove-label "in progress" --add-label "review in progress"` |
 | Findings | The reviewer is still report-only. If `.cursor/commands/pr-review.md` exists in the checkout, the reviewer follows its code-review and accessibility sections and **skips CodeRabbit** (milestone PRs get none) |
 | Needs a person | `gh issue edit <n> --repo Workday/canvas-kit --add-label "needs human"`, then `gh issue comment <n> --repo Workday/canvas-kit --body "<what is needed>"` |
-| Squash-merge | `gh pr merge <pr> --repo Workday/canvas-kit --squash` (child PRs into `milestone/*` only) |
+| Squash-merge (replaces the local squash in step 8) | `gh pr merge <pr> --repo <pr-repo> --squash --subject "<issue title>" --body "Resolves: #<n>"` (child PRs into `milestone/*` only) |
+| Sync the milestone branch | In its worktree, right after each merge: `git fetch <remote> milestone/<slug>`, then `git merge --ff-only <remote>/milestone/<slug>`. After committing the Log entry (step 8), `git push <remote> milestone/<slug>` before merging the next PR |
 | Tick the epic | Save the body (`gh issue view <epic> --repo Workday/canvas-kit --json body --jq .body > epic.md`), change `- [ ] #<n>` to `- [x] #<n>`, then `gh issue edit <epic> --repo Workday/canvas-kit --body-file epic.md` |
 | Close the issue | `gh issue close <n> --repo Workday/canvas-kit --comment "Merged into milestone/<slug>."` |
 

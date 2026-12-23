@@ -1,6 +1,6 @@
 ---
 summary: The project's own jargon, as used in plans, issues and the cortex.
-updated: 2026-12-09
+updated: 2026-12-22
 ---
 
 # Glossary
@@ -49,10 +49,6 @@ URL.
 - **Labs:** the `@workday/canvas-kit-labs-react` package, an incubator for new and experimental code
   that has not had a full design and accessibility review. Breaking changes can ship in it at any
   time. [Packages: Labs](../modules/docs/mdx/PACKAGES.mdx#labs)
-- **Legacy tokens (`system.legacy.*`):** the `legacy` namespace of `@workday/canvas-tokens-web`,
-  which carries `var()` fallbacks to deprecated CSS variables so components keep working for
-  consumers on older token versions. Canvas Kit library source uses it where a legacy token exists.
-  [STYLE.md, Design tokens](../STYLE.md#design-tokens)
 - **Main:** the `@workday/canvas-kit-react` package, approved for use in product after a full design
   and accessibility review. Breaking changes only happen in major versions.
   [Packages: Main](../modules/docs/mdx/PACKAGES.mdx#main)

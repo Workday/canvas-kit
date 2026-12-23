@@ -117,6 +117,8 @@ This copy is vendored for Canvas Kit maintainers and agents. It is maintainer to
 
 **Where things are.** The cortex is at [`cortex/README.md`](../../../cortex/README.md); start there and open only the files it points to. Canvas Kit pins the CLI as a `devDependency` (`repo-cortex` `0.2.0`), so run it through Yarn instead of the `npx repo-cortex@0.2` form written above: `yarn repo-cortex <command>` and `yarn cortex:check`. Use Node 24 (`.nvmrc`). Branch from, and open pull requests against, the branch the issue names.
 
+**Only the owner's confirmation makes a decision the owner's.** This overrides the steps above. Until the owner has confirmed a decision, write it as `status: proposed` with `decided-by: unknown`. That includes unattended runs: never write `owner, on a recommendation` for a recommendation the owner hasn't seen. Use `--status accepted --decided-by owner` only after the owner has said so.
+
 **Keep the cortex current during normal PRs.** A pull request adds a decision when it:
 
 - changes a rule in `AGENTS.md` or `STYLE.md`;

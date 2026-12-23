@@ -1,6 +1,6 @@
 ---
 summary: Start here. What the cortex holds, where everything else lives, and how to keep it current.
-updated: 2026-12-13
+updated: 2026-12-23
 ---
 
 # The cortex
@@ -80,7 +80,7 @@ and the disagreement is in [open-questions.md](open-questions.md).
 
 - [0002: Maintain three majors across four long-lived branches](decisions/0002-maintain-three-majors-across-four-long-lived-branches.md)
 - [0003: Forward-merge in one direction only](decisions/0003-forward-merge-in-one-direction-only.md)
-- [0004: Breaking API changes only on prerelease/major](decisions/0004-breaking-api-changes-only-on-prerelease-major.md)
+- [0004: Breaking changes target prerelease/major](decisions/0004-breaking-changes-target-prerelease-major.md)
 - [0005: Visual-only changes that follow updated tokens may land on master](decisions/0005-visual-only-changes-may-land-on-master.md)
 - [0006: Milestone work uses a shared milestone branch with squash-merged issue PRs](decisions/0006-milestone-feature-branches-with-squash-merged-issue-prs.md)
 
@@ -89,7 +89,7 @@ and the disagreement is in [open-questions.md](open-questions.md).
 - [0010](decisions/0010-style-with-createstyles-and-createstencil.md): style with `createStyles` and `createStencil`, not Emotion's runtime.
 - [0011](decisions/0011-deprecate-style-props-and-discourage-box.md): style props are deprecated since v14.1; `Box`, `Flex` and `Grid` aren't a styling shortcut in new code.
 - [0012](decisions/0012-design-tokens-are-the-styling-contract.md): values come from `@workday/canvas-tokens-web`, not hardcoded.
-- [0013](decisions/0013-library-code-prefers-system-legacy-tokens.md): library code uses `system.legacy.*` when a legacy token exists.
+- [0013](decisions/0013-library-code-uses-system-tokens.md): library code uses the `system.*` tokens, with no `legacy` namespace.
 - [0014](decisions/0014-extract-static-css-into-css-packages.md): the CSS packages are extracted from the React source.
 - [0015](decisions/0015-focus-visible-replaces-inputprovider.md): `:focus-visible` replaces `InputProvider` and `data-whatinput`.
 - [0016](decisions/0016-pair-pseudo-class-selectors-with-class-twins.md): pseudo-class selectors get class twins for static-state tests.
@@ -105,11 +105,8 @@ and the disagreement is in [open-questions.md](open-questions.md).
 
 ### Agent tooling
 
-How agents are supported in this repo. All five decisions are `status: proposed` with
-`decided-by: unknown`: none is recorded as chosen by the owner, and each `date:` is the recording
-date (2026-12-09), not a decision date. Each separates the target policy from what is current on
-`master`, and cites sources pinned to a commit, as an earlier verified trace. Agent docs target
-`master`; older wording that says `support` is historical.
+How agents are supported in this repo. Agent docs target `master`; older wording that says
+`support` is historical.
 
 - [0030: AGENTS.md is the agent entry point](decisions/0030-agents-md-is-the-agent-entry-point.md)
 - [0031: Keep consumer skills separate from maintainer tooling](decisions/0031-keep-consumer-skills-separate-from-maintainer-tooling.md)

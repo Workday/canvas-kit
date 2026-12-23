@@ -31,7 +31,7 @@ or wrappers. This milestone closes them with additive fixes only.
 
 - The audit has confirmed each gap.
 - Each fix is additive, with no breaking API change (see
-  [0004](../decisions/0004-breaking-api-changes-only-on-prerelease-major.md)).
+  [0004](../decisions/0004-breaking-changes-target-prerelease-major.md)).
 - Each fix has had a design check and a WAI-ARIA check.
 
 ## Log
