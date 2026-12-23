@@ -1,7 +1,7 @@
 # yaml-language-server: $schema=https://coderabbit.ai/integrations/schema.v2.json
 # View CodeRabbit configuration reference: https://docs.coderabbit.ai/reference/configuration
 # CodeRabbit always reviews the default branch (master). `base_branches` lists only the *other*
-# branches. CodeRabbit reads this file from the PR's base branch.
+# branches, as regex patterns. CodeRabbit reads this file from the PR's base branch.
 language: "en-US"
 # Required for slop_detection while it is early access.
 early_access: true
@@ -26,7 +26,7 @@ reviews:
   auto_review:
     enabled: true
     drafts: false
-    base_branches: ["support", "prerelease/minor", "prerelease/major"]
+    base_branches: ["support", "prerelease/minor", "prerelease/major", "^milestone/.*"]
     # Forward-merge and release PRs re-review code that was already reviewed upstream.
     ignore_title_keywords:
       - "Merge support into"
