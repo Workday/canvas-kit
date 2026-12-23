@@ -58,6 +58,28 @@ describe('Svg', () => {
     expect(container.firstChild).not.toHaveAttribute('style');
   });
 
+  it('should ignore dangerouslySetInnerHTML, render the icon and warn once', () => {
+    const consoleWarn = vi.spyOn(console, 'warn').mockImplementation(() => {});
+    const element = (
+      <Svg
+        src={searchIcon}
+        type={CanvasIconTypes.System}
+        dangerouslySetInnerHTML={{__html: '<b>injected</b>'}}
+      />
+    );
+
+    const {container, rerender} = render(element);
+    rerender(element);
+
+    expect(container.querySelector('svg')).toHaveClass('wd-icon-search');
+    expect(container.querySelector('b')).toBeNull();
+    expect(renderToString(element)).not.toContain('injected');
+    expect(consoleWarn).toHaveBeenCalledTimes(1);
+    expect(consoleWarn).toHaveBeenCalledWith(
+      'Svg ignored `dangerouslySetInnerHTML`. It only renders the icon passed as `src`.'
+    );
+  });
+
   it('should render on a server without crashing', () => {
     expect(() =>
       renderToString(<Svg src={searchIcon} type={CanvasIconTypes.System} />)

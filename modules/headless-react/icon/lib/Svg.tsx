@@ -17,9 +17,15 @@ export interface SvgIcon {
 export interface SvgProps extends React.HTMLAttributes<HTMLSpanElement> {
   /**
    * The icon to render, such as one from `@workday/canvas-system-icons-web`. Its `svg` string is
-   * turned into React elements. Scripts, event handlers, `<style>` elements, animations, links and
-   * references outside the SVG are left out, with a warning in development. Basic mistakes, such
-   * as a tag that is never closed, are repaired, also with a warning.
+   * turned into React elements, never inserted as HTML. Don't pass a string from a source you don't
+   * trust.
+   *
+   * A custom SVG may contain shapes, groups, text, `title`, `desc`, gradients, clip paths, masks,
+   * patterns, markers, filters, `use` and presentation styles. `href` and `url()` may only point to
+   * an ID in the page, such as `#my-gradient`. Everything else is left out, including scripts, event
+   * handlers, `<style>` elements, animation elements, `<a>` and its contents, `<image>` and
+   * `foreignObject`. Basic mistakes, such as a tag that is never closed, are repaired. Both log a
+   * warning in development.
    */
   src: SvgIcon;
   /**
@@ -65,10 +71,15 @@ function getNodes(src: SvgIcon) {
  */
 export const Svg = createComponent('span')({
   displayName: 'Svg',
-  Component: ({src, type, ...elemProps}: SvgProps, ref, Element) => {
+  Component: ({src, type, dangerouslySetInnerHTML, ...elemProps}: SvgProps, ref, Element) => {
     if (src?.type !== type) {
       console.error(`Icon type "${src?.type}" does not match expected type "${type}"`);
       return null;
+    }
+
+    // The prop comes with `HTMLAttributes`, but React throws when an element has it and `children`
+    if (process.env.NODE_ENV !== 'production' && dangerouslySetInnerHTML !== undefined) {
+      warnOnce('Svg ignored `dangerouslySetInnerHTML`. It only renders the icon passed as `src`.');
     }
 
     return (
