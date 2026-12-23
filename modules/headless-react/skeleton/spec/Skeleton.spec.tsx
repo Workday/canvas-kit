@@ -53,6 +53,21 @@ describe('Skeleton', () => {
     expect(ref.current).toHaveAttribute('id', 'skeleton');
   });
 
+  it('should forward a className to each part', () => {
+    const {container} = render(
+      <>
+        <Skeleton.Header className="my-header" />
+        <Skeleton.Text className="my-text" />
+        <Skeleton.Shape className="my-shape" />
+      </>
+    );
+    const [header, text, shape] = Array.from(container.children);
+
+    expect(header).toHaveAttribute('class', 'my-header');
+    expect(text).toHaveAttribute('class', 'my-text');
+    expect(shape).toHaveAttribute('class', 'my-shape');
+  });
+
   it.each([
     [undefined, 2],
     [1, 1],

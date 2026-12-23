@@ -74,6 +74,21 @@ describe('Avatar', () => {
     expect(isInaccessible(screen.getByText('JD'))).toBe(true);
   });
 
+  it('should forward a className to the avatar, image and initials', () => {
+    const {container} = render(
+      <>
+        <Avatar name="John Doe" className="my-avatar" />
+        <AvatarImage className="my-image" />
+        <AvatarName name="John Doe" className="my-name" />
+      </>
+    );
+    const [avatar, image, name] = Array.from(container.children);
+
+    expect(avatar).toHaveAttribute('class', 'my-avatar');
+    expect(image).toHaveAttribute('class', 'my-image');
+    expect(name).toHaveAttribute('class', 'my-name');
+  });
+
   it('should render no styles or classes', () => {
     const {container} = render(<Avatar name="John Doe" url="/avatar.png" />);
 

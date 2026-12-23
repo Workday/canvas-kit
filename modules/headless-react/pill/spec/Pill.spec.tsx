@@ -170,6 +170,25 @@ describe('Pill', () => {
     expect(screen.getByText('RS')).toHaveAttribute('aria-hidden', 'true');
   });
 
+  it('should forward a className to the pill and its parts', () => {
+    const {container} = render(
+      <Pill variant="removable" className="my-pill">
+        <Pill.Avatar name="Regina Skeltor" className="my-avatar" />
+        <Pill.Icon aria-label="Add" className="my-icon" />
+        <Pill.Label className="my-label">Shoes</Pill.Label>
+        <Pill.Count className="my-count">3</Pill.Count>
+      </Pill>
+    );
+    const pill = container.firstElementChild!;
+    const [avatar, icon, label, count] = Array.from(pill.children);
+
+    expect(pill).toHaveAttribute('class', 'my-pill');
+    expect(avatar).toHaveAttribute('class', 'my-avatar');
+    expect(icon).toHaveAttribute('class', 'my-icon');
+    expect(label).toHaveAttribute('class', 'my-label');
+    expect(count).toHaveAttribute('class', 'my-count');
+  });
+
   it('should render no styles or classes', () => {
     const {container} = render(
       <Pill variant="removable">
