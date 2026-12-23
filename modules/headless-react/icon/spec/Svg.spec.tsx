@@ -64,3 +64,27 @@ describe('Svg', () => {
     ).not.toThrow();
   });
 });
+
+describe('Svg with untrusted markup', () => {
+  it('should not create event handlers or scripts', () => {
+    vi.spyOn(console, 'warn').mockImplementation(() => {});
+    const src = {...searchIcon, svg: '<svg onload="x()"><script>x()</script></svg>'};
+
+    const {container} = render(<Svg src={src} type={CanvasIconTypes.System} />);
+
+    expect(container.querySelector('svg')).not.toHaveAttribute('onload');
+    expect(container.querySelector('script')).toBeNull();
+    vi.restoreAllMocks();
+  });
+
+  it('should render the icon when children are passed', () => {
+    const {container} = render(
+      <Svg src={searchIcon} type={CanvasIconTypes.System}>
+        text
+      </Svg>
+    );
+
+    expect(container.querySelector('svg')).toBeInTheDocument();
+    expect(container).not.toHaveTextContent('text');
+  });
+});

@@ -3,6 +3,8 @@ import React from 'react';
 import {createComponent} from '@workday/canvas-kit-headless-react/common';
 import type {CanvasIconTypes} from '@workday/canvas-system-icons-web';
 
+import {parseSvg} from './parseSvg';
+
 /**
  * The parts of a Canvas icon object that `Svg` renders. Icons from
  * `@workday/canvas-system-icons-web` and the other Canvas icon packages all match it.
@@ -14,8 +16,9 @@ export interface SvgIcon {
 
 export interface SvgProps extends React.HTMLAttributes<HTMLSpanElement> {
   /**
-   * The icon to render. Its `svg` string is inserted as HTML and isn't sanitized. Only pass icons
-   * from a trusted source, such as `@workday/canvas-system-icons-web`. Never pass user content.
+   * The icon to render, such as one from `@workday/canvas-system-icons-web`. Its `svg` string is
+   * turned into React elements. Scripts, event handlers, `<style>` elements, animations, links and
+   * references outside the SVG are left out, with a warning in development.
    */
   src: SvgIcon;
   /**
@@ -23,6 +26,27 @@ export interface SvgProps extends React.HTMLAttributes<HTMLSpanElement> {
    * nothing.
    */
   type: `${CanvasIconTypes}`;
+}
+
+const cache = new WeakMap<SvgIcon, {svg: string; nodes: React.ReactNode[]}>();
+const warnings = new Set<string>();
+
+function getNodes(src: SvgIcon) {
+  let entry = cache.get(src);
+  if (!entry || entry.svg !== src.svg) {
+    const {nodes, removed} = parseSvg(src.svg ?? '');
+    entry = {svg: src.svg, nodes};
+    cache.set(src, entry);
+
+    if (removed.length && process.env.NODE_ENV !== 'production') {
+      const warning = `Svg left out markup that isn't allowed in an icon: ${removed.join(', ')}`;
+      if (!warnings.has(warning)) {
+        warnings.add(warning);
+        console.warn(warning);
+      }
+    }
+  }
+  return entry.nodes;
 }
 
 /**
@@ -38,6 +62,9 @@ export const Svg = createComponent('span')({
       return null;
     }
 
-    return <Element ref={ref} dangerouslySetInnerHTML={{__html: src.svg}} {...elemProps} />;
+    return (
+      // `children` comes last so it can't replace the icon
+      <Element ref={ref} {...elemProps} children={getNodes(src)} />
+    );
   },
 });
