@@ -37,7 +37,13 @@ export const cases: Record<string, ParityCase> = {
   },
   'consumer props': () => {
     render(
-      <Skeleton id="skeleton" className="my-skeleton" cs={marginStyles} style={{margin: 1}}>
+      <Skeleton
+        id="skeleton"
+        className="my-skeleton"
+        style={{margin: 1}}
+        // `SkeletonProps` doesn't declare `cs`, though it works
+        {...{cs: marginStyles}}
+      >
         <Skeleton.Header className="my-header" cs={marginStyles} style={{margin: 2}} />
         <Skeleton.Text className="my-text" cs={marginStyles} />
         <Skeleton.Shape className="my-shape" cs={marginStyles} />
