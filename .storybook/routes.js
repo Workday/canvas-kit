@@ -10,6 +10,7 @@ const routes = {
   // Components
   '/components/buttons/action-bar/': 'components-buttons-action-bar--docs',
   '/components/buttons/button/': 'components-buttons--docs',
+  '/components/buttons/hyperlink/': 'components-hyperlink--docs',
   '/components/buttons/segmented-control/': 'components-buttons-segmented-control--docs',
   '/components/buttons/toolbar/': 'components-buttons-toolbar--docs',
   '/components/containers/card/': 'components-containers-card--docs',
@@ -48,7 +49,6 @@ const routes = {
   '/components/text/subtext/': 'components-text-subtext--docs',
   '/components/text/text/': 'components-text-text--docs',
   '/components/text/title/': 'components-text-title--docs',
-  '/components/hyperlink/': 'components-hyperlink--docs',
   // Get Started
   '/guides/accessibility/overview/': 'guides-accessibility-overview--docs',
   '/get-started/for-developers/theming/overview/': 'features-theming-overview--docs',
