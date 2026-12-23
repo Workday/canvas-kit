@@ -1,0 +1,175 @@
+### initials
+<body >
+  <div >
+    <div data-uxi-canvas-kit-component-type="avatar" data-uxi-canvas-kit-version="%VERSION%">
+      .#0 #1:;#2:;#3:;box-sizing:border-box;border-radius:var(--cnvs-sys-shape-full, var(--cnvs-sys-shape-round, 65rem));width:var(#3, var(--cnvs-sys-size-lg, 3rem));height:var(#3, var(--cnvs-sys-size-lg, 3rem));min-width:var(#3, var(--cnvs-sys-size-lg, 3rem));min-height:var(#3, var(--cnvs-sys-size-lg, 3rem));background-color:var(#1, var(--cnvs-base-palette-blue-600, oklch(0.5198 0.1782 256.11 / 1)));color:var(#2, var(--cnvs-sys-color-fg-inverse));display:flex;align-items:center;justify-content:center;overflow:hidden;border:none;outline:0.0625rem solid transparent;button &, a &, &:is(button, a){outline:none;}&:is(button, a):focus-visible, &:is(button, a).focus{outline:0.125rem solid transparent;outline-offset:0.125rem;}font-family:var(--cnvs-sys-font-family-default);font-weight:var(--cnvs-sys-font-weight-normal);line-height:var(--cnvs-sys-line-height-body-md, var(--cnvs-sys-line-height-body-medium, 1.75rem));font-size:var(--cnvs-sys-font-size-body-md, var(--cnvs-sys-font-size-body-medium, 1.125rem));
+      .#4 box-sizing:border-box;
+      .#5 [data-part="avatar-image"]{display:none;}
+      .#6 [data-part="avatar-image"]{object-fit:contain;}
+      .#7 
+      .#8 
+      <span data-part="avatar-name" data-uxi-canvas-kit-component-type="avatar-name" data-uxi-canvas-kit-version="%VERSION%">
+        .#9 box-sizing:border-box;text-transform:uppercase;cursor:default;
+        "JD"
+    <div data-uxi-canvas-kit-component-type="avatar-amber" data-uxi-canvas-kit-version="%VERSION%">
+      .#0 #1:;#2:;#3:;box-sizing:border-box;border-radius:var(--cnvs-sys-shape-full, var(--cnvs-sys-shape-round, 65rem));width:var(#3, var(--cnvs-sys-size-lg, 3rem));height:var(#3, var(--cnvs-sys-size-lg, 3rem));min-width:var(#3, var(--cnvs-sys-size-lg, 3rem));min-height:var(#3, var(--cnvs-sys-size-lg, 3rem));background-color:var(#1, var(--cnvs-base-palette-blue-600, oklch(0.5198 0.1782 256.11 / 1)));color:var(#2, var(--cnvs-sys-color-fg-inverse));display:flex;align-items:center;justify-content:center;overflow:hidden;border:none;outline:0.0625rem solid transparent;button &, a &, &:is(button, a){outline:none;}&:is(button, a):focus-visible, &:is(button, a).focus{outline:0.125rem solid transparent;outline-offset:0.125rem;}font-family:var(--cnvs-sys-font-family-default);font-weight:var(--cnvs-sys-font-weight-normal);line-height:var(--cnvs-sys-line-height-body-md, var(--cnvs-sys-line-height-body-medium, 1.75rem));font-size:var(--cnvs-sys-font-size-body-md, var(--cnvs-sys-font-size-body-medium, 1.125rem));
+      .#10 background-color:var(#1, var(--cnvs-base-palette-amber-300, oklch(0.8432 0.1713 85.24 / 1)));color:var(#2, var(--cnvs-base-palette-amber-800, oklch(0.4143 0.1245 42.21 / 1)));
+      .#11 #3:var(--cnvs-sys-size-md, var(--cnvs-sys-space-x10, 2.5rem));line-height:var(--cnvs-sys-line-height-body-sm, var(--cnvs-sys-line-height-body-small, 1.5rem));font-size:var(--cnvs-sys-font-size-body-sm, var(--cnvs-sys-font-size-body-small, 1rem));letter-spacing:var(--cnvs-sys-letter-spacing-body-sm, var(--cnvs-sys-type-letter-spacing-body-small));
+      .#12 
+      .#13 
+      .#4 box-sizing:border-box;
+      .#5 [data-part="avatar-image"]{display:none;}
+      .#6 [data-part="avatar-image"]{object-fit:contain;}
+      .#7 
+      .#8 
+      <span aria-hidden="true" data-part="avatar-name" data-uxi-canvas-kit-component-type="avatar-name" data-uxi-canvas-kit-version="%VERSION%">
+        .#9 box-sizing:border-box;text-transform:uppercase;cursor:default;
+        "JZ"
+    <div data-uxi-canvas-kit-component-type="avatar" data-uxi-canvas-kit-version="%VERSION%">
+      .#0 #1:;#2:;#3:;box-sizing:border-box;border-radius:var(--cnvs-sys-shape-full, var(--cnvs-sys-shape-round, 65rem));width:var(#3, var(--cnvs-sys-size-lg, 3rem));height:var(#3, var(--cnvs-sys-size-lg, 3rem));min-width:var(#3, var(--cnvs-sys-size-lg, 3rem));min-height:var(#3, var(--cnvs-sys-size-lg, 3rem));background-color:var(#1, var(--cnvs-base-palette-blue-600, oklch(0.5198 0.1782 256.11 / 1)));color:var(#2, var(--cnvs-sys-color-fg-inverse));display:flex;align-items:center;justify-content:center;overflow:hidden;border:none;outline:0.0625rem solid transparent;button &, a &, &:is(button, a){outline:none;}&:is(button, a):focus-visible, &:is(button, a).focus{outline:0.125rem solid transparent;outline-offset:0.125rem;}font-family:var(--cnvs-sys-font-family-default);font-weight:var(--cnvs-sys-font-weight-normal);line-height:var(--cnvs-sys-line-height-body-md, var(--cnvs-sys-line-height-body-medium, 1.75rem));font-size:var(--cnvs-sys-font-size-body-md, var(--cnvs-sys-font-size-body-medium, 1.125rem));
+      .#4 box-sizing:border-box;
+      .#5 [data-part="avatar-image"]{display:none;}
+      .#6 [data-part="avatar-image"]{object-fit:contain;}
+      .#7 
+      .#8 
+    <div data-uxi-canvas-kit-component-type="avatar" data-uxi-canvas-kit-version="%VERSION%" style="#3: 3rem;">
+      .#0 #1:;#2:;#3:;box-sizing:border-box;border-radius:var(--cnvs-sys-shape-full, var(--cnvs-sys-shape-round, 65rem));width:var(#3, var(--cnvs-sys-size-lg, 3rem));height:var(#3, var(--cnvs-sys-size-lg, 3rem));min-width:var(#3, var(--cnvs-sys-size-lg, 3rem));min-height:var(#3, var(--cnvs-sys-size-lg, 3rem));background-color:var(#1, var(--cnvs-base-palette-blue-600, oklch(0.5198 0.1782 256.11 / 1)));color:var(#2, var(--cnvs-sys-color-fg-inverse));display:flex;align-items:center;justify-content:center;overflow:hidden;border:none;outline:0.0625rem solid transparent;button &, a &, &:is(button, a){outline:none;}&:is(button, a):focus-visible, &:is(button, a).focus{outline:0.125rem solid transparent;outline-offset:0.125rem;}font-family:var(--cnvs-sys-font-family-default);font-weight:var(--cnvs-sys-font-weight-normal);line-height:var(--cnvs-sys-line-height-body-md, var(--cnvs-sys-line-height-body-medium, 1.75rem));font-size:var(--cnvs-sys-font-size-body-md, var(--cnvs-sys-font-size-body-medium, 1.125rem));
+      .#4 box-sizing:border-box;
+      .#5 [data-part="avatar-image"]{display:none;}
+      .#6 [data-part="avatar-image"]{object-fit:contain;}
+      .#7 
+      .#8 
+      <span data-part="avatar-name" data-uxi-canvas-kit-component-type="avatar-name" data-uxi-canvas-kit-version="%VERSION%">
+        .#9 box-sizing:border-box;text-transform:uppercase;cursor:default;
+        "JD"
+    <button aria-label="Profile" data-uxi-canvas-kit-component-type="avatar" data-uxi-canvas-kit-version="%VERSION%">
+      .#0 #1:;#2:;#3:;box-sizing:border-box;border-radius:var(--cnvs-sys-shape-full, var(--cnvs-sys-shape-round, 65rem));width:var(#3, var(--cnvs-sys-size-lg, 3rem));height:var(#3, var(--cnvs-sys-size-lg, 3rem));min-width:var(#3, var(--cnvs-sys-size-lg, 3rem));min-height:var(#3, var(--cnvs-sys-size-lg, 3rem));background-color:var(#1, var(--cnvs-base-palette-blue-600, oklch(0.5198 0.1782 256.11 / 1)));color:var(#2, var(--cnvs-sys-color-fg-inverse));display:flex;align-items:center;justify-content:center;overflow:hidden;border:none;outline:0.0625rem solid transparent;button &, a &, &:is(button, a){outline:none;}&:is(button, a):focus-visible, &:is(button, a).focus{outline:0.125rem solid transparent;outline-offset:0.125rem;}font-family:var(--cnvs-sys-font-family-default);font-weight:var(--cnvs-sys-font-weight-normal);line-height:var(--cnvs-sys-line-height-body-md, var(--cnvs-sys-line-height-body-medium, 1.75rem));font-size:var(--cnvs-sys-font-size-body-md, var(--cnvs-sys-font-size-body-medium, 1.125rem));
+      .#4 box-sizing:border-box;
+      .#5 [data-part="avatar-image"]{display:none;}
+      .#6 [data-part="avatar-image"]{object-fit:contain;}
+      .#7 
+      .#8 
+      <span data-part="avatar-name" data-uxi-canvas-kit-component-type="avatar-name" data-uxi-canvas-kit-version="%VERSION%">
+        .#9 box-sizing:border-box;text-transform:uppercase;cursor:default;
+        "JD"
+
+### consumer props
+<body >
+  <div >
+    <div data-testid="avatar" data-uxi-canvas-kit-component-type="avatar" data-uxi-canvas-kit-version="%VERSION%" id="avatar" style="margin: 1px;">
+      .#0 #1:;#2:;#3:;box-sizing:border-box;border-radius:var(--cnvs-sys-shape-full, var(--cnvs-sys-shape-round, 65rem));width:var(#3, var(--cnvs-sys-size-lg, 3rem));height:var(#3, var(--cnvs-sys-size-lg, 3rem));min-width:var(#3, var(--cnvs-sys-size-lg, 3rem));min-height:var(#3, var(--cnvs-sys-size-lg, 3rem));background-color:var(#1, var(--cnvs-base-palette-blue-600, oklch(0.5198 0.1782 256.11 / 1)));color:var(#2, var(--cnvs-sys-color-fg-inverse));display:flex;align-items:center;justify-content:center;overflow:hidden;border:none;outline:0.0625rem solid transparent;button &, a &, &:is(button, a){outline:none;}&:is(button, a):focus-visible, &:is(button, a).focus{outline:0.125rem solid transparent;outline-offset:0.125rem;}font-family:var(--cnvs-sys-font-family-default);font-weight:var(--cnvs-sys-font-weight-normal);line-height:var(--cnvs-sys-line-height-body-md, var(--cnvs-sys-line-height-body-medium, 1.75rem));font-size:var(--cnvs-sys-font-size-body-md, var(--cnvs-sys-font-size-body-medium, 1.125rem));
+      .#4 box-sizing:border-box;
+      .#5 [data-part="avatar-image"]{display:none;}
+      .#6 [data-part="avatar-image"]{object-fit:contain;}
+      .#7 
+      .#8 
+      .my-avatar 
+      .#14 margin:0;
+      <span data-part="avatar-name" data-uxi-canvas-kit-component-type="avatar-name" data-uxi-canvas-kit-version="%VERSION%">
+        .#9 box-sizing:border-box;text-transform:uppercase;cursor:default;
+        "JD"
+
+### image before load
+<body >
+  <div >
+    <div data-uxi-canvas-kit-component-type="avatar" data-uxi-canvas-kit-version="%VERSION%">
+      .#0 #1:;#2:;#3:;box-sizing:border-box;border-radius:var(--cnvs-sys-shape-full, var(--cnvs-sys-shape-round, 65rem));width:var(#3, var(--cnvs-sys-size-lg, 3rem));height:var(#3, var(--cnvs-sys-size-lg, 3rem));min-width:var(#3, var(--cnvs-sys-size-lg, 3rem));min-height:var(#3, var(--cnvs-sys-size-lg, 3rem));background-color:var(#1, var(--cnvs-base-palette-blue-600, oklch(0.5198 0.1782 256.11 / 1)));color:var(#2, var(--cnvs-sys-color-fg-inverse));display:flex;align-items:center;justify-content:center;overflow:hidden;border:none;outline:0.0625rem solid transparent;button &, a &, &:is(button, a){outline:none;}&:is(button, a):focus-visible, &:is(button, a).focus{outline:0.125rem solid transparent;outline-offset:0.125rem;}font-family:var(--cnvs-sys-font-family-default);font-weight:var(--cnvs-sys-font-weight-normal);line-height:var(--cnvs-sys-line-height-body-md, var(--cnvs-sys-line-height-body-medium, 1.75rem));font-size:var(--cnvs-sys-font-size-body-md, var(--cnvs-sys-font-size-body-medium, 1.125rem));
+      .#4 box-sizing:border-box;
+      .#5 [data-part="avatar-image"]{display:none;}
+      .#6 [data-part="avatar-image"]{object-fit:contain;}
+      .#7 
+      .#8 
+      <img alt="John Doe" data-part="avatar-image" data-uxi-canvas-kit-component-type="avatar-image" data-uxi-canvas-kit-version="%VERSION%" src="avatar.png">
+        .#15 box-sizing:border-box;height:100%;width:100%;object-fit:cover;
+      <span data-part="avatar-name" data-uxi-canvas-kit-component-type="avatar-name" data-uxi-canvas-kit-version="%VERSION%">
+        .#9 box-sizing:border-box;text-transform:uppercase;cursor:default;
+        "JD"
+
+### decorative image before load
+<body >
+  <div >
+    <div data-uxi-canvas-kit-component-type="avatar" data-uxi-canvas-kit-version="%VERSION%">
+      .#0 #1:;#2:;#3:;box-sizing:border-box;border-radius:var(--cnvs-sys-shape-full, var(--cnvs-sys-shape-round, 65rem));width:var(#3, var(--cnvs-sys-size-lg, 3rem));height:var(#3, var(--cnvs-sys-size-lg, 3rem));min-width:var(#3, var(--cnvs-sys-size-lg, 3rem));min-height:var(#3, var(--cnvs-sys-size-lg, 3rem));background-color:var(#1, var(--cnvs-base-palette-blue-600, oklch(0.5198 0.1782 256.11 / 1)));color:var(#2, var(--cnvs-sys-color-fg-inverse));display:flex;align-items:center;justify-content:center;overflow:hidden;border:none;outline:0.0625rem solid transparent;button &, a &, &:is(button, a){outline:none;}&:is(button, a):focus-visible, &:is(button, a).focus{outline:0.125rem solid transparent;outline-offset:0.125rem;}font-family:var(--cnvs-sys-font-family-default);font-weight:var(--cnvs-sys-font-weight-normal);line-height:var(--cnvs-sys-line-height-body-md, var(--cnvs-sys-line-height-body-medium, 1.75rem));font-size:var(--cnvs-sys-font-size-body-md, var(--cnvs-sys-font-size-body-medium, 1.125rem));
+      .#4 box-sizing:border-box;
+      .#5 [data-part="avatar-image"]{display:none;}
+      .#16 [data-part="avatar-image"]{object-fit:cover;}
+      .#7 
+      .#17 
+      <img aria-hidden="true" data-part="avatar-image" data-uxi-canvas-kit-component-type="avatar-image" data-uxi-canvas-kit-version="%VERSION%" src="avatar.png">
+        .#15 box-sizing:border-box;height:100%;width:100%;object-fit:cover;
+      <span aria-hidden="true" data-part="avatar-name" data-uxi-canvas-kit-component-type="avatar-name" data-uxi-canvas-kit-version="%VERSION%">
+        .#9 box-sizing:border-box;text-transform:uppercase;cursor:default;
+        "JD"
+
+### image after load
+<body >
+  <div >
+    <div data-uxi-canvas-kit-component-type="avatar" data-uxi-canvas-kit-version="%VERSION%">
+      .#0 #1:;#2:;#3:;box-sizing:border-box;border-radius:var(--cnvs-sys-shape-full, var(--cnvs-sys-shape-round, 65rem));width:var(#3, var(--cnvs-sys-size-lg, 3rem));height:var(#3, var(--cnvs-sys-size-lg, 3rem));min-width:var(#3, var(--cnvs-sys-size-lg, 3rem));min-height:var(#3, var(--cnvs-sys-size-lg, 3rem));background-color:var(#1, var(--cnvs-base-palette-blue-600, oklch(0.5198 0.1782 256.11 / 1)));color:var(#2, var(--cnvs-sys-color-fg-inverse));display:flex;align-items:center;justify-content:center;overflow:hidden;border:none;outline:0.0625rem solid transparent;button &, a &, &:is(button, a){outline:none;}&:is(button, a):focus-visible, &:is(button, a).focus{outline:0.125rem solid transparent;outline-offset:0.125rem;}font-family:var(--cnvs-sys-font-family-default);font-weight:var(--cnvs-sys-font-weight-normal);line-height:var(--cnvs-sys-line-height-body-md, var(--cnvs-sys-line-height-body-medium, 1.75rem));font-size:var(--cnvs-sys-font-size-body-md, var(--cnvs-sys-font-size-body-medium, 1.125rem));
+      .#4 box-sizing:border-box;
+      .#18 background-color:var(--cnvs-sys-color-bg-default);
+      .#6 [data-part="avatar-image"]{object-fit:contain;}
+      .#19 
+      .#8 
+      <img alt="John Doe" data-part="avatar-image" data-uxi-canvas-kit-component-type="avatar-image" data-uxi-canvas-kit-version="%VERSION%" src="avatar.png">
+        .#15 box-sizing:border-box;height:100%;width:100%;object-fit:cover;
+
+### decorative image after load
+<body >
+  <div >
+    <div data-uxi-canvas-kit-component-type="avatar" data-uxi-canvas-kit-version="%VERSION%">
+      .#0 #1:;#2:;#3:;box-sizing:border-box;border-radius:var(--cnvs-sys-shape-full, var(--cnvs-sys-shape-round, 65rem));width:var(#3, var(--cnvs-sys-size-lg, 3rem));height:var(#3, var(--cnvs-sys-size-lg, 3rem));min-width:var(#3, var(--cnvs-sys-size-lg, 3rem));min-height:var(#3, var(--cnvs-sys-size-lg, 3rem));background-color:var(#1, var(--cnvs-base-palette-blue-600, oklch(0.5198 0.1782 256.11 / 1)));color:var(#2, var(--cnvs-sys-color-fg-inverse));display:flex;align-items:center;justify-content:center;overflow:hidden;border:none;outline:0.0625rem solid transparent;button &, a &, &:is(button, a){outline:none;}&:is(button, a):focus-visible, &:is(button, a).focus{outline:0.125rem solid transparent;outline-offset:0.125rem;}font-family:var(--cnvs-sys-font-family-default);font-weight:var(--cnvs-sys-font-weight-normal);line-height:var(--cnvs-sys-line-height-body-md, var(--cnvs-sys-line-height-body-medium, 1.75rem));font-size:var(--cnvs-sys-font-size-body-md, var(--cnvs-sys-font-size-body-medium, 1.125rem));
+      .#4 box-sizing:border-box;
+      .#18 background-color:var(--cnvs-sys-color-bg-default);
+      .#20 [data-part="avatar-image"]{object-fit:none;}
+      .#19 
+      .#21 
+      <img aria-hidden="true" data-part="avatar-image" data-uxi-canvas-kit-component-type="avatar-image" data-uxi-canvas-kit-version="%VERSION%" src="avatar.png">
+        .#15 box-sizing:border-box;height:100%;width:100%;object-fit:cover;
+
+### failed image
+<body >
+  <div >
+    <div data-uxi-canvas-kit-component-type="avatar" data-uxi-canvas-kit-version="%VERSION%">
+      .#0 #1:;#2:;#3:;box-sizing:border-box;border-radius:var(--cnvs-sys-shape-full, var(--cnvs-sys-shape-round, 65rem));width:var(#3, var(--cnvs-sys-size-lg, 3rem));height:var(#3, var(--cnvs-sys-size-lg, 3rem));min-width:var(#3, var(--cnvs-sys-size-lg, 3rem));min-height:var(#3, var(--cnvs-sys-size-lg, 3rem));background-color:var(#1, var(--cnvs-base-palette-blue-600, oklch(0.5198 0.1782 256.11 / 1)));color:var(#2, var(--cnvs-sys-color-fg-inverse));display:flex;align-items:center;justify-content:center;overflow:hidden;border:none;outline:0.0625rem solid transparent;button &, a &, &:is(button, a){outline:none;}&:is(button, a):focus-visible, &:is(button, a).focus{outline:0.125rem solid transparent;outline-offset:0.125rem;}font-family:var(--cnvs-sys-font-family-default);font-weight:var(--cnvs-sys-font-weight-normal);line-height:var(--cnvs-sys-line-height-body-md, var(--cnvs-sys-line-height-body-medium, 1.75rem));font-size:var(--cnvs-sys-font-size-body-md, var(--cnvs-sys-font-size-body-medium, 1.125rem));
+      .#4 box-sizing:border-box;
+      .#5 [data-part="avatar-image"]{display:none;}
+      .#6 [data-part="avatar-image"]{object-fit:contain;}
+      .#7 
+      .#8 
+      <img alt="John Doe" data-part="avatar-image" data-uxi-canvas-kit-component-type="avatar-image" data-uxi-canvas-kit-version="%VERSION%" src="avatar.png">
+        .#15 box-sizing:border-box;height:100%;width:100%;object-fit:cover;
+      <span data-part="avatar-name" data-uxi-canvas-kit-component-type="avatar-name" data-uxi-canvas-kit-version="%VERSION%">
+        .#9 box-sizing:border-box;text-transform:uppercase;cursor:default;
+        "JD"
+
+### image without a name
+<body >
+  <div >
+    <div data-uxi-canvas-kit-component-type="avatar" data-uxi-canvas-kit-version="%VERSION%">
+      .#0 #1:;#2:;#3:;box-sizing:border-box;border-radius:var(--cnvs-sys-shape-full, var(--cnvs-sys-shape-round, 65rem));width:var(#3, var(--cnvs-sys-size-lg, 3rem));height:var(#3, var(--cnvs-sys-size-lg, 3rem));min-width:var(#3, var(--cnvs-sys-size-lg, 3rem));min-height:var(#3, var(--cnvs-sys-size-lg, 3rem));background-color:var(#1, var(--cnvs-base-palette-blue-600, oklch(0.5198 0.1782 256.11 / 1)));color:var(#2, var(--cnvs-sys-color-fg-inverse));display:flex;align-items:center;justify-content:center;overflow:hidden;border:none;outline:0.0625rem solid transparent;button &, a &, &:is(button, a){outline:none;}&:is(button, a):focus-visible, &:is(button, a).focus{outline:0.125rem solid transparent;outline-offset:0.125rem;}font-family:var(--cnvs-sys-font-family-default);font-weight:var(--cnvs-sys-font-weight-normal);line-height:var(--cnvs-sys-line-height-body-md, var(--cnvs-sys-line-height-body-medium, 1.75rem));font-size:var(--cnvs-sys-font-size-body-md, var(--cnvs-sys-font-size-body-medium, 1.125rem));
+      .#4 box-sizing:border-box;
+      .#5 [data-part="avatar-image"]{display:none;}
+      .#6 [data-part="avatar-image"]{object-fit:contain;}
+      .#7 
+      .#8 
+      <img alt="" data-part="avatar-image" data-uxi-canvas-kit-component-type="avatar-image" data-uxi-canvas-kit-version="%VERSION%" src="avatar.png">
+        .#15 box-sizing:border-box;height:100%;width:100%;object-fit:cover;
+
+### base avatar
+<body >
+  <div >
+    <div data-uxi-canvas-kit-component-type="base-avatar-teal" data-uxi-canvas-kit-version="%VERSION%">
+      .#0 #1:;#2:;#3:;box-sizing:border-box;border-radius:var(--cnvs-sys-shape-full, var(--cnvs-sys-shape-round, 65rem));width:var(#3, var(--cnvs-sys-size-lg, 3rem));height:var(#3, var(--cnvs-sys-size-lg, 3rem));min-width:var(#3, var(--cnvs-sys-size-lg, 3rem));min-height:var(#3, var(--cnvs-sys-size-lg, 3rem));background-color:var(#1, var(--cnvs-base-palette-blue-600, oklch(0.5198 0.1782 256.11 / 1)));color:var(#2, var(--cnvs-sys-color-fg-inverse));display:flex;align-items:center;justify-content:center;overflow:hidden;border:none;outline:0.0625rem solid transparent;button &, a &, &:is(button, a){outline:none;}&:is(button, a):focus-visible, &:is(button, a).focus{outline:0.125rem solid transparent;outline-offset:0.125rem;}font-family:var(--cnvs-sys-font-family-default);font-weight:var(--cnvs-sys-font-weight-normal);line-height:var(--cnvs-sys-line-height-body-md, var(--cnvs-sys-line-height-body-medium, 1.75rem));font-size:var(--cnvs-sys-font-size-body-md, var(--cnvs-sys-font-size-body-medium, 1.125rem));
+      .#22 background-color:var(#1, var(--cnvs-base-palette-teal-300, oklch(0.7836 0.0874 204.93 / 1)));color:var(#2, var(--cnvs-base-palette-teal-800, oklch(0.3982 0.0687 209.08 / 1)));
+      .#23 #3:var(--cnvs-base-size-900, 4.5rem);font-weight:var(--cnvs-sys-font-weight-bold);line-height:var(--cnvs-sys-line-height-heading-md, var(--cnvs-sys-line-height-heading-medium, 2.25rem));font-size:var(--cnvs-sys-font-size-heading-md, var(--cnvs-sys-font-size-heading-medium, 1.75rem));
+      .#24 
+      .#25 
+      <img alt="John Doe" data-uxi-canvas-kit-component-type="avatar-image" data-uxi-canvas-kit-version="%VERSION%" src="avatar.png">
+        .#15 box-sizing:border-box;height:100%;width:100%;object-fit:cover;
+      <span data-uxi-canvas-kit-component-type="avatar-name" data-uxi-canvas-kit-version="%VERSION%">
+        .#9 box-sizing:border-box;text-transform:uppercase;cursor:default;
+        "JD"
+      <span data-uxi-canvas-kit-component-type="avatar-name" data-uxi-canvas-kit-version="%VERSION%">
+        .#9 box-sizing:border-box;text-transform:uppercase;cursor:default;
+        "Z"
