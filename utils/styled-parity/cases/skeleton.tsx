@@ -49,7 +49,7 @@ export const cases: Record<string, ParityCase> = {
     render(
       <Skeleton as="section">
         <Skeleton.Header as="h2" />
-        <Skeleton.Text as="p" />
+        <Skeleton.Text as="article" />
         <Skeleton.Shape as="span" />
       </Skeleton>
     );
