@@ -3,7 +3,7 @@ import React from 'react';
 import {createComponent} from '@workday/canvas-kit-headless-react/common';
 import type {CanvasIconTypes} from '@workday/canvas-system-icons-web';
 
-import {ParsedSvg, parseSvg} from './parseSvg';
+import {parseSvg} from './parseSvg';
 
 /**
  * The parts of a Canvas icon object that `Svg` renders. Icons from
@@ -18,8 +18,8 @@ export interface SvgProps extends React.HTMLAttributes<HTMLSpanElement> {
   /**
    * The icon to render, such as one from `@workday/canvas-system-icons-web`. Its `svg` string is
    * turned into React elements. Scripts, event handlers, `<style>` elements, animations, links and
-   * references outside the SVG are left out, with a warning in development. If the markup is
-   * malformed, such as a tag that is never closed, `Svg` logs an error and renders nothing.
+   * references outside the SVG are left out, with a warning in development. Basic mistakes, such
+   * as a tag that is never closed, are repaired, also with a warning.
    */
   src: SvgIcon;
   /**
@@ -29,25 +29,33 @@ export interface SvgProps extends React.HTMLAttributes<HTMLSpanElement> {
   type: `${CanvasIconTypes}`;
 }
 
-const cache = new WeakMap<SvgIcon, ParsedSvg & {svg: string}>();
+const cache = new WeakMap<SvgIcon, {svg: string; nodes: React.ReactNode[]}>();
 const warnings = new Set<string>();
 
-function getParsedSvg(src: SvgIcon) {
+function warnOnce(warning: string) {
+  if (!warnings.has(warning)) {
+    warnings.add(warning);
+    console.warn(warning);
+  }
+}
+
+function getNodes(src: SvgIcon) {
   let entry = cache.get(src);
   if (!entry || entry.svg !== src.svg) {
-    entry = {svg: src.svg, ...parseSvg(src.svg ?? '')};
-    const {removed} = entry;
+    const {nodes, removed, repaired} = parseSvg(src.svg ?? '');
+    entry = {svg: src.svg, nodes};
     cache.set(src, entry);
 
-    if (removed.length && process.env.NODE_ENV !== 'production') {
-      const warning = `Svg left out markup that isn't allowed in an icon: ${removed.join(', ')}`;
-      if (!warnings.has(warning)) {
-        warnings.add(warning);
-        console.warn(warning);
+    if (process.env.NODE_ENV !== 'production') {
+      if (removed.length) {
+        warnOnce(`Svg left out markup that isn't allowed in an icon: ${removed.join(', ')}`);
+      }
+      if (repaired.length) {
+        warnOnce(`Svg repaired malformed markup: ${repaired.join(', ')}`);
       }
     }
   }
-  return entry;
+  return entry.nodes;
 }
 
 /**
@@ -63,15 +71,9 @@ export const Svg = createComponent('span')({
       return null;
     }
 
-    const {nodes, error} = getParsedSvg(src);
-    if (error) {
-      console.error(`Svg couldn't render malformed markup: ${error}`);
-      return null;
-    }
-
     return (
       // `children` comes last so it can't replace the icon
-      <Element ref={ref} {...elemProps} children={nodes} />
+      <Element ref={ref} {...elemProps} children={getNodes(src)} />
     );
   },
 });

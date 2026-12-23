@@ -3,7 +3,7 @@ import React from 'react';
 /**
  * Turns an SVG string into React elements. Only the elements, attributes and CSS properties listed
  * here are created. Everything else is left out, so no part of the string is ever parsed as HTML.
- * A string whose tags, comments or quotes don't close properly isn't repaired: nothing is created.
+ * Basic mistakes, such as a tag that is never closed, are repaired the way a browser would.
  */
 
 const ELEMENTS = byLowerCase(
@@ -61,6 +61,11 @@ const PROP_NAMES = new Map([
   ['transform-origin', 'transform-origin'],
 ]);
 
+// HTML elements that never have a closing tag, so leaving one out mustn't leave out what follows.
+const VOID_ELEMENTS = new Set(
+  words('area base br col embed hr img input link meta source track wbr')
+);
+
 const MAX_DEPTH = 256;
 
 interface Frame {
@@ -75,19 +80,19 @@ export interface ParsedSvg {
   nodes: React.ReactNode[];
   /** What the string contained that isn't allowed, such as `<script>` or `onload`. */
   removed: string[];
-  /** Why the string is malformed. `nodes` is empty when this is set. */
-  error?: string;
+  /** The mistakes in the markup that were repaired, such as `<path> is never closed`. */
+  repaired: string[];
 }
 
 export function parseSvg(source: string): ParsedSvg {
   const svg = source.replace(/\r\n?/g, '\n');
   const removed = new Set<string>();
+  const repaired = new Set<string>();
   const root: Frame = {tag: '', name: '', props: {}, children: []};
   const stack = [root];
-  const malformed = (error: string): ParsedSvg => ({nodes: [], removed: [], error});
   // Comments, CDATA, declarations, closing tags, then the start of an opening tag
   const markup =
-    /<!--(?:>|->|[\s\S]*?--!?>)|<!\[CDATA\[([\s\S]*?)\]\]>|<!(?!--|\[CDATA\[)[^>]*>|<\?[^>]*>|<\/([a-z][^\s/>]*)[^>]*>|<([a-z][^\s/>]*)/iy;
+    /<!--(?:>|->|[\s\S]*?--!?>)|<!\[CDATA\[([\s\S]*?)\]\]>|<!(?!--|\[CDATA\[)[^>]*>|<\?[^>]*>|<\/([a-z][^\s/>]*)[^>]*>|<\/(?![a-z])[^>]*>|<([a-z][^\s/>]*)/iy;
   const attribute =
     /[\s/]*(?:(>)|([^\s/>][^\s/>=]*)(?:\s*=\s*(?:"([^"]*)"|'([^']*)'|([^\s>]*)))?)/y;
 
@@ -117,6 +122,11 @@ export function parseSvg(source: string): ParsedSvg {
     siblings.push(React.createElement(name, {...props, key: siblings.length}, ...content));
   };
 
+  const closeUnclosed = () => {
+    repaired.add(`<${stack[stack.length - 1].tag}> is never closed`);
+    close();
+  };
+
   let index = 0;
   while (index < svg.length) {
     const start = svg.indexOf('<', index);
@@ -129,8 +139,10 @@ export function parseSvg(source: string): ParsedSvg {
     markup.lastIndex = start;
     const match = markup.exec(svg);
     if (!match) {
+      // A browser drops an unfinished tag or comment along with everything after it
       if (/^<[a-z!?/]/i.test(svg.slice(start, start + 2))) {
-        return malformed('unfinished tag or comment');
+        repaired.add('unfinished tag or comment');
+        break;
       }
       addText('<');
       index = start + 1;
@@ -143,10 +155,15 @@ export function parseSvg(source: string): ParsedSvg {
       addText(cdata);
     } else if (closingTag) {
       const tag = closingTag.toLowerCase();
-      if (stack.length === 1 || stack[stack.length - 1].tag !== tag) {
-        return malformed(`unexpected </${tag}>`);
+      const depth = stack.map(frame => frame.tag).lastIndexOf(tag);
+      if (depth > 0) {
+        while (stack.length > depth + 1) {
+          closeUnclosed();
+        }
+        close();
+      } else {
+        repaired.add(`unexpected </${tag}>`);
       }
-      close();
     } else if (openingTag) {
       const attributes = new Map<string, string>();
       let end: RegExpExecArray | null = null;
@@ -166,7 +183,8 @@ export function parseSvg(source: string): ParsedSvg {
         }
       }
       if (!end) {
-        return malformed(`unfinished <${openingTag.toLowerCase()}> tag`);
+        repaired.add(`unfinished <${openingTag.toLowerCase()}> tag`);
+        break;
       }
       index = attribute.lastIndex;
 
@@ -186,16 +204,16 @@ export function parseSvg(source: string): ParsedSvg {
         props: name === null ? {} : toProps(attributes, removed),
         children: [],
       });
-      if (end[0].endsWith('/>')) {
+      if (end[0].endsWith('/>') || VOID_ELEMENTS.has(tag)) {
         close();
       }
     }
   }
-  if (stack.length > 1) {
-    return malformed(`<${stack[stack.length - 1].tag}> is never closed`);
+  while (stack.length > 1) {
+    closeUnclosed();
   }
 
-  return {nodes: root.children, removed: Array.from(removed)};
+  return {nodes: root.children, removed: Array.from(removed), repaired: Array.from(repaired)};
 }
 
 function toProps(attributes: Map<string, string>, removed: Set<string>) {
