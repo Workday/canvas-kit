@@ -3851,7 +3851,7 @@ button .cnvs-base-avatar, a .cnvs-base-avatar, .cnvs-base-avatar:is(button, a) {
 }
 
 
-@keyframes animation-r83wy {
+@keyframes animation-k314d {
   from {
     opacity: 0.4;
   }
@@ -3864,7 +3864,7 @@ button .cnvs-base-avatar, a .cnvs-base-avatar, .cnvs-base-avatar:is(button, a) {
 
 .cnvs-skeleton {
   box-sizing: border-box;
-  animation: animation-r83wy 0.8s linear infinite alternate;
+  animation: animation-k314d 0.8s linear infinite alternate;
   position: relative;
   overflow: hidden;
   height: 100%;
