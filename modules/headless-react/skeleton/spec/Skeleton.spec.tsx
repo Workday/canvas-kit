@@ -72,14 +72,15 @@ describe('Skeleton', () => {
     [undefined, 2],
     [1, 1],
     [4, 4],
+    [2.5, 2],
   ])('should render %s as %i lines of text', (lineCount, expected) => {
     const {container} = render(<Skeleton.Text lineCount={lineCount} />);
 
     expect(container.querySelectorAll('[data-part="skeleton-text-lines"]')).toHaveLength(expected);
   });
 
-  it('should render nothing for no lines of text', () => {
-    const {container} = render(<Skeleton.Text lineCount={0} />);
+  it.each([0, -3])('should render nothing for %i lines of text', lineCount => {
+    const {container} = render(<Skeleton.Text lineCount={lineCount} />);
 
     expect(container).toBeEmptyDOMElement();
   });
