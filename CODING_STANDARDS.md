@@ -71,8 +71,7 @@ These rules come first.
   code does not use `Box`, `Flex`, `Grid`, style props, Emotion `styled()` or `mergeStyles`, all
   deprecated since v14.1. Existing legacy code stays as is unless the task is a migration.
 - Tokens come from `@workday/canvas-tokens-web`: no literal hex colors or raw pixel and rem spacing.
-  In `modules/**/lib/**`, use `system.legacy.*` when a legacy counterpart exists so library code
-  works across token versions. Stories and examples use non-legacy `system.*`. See STYLE.md.
+  Use `system.*` tokens in library code, stories and examples. See STYLE.md.
 - Use complete type levels (`...system.type.body.md`) rather than mixing font properties, and
   `px2rem` only when no space token fits.
 - `createStencil` injects `box-sizing: border-box`; do not repeat it in `base`. `createStyles` does

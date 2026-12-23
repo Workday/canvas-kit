@@ -13,6 +13,8 @@ jobs:
 
     steps:
       - uses: actions/checkout@df4cb1c069e1874edd31b4311f1884172cec0e10 # v6.0.3
+        with:
+          fetch-depth: 0 # the cortex check compares decisions with origin/master
 
       - uses: Workday/canvas-kit-actions/install@v2
         with:
@@ -30,6 +32,9 @@ jobs:
 
       - name: Unit tests
         run: yarn test
+
+      - name: Cortex check
+        run: yarn cortex:check
 
   build:
     runs-on: ubuntu-latest
