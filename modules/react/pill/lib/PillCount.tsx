@@ -1,3 +1,4 @@
+import {Pill as HeadlessPill} from '@workday/canvas-kit-headless-react/pill';
 import {createComponent} from '@workday/canvas-kit-react/common';
 import {FlexProps, mergeStyles} from '@workday/canvas-kit-react/layout';
 import {calc, createStencil, cssVar} from '@workday/canvas-kit-styling';
@@ -37,9 +38,9 @@ export const PillCount = createComponent('span')({
   displayName: 'Pill.Count',
   Component: ({children, ...elemProps}: PillCountProps, ref, Element) => {
     return (
-      <Element ref={ref} {...mergeStyles(elemProps, pillCountStencil())}>
+      <HeadlessPill.Count as={Element} ref={ref} {...mergeStyles(elemProps, pillCountStencil())}>
         {children}
-      </Element>
+      </HeadlessPill.Count>
     );
   },
 });

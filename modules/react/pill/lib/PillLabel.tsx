@@ -1,9 +1,8 @@
+import {Pill as HeadlessPill, usePillModel} from '@workday/canvas-kit-headless-react/pill';
 import {createSubcomponent} from '@workday/canvas-kit-react/common';
 import {BoxProps, mergeStyles} from '@workday/canvas-kit-react/layout';
 import {OverflowTooltip, OverflowTooltipProps} from '@workday/canvas-kit-react/tooltip';
 import {createStencil} from '@workday/canvas-kit-styling';
-
-import {usePillModel} from './usePillModel';
 
 export interface PillLabelProps extends BoxProps {
   tooltipProps?: Omit<OverflowTooltipProps, 'children'>;
@@ -23,9 +22,13 @@ export const PillLabel = createSubcomponent('span')({
 })<PillLabelProps>(({tooltipProps, children, ...elemProps}, Element, model) => {
   return (
     <OverflowTooltip {...tooltipProps}>
-      <Element id={`label-${model.state.id}`} {...mergeStyles(elemProps, pillLabelStencil())}>
+      <HeadlessPill.Label
+        as={Element}
+        model={model}
+        {...mergeStyles(elemProps, pillLabelStencil())}
+      >
         {children}
-      </Element>
+      </HeadlessPill.Label>
     </OverflowTooltip>
   );
 });

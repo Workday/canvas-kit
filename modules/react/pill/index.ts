@@ -1,5 +1,5 @@
 export * from './lib/Pill';
-export * from './lib/usePillModel';
+export {usePillModel} from '@workday/canvas-kit-headless-react/pill';
 export * from './lib/PillCount';
 export * from './lib/PillIconButton';
 export * from './lib/PillIcon';
