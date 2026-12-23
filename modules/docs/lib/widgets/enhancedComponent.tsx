@@ -2,7 +2,7 @@ import React from 'react';
 
 import {Expandable} from '@workday/canvas-kit-react/expandable';
 
-import {defaultJSDoc} from '../../docgen/docParser';
+import {defaultJSDoc} from '../../docgen/defaultJSDoc';
 import * as types from '../../docgen/docTypes';
 import {EnhancedComponentValue} from '../../docgen/plugins/customTypes';
 import {MDX} from '../MDXElements';
