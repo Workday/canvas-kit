@@ -1,7 +1,6 @@
+import {AvatarName as HeadlessAvatarName} from '@workday/canvas-kit-headless-react/avatar';
 import {createComponent} from '@workday/canvas-kit-react/common';
 import {CSProps, createStencil, handleCsProp} from '@workday/canvas-kit-styling';
-
-import {getInitialsFromName} from './getInitialsFromName';
 
 export interface AvatarNameProps extends CSProps {
   /**
@@ -25,9 +24,13 @@ export const AvatarName = createComponent('span')({
   displayName: 'AvatarName',
   Component: ({name, preferredInitials, ...elemProps}: AvatarNameProps, ref, Element) => {
     return (
-      <Element ref={ref} {...handleCsProp(elemProps, avatarNameStencil())}>
-        {preferredInitials || getInitialsFromName(name)}
-      </Element>
+      <HeadlessAvatarName
+        as={Element}
+        ref={ref}
+        name={name}
+        preferredInitials={preferredInitials}
+        {...handleCsProp(elemProps, avatarNameStencil())}
+      />
     );
   },
 });
