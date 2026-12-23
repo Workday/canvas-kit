@@ -3,6 +3,29 @@
 All notable changes to this project will be documented in this file.
 See [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
 
+## [v16.3.2](https://github.com/Workday/canvas-kit/releases/tag/v16.3.2) (2026-12-23)
+
+### Components
+
+- chore: Scaffold a repo cortex for Canvas Kit ([@alanbsmith](https://github.com/alanbsmith), Cursor)
+- chore(agents): Add the build-cortex maintainer skill ([@alanbsmith](https://github.com/alanbsmith), Cursor)
+- chore(agents): Add a run-milestone command for agent-led milestones ([@alanbsmith](https://github.com/alanbsmith), Cursor)
+- chore: Point AGENTS.md at the cortex ([@alanbsmith](https://github.com/alanbsmith), Grok Build)
+- docs(cortex): Address review feedback ([@alanbsmith](https://github.com/alanbsmith))
+
+### Documentation
+
+- docs: Map Canvas Kit planning questions to their sources in the cortex README ([@alanbsmith](https://github.com/alanbsmith), Cursor)
+- docs: Add a Canvas Kit glossary to the cortex ([@alanbsmith](https://github.com/alanbsmith), Cursor)
+- docs: Record branching and release decisions in the cortex ([@alanbsmith](https://github.com/alanbsmith), Cursor)
+- docs: Record styling architecture decisions in the cortex ([@alanbsmith](https://github.com/alanbsmith), Cursor)
+- docs: Record agent tooling decisions in the cortex ([@alanbsmith](https://github.com/alanbsmith), Cursor)
+- docs: Record component architecture decisions in the cortex ([@alanbsmith](https://github.com/alanbsmith), Cursor)
+- docs: Refresh cortex planning pointers after the contributor docs update ([@alanbsmith](https://github.com/alanbsmith), Cursor)
+- docs: Seed cortex open questions ([@alanbsmith](https://github.com/alanbsmith), Grok Build)
+- docs: Write cortex milestone files and current focus ([@alanbsmith](https://github.com/alanbsmith), Grok Build)
+
+
 ## [v16.3.1](https://github.com/Workday/canvas-kit/releases/tag/v16.3.1) (2026-12-21)
 
 ### Documentation
