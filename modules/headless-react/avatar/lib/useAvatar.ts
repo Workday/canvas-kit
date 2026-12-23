@@ -16,17 +16,15 @@ export interface UseAvatarConfig {
 }
 
 /**
- * Tracks whether an avatar's image has loaded and returns what the avatar should render:
+ * Tracks whether the image at `url` has loaded and returns what the avatar should render:
  * `imageProps` when there's a `url`, and `nameProps` when there's a `name` and no loaded image.
  */
 export const useAvatar = ({name, url, isDecorative}: UseAvatarConfig) => {
-  const [imageLoaded, setImageLoaded] = React.useState(false);
+  // Remember which image loaded, so a new `url` starts over with the initials
+  const [loadedUrl, setLoadedUrl] = React.useState<string>();
+  const imageLoaded = !!url && loadedUrl === url;
 
-  const onLoad = () => {
-    if (!imageLoaded) {
-      setImageLoaded(true);
-    }
-  };
+  const onLoad = () => setLoadedUrl(url);
 
   return {
     imageLoaded,

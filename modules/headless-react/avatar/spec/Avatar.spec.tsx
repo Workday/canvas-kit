@@ -65,6 +65,17 @@ describe('Avatar', () => {
     expect(screen.getByText('JD')).toBeInTheDocument();
   });
 
+  it('should show the initials again until a new url has loaded', () => {
+    const {rerender} = render(<Avatar name="John Doe" url="/first.png" />);
+    fireEvent.load(screen.getByRole('img'));
+
+    rerender(<Avatar name="John Doe" url="/second.png" />);
+    expect(screen.getByText('JD')).toBeInTheDocument();
+
+    fireEvent.load(screen.getByRole('img'));
+    expect(screen.queryByText('JD')).not.toBeInTheDocument();
+  });
+
   it('should hide a decorative image and initials from assistive technology', () => {
     const {container} = render(<Avatar name="John Doe" url="/avatar.png" isDecorative />);
     const image = container.querySelector('img')!;
