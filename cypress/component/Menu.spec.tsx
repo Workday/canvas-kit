@@ -234,6 +234,9 @@ describe('Menu', () => {
 
   context(`given the [Components/Popups/Menu, NestedSiblings] story is rendered`, () => {
     beforeEach(() => {
+      // `realHover` leaves the real pointer where it was, so without this the menu can open under it
+      // and the item there takes focus after its hover delay.
+      cy.get('body').realMouseMove(0, 0, {position: 'topLeft'});
       cy.mount(<NestedSiblings />);
       cy.findByRole('button', {name: 'Open Menu'}).click();
       cy.findByRole('menu').should('be.visible');
