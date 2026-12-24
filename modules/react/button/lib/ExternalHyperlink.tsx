@@ -18,6 +18,7 @@ export interface ExternalHyperlinkProps extends HyperlinkProps {
 export const externalHyperlinkStencil = createStencil({
   extends: hyperlinkStencil,
   parts: {
+    externalHyperlinkChildren: 'external-hyperlink-children',
     externalHyperlinkIcon: 'external-hyperlink-icon',
   },
   base: ({externalHyperlinkIconPart}) => ({
@@ -59,7 +60,7 @@ export const ExternalHyperlink = createComponent('a')({
         {...linkProps}
         {...handleCsProp(elemProps, externalHyperlinkStencil({variant, linkType}))}
       >
-        <span data-part="external-hyperlink-children">{children}</span>
+        <span {...externalHyperlinkStencil.parts.externalHyperlinkChildren}>{children}</span>
         <SystemIcon
           icon={externalLinkIcon}
           {...iconProps}
