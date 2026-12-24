@@ -18,10 +18,12 @@ const HiddenInput = ({
   type,
   indicator,
   indicatorClassName = '',
+  checked,
 }: {
   type: 'checkbox' | 'radio';
   indicator: 'before' | 'after';
   indicatorClassName?: string;
+  checked?: boolean;
 }) => {
   const box = (
     <span
@@ -33,7 +35,7 @@ const HiddenInput = ({
   return (
     <label>
       {indicator === 'before' && box}
-      <input type={type} className="hidden-input" />
+      <input type={type} className="hidden-input" defaultChecked={checked} />
       {indicator === 'after' && box}
       {type}
     </label>
@@ -393,6 +395,44 @@ describe('Headless focus-ring.css', () => {
     it('should keep an outline on a virtual focus option', () => {
       ringedOption();
       shouldKeepOutline(cy.findByRole('option', {name: 'Apple'}));
+    });
+
+    // Tabs from a button to the checkbox and then the radio, comparing each indicator's ring
+    const shouldRingIndicatorsLikeButton = () => {
+      tabFromStart(tabTo.save);
+      button('Save')
+        .should('have.focus')
+        .invoke('css', 'outline-color')
+        .then(color => {
+          cy.realPress('Tab');
+          indicator('checkbox').should('have.css', 'outline-color', String(color));
+          cy.realPress('Tab');
+          indicator('radio').should('have.css', 'outline-color', String(color));
+        });
+    };
+
+    it('should ring the indicators in the same color as a button', () => {
+      shouldRingIndicatorsLikeButton();
+    });
+
+    context('when checked indicators are filled and set color: HighlightText', () => {
+      const filledCss = '.filled { background: Highlight; color: HighlightText; }';
+
+      beforeEach(() => {
+        mountWithStyles(
+          [ringCss, filledCss],
+          <>
+            <button>Start</button>
+            <button>Save</button>
+            <HiddenInput type="checkbox" indicator="after" indicatorClassName="filled" checked />
+            <HiddenInput type="radio" indicator="before" indicatorClassName="filled" checked />
+          </>
+        );
+      });
+
+      it('should ring the indicators in the same color as a button', () => {
+        shouldRingIndicatorsLikeButton();
+      });
     });
   });
 });

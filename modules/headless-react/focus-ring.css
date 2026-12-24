@@ -54,6 +54,23 @@
     box-shadow: 0 0 0 2px var(--wdt-focus-ring-inner, oklch(1 0 0));
   }
 
+  /*
+   * In forced colors an indicator's outline takes its text color. A fill that sets
+   * `color: HighlightText` would hide the ring, so name the system color focused elements get.
+   */
+  @media (forced-colors: active) {
+    :where(
+        input:focus-visible ~ [data-part='checkbox-indicator'],
+        input:focus-visible ~ [data-part='radio-indicator']
+      ),
+    :where(
+        [data-part='checkbox-indicator']:has(~ input:focus-visible),
+        [data-part='radio-indicator']:has(~ input:focus-visible)
+      ) {
+      outline-color: Highlight;
+    }
+  }
+
   /* List items sit flush against their neighbors inside a scroll container, so draw inside. */
   :where(
       [role='menuitem'],
