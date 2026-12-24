@@ -1,9 +1,12 @@
+import {
+  InformationHighlight as HeadlessInformationHighlight,
+  useInformationHighlightModel,
+} from '@workday/canvas-kit-headless-react/information-highlight';
 import {cornerShapeStencil, createContainer} from '@workday/canvas-kit-react/common';
 import {systemIconStencil} from '@workday/canvas-kit-react/icon';
 import {CSProps, createStencil, handleCsProp, px2rem} from '@workday/canvas-kit-styling';
 import {system} from '@workday/canvas-tokens-web';
 
-import {useInformationHighlightModel} from './hooks/useInformationHighlightModel';
 import {Body} from './parts/Body';
 import {InformationHighlightHeading} from './parts/Heading';
 import {Icon} from './parts/Icon';
@@ -145,7 +148,9 @@ export const InformationHighlight = createContainer('section')({
   },
 })(({children, ...elemProps}: InformationHighlightProps, Element, model) => {
   return (
-    <Element
+    <HeadlessInformationHighlight
+      as={Element}
+      model={model}
       {...handleCsProp(
         elemProps,
         informationHighlightStencil({
@@ -155,6 +160,6 @@ export const InformationHighlight = createContainer('section')({
       )}
     >
       {children}
-    </Element>
+    </HeadlessInformationHighlight>
   );
 });

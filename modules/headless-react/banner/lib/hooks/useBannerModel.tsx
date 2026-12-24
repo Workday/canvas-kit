@@ -1,4 +1,4 @@
-import {createModelHook, useUniqueId} from '@workday/canvas-kit-react/common';
+import {createModelHook, useUniqueId} from '@workday/canvas-kit-headless-react/common';
 
 export const useBannerModel = createModelHook({
   defaultConfig: {
