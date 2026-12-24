@@ -1,12 +1,15 @@
+import {
+  getPillIconButtonIconProps,
+  usePillIconButton,
+  usePillModel,
+} from '@workday/canvas-kit-headless-react/pill';
 import {buttonStencil} from '@workday/canvas-kit-react/button';
 import {createSubcomponent} from '@workday/canvas-kit-react/common';
 import {SystemIcon, SystemIconProps, systemIconStencil} from '@workday/canvas-kit-react/icon';
 import {mergeStyles} from '@workday/canvas-kit-react/layout';
 import {calc, createStencil, px2rem} from '@workday/canvas-kit-styling';
-import {xSmallIcon} from '@workday/canvas-system-icons-web';
+import {CanvasSystemIcon} from '@workday/canvas-system-icons-web';
 import {component, system} from '@workday/canvas-tokens-web';
-
-import {usePillModel} from './usePillModel';
 
 export interface PillIconButtonProps extends Partial<SystemIconProps> {
   /**
@@ -69,20 +72,16 @@ export const pillIconButtonStencil = createStencil({
 
 export const PillIconButton = createSubcomponent('button')({
   modelHook: usePillModel,
+  elemPropsHook: usePillIconButton,
 })<PillIconButtonProps>(
-  ({size, icon, children, 'aria-label': ariaLabel = '', ...elemProps}, Element, model) => {
+  ({size, icon, children, 'aria-label': ariaLabel, ...elemProps}, Element, model) => {
     return (
-      <Element
-        disabled={model.state.disabled}
-        aria-labelledby={`removable-${model.state.id} label-${model.state.id}`}
-        {...mergeStyles(elemProps, pillIconButtonStencil())}
-      >
+      <Element {...mergeStyles(elemProps, pillIconButtonStencil())}>
         <SystemIcon
-          aria-label={ariaLabel}
-          id={`removable-${model.state.id}`}
-          icon={icon || xSmallIcon}
-          aria-hidden // This works for Chrome but not needed in Safari
-          role="img"
+          {...getPillIconButtonIconProps(model, {
+            'aria-label': ariaLabel,
+            icon: icon as CanvasSystemIcon | undefined,
+          })}
         />
       </Element>
     );

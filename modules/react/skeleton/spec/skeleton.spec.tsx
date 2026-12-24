@@ -19,6 +19,18 @@ describe('Skeleton', () => {
     expect(screen.container.firstChild).toHaveAttribute('data-propspread', 'test');
   });
 
+  // The names are public API and must match the headless `Skeleton`
+  it('should render its label and text lines with their public `data-part` names', () => {
+    const {container, getByText} = render(
+      <Skeleton>
+        <Skeleton.Text lineCount={3} />
+      </Skeleton>
+    );
+
+    expect(getByText('Loading')).toHaveAttribute('data-part', 'skeleton-accessible-hide');
+    expect(container.querySelectorAll('[data-part="skeleton-text-lines"]')).toHaveLength(3);
+  });
+
   describe('Accessibility', () => {
     it('should add aria-hidden to all of the children', () => {
       const screen = render(

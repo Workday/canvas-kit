@@ -1,3 +1,4 @@
+import {useSkeletonTextLines} from '@workday/canvas-kit-headless-react/skeleton';
 import {createComponent} from '@workday/canvas-kit-react/common';
 import {CSProps, createStencil, handleCsProp} from '@workday/canvas-kit-styling';
 import {system} from '@workday/canvas-tokens-web';
@@ -33,9 +34,12 @@ export const skeletonTextLineStencil = createStencil({
 });
 
 export const skeletonTextStencil = createStencil({
-  base: () => ({
+  parts: {
+    line: 'skeleton-text-lines',
+  },
+  base: ({linePart}) => ({
     marginBlockEnd: system.legacy.size.xs,
-    '& [data-part="skeleton-text-lines"]:last-child': {
+    [`& ${linePart}:last-child`]: {
       width: '60%',
     },
   }),
@@ -43,13 +47,14 @@ export const skeletonTextStencil = createStencil({
 
 export const SkeletonText = createComponent('div')({
   displayName: 'Skeleton.Text',
-  Component: ({backgroundColor, lineCount = 2, ...elemProps}: SkeletonTextProps, ref, Element) => {
-    const lines = new Array(lineCount).fill(null);
-    return lineCount > 0 ? (
+  Component: ({backgroundColor, lineCount, ...elemProps}: SkeletonTextProps, ref, Element) => {
+    const lines = useSkeletonTextLines(lineCount);
+
+    return lines.length > 0 ? (
       <Element ref={ref} {...handleCsProp(elemProps, skeletonTextStencil())}>
-        {lines.map((_value, index) => (
+        {lines.map((lineProps, index) => (
           <div
-            data-part="skeleton-text-lines"
+            {...lineProps}
             key={index}
             {...handleCsProp({}, skeletonTextLineStencil({backgroundColor}))}
           />

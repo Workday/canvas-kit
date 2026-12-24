@@ -6,6 +6,14 @@ import {Avatar} from '../lib/Avatar';
 describe('Avatar', () => {
   verifyComponent(Avatar, {props: {name: 'John Doe'}});
 
+  // The names are public API and must match the headless `Avatar`
+  it('should render its image and initials with their public `data-part` names', () => {
+    const {container} = render(<Avatar name="John Doe" url="/avatar.png" />);
+
+    expect(container.querySelector('img')).toHaveAttribute('data-part', 'avatar-image');
+    expect(container.querySelector('span')).toHaveAttribute('data-part', 'avatar-name');
+  });
+
   describe('decorative initials', () => {
     it.each([undefined, false, true])(
       'should expose initials only when isDecorative is not true (%s)',

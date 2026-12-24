@@ -1,6 +1,6 @@
 import {Property} from 'csstype';
-import React from 'react';
 
+import {useAvatar} from '@workday/canvas-kit-headless-react/avatar';
 import {createComponent} from '@workday/canvas-kit-react/common';
 import {createStencil, handleCsProp} from '@workday/canvas-kit-styling';
 import {system} from '@workday/canvas-tokens-web';
@@ -120,13 +120,7 @@ export const Avatar = createComponent('div')({
     ref,
     Element
   ) => {
-    const [imageLoaded, setImageLoaded] = React.useState(false);
-
-    const handleImageLoad = () => {
-      if (!imageLoaded) {
-        setImageLoaded(true);
-      }
-    };
+    const {imageLoaded, imageProps, nameProps} = useAvatar({name, url, isDecorative});
 
     return (
       <BaseAvatar
@@ -134,22 +128,11 @@ export const Avatar = createComponent('div')({
         ref={ref}
         {...handleCsProp(elemProps, avatarStencil({variant, size, imageLoaded, objectFit}))}
       >
-        {url && (
-          <>
-            <BaseAvatar.Image
-              onLoad={handleImageLoad}
-              src={url}
-              alt={isDecorative ? undefined : name}
-              aria-hidden={isDecorative}
-              {...avatarStencil.parts.avatarImage}
-            />
-          </>
-        )}
-        {name && (!url || !imageLoaded) && (
+        {imageProps && <BaseAvatar.Image {...imageProps} {...avatarStencil.parts.avatarImage} />}
+        {nameProps && (
           <BaseAvatar.Name
-            name={name}
             preferredInitials={preferredInitials}
-            aria-hidden={isDecorative}
+            {...nameProps}
             {...avatarStencil.parts.avatarName}
           />
         )}

@@ -1,3 +1,6 @@
+import * as React from 'react';
+
+import {Pill as HeadlessPill, usePillModel} from '@workday/canvas-kit-headless-react/pill';
 import {buttonStencil} from '@workday/canvas-kit-react/button';
 import {createContainer, focusRing} from '@workday/canvas-kit-react/common';
 import {systemIconStencil} from '@workday/canvas-kit-react/icon';
@@ -10,7 +13,6 @@ import {PillCount, pillCountStencil} from './PillCount';
 import {PillIcon} from './PillIcon';
 import {PillIconButton} from './PillIconButton';
 import {PillLabel} from './PillLabel';
-import {usePillModel} from './usePillModel';
 
 export interface PillProps extends BoxProps {
   /**
@@ -272,28 +274,28 @@ export const Pill = createContainer('button')({
 })<PillProps>(({variant, maxWidth = 200, children, ...elemProps}, Element, model) => {
   const maxWidthCSSValue = typeof maxWidth === 'number' ? px2rem(maxWidth) : maxWidth;
 
-  const isReadOnly = variant === 'readOnly';
+  const isSpan = variant === 'readOnly' || variant === 'removable';
+  // A second label would repeat the first one's `id`
+  const needsLabel =
+    variant === 'readOnly' &&
+    !React.Children.toArray(children).some(
+      child => React.isValidElement(child) && child.type === PillLabel
+    );
 
-  return variant?.match(/^(readOnly|removable)$/) ? (
-    <Box
-      as={Element !== 'button' ? Element : 'span'}
-      id={isReadOnly ? model.state.id : undefined}
+  return (
+    <HeadlessPill
+      // Read only and removable pills render through `Box`, which adds `data-uxi` attributes
+      as={isSpan ? Box.as(Element !== 'button' ? Element : 'span') : Element}
+      model={model}
+      variant={variant}
+      // The styled pill marks its disabled state with a class, so it leaves the attribute off
+      data-disabled={undefined}
       {...mergeStyles(elemProps, [
         model.state.disabled ? 'disabled' : undefined,
-        pillStencil({maxWidth: maxWidthCSSValue, variant}),
+        pillStencil({maxWidth: maxWidthCSSValue, variant: isSpan ? variant : undefined}),
       ])}
     >
-      {isReadOnly ? <PillLabel>{children}</PillLabel> : children}
-    </Box>
-  ) : (
-    <Element
-      disabled={model.state.disabled}
-      {...mergeStyles(elemProps, [
-        model.state.disabled ? 'disabled' : undefined,
-        pillStencil({maxWidth: maxWidthCSSValue}),
-      ])}
-    >
-      {children}
-    </Element>
+      {needsLabel ? <PillLabel>{children}</PillLabel> : children}
+    </HeadlessPill>
   );
 });

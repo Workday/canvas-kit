@@ -1,13 +1,14 @@
 import * as React from 'react';
 
+import {useSkeleton} from '@workday/canvas-kit-headless-react/skeleton';
 import {accessibleHide, createComponent} from '@workday/canvas-kit-react/common';
-import {createStencil, handleCsProp, keyframes} from '@workday/canvas-kit-styling';
+import {CSProps, createStencil, handleCsProp, keyframes} from '@workday/canvas-kit-styling';
 
 import {SkeletonHeader} from './parts/SkeletonHeader';
 import {SkeletonShape} from './parts/SkeletonShape';
 import {SkeletonText} from './parts/SkeletonText';
 
-export interface SkeletonProps {
+export interface SkeletonProps extends CSProps {
   /**
    * For accessibility reasons, `aria-label` is transformed into a text representation
    * (visually hidden, but announced by screen readers) of the loader.
@@ -27,13 +28,16 @@ const fade = keyframes({
 });
 
 export const skeletonStencil = createStencil({
-  base: () => ({
+  parts: {
+    accessibleHide: 'skeleton-accessible-hide',
+  },
+  base: ({accessibleHidePart}) => ({
     animation: `${fade} 0.8s linear infinite alternate`,
     position: 'relative',
     overflow: 'hidden',
     height: '100%',
     width: '100%',
-    '& [data-part="skeleton-accessible-hide"]': {
+    [`& ${accessibleHidePart}`]: {
       ...accessibleHide,
     },
   }),
@@ -55,15 +59,20 @@ export const skeletonStencil = createStencil({
 export const Skeleton = createComponent('div')({
   displayName: 'Skeleton',
   Component: (
-    {children, 'aria-label': loadingAriaLabel = 'Loading', ...elemProps}: SkeletonProps,
+    {children, 'aria-label': loadingAriaLabel, ...elemProps}: SkeletonProps,
     ref,
     Element
-  ) => (
-    <Element ref={ref} {...handleCsProp(elemProps, skeletonStencil())}>
-      <div data-part="skeleton-accessible-hide">{loadingAriaLabel}</div>
-      <div aria-hidden={true}>{children}</div>
-    </Element>
-  ),
+  ) => {
+    const {labelProps, contentProps} = useSkeleton({'aria-label': loadingAriaLabel});
+
+    return (
+      <Element ref={ref} {...handleCsProp(elemProps, skeletonStencil())}>
+        {/* The stencil hides the label, so it needs no `style` attribute */}
+        <div {...skeletonStencil.parts.accessibleHide} {...labelProps} />
+        <div {...contentProps}>{children}</div>
+      </Element>
+    );
+  },
   subComponents: {
     /**
      * `Skeleton.Header` renders a placeholder for header content such as headings.
