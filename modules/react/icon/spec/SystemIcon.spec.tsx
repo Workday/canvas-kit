@@ -17,4 +17,16 @@ describe('System Icon', () => {
     // container is not a semantic element
     expect(container.firstChild).toHaveAttribute('data-propspread', 'test');
   });
+
+  it('should ignore dangerouslySetInnerHTML and render the icon', () => {
+    vi.spyOn(console, 'warn').mockImplementation(() => {});
+
+    const {container} = render(
+      <SystemIcon icon={searchIcon} dangerouslySetInnerHTML={{__html: '<b>injected</b>'}} />
+    );
+
+    expect(container.querySelector('svg')).toHaveClass('wd-icon-search');
+    expect(container.querySelector('b')).toBeNull();
+    vi.restoreAllMocks();
+  });
 });

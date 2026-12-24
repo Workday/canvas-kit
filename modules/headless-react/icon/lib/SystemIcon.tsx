@@ -12,8 +12,7 @@ export interface SystemIconSource extends SvgIcon {
 
 export interface SystemIconProps extends Omit<SvgProps, 'src' | 'type'> {
   /**
-   * The icon to display from `@workday/canvas-system-icons-web`. Its `svg` string is inserted as
-   * HTML and isn't sanitized, so never pass user content.
+   * The icon to display from `@workday/canvas-system-icons-web`.
    */
   icon: SystemIconSource;
 }

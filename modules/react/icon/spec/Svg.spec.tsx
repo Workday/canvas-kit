@@ -24,4 +24,20 @@ describe('Icon component', () => {
 
     expect(container.querySelector('i > svg')).toBeInTheDocument();
   });
+
+  it('should ignore dangerouslySetInnerHTML and render the icon', () => {
+    vi.spyOn(console, 'warn').mockImplementation(() => {});
+
+    const {container} = render(
+      <Svg
+        src={searchIcon}
+        type={CanvasIconTypes.System}
+        dangerouslySetInnerHTML={{__html: '<b>injected</b>'}}
+      />
+    );
+
+    expect(container.querySelector('svg')).toHaveClass('wd-icon-search');
+    expect(container.querySelector('b')).toBeNull();
+    vi.restoreAllMocks();
+  });
 });

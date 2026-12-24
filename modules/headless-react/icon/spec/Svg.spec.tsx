@@ -58,9 +58,55 @@ describe('Svg', () => {
     expect(container.firstChild).not.toHaveAttribute('style');
   });
 
+  it('should ignore dangerouslySetInnerHTML, render the icon and warn once', () => {
+    const consoleWarn = vi.spyOn(console, 'warn').mockImplementation(() => {});
+    const element = (
+      <Svg
+        src={searchIcon}
+        type={CanvasIconTypes.System}
+        dangerouslySetInnerHTML={{__html: '<b>injected</b>'}}
+      />
+    );
+
+    const {container, rerender} = render(element);
+    rerender(element);
+
+    expect(container.querySelector('svg')).toHaveClass('wd-icon-search');
+    expect(container.querySelector('b')).toBeNull();
+    expect(renderToString(element)).not.toContain('injected');
+    expect(consoleWarn).toHaveBeenCalledTimes(1);
+    expect(consoleWarn).toHaveBeenCalledWith(
+      'Svg ignored `dangerouslySetInnerHTML`. It only renders the icon passed as `src`.'
+    );
+  });
+
   it('should render on a server without crashing', () => {
     expect(() =>
       renderToString(<Svg src={searchIcon} type={CanvasIconTypes.System} />)
     ).not.toThrow();
+  });
+});
+
+describe('Svg with untrusted markup', () => {
+  it('should not create event handlers or scripts', () => {
+    vi.spyOn(console, 'warn').mockImplementation(() => {});
+    const src = {...searchIcon, svg: '<svg onload="x()"><script>x()</script></svg>'};
+
+    const {container} = render(<Svg src={src} type={CanvasIconTypes.System} />);
+
+    expect(container.querySelector('svg')).not.toHaveAttribute('onload');
+    expect(container.querySelector('script')).toBeNull();
+    vi.restoreAllMocks();
+  });
+
+  it('should render the icon when children are passed', () => {
+    const {container} = render(
+      <Svg src={searchIcon} type={CanvasIconTypes.System}>
+        text
+      </Svg>
+    );
+
+    expect(container.querySelector('svg')).toBeInTheDocument();
+    expect(container).not.toHaveTextContent('text');
   });
 });
