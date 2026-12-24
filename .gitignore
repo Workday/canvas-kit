@@ -39,6 +39,7 @@ cypress/screenshots
 
 # css
 *.css
+!modules/headless-react/focus-ring.css
 
 # AI agent session artifacts (shared commands and skills stay committable)
 .claude/*
