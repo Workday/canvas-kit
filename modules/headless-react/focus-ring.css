@@ -1,0 +1,67 @@
+/*
+ * Optional focus ring for @workday/canvas-kit-headless-react. Headless components ship no styles,
+ * so import this once, before your own CSS:
+ *
+ *   @import '@workday/canvas-kit-headless-react/focus-ring.css';
+ *
+ * Tailwind v4: import it BEFORE `tailwindcss`, and declare the layer order first, in the same
+ * stylesheet:
+ *
+ *   @layer theme, base, canvas-headless, components, utilities;
+ *   @import '@workday/canvas-kit-headless-react/focus-ring.css';
+ *   @import 'tailwindcss';
+ *
+ * The first mention of a cascade layer sets its order. This order puts the ring above Tailwind's
+ * base reset and below its utilities. Without the `@layer` line:
+ *  - Imported before `tailwindcss`, utilities still override the ring, but in Firefox the base
+ *    reset (`:-moz-focusring`) replaces it with Firefox's own ring, which ignores your colors. The
+ *    same happens with `@import '...focus-ring.css' layer(base);`.
+ *  - Imported after `tailwindcss`, the ring beats every utility, so `outline-none` does nothing.
+ *
+ * Colors: set these two variables to theme the ring. Each has a literal fallback.
+ *
+ *   --wdt-focus-ring-outer  the outline
+ *   --wdt-focus-ring-inner  the halo between the element and the outline (not white in dark mode)
+ *
+ *   :root {
+ *     --wdt-focus-ring-outer: var(--cnvs-brand-common-focus-outline);
+ *   }
+ *
+ * What gets a ring: EVERY `:focus-visible` element on the page, not only Canvas components; the
+ * `checkbox-indicator` or `radio-indicator` that is a sibling of a focused input; and anything
+ * marked `data-focus` (virtual focus, where DOM focus stays on another element). Give each
+ * checkbox or radio its own wrapper element, so only its own indicator is its sibling.
+ *
+ * Overriding: every rule is in a cascade layer and has zero specificity, so your own classes and
+ * plain rules win without `!important`. The ring is the `outline`, which survives forced colors.
+ * The halo is a `box-shadow`, so remove both to remove the ring (Tailwind:
+ * `outline-none shadow-none`), and only when you draw another focus indicator.
+ */
+@layer canvas-headless {
+  /* The third and fourth selectors ring the indicator of a visually hidden input, in either order. */
+  :where(:focus-visible),
+  :where([data-focus]),
+  :where(
+      input:focus-visible ~ [data-part='checkbox-indicator'],
+      input:focus-visible ~ [data-part='radio-indicator']
+    ),
+  :where(
+      [data-part='checkbox-indicator']:has(~ input:focus-visible),
+      [data-part='radio-indicator']:has(~ input:focus-visible)
+    ) {
+    outline: 2px solid var(--wdt-focus-ring-outer, oklch(0.6023 0.2032 255.68));
+    outline-offset: 2px;
+    box-shadow: 0 0 0 2px var(--wdt-focus-ring-inner, oklch(1 0 0));
+  }
+
+  /* List items sit flush against their neighbors inside a scroll container, so draw inside. */
+  :where(
+      [role='menuitem'],
+      [role='menuitemcheckbox'],
+      [role='menuitemradio'],
+      [role='option']
+    ):where(:focus-visible, [data-focus]) {
+    outline-offset: -2px;
+    box-shadow: inset 0 0 0 4px var(--wdt-focus-ring-inner, oklch(1 0 0));
+  }
+}

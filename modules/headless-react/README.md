@@ -18,6 +18,30 @@ npm install @workday/canvas-kit-headless-react
 
 `react` and `react-dom` (`>=17.0`) are peer dependencies.
 
+## Focus ring
+
+Headless components have no focus ring, and you need one. The package includes an optional
+stylesheet:
+
+```css
+/* before your own CSS */
+@import '@workday/canvas-kit-headless-react/focus-ring.css';
+```
+
+With Tailwind v4, import it before `tailwindcss` and declare the layer order first, so utilities
+override the ring and Tailwind's base reset doesn't replace it in Firefox:
+
+```css
+@layer theme, base, canvas-headless, components, utilities;
+@import '@workday/canvas-kit-headless-react/focus-ring.css';
+@import 'tailwindcss';
+```
+
+It rings every `:focus-visible` element on the page, the indicator of a visually hidden checkbox or
+radio input, and items marked `data-focus`. Your own CSS overrides it without `!important`. Set
+`--wdt-focus-ring-outer` and `--wdt-focus-ring-inner` to change its colors. The comment at the top of
+`focus-ring.css` has the details.
+
 ## Keep Canvas Kit packages on the same version
 
 Canvas Kit versions every package together. Styled components and headless components share model
