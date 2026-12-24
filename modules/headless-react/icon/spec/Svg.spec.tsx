@@ -1,0 +1,66 @@
+import {render} from '@testing-library/react';
+import {renderToString} from 'react-dom/server';
+
+import {Svg} from '@workday/canvas-kit-headless-react/icon';
+import {CanvasIconTypes, searchIcon} from '@workday/canvas-system-icons-web';
+
+describe('Svg', () => {
+  verifyComponent(Svg, {props: {src: searchIcon, type: CanvasIconTypes.System}});
+
+  afterEach(() => {
+    vi.restoreAllMocks();
+  });
+
+  it('should inject the icon SVG into a span', () => {
+    const {container} = render(<Svg src={searchIcon} type={CanvasIconTypes.System} />);
+
+    expect(container.firstChild?.nodeName).toBe('SPAN');
+    expect(container.firstChild).toContainHTML(searchIcon.svg);
+  });
+
+  it('should keep the icon semantics from the SVG markup', () => {
+    const {container} = render(<Svg src={searchIcon} type={CanvasIconTypes.System} />);
+    const svg = container.querySelector('svg');
+
+    expect(svg).toHaveClass('wd-icon', 'wd-icon-search');
+    expect(svg).toHaveAttribute('role', 'presentation');
+    expect(svg).toHaveAttribute('focusable', 'false');
+  });
+
+  it('should log an error and render nothing when the icon type does not match', () => {
+    const consoleError = vi.spyOn(console, 'error').mockImplementation(() => {});
+
+    const {container} = render(<Svg src={searchIcon} type={CanvasIconTypes.Expressive} />);
+
+    expect(consoleError).toHaveBeenCalledWith(
+      'Icon type "system" does not match expected type "expressive"'
+    );
+    expect(container).toBeEmptyDOMElement();
+  });
+
+  it('should log an error and render nothing when the icon is undefined', () => {
+    const consoleError = vi.spyOn(console, 'error').mockImplementation(() => {});
+
+    const {container} = render(<Svg src={undefined as any} type={CanvasIconTypes.System} />);
+
+    expect(consoleError).toHaveBeenCalledWith(
+      'Icon type "undefined" does not match expected type "system"'
+    );
+    expect(container).toBeEmptyDOMElement();
+  });
+
+  it('should forward a className and render no styles', () => {
+    const {container} = render(
+      <Svg src={searchIcon} type={CanvasIconTypes.System} className="my-icon" />
+    );
+
+    expect(container.firstChild).toHaveAttribute('class', 'my-icon');
+    expect(container.firstChild).not.toHaveAttribute('style');
+  });
+
+  it('should render on a server without crashing', () => {
+    expect(() =>
+      renderToString(<Svg src={searchIcon} type={CanvasIconTypes.System} />)
+    ).not.toThrow();
+  });
+});
