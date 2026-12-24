@@ -1,6 +1,6 @@
 import * as React from 'react';
 
-import {Hyperlink as HeadlessHyperlink} from '@workday/canvas-kit-headless-react/button';
+import {Hyperlink as HeadlessHyperlink} from '@workday/canvas-kit-headless-react/hyperlink';
 import {createComponent} from '@workday/canvas-kit-react/common';
 import {CSProps, createStencil, handleCsProp, px2rem} from '@workday/canvas-kit-styling';
 import {system} from '@workday/canvas-tokens-web';

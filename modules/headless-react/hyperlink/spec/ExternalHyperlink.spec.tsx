@@ -1,7 +1,7 @@
 import {render, screen} from '@testing-library/react';
 import * as React from 'react';
 
-import {ExternalHyperlink} from '@workday/canvas-kit-headless-react/button';
+import {ExternalHyperlink} from '@workday/canvas-kit-headless-react/hyperlink';
 
 describe('ExternalHyperlink', () => {
   verifyComponent(ExternalHyperlink, {});

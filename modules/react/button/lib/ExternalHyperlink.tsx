@@ -1,4 +1,4 @@
-import {useExternalHyperlink} from '@workday/canvas-kit-headless-react/button';
+import {useExternalHyperlink} from '@workday/canvas-kit-headless-react/hyperlink';
 import {createComponent} from '@workday/canvas-kit-react/common';
 import {SystemIcon, systemIconStencil} from '@workday/canvas-kit-react/icon';
 import {calc, createStencil, handleCsProp, px2rem} from '@workday/canvas-kit-styling';

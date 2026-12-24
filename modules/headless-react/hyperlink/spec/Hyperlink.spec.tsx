@@ -1,6 +1,6 @@
 import {render, screen} from '@testing-library/react';
 
-import {Hyperlink} from '@workday/canvas-kit-headless-react/button';
+import {Hyperlink} from '@workday/canvas-kit-headless-react/hyperlink';
 
 describe('Hyperlink', () => {
   verifyComponent(Hyperlink, {});
