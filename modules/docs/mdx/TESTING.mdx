@@ -428,6 +428,13 @@ Component helpers come in 3 flavors:
   free up automation and development engineers to think about the test case and not about
   implementation details.
 
+## Forced colors
+
+To check a component in forced colors (Windows High Contrast) from Cypress, use
+`emulateForcedColors('active')` from `cypress/helpers/forcedColors`, and turn it off with
+`emulateForcedColors('none')` in an `afterEach`. It only works in Chromium browsers, and emulation
+doesn't replace a check on Windows.
+
 ## Visual Tests
 
 Canvas Kit uses [ChromaticQA](https://www.chromaticqa.com/) for visual tests which are run on
