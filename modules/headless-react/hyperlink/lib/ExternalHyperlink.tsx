@@ -23,6 +23,12 @@ export const useExternalHyperlink = ({iconLabel}: Pick<ExternalHyperlinkProps, '
   iconProps: {role: 'img', 'aria-label': iconLabel},
 });
 
+// Public styling API. Renaming a value is a breaking change.
+const parts = {
+  children: 'external-hyperlink-children',
+  icon: 'external-hyperlink-icon',
+} as const;
+
 /**
  * An `a` element that opens in a new window, followed by the external link icon, with no styles or
  * classes. Style it with your own CSS through `className` and the state contract (`:hover`,
@@ -37,8 +43,8 @@ export const ExternalHyperlink = createComponent('a')({
 
     return (
       <Element ref={ref} {...linkProps} {...elemProps}>
-        <span data-part="external-hyperlink-children">{children}</span>
-        <SystemIcon icon={externalLinkIcon} data-part="external-hyperlink-icon" {...iconProps} />
+        <span data-part={parts.children}>{children}</span>
+        <SystemIcon icon={externalLinkIcon} data-part={parts.icon} {...iconProps} />
       </Element>
     );
   },
