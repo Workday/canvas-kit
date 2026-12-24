@@ -1,3 +1,5 @@
+import * as React from 'react';
+
 import {Pill as HeadlessPill, usePillModel} from '@workday/canvas-kit-headless-react/pill';
 import {buttonStencil} from '@workday/canvas-kit-react/button';
 import {createContainer, focusRing} from '@workday/canvas-kit-react/common';
@@ -273,6 +275,12 @@ export const Pill = createContainer('button')({
   const maxWidthCSSValue = typeof maxWidth === 'number' ? px2rem(maxWidth) : maxWidth;
 
   const isSpan = variant === 'readOnly' || variant === 'removable';
+  // A second label would repeat the first one's `id`
+  const needsLabel =
+    variant === 'readOnly' &&
+    !React.Children.toArray(children).some(
+      child => React.isValidElement(child) && child.type === PillLabel
+    );
 
   return (
     <HeadlessPill
@@ -287,7 +295,7 @@ export const Pill = createContainer('button')({
         pillStencil({maxWidth: maxWidthCSSValue, variant: isSpan ? variant : undefined}),
       ])}
     >
-      {variant === 'readOnly' ? <PillLabel>{children}</PillLabel> : children}
+      {needsLabel ? <PillLabel>{children}</PillLabel> : children}
     </HeadlessPill>
   );
 });
