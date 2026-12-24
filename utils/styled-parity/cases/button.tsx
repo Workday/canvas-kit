@@ -3,6 +3,7 @@ import * as React from 'react';
 
 import {
   DeleteButton,
+  ExternalHyperlink,
   PrimaryButton,
   SecondaryButton,
   TertiaryButton,
@@ -56,5 +57,40 @@ export const cases: Record<string, ParityCase> = {
   },
   'icon only': () => {
     render(<TertiaryButton icon={plusIcon} aria-label="Add" />);
+  },
+  'external hyperlink variants and link types': () => {
+    render(
+      <>
+        <ExternalHyperlink href="#default" iconLabel="Opens in a new window">
+          Default
+        </ExternalHyperlink>
+        <ExternalHyperlink href="#inverse" variant="inverse" iconLabel="Opens in a new window">
+          Inverse
+        </ExternalHyperlink>
+        <ExternalHyperlink href="#secondary" variant="secondary" iconLabel="Opens in a new window">
+          Secondary
+        </ExternalHyperlink>
+        <ExternalHyperlink href="#inline" linkType="inline" iconLabel="Opens in a new window">
+          Inline
+        </ExternalHyperlink>
+        <ExternalHyperlink
+          href="#standalone"
+          linkType="standalone"
+          iconLabel="Opens in a new window"
+        >
+          Standalone
+        </ExternalHyperlink>
+      </>
+    );
+  },
+  'external hyperlink without iconLabel and with overrides': () => {
+    render(
+      <>
+        <ExternalHyperlink href="#unlabeled">No icon label</ExternalHyperlink>
+        <ExternalHyperlink href="#overrides" target="_self" rel="author" className="custom">
+          Overrides
+        </ExternalHyperlink>
+      </>
+    );
   },
 };
