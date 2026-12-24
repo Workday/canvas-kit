@@ -42,6 +42,11 @@ export interface PillIconButtonProps {
   icon?: SystemIconSource;
 }
 
+// Public styling API. Renaming a value is a breaking change.
+const parts = {
+  icon: 'pill-icon-button-icon',
+} as const;
+
 /**
  * The button that removes a `removable` pill. Its icon is `data-part="pill-icon-button-icon"`.
  */
@@ -53,7 +58,7 @@ export const PillIconButton = createSubcomponent('button')({
     return (
       <Element {...elemProps}>
         <SystemIcon
-          data-part="pill-icon-button-icon"
+          data-part={parts.icon}
           {...getPillIconButtonIconProps(model, {'aria-label': ariaLabel, icon})}
         />
       </Element>

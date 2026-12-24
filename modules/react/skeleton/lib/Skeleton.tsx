@@ -28,13 +28,16 @@ const fade = keyframes({
 });
 
 export const skeletonStencil = createStencil({
-  base: () => ({
+  parts: {
+    accessibleHide: 'skeleton-accessible-hide',
+  },
+  base: ({accessibleHidePart}) => ({
     animation: `${fade} 0.8s linear infinite alternate`,
     position: 'relative',
     overflow: 'hidden',
     height: '100%',
     width: '100%',
-    '& [data-part="skeleton-accessible-hide"]': {
+    [`& ${accessibleHidePart}`]: {
       ...accessibleHide,
     },
   }),
@@ -65,7 +68,7 @@ export const Skeleton = createComponent('div')({
     return (
       <Element ref={ref} {...handleCsProp(elemProps, skeletonStencil())}>
         {/* The stencil hides the label, so it needs no `style` attribute */}
-        <div {...labelProps} />
+        <div {...skeletonStencil.parts.accessibleHide} {...labelProps} />
         <div {...contentProps}>{children}</div>
       </Element>
     );

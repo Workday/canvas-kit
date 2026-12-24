@@ -5,7 +5,7 @@
  */
 export const useSkeleton = ({'aria-label': label = 'Loading'}: {'aria-label'?: string}) => {
   return {
-    labelProps: {'data-part': 'skeleton-accessible-hide', children: label},
+    labelProps: {children: label},
     contentProps: {'aria-hidden': true},
   };
 };

@@ -34,9 +34,12 @@ export const skeletonTextLineStencil = createStencil({
 });
 
 export const skeletonTextStencil = createStencil({
-  base: () => ({
+  parts: {
+    line: 'skeleton-text-lines',
+  },
+  base: ({linePart}) => ({
     marginBlockEnd: system.legacy.size.xs,
-    '& [data-part="skeleton-text-lines"]:last-child': {
+    [`& ${linePart}:last-child`]: {
       width: '60%',
     },
   }),

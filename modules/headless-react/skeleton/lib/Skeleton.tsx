@@ -17,6 +17,12 @@ export interface SkeletonProps {
   children?: React.ReactNode;
 }
 
+// Public styling API. Renaming a value is a breaking change.
+const parts = {
+  label: 'skeleton-accessible-hide',
+  content: 'skeleton-content',
+} as const;
+
 /**
  * A loading placeholder. Its only styles hide the label visually. The placeholders are in a
  * container hidden from screen readers, `data-part="skeleton-content"`.
@@ -28,8 +34,8 @@ export const Skeleton = createComponent('div')({
 
     return (
       <Element ref={ref} {...elemProps}>
-        <AccessibleHide {...labelProps} />
-        <div data-part="skeleton-content" {...contentProps}>
+        <AccessibleHide data-part={parts.label} {...labelProps} />
+        <div data-part={parts.content} {...contentProps}>
           {children}
         </div>
       </Element>
