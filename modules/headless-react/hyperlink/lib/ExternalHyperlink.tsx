@@ -10,6 +10,10 @@ export interface ExternalHyperlinkProps {
    * This value will need to be translated.
    */
   iconLabel?: string;
+  /**
+   * The text of the link. It renders inside `[data-part="external-hyperlink-children"]`, before the
+   * external link icon.
+   */
   children?: React.ReactNode;
 }
 
