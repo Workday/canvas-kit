@@ -11,7 +11,7 @@ describe('Svg', () => {
     vi.restoreAllMocks();
   });
 
-  it('should inject the icon SVG into a span', () => {
+  it('should render the icon SVG inside a span', () => {
     const {container} = render(<Svg src={searchIcon} type={CanvasIconTypes.System} />);
 
     expect(container.firstChild?.nodeName).toBe('SPAN');
@@ -88,6 +88,10 @@ describe('Svg', () => {
 });
 
 describe('Svg with untrusted markup', () => {
+  afterEach(() => {
+    vi.restoreAllMocks();
+  });
+
   it('should not create event handlers or scripts', () => {
     vi.spyOn(console, 'warn').mockImplementation(() => {});
     const src = {...searchIcon, svg: '<svg onload="x()"><script>x()</script></svg>'};
@@ -96,7 +100,6 @@ describe('Svg with untrusted markup', () => {
 
     expect(container.querySelector('svg')).not.toHaveAttribute('onload');
     expect(container.querySelector('script')).toBeNull();
-    vi.restoreAllMocks();
   });
 
   it('should render the icon when children are passed', () => {

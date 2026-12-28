@@ -6,6 +6,10 @@ import {searchIcon} from '@workday/canvas-system-icons-web';
 import {SystemIcon} from '../lib/SystemIcon';
 
 describe('System Icon', () => {
+  afterEach(() => {
+    vi.restoreAllMocks();
+  });
+
   it('should render on a server without crashing', () => {
     const ssrRender = () => renderToString(<SystemIcon icon={searchIcon} />);
 
@@ -27,6 +31,5 @@ describe('System Icon', () => {
 
     expect(container.querySelector('svg')).toHaveClass('wd-icon-search');
     expect(container.querySelector('b')).toBeNull();
-    vi.restoreAllMocks();
   });
 });

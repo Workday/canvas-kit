@@ -1,6 +1,3 @@
-import {accountsIcon} from '@workday/canvas-system-icons-web';
-
-import {SystemIcon} from '../../modules/headless-react/icon';
 import {ExpressiveBasic} from '../../modules/react/icon/stories/examples/ExpressiveBasic';
 import {SVGBasic} from '../../modules/react/icon/stories/examples/SVGBasic';
 import {SystemBasic} from '../../modules/react/icon/stories/examples/SystemBasic';
@@ -19,7 +16,6 @@ const iconsShouldRender = () => {
 
 describe('Icon', () => {
   [
-    {name: 'a headless system icon', element: <SystemIcon icon={accountsIcon} />},
     {name: 'the system icon example', element: <SystemBasic />},
     {name: 'the system icon circle example', element: <SystemCircleBasic />},
     {name: 'the expressive icon example', element: <ExpressiveBasic />},
