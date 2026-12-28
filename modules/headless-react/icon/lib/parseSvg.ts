@@ -43,7 +43,10 @@ const ATTRIBUTES = byLowerCase(
   kernelUnitLength tableValues slope intercept amplitude exponent`
 );
 
-const CSS_ATTRIBUTES = new Set(words(PRESENTATION_ATTRIBUTES));
+// Transform lists are written as function calls, so they get the same check as CSS
+const CSS_ATTRIBUTES = new Set(
+  words(`${PRESENTATION_ATTRIBUTES} transform gradientTransform patternTransform`)
+);
 
 const STYLE_PROPERTIES = new Set(
   words(

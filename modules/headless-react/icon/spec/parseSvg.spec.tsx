@@ -48,6 +48,10 @@ const allIcons = [systemIcons, expressiveIcons, accentIcons, appletIcons].flatMa
 );
 
 describe('parseSvg', () => {
+  afterEach(() => {
+    vi.restoreAllMocks();
+  });
+
   it('should create the same DOM as innerHTML for every published icon', () => {
     const container = document.createElement('span');
     const different: string[] = [];
@@ -160,6 +164,10 @@ describe('parseSvg', () => {
     ['an unknown CSS function', '<svg style="filter:paint(x())"/>'],
     ['a url() padded with a non-CSS space', '<svg><path fill="url(&nbsp;#x())"/></svg>'],
     ['a presentation url', '<svg><path fill="url(//a.test/#a)" filter="url( x.svg#f )"/></svg>'],
+    [
+      'a transform url',
+      '<svg><path transform="url(//a.test)"/><linearGradient gradientTransform="url(//a.test)"/><pattern patternTransform="url(//a.test)"/></svg>',
+    ],
     ['animation', '<svg><a><animate attributeName="href" values="javascript:x()"/></a></svg>'],
     ['set', '<svg><set attributeName="onmouseover" to="x()"/></svg>'],
     ['namespaced names', '<svg xml:base="x" ev:event="load"><x:script>x()</x:script></svg>'],
@@ -204,7 +212,6 @@ describe('parseSvg', () => {
       Array.from(parsed.childNodes, describeNode)
     );
     expect(consoleWarn).toHaveBeenCalledWith(`Svg repaired malformed markup: ${problem}`);
-    consoleWarn.mockRestore();
   });
 
   it('should keep the CSS functions an icon may need', () => {
@@ -306,7 +313,6 @@ describe('parseSvg', () => {
     expect(onRecoverableError).not.toHaveBeenCalled();
     expect(consoleError).not.toHaveBeenCalled();
     expect(container.querySelector('path')).toBe(path);
-    consoleError.mockRestore();
   });
 
   it('should hydrate every published icon without a mismatch', () => {
@@ -328,7 +334,6 @@ describe('parseSvg', () => {
 
     expect(onRecoverableError).not.toHaveBeenCalled();
     expect(consoleError).not.toHaveBeenCalled();
-    consoleError.mockRestore();
   }, 30000);
 
   it('should warn once about markup that was left out', () => {
@@ -346,7 +351,6 @@ describe('parseSvg', () => {
     expect(consoleWarn).toHaveBeenCalledWith(
       "Svg left out markup that isn't allowed in an icon: onload, <script>"
     );
-    consoleWarn.mockRestore();
   });
 
   it('should render a new string when the same icon object changes', () => {
