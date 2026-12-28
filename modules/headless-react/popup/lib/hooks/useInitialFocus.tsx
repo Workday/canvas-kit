@@ -1,12 +1,13 @@
 import React from 'react';
 
-import {usePopupModel} from '@workday/canvas-kit-headless-react/popup';
 import {
   assert,
   changeFocus,
   createElemPropsHook,
   getFirstFocusableElement,
-} from '@workday/canvas-kit-react/common';
+} from '@workday/canvas-kit-headless-react/common';
+
+import {usePopupModel} from './usePopupModel';
 
 /**
  * Moves focus within the popup when the popup becomes visible. This is useful for keyboard and

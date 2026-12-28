@@ -1,5 +1,6 @@
 import * as React from 'react';
 
+import {PopupPopper} from '@workday/canvas-kit-headless-react/popup';
 import {createContainer} from '@workday/canvas-kit-react/common';
 
 import {PopupBody} from './PopupBody';
@@ -8,7 +9,6 @@ import {PopupCard} from './PopupCard';
 import {PopupCloseButton} from './PopupCloseButton';
 import {PopupCloseIcon} from './PopupCloseIcon';
 import {PopupHeading} from './PopupHeading';
-import {PopupPopper} from './PopupPopper';
 import {PopupTarget} from './PopupTarget';
 import {usePopupModel} from './hooks';
 

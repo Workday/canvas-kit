@@ -1,5 +1,6 @@
-import {usePopupModel} from '@workday/canvas-kit-headless-react/popup';
-import {createElemPropsHook} from '@workday/canvas-kit-react/common';
+import {createElemPropsHook} from '@workday/canvas-kit-headless-react/common';
+
+import {usePopupModel} from './usePopupModel';
 
 /**
  * Adds the necessary props to the {@link PopupHeading Popup.Heading} subcomponent.

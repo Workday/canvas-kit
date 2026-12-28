@@ -1,8 +1,9 @@
 import React from 'react';
 
-import {usePopupModel} from '@workday/canvas-kit-headless-react/popup';
+import {createElemPropsHook} from '@workday/canvas-kit-headless-react/common';
 import {PopupStack} from '@workday/canvas-kit-popup-stack';
-import {createElemPropsHook} from '@workday/canvas-kit-react/common';
+
+import {usePopupModel} from './usePopupModel';
 
 /**
  * Registers global listener for all clicks. It will only call the {@link PopupModel}'s `hide` event
