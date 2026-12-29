@@ -1,5 +1,6 @@
 import * as React from 'react';
 
+import {Button as HeadlessButton} from '@workday/canvas-kit-headless-react/button';
 import {GrowthBehavior, createComponent} from '@workday/canvas-kit-react/common';
 import {SystemIconProps, systemIconStencil} from '@workday/canvas-kit-react/icon';
 import {mergeStyles} from '@workday/canvas-kit-react/layout';
@@ -403,9 +404,9 @@ export const BaseButton = createComponent('button')({
     Element
   ) => {
     return (
-      <Element
+      <HeadlessButton
+        as={Element}
         ref={ref}
-        type="button"
         {...mergeStyles(elemProps, [
           buttonStencil({size, iconPosition, grow}),
           buttonColorPropVars.default(colors?.default || {}),
@@ -416,7 +417,7 @@ export const BaseButton = createComponent('button')({
         ])}
       >
         {children}
-      </Element>
+      </HeadlessButton>
     );
   },
   subComponents: {

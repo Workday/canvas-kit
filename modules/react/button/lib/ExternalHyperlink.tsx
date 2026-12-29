@@ -1,3 +1,4 @@
+import {useExternalHyperlink} from '@workday/canvas-kit-headless-react/hyperlink';
 import {createComponent} from '@workday/canvas-kit-react/common';
 import {SystemIcon, systemIconStencil} from '@workday/canvas-kit-react/icon';
 import {calc, createStencil, handleCsProp, px2rem} from '@workday/canvas-kit-styling';
@@ -17,6 +18,7 @@ export interface ExternalHyperlinkProps extends HyperlinkProps {
 export const externalHyperlinkStencil = createStencil({
   extends: hyperlinkStencil,
   parts: {
+    externalHyperlinkChildren: 'external-hyperlink-children',
     externalHyperlinkIcon: 'external-hyperlink-icon',
   },
   base: ({externalHyperlinkIconPart}) => ({
@@ -49,20 +51,22 @@ export const ExternalHyperlink = createComponent('a')({
     {children, iconLabel, variant, linkType = 'inline', ...elemProps}: ExternalHyperlinkProps,
     ref,
     Element
-  ) => (
-    <Element
-      ref={ref}
-      target="_blank"
-      rel="noreferrer"
-      {...handleCsProp(elemProps, externalHyperlinkStencil({variant, linkType}))}
-    >
-      <span data-part="external-hyperlink-children">{children}</span>
-      <SystemIcon
-        icon={externalLinkIcon}
-        role="img"
-        aria-label={iconLabel}
-        {...externalHyperlinkStencil.parts.externalHyperlinkIcon}
-      />
-    </Element>
-  ),
+  ) => {
+    const {linkProps, iconProps} = useExternalHyperlink({iconLabel});
+
+    return (
+      <Element
+        ref={ref}
+        {...linkProps}
+        {...handleCsProp(elemProps, externalHyperlinkStencil({variant, linkType}))}
+      >
+        <span {...externalHyperlinkStencil.parts.externalHyperlinkChildren}>{children}</span>
+        <SystemIcon
+          icon={externalLinkIcon}
+          {...iconProps}
+          {...externalHyperlinkStencil.parts.externalHyperlinkIcon}
+        />
+      </Element>
+    );
+  },
 });
