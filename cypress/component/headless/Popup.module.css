@@ -1,0 +1,32 @@
+/* A consumer's stylesheet: the only styling the headless example gets. The values are unusual on
+   purpose, so a matching computed style can only come from here. */
+
+.target,
+.button {
+  padding: 7px 13px;
+  border: 0;
+  border-radius: 9px;
+  background: rgb(10, 20, 30);
+  color: rgb(255, 255, 255);
+}
+
+.target[aria-expanded='true'] {
+  background: rgb(40, 50, 60);
+}
+
+.target:focus-visible,
+.button:focus-visible {
+  outline: 3px solid rgb(200, 0, 0);
+  outline-offset: 2px;
+}
+
+.dialog {
+  padding: 23px;
+  border: 2px solid rgb(100, 0, 150);
+  background: rgb(255, 255, 255);
+  color: rgb(0, 0, 0);
+}
+
+.description {
+  letter-spacing: 3px;
+}

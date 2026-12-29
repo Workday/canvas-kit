@@ -1,0 +1,3 @@
+# The root .gitignore ignores `*.css` because the build generates CSS. These stylesheets are written
+# by hand, and the headless specs import them.
+!*.module.css

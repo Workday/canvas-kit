@@ -303,6 +303,75 @@ request description. Updating `@workday/canvas-tokens-web` can also change token
 snapshots contain. Never update a snapshot in a pull request that moves code, and never to make a
 failing check pass without knowing why it fails.
 
+## Headless bundle check
+
+`@workday/canvas-kit-headless-react` promises behavior and accessibility with no styles. An
+application that uses it shouldn't download Emotion or any Canvas styling code. A lint rule stops
+headless source from importing those packages directly, but it can't see what a dependency imports,
+and it misses `require()`, `import()` and `.mjs` files. The bundle check covers those. It is
+internal: it lives in `utils/headless-bundle-check` and isn't published.
+
+The check fails if any of these reach the headless package: `@emotion/*`,
+`@workday/canvas-kit-styling`, `@workday/canvas-tokens-web`, `@workday/canvas-kit-react`,
+`@workday/canvas-kit-preview-react`, `@workday/canvas-kit-labs-react`, or one of the Canvas CSS
+packages. `@workday/canvas-system-icons-web` is allowed because it only contains SVG strings.
+
+It compiles the headless package and `@workday/canvas-kit-popup-stack` into a temporary directory,
+so it never tests a stale `dist`, then looks in three places:
+
+- **The bundle.** Vite bundles every compiled file the way an application would and follows each
+  dependency. Only React is left out, because applications bring their own. This finds `import`,
+  `require()` and `import()`, in this package or in anything it depends on.
+- **The declarations and source.** A bundle drops types, so the check also reads the imports of the
+  emitted `.d.ts` files and of the headless source. This finds `import type`, `import('…')` types,
+  `/// <reference types="…" />` and relative paths that reach into another package.
+- **`package.json`.** A banned package can't be a dependency or peer dependency.
+
+One form slips through: an import whose name is computed while the code runs, such as
+`require(name)`. Don't write those in headless code.
+
+The check runs with `yarn test`, which CI runs on every pull request. Run it alone with
+`yarn test utils/headless-bundle-check`. It also has fixtures that break the rule on purpose, to
+prove that the check still fails when it should.
+
+If it fails, the message names the banned package and the file that imported it. Fix the import. If
+the file belongs to a dependency, headless can't use that dependency. Don't add an exception to the
+check.
+
+## Headless component tests
+
+A headless component has no styles of its own, so tests against the styled component can't show that
+it works for someone who brings their own CSS. It could depend on a style that only the styled
+package provides, or render a class name that collides with the application's. Headless component
+tests run in a real browser with **only** a consumer's stylesheet. Unit tests can't do this, because
+jsdom doesn't lay out elements or apply a CSS Module.
+
+The example is `cypress/component/headless/Popup.spec.tsx` with `Popup.module.css` next to it. It
+builds a popup from the headless popup model, target, `Popper` and `AccessibleHide`. To write one
+for another component:
+
+1. Put the spec and its CSS Module in `cypress/component/headless`. Compose the component in the
+   spec, the way an application would. Import only from `@workday/canvas-kit-headless-react`, never
+   from a styled package or a Storybook story that uses one.
+2. Give the CSS Module values that no default would produce, such as `padding: 7px 13px` or
+   `rgb(10, 20, 30)`, so a matching computed style can only come from that file.
+3. Run `cy.checkA11y()` in every state that changes the DOM, such as closed and open.
+4. Test the same keyboard behavior as the styled component's spec.
+5. Assert computed styles with `should('have.css', ...)`, including styles for states like
+   `[aria-expanded='true']` and `:focus-visible`.
+6. Assert that every class name in the document comes from the CSS Module and that no Emotion
+   `<style>` element exists. Check portalled content too. This rules out `css-*` and Canvas class
+   names.
+7. Assert that each `className` you pass reaches the element you meant it for. When a component
+   exposes an inner element through `data-part`, select it with `data-part` in the CSS Module and
+   assert its styles.
+
+Cypress loads the Canvas token stylesheets for every spec. They only define CSS variables, so they
+don't style the headless components.
+
+`yarn cypress:run` runs these specs with the rest, and so does CI. These are the exception to
+writing functional tests against a Storybook story.
+
 ## Functional tests
 
 Canvas Kit uses [Cypress](https://cypress.io) for browser-based behavior testing (additional info:
