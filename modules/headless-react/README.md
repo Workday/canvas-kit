@@ -18,6 +18,22 @@ npm install @workday/canvas-kit-headless-react
 
 `react` and `react-dom` (`>=17.0`) are peer dependencies.
 
+## Icons
+
+`Svg` and `SystemIcon` render a Canvas icon with no styles:
+
+```tsx
+import {SystemIcon} from '@workday/canvas-kit-headless-react/icon';
+import {accountsIcon} from '@workday/canvas-system-icons-web';
+
+<SystemIcon icon={accountsIcon} />;
+```
+
+The icon's SVG string is turned into React elements and is never inserted as HTML. Only listed
+elements, attributes and CSS properties are created, so scripts, `<style>` elements, animations,
+links and references outside the SVG are left out. Don't pass a string from a source you don't
+trust.
+
 ## Keep Canvas Kit packages on the same version
 
 Canvas Kit versions every package together. Styled components and headless components share model

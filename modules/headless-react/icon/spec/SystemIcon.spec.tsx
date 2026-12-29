@@ -34,6 +34,17 @@ describe('SystemIcon', () => {
     expect(container.querySelector('svg')).toHaveClass('wd-icon-search');
   });
 
+  it('should ignore dangerouslySetInnerHTML and render the icon', () => {
+    vi.spyOn(console, 'warn').mockImplementation(() => {});
+
+    const {container} = render(
+      <SystemIcon icon={searchIcon} dangerouslySetInnerHTML={{__html: '<b>injected</b>'}} />
+    );
+
+    expect(container.querySelector('svg')).toHaveClass('wd-icon-search');
+    expect(container.querySelector('b')).toBeNull();
+  });
+
   it('should forward a className and render no styles', () => {
     const {container} = render(<SystemIcon icon={searchIcon} className="my-icon" />);
 

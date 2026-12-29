@@ -11,6 +11,12 @@ import {
 } from '@workday/design-assets-types';
 
 export interface SvgProps extends CSProps, HTMLAttributes<HTMLSpanElement> {
+  /**
+   * The icon to render, from one of the Canvas icon packages. Its `svg` string is turned into React
+   * elements, never inserted as HTML. Scripts, event handlers, `<style>` elements, animations,
+   * links and references outside the SVG are left out, with a warning in development. Don't pass a
+   * string from a source you don't trust.
+   */
   src: CanvasSystemIcon | CanvasExpressiveIcon | LegacyCanvasIcon;
   type: CanvasIconTypes | LegacyIconTypes;
   /**
