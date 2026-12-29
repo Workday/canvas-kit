@@ -1,4 +1,4 @@
-import {createModelHook} from '@workday/canvas-kit-react/common';
+import {createModelHook} from '@workday/canvas-kit-headless-react/common';
 
 export const useInformationHighlightModel = createModelHook({
   defaultConfig: {

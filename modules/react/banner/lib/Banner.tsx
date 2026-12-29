@@ -1,5 +1,6 @@
 import * as React from 'react';
 
+import {Banner as HeadlessBanner} from '@workday/canvas-kit-headless-react/banner';
 import {
   ExtractProps,
   cornerShapeStencil,
@@ -163,7 +164,9 @@ export const Banner = createContainer('button')({
   },
 })<BannerProps>(({children, ...elemProps}, Element, model) => {
   return (
-    <Element
+    <HeadlessBanner
+      as={Element}
+      model={model}
       {...mergeStyles(
         elemProps,
         bannerStencil({
@@ -173,6 +176,6 @@ export const Banner = createContainer('button')({
       )}
     >
       {children}
-    </Element>
+    </HeadlessBanner>
   );
 });

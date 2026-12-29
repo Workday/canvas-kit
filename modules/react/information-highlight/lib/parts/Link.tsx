@@ -1,9 +1,11 @@
+import {
+  InformationHighlightLink,
+  useInformationHighlightModel,
+} from '@workday/canvas-kit-headless-react/information-highlight';
 import {Hyperlink} from '@workday/canvas-kit-react/button';
 import {ExtractProps, createSubcomponent} from '@workday/canvas-kit-react/common';
 import {createStencil, handleCsProp} from '@workday/canvas-kit-styling';
 import {system} from '@workday/canvas-tokens-web';
-
-import {useInformationHighlightModel} from '../hooks/useInformationHighlightModel';
 
 const informationHighlightLinkStencil = createStencil({
   parts: {
@@ -34,9 +36,9 @@ export const Link = createSubcomponent('a')({
   modelHook: useInformationHighlightModel,
 })(({...elemProps}: ExtractProps<typeof Hyperlink, never>, Element, model) => {
   return (
-    <Hyperlink
-      as={Element}
-      {...informationHighlightLinkStencil.parts.link}
+    <InformationHighlightLink
+      as={Hyperlink.as(Element)}
+      model={model}
       {...handleCsProp(
         elemProps,
         informationHighlightLinkStencil({actionPlacement: model.state.actionPlacement})

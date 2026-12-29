@@ -1,3 +1,4 @@
+import {StatusIndicatorLabel as HeadlessStatusIndicatorLabel} from '@workday/canvas-kit-headless-react/status-indicator';
 import {createComponent} from '@workday/canvas-kit-react/common';
 import {mergeStyles} from '@workday/canvas-kit-react/layout';
 import {TextProps, textStencil} from '@workday/canvas-kit-react/text';
@@ -23,9 +24,13 @@ export const StatusIndicatorLabel = createComponent('span')({
   displayName: 'StatusIndicator.Label',
   Component: ({children, typeLevel, ...elemProps}: StatusIndicatorLabelProps, ref, Element) => {
     return (
-      <Element ref={ref} {...mergeStyles(elemProps, statusIndicatorLabelStencil({typeLevel}))}>
+      <HeadlessStatusIndicatorLabel
+        as={Element}
+        ref={ref}
+        {...mergeStyles(elemProps, statusIndicatorLabelStencil({typeLevel}))}
+      >
         {children}
-      </Element>
+      </HeadlessStatusIndicatorLabel>
     );
   },
 });

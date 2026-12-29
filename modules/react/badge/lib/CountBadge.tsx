@@ -1,3 +1,4 @@
+import {CountBadge as HeadlessCountBadge} from '@workday/canvas-kit-headless-react/badge';
 import {createComponent} from '@workday/canvas-kit-react/common';
 import {CSProps, createStencil, handleCsProp, keyframes, px2rem} from '@workday/canvas-kit-styling';
 import {system} from '@workday/canvas-tokens-web';
@@ -85,17 +86,13 @@ const countBadgeStencil = createStencil({
  */
 export const CountBadge = createComponent('span')({
   displayName: 'CountBadge',
-  Component: (
-    {count = 0, limit = 1000, variant, emphasis = 'high', ...elemProps}: CountBadgeProps,
-    ref,
-    Element
-  ) => {
-    const formattedCount = count < limit ? `${count}` : `${limit - 1}+`;
-
+  Component: ({variant, emphasis = 'high', ...elemProps}: CountBadgeProps, ref, Element) => {
     return (
-      <Element ref={ref} {...handleCsProp(elemProps, [countBadgeStencil({variant, emphasis})])}>
-        {formattedCount}
-      </Element>
+      <HeadlessCountBadge
+        as={Element}
+        ref={ref}
+        {...handleCsProp(elemProps, [countBadgeStencil({variant, emphasis})])}
+      />
     );
   },
 });

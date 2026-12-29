@@ -1,18 +1,16 @@
+import {
+  useBannerModel,
+  useBannerIcon as useHeadlessBannerIcon,
+} from '@workday/canvas-kit-headless-react/banner';
 import {createElemPropsHook} from '@workday/canvas-kit-react/common';
-import {exclamationCircleIcon, exclamationTriangleIcon} from '@workday/canvas-system-icons-web';
 import {CanvasSystemIcon} from '@workday/design-assets-types';
 
-import {useBannerModel} from './useBannerModel';
-
 /**
- * Adds the necessary props to a `Icon` component.
- * Used by the Banner.Icon subcomponent
+ * Returns the icon `Banner.Icon` shows, based on the model's `hasError`, and the icon's size.
  */
-export const useBannerIcon = createElemPropsHook(useBannerModel)(({state}) => {
-  const icon = state.hasError ? exclamationCircleIcon : exclamationTriangleIcon;
-
+export const useBannerIcon = createElemPropsHook(useBannerModel)(model => {
   return {
-    icon: icon as CanvasSystemIcon,
+    icon: useHeadlessBannerIcon(model).icon as CanvasSystemIcon,
     size: 20,
   };
 });

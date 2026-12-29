@@ -1,0 +1,112 @@
+### count badge
+<body >
+  <div >
+    <span data-uxi-canvas-kit-component-type="count-badge" data-uxi-canvas-kit-version="%VERSION%">
+      .#0 box-sizing:border-box;align-items:center;animation:#1 0.2s ease;border-radius:var(--cnvs-sys-shape-full, var(--cnvs-sys-shape-round, 65rem));display:inline-flex;font-family:var(--cnvs-sys-font-family-default, "Roboto");font-weight:var(--cnvs-sys-font-weight-medium);line-height:var(--cnvs-sys-line-height-subtext-md, 1rem);font-size:var(--cnvs-sys-font-size-subtext-md, 0.75rem);letter-spacing:var(--cnvs-sys-letter-spacing-subtext-md, 0.02rem);height:1.25rem;justify-content:center;min-width:var(--cnvs-sys-size-xxs, var(--cnvs-sys-space-x5, 1.25rem));padding:0 var(--cnvs-sys-padding-xxs, var(--cnvs-sys-space-x1, 0.25rem));background:var(--cnvs-sys-color-brand-accent-primary, var(--cnvs-brand-primary-base, oklch(0.5198 0.1782 256.11 / 1)));color:var(--cnvs-sys-color-fg-inverse);
+        @keyframes #1{from{-webkit-transform:scale(0.85);-moz-transform:scale(0.85);-ms-transform:scale(0.85);transform:scale(0.85);}to{-webkit-transform:scale(1.0);-moz-transform:scale(1.0);-ms-transform:scale(1.0);transform:scale(1.0);}}
+      .#2 
+      .#3 
+      "5"
+    <span data-uxi-canvas-kit-component-type="count-badge" data-uxi-canvas-kit-version="%VERSION%">
+      .#0 box-sizing:border-box;align-items:center;animation:#1 0.2s ease;border-radius:var(--cnvs-sys-shape-full, var(--cnvs-sys-shape-round, 65rem));display:inline-flex;font-family:var(--cnvs-sys-font-family-default, "Roboto");font-weight:var(--cnvs-sys-font-weight-medium);line-height:var(--cnvs-sys-line-height-subtext-md, 1rem);font-size:var(--cnvs-sys-font-size-subtext-md, 0.75rem);letter-spacing:var(--cnvs-sys-letter-spacing-subtext-md, 0.02rem);height:1.25rem;justify-content:center;min-width:var(--cnvs-sys-size-xxs, var(--cnvs-sys-space-x5, 1.25rem));padding:0 var(--cnvs-sys-padding-xxs, var(--cnvs-sys-space-x1, 0.25rem));background:var(--cnvs-sys-color-brand-accent-primary, var(--cnvs-brand-primary-base, oklch(0.5198 0.1782 256.11 / 1)));color:var(--cnvs-sys-color-fg-inverse);
+        @keyframes #1{from{-webkit-transform:scale(0.85);-moz-transform:scale(0.85);-ms-transform:scale(0.85);transform:scale(0.85);}to{-webkit-transform:scale(1.0);-moz-transform:scale(1.0);-ms-transform:scale(1.0);transform:scale(1.0);}}
+      .#4 background:var(--cnvs-sys-color-surface-info-strong, var(--cnvs-sys-color-bg-info-softer, oklch(0.6152 0.2108 256.1 / 0.11)));color:var(--cnvs-sys-color-fg-info-strong, var(--cnvs-sys-color-fg-primary-strong, oklch(0.4658 0.1562 255.5 / 1)));
+      .#5 
+      "999+"
+    <span data-uxi-canvas-kit-component-type="count-badge-inverse" data-uxi-canvas-kit-version="%VERSION%">
+      .#0 box-sizing:border-box;align-items:center;animation:#1 0.2s ease;border-radius:var(--cnvs-sys-shape-full, var(--cnvs-sys-shape-round, 65rem));display:inline-flex;font-family:var(--cnvs-sys-font-family-default, "Roboto");font-weight:var(--cnvs-sys-font-weight-medium);line-height:var(--cnvs-sys-line-height-subtext-md, 1rem);font-size:var(--cnvs-sys-font-size-subtext-md, 0.75rem);letter-spacing:var(--cnvs-sys-letter-spacing-subtext-md, 0.02rem);height:1.25rem;justify-content:center;min-width:var(--cnvs-sys-size-xxs, var(--cnvs-sys-space-x5, 1.25rem));padding:0 var(--cnvs-sys-padding-xxs, var(--cnvs-sys-space-x1, 0.25rem));background:var(--cnvs-sys-color-brand-accent-primary, var(--cnvs-brand-primary-base, oklch(0.5198 0.1782 256.11 / 1)));color:var(--cnvs-sys-color-fg-inverse);
+        @keyframes #1{from{-webkit-transform:scale(0.85);-moz-transform:scale(0.85);-ms-transform:scale(0.85);transform:scale(0.85);}to{-webkit-transform:scale(1.0);-moz-transform:scale(1.0);-ms-transform:scale(1.0);transform:scale(1.0);}}
+      .#6 background:var(--cnvs-sys-color-surface-inverse, var(--cnvs-sys-color-bg-default, oklch(1 0 0 / 1)));color:var(--cnvs-sys-color-fg-strong);
+      .#2 
+      .#7 
+      .#3 
+      "12"
+
+### loading dots
+<body >
+  <div >
+    <div data-uxi-canvas-kit-component-type="loading-dots" data-uxi-canvas-kit-version="%VERSION%">
+      .#8 #9:40ms;#10:;box-sizing:border-box;display:inline-flex;gap:var(--cnvs-sys-gap-sm, var(--cnvs-sys-space-x2, 0.5rem));[data-part="loading-animation-dot"]{background-color:var(#10, var(--cnvs-sys-color-accent-muted-default, var(--cnvs-sys-color-bg-muted-default, oklch(0.5103 0.0255 256.8 / 1))));width:var(--cnvs-sys-size-xxxs, var(--cnvs-sys-space-x4, 1rem));height:var(--cnvs-sys-size-xxxs, var(--cnvs-sys-space-x4, 1rem));font-size:0;border-radius:var(--cnvs-sys-shape-full, var(--cnvs-sys-shape-round, 65rem));outline:0.125rem solid transparent;transform:scale(0);display:inline-block;animation-name:#11;animation-duration:calc(var(#9) * 35);animation-iteration-count:infinite;animation-timing-function:ease-in-out;animation-fill-mode:both;&:nth-child(1){animation-delay:0ms;}&:nth-child(2){animation-delay:calc(var(#9) * 4);}&:nth-child(3){animation-delay:calc(var(#9) * 8);}}
+        @keyframes #11{0%,80%,100%{-webkit-transform:scale(0);-moz-transform:scale(0);-ms-transform:scale(0);transform:scale(0);}40%{-webkit-transform:scale(1);-moz-transform:scale(1);-ms-transform:scale(1);transform:scale(1);}0%,79%,100%{opacity:0.6;}27%{opacity:1;}53%{opacity:0.8;}}
+      <div data-part="loading-animation-dot">
+      <div data-part="loading-animation-dot">
+      <div data-part="loading-animation-dot">
+    <div data-uxi-canvas-kit-component-type="loading-dots-inverse" data-uxi-canvas-kit-version="%VERSION%" style="#10: red; #9: 400ms;">
+      .#8 #9:40ms;#10:;box-sizing:border-box;display:inline-flex;gap:var(--cnvs-sys-gap-sm, var(--cnvs-sys-space-x2, 0.5rem));[data-part="loading-animation-dot"]{background-color:var(#10, var(--cnvs-sys-color-accent-muted-default, var(--cnvs-sys-color-bg-muted-default, oklch(0.5103 0.0255 256.8 / 1))));width:var(--cnvs-sys-size-xxxs, var(--cnvs-sys-space-x4, 1rem));height:var(--cnvs-sys-size-xxxs, var(--cnvs-sys-space-x4, 1rem));font-size:0;border-radius:var(--cnvs-sys-shape-full, var(--cnvs-sys-shape-round, 65rem));outline:0.125rem solid transparent;transform:scale(0);display:inline-block;animation-name:#11;animation-duration:calc(var(#9) * 35);animation-iteration-count:infinite;animation-timing-function:ease-in-out;animation-fill-mode:both;&:nth-child(1){animation-delay:0ms;}&:nth-child(2){animation-delay:calc(var(#9) * 4);}&:nth-child(3){animation-delay:calc(var(#9) * 8);}}
+        @keyframes #11{0%,80%,100%{-webkit-transform:scale(0);-moz-transform:scale(0);-ms-transform:scale(0);transform:scale(0);}40%{-webkit-transform:scale(1);-moz-transform:scale(1);-ms-transform:scale(1);transform:scale(1);}0%,79%,100%{opacity:0.6;}27%{opacity:1;}53%{opacity:0.8;}}
+      .#12 [data-part="loading-animation-dot"]{background-color:var(#10, var(--cnvs-sys-color-bg-default));}
+      .#13 
+      <div data-part="loading-animation-dot">
+      <div data-part="loading-animation-dot">
+      <div data-part="loading-animation-dot">
+
+### skeleton
+<body >
+  <div >
+    <div data-uxi-canvas-kit-component-type="skeleton" data-uxi-canvas-kit-version="%VERSION%">
+      .#14 box-sizing:border-box;animation:#15 0.8s linear infinite alternate;position:relative;overflow:hidden;height:100%;width:100%;& [data-part="skeleton-accessible-hide"]{clip:rect(1px, 1px, 1px, 1px);clip-path:polygon(0px 0px, 0px 0px, 0px 0px, 0px 0px);position:absolute;overflow:hidden;white-space:nowrap;height:1px;min-height:1px;width:1px;min-width:1px;margin:-1px;padding:0;border:0;}
+        @keyframes #15{from{opacity:0.4;}to{opacity:1;}}
+      <div data-part="skeleton-accessible-hide">
+        "Loading content"
+      <div aria-hidden="true">
+        <div style="#16: 100%; #17: 100%;">
+          .#18 #19:;box-sizing:border-box;background:var(#19, linear-gradient(to left, var(--cnvs-sys-color-surface-alt-strong, var(--cnvs-sys-color-bg-alt-default, oklch(0.3337 0.0688 250.79 / 0.09))), var(--cnvs-sys-color-surface-loading, oklch(0.3057 0.079 256.22 / 0.13))));border:0.0625rem solid transparent;@media (forced-colors: active){border-color:CanvasText;}
+          .#20 #16:;#21:;#22:;#23:;box-sizing:border-box;border-radius:var(#22, 0);height:var(#21, 100%);width:var(#16);margin-block-end:var(--cnvs-sys-size-xxxs, var(--cnvs-sys-space-x4, 1rem));
+          .#24 #17:;#25:;#26:;box-sizing:border-box;border-radius:var(--cnvs-sys-shape-sm, var(--cnvs-sys-shape-x1, 0.25rem));height:var(#25, var(--cnvs-sys-size-xs, var(--cnvs-sys-space-x6, 1.5rem)));width:var(#17);margin-block-end:var(--cnvs-sys-size-xxxs, var(--cnvs-sys-space-x4, 1rem));
+        <div >
+          .#27 box-sizing:border-box;margin-block-end:var(--cnvs-sys-size-xs, var(--cnvs-sys-space-x6, 1.5rem));& [data-part="skeleton-text-lines"]:last-child{width:60%;}
+          <div data-part="skeleton-text-lines">
+            .#18 #19:;box-sizing:border-box;background:var(#19, linear-gradient(to left, var(--cnvs-sys-color-surface-alt-strong, var(--cnvs-sys-color-bg-alt-default, oklch(0.3337 0.0688 250.79 / 0.09))), var(--cnvs-sys-color-surface-loading, oklch(0.3057 0.079 256.22 / 0.13))));border:0.0625rem solid transparent;@media (forced-colors: active){border-color:CanvasText;}
+            .#28 #29:;box-sizing:border-box;height:var(--cnvs-sys-size-xxxs, var(--cnvs-sys-space-x4, 1rem));margin-block-end:var(--cnvs-sys-padding-sm, var(--cnvs-sys-space-x3, 0.75rem));border-radius:var(--cnvs-sys-shape-xxxl, 2rem);width:100%;display:block;
+          <div data-part="skeleton-text-lines">
+            .#18 #19:;box-sizing:border-box;background:var(#19, linear-gradient(to left, var(--cnvs-sys-color-surface-alt-strong, var(--cnvs-sys-color-bg-alt-default, oklch(0.3337 0.0688 250.79 / 0.09))), var(--cnvs-sys-color-surface-loading, oklch(0.3057 0.079 256.22 / 0.13))));border:0.0625rem solid transparent;@media (forced-colors: active){border-color:CanvasText;}
+            .#28 #29:;box-sizing:border-box;height:var(--cnvs-sys-size-xxxs, var(--cnvs-sys-space-x4, 1rem));margin-block-end:var(--cnvs-sys-padding-sm, var(--cnvs-sys-space-x3, 0.75rem));border-radius:var(--cnvs-sys-shape-xxxl, 2rem);width:100%;display:block;
+          <div data-part="skeleton-text-lines">
+            .#18 #19:;box-sizing:border-box;background:var(#19, linear-gradient(to left, var(--cnvs-sys-color-surface-alt-strong, var(--cnvs-sys-color-bg-alt-default, oklch(0.3337 0.0688 250.79 / 0.09))), var(--cnvs-sys-color-surface-loading, oklch(0.3057 0.079 256.22 / 0.13))));border:0.0625rem solid transparent;@media (forced-colors: active){border-color:CanvasText;}
+            .#28 #29:;box-sizing:border-box;height:var(--cnvs-sys-size-xxxs, var(--cnvs-sys-space-x4, 1rem));margin-block-end:var(--cnvs-sys-padding-sm, var(--cnvs-sys-space-x3, 0.75rem));border-radius:var(--cnvs-sys-shape-xxxl, 2rem);width:100%;display:block;
+        <div style="#19: gray; #16: 2.5rem; #21: 2.5rem; #22: 1.25rem;">
+          .#18 #19:;box-sizing:border-box;background:var(#19, linear-gradient(to left, var(--cnvs-sys-color-surface-alt-strong, var(--cnvs-sys-color-bg-alt-default, oklch(0.3337 0.0688 250.79 / 0.09))), var(--cnvs-sys-color-surface-loading, oklch(0.3057 0.079 256.22 / 0.13))));border:0.0625rem solid transparent;@media (forced-colors: active){border-color:CanvasText;}
+          .#20 #16:;#21:;#22:;#23:;box-sizing:border-box;border-radius:var(#22, 0);height:var(#21, 100%);width:var(#16);margin-block-end:var(--cnvs-sys-size-xxxs, var(--cnvs-sys-space-x4, 1rem));
+
+### status indicator
+<body >
+  <div >
+    <div data-uxi-canvas-kit-component-type="status-indicator-positive" data-uxi-canvas-kit-version="%VERSION%">
+      .#30 #31:;box-sizing:border-box;border-radius:var(#31);corner-shape:superellipse(1.1);
+      .#32 box-sizing:border-box;display:inline-flex;gap:var(--cnvs-sys-gap-xs, var(--cnvs-sys-space-x1, 0.25rem));max-width:12.5rem;align-items:center;#31:var(--cnvs-sys-shape-md, var(--cnvs-sys-shape-x2, 0.5rem));height:var(--cnvs-sys-size-xs, var(--cnvs-sys-space-x6, 1.5rem));padding:var(--cnvs-sys-padding-xxs, var(--cnvs-sys-space-x1, 0.25rem)) var(--cnvs-sys-padding-xs, var(--cnvs-sys-space-x2, 0.5rem));outline:0.0625rem solid transparent;#33:currentColor;
+      .#34 color:var(--cnvs-sys-color-fg-success-strong, oklch(0.4463 0.1422 144.58 / 1));background-color:var(--cnvs-sys-color-surface-success-strong, oklch(0.8685 0.2814 143.77 / 0.15));
+      .#35 
+      .#36 
+      .#37 
+      .#38 background-color:var(--cnvs-sys-color-accent-success, var(--cnvs-sys-color-bg-positive-default, oklch(0.5069 0.1569 145.56 / 1)));color:var(--cnvs-sys-color-fg-inverse);
+      <span data-uxi-canvas-kit-component-type="status-indicator-icon" data-uxi-canvas-kit-version="%VERSION%" style="#39: var(--cnvs-component-system-icon-size-xs, var(--cnvs-sys-space-x4, 1rem));">
+        .#40 #41:;#42:;#39:;box-sizing:border-box;display:inline-block;> svg{display:block;width:var(#41, var(#39));height:var(#42, var(#39));}
+        .#43 #33:;#44:;#45:;box-sizing:border-box;& svg{width:var(#39, var(--cnvs-component-system-icon-size-lg, var(--cnvs-sys-space-x6, 1.5rem)));height:var(#39, var(--cnvs-component-system-icon-size-lg, var(--cnvs-sys-space-x6, 1.5rem)));}.wd-icon .wd-icon-fill{fill:var(#33, var(--cnvs-component-system-icon-color-fill, var(--cnvs-sys-color-fg-default, oklch(0.3523 0 0 / 1))));}.wd-icon .wd-icon-accent, & .wd-icon-accent2{fill:var(#44, var(#33, var(--cnvs-component-system-icon-color-accent, var(--cnvs-sys-color-fg-default, oklch(0.3523 0 0 / 1)))));}.wd-icon .wd-icon-background{fill:var(#45, transparent);}@media (prefers-contrast: more){.wd-icon .wd-icon-fill, .wd-icon .wd-icon-accent{color:currentColor;fill:currentColor;}}
+        <svg focusable="false" height="24" role="presentation" viewBox="0 0 24 24" width="24" xmlns="http://www.w3.org/2000/svg">
+          .wd-icon 
+          .wd-icon-check-circle 
+          <path d="M12 4a8 8 0 1 1 0 16 8 8 0 0 1 0-16m3.808 4.731a1 1 0 0 0-1.409.128L11 12.938l-1.314-1.579a1.002 1.002 0 0 0-1.538 1.282l2.084 2.5a1.002 1.002 0 0 0 1.537 0l4.166-5a1 1 0 0 0-.127-1.41" fill="transparent">
+            .wd-icon-background 
+          <path d="M12 2c5.523 0 10 4.477 10 10s-4.477 10-10 10S2 17.523 2 12 6.477 2 12 2m0 2a8 8 0 1 0 0 16 8 8 0 0 0 0-16" fill="oklch(0.3523 0 0 / 1)">
+            .wd-icon-fill 
+          <path d="M14.399 8.86a1 1 0 0 1 1.536 1.28l-4.167 5a1 1 0 0 1-1.536 0l-2.084-2.5a1.001 1.001 0 0 1 1.537-1.28l1.314 1.578z" fill="oklch(0.3523 0 0 / 1)">
+            .wd-icon-accent 
+      <span >
+        .#46 box-sizing:border-box;
+        .#47 font-family:var(--cnvs-sys-font-family-default);font-weight:var(--cnvs-sys-font-weight-normal);font-size:var(--cnvs-sys-font-size-subtext-md, var(--cnvs-sys-font-size-subtext-medium, 0.75rem));line-height:var(--cnvs-sys-line-height-subtext-md, var(--cnvs-sys-line-height-subtext-medium, 1rem));letter-spacing:var(--cnvs-sys-letter-spacing-subtext-md, var(--cnvs-sys-type-letter-spacing-subtext-medium));color:var(--cnvs-sys-color-fg-default);
+        .#48 
+        .#49 box-sizing:border-box;font-weight:var(--cnvs-sys-font-weight-medium);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;text-transform:capitalize;color:inherit;
+        "Published"
+    <div data-uxi-canvas-kit-component-type="status-indicator-blue" data-uxi-canvas-kit-version="%VERSION%">
+      .#30 #31:;box-sizing:border-box;border-radius:var(#31);corner-shape:superellipse(1.1);
+      .#32 box-sizing:border-box;display:inline-flex;gap:var(--cnvs-sys-gap-xs, var(--cnvs-sys-space-x1, 0.25rem));max-width:12.5rem;align-items:center;#31:var(--cnvs-sys-shape-md, var(--cnvs-sys-shape-x2, 0.5rem));height:var(--cnvs-sys-size-xs, var(--cnvs-sys-space-x6, 1.5rem));padding:var(--cnvs-sys-padding-xxs, var(--cnvs-sys-space-x1, 0.25rem)) var(--cnvs-sys-padding-xs, var(--cnvs-sys-space-x2, 0.5rem));outline:0.0625rem solid transparent;#33:currentColor;
+      .#50 color:var(--cnvs-sys-color-fg-info-strong, var(--cnvs-sys-color-fg-primary-strong, oklch(0.4658 0.1562 255.5 / 1)));background-color:var(--cnvs-sys-color-surface-info-strong, var(--cnvs-sys-color-bg-info-softer, oklch(0.6152 0.2108 256.1 / 0.11)));
+      .#51 
+      .#52 
+      .#53 
+      <span >
+        .#46 box-sizing:border-box;
+        .#47 font-family:var(--cnvs-sys-font-family-default);font-weight:var(--cnvs-sys-font-weight-normal);font-size:var(--cnvs-sys-font-size-subtext-md, var(--cnvs-sys-font-size-subtext-medium, 0.75rem));line-height:var(--cnvs-sys-line-height-subtext-md, var(--cnvs-sys-line-height-subtext-medium, 1rem));letter-spacing:var(--cnvs-sys-letter-spacing-subtext-md, var(--cnvs-sys-type-letter-spacing-subtext-medium));color:var(--cnvs-sys-color-fg-default);
+        .#48 
+        .#49 box-sizing:border-box;font-weight:var(--cnvs-sys-font-weight-medium);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;text-transform:capitalize;color:inherit;
+        "Deprecated variant"

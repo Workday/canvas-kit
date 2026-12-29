@@ -1,10 +1,11 @@
 import * as React from 'react';
 
+import {BannerActionText as HeadlessBannerActionText} from '@workday/canvas-kit-headless-react/banner';
 import {ExtractProps, createSubcomponent} from '@workday/canvas-kit-react/common';
 import {Box, mergeStyles} from '@workday/canvas-kit-react/layout';
 import {createStencil} from '@workday/canvas-kit-styling';
 
-import {useBannerActionText, useBannerModel} from './hooks';
+import {useBannerModel} from './hooks';
 
 export interface BannerActionTextProps extends ExtractProps<typeof Box, never> {
   /**
@@ -31,11 +32,14 @@ export const actionBarTextStencil = createStencil({
 export const BannerActionText = createSubcomponent('span')({
   displayName: 'Banner.ActionTextText',
   modelHook: useBannerModel,
-  elemPropsHook: useBannerActionText,
-})<BannerActionTextProps>(({children = 'View All', ...elemProps}, Element, model) => {
+})<BannerActionTextProps>(({children, ...elemProps}, Element, model) => {
   return (
-    <Element {...mergeStyles(elemProps, actionBarTextStencil({isSticky: model.state.isSticky}))}>
+    <HeadlessBannerActionText
+      as={Element}
+      model={model}
+      {...mergeStyles(elemProps, actionBarTextStencil({isSticky: model.state.isSticky}))}
+    >
       {children}
-    </Element>
+    </HeadlessBannerActionText>
   );
 });

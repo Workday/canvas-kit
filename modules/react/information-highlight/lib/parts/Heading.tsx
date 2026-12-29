@@ -1,9 +1,11 @@
+import {
+  InformationHighlightHeading as HeadlessInformationHighlightHeading,
+  useInformationHighlightModel,
+} from '@workday/canvas-kit-headless-react/information-highlight';
 import {ExtractProps, createSubcomponent} from '@workday/canvas-kit-react/common';
 import {Heading} from '@workday/canvas-kit-react/text';
 import {createStencil, handleCsProp} from '@workday/canvas-kit-styling';
 import {system} from '@workday/canvas-tokens-web';
-
-import {useInformationHighlightModel} from '../hooks/useInformationHighlightModel';
 
 const informationHighlightHeadingStencil = createStencil({
   parts: {
@@ -48,10 +50,10 @@ export const InformationHighlightHeading = createSubcomponent('h3')({
   modelHook: useInformationHighlightModel,
 })(({size = 'small', ...elemProps}: InformationHighlightHeadingProps, Element, model) => {
   return (
-    <Heading
-      as={Element}
+    <HeadlessInformationHighlightHeading
+      as={Heading.as(Element)}
+      model={model}
       size={size}
-      {...informationHighlightHeadingStencil.parts.heading}
       {...handleCsProp(
         elemProps,
         informationHighlightHeadingStencil({actionPlacement: model.state.actionPlacement})
