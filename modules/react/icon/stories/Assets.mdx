@@ -195,3 +195,33 @@ unique styles, implementing animations, or composing icons in complex ways not s
 higher-level icon components.
 
 <ExampleCodeBlock code={SVGBasic} />
+
+### What an SVG may contain
+
+Every icon component renders through `Svg`, which gets the icon as a string of SVG markup. A string
+from somewhere else could carry script, so `Svg` never inserts it as HTML. It reads the string and
+creates React elements only for what's on its list. Still, **only pass icons from the Canvas icon
+packages or SVG you wrote yourself. Don't pass a string that comes from users, a server you don't
+control or any other source you don't trust.** The list limits what a string can do, but it isn't a
+reason to trust one. An SVG can still imitate other parts of your UI, reuse the IDs on your page or
+make the browser work very hard. To show artwork you don't trust, load it as an image, for example
+with `<img src="…">`.
+
+A custom SVG may contain shapes, groups, text, `title`, `desc`, gradients, clip paths, masks,
+patterns, markers, filters, `use`, `data-*` and `aria-*` attributes and presentation styles. It must
+start with an `<svg>` element. `href` and `url()` may only point to an ID in the page, such as
+`url(#my-gradient)`.
+
+Everything else is left out, with a warning in development. The things you're most likely to notice
+are `<style>` elements, animation elements such as `<animate>` and `<animateTransform>`, `<a>` along
+with everything inside it, `<image>`, `foreignObject`, references that point outside the page,
+`!important`, and `style` properties such as `position` and `background`. Put CSS and animations in
+your component's styles instead.
+
+Basic mistakes, such as a tag that is never closed or a missing quote, are repaired the way a
+browser would repair them, also with a warning. Named character references other than `&amp;`,
+`&lt;`, `&gt;`, `&quot;`, `&apos;` and `&nbsp;` show as written, so use the character itself or a
+numeric reference.
+
+`Svg` ignores `dangerouslySetInnerHTML`. A custom component passed to the `as` prop receives the
+icon as `children`, so it needs to render them.
